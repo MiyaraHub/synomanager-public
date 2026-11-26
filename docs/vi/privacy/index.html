@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Quyền riêng tư - Syno Manager gửi gì</title>
-<meta name="description" content="Dữ liệu NAS của bạn không bao giờ rời khỏi tầm kiểm soát của bạn: kết nối trực tiếp, không có máy chủ của chúng tôi, thông tin đăng nhập trong keychain. Báo cáo sự cố là thứ duy nhất rời đi." />
+<meta name="description" content="Dữ liệu NAS luôn là của bạn. Báo cáo sự cố bật mặc định, phân tích chỉ khi bạn chọn tham gia." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Quyền riêng tư - Syno Manager gửi gì" />
-<meta property="og:description" content="Dữ liệu NAS của bạn không bao giờ rời khỏi tầm kiểm soát của bạn: kết nối trực tiếp, không có máy chủ của chúng tôi, thông tin đăng nhập trong keychain. Báo cáo sự cố là thứ duy nhất rời đi." />
+<meta property="og:description" content="Dữ liệu NAS luôn là của bạn. Báo cáo sự cố bật mặc định, phân tích chỉ khi bạn chọn tham gia." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/vi/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Quyền riêng tư - Syno Manager gửi gì" />
-<meta name="twitter:description" content="Dữ liệu NAS của bạn không bao giờ rời khỏi tầm kiểm soát của bạn: kết nối trực tiếp, không có máy chủ của chúng tôi, thông tin đăng nhập trong keychain. Báo cáo sự cố là thứ duy nhất rời đi." />
+<meta name="twitter:description" content="Dữ liệu NAS luôn là của bạn. Báo cáo sự cố bật mặc định, phân tích chỉ khi bạn chọn tham gia." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Có thứ gì rời khỏi điện thoại của tôi không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Một thứ: báo cáo sự cố. Ứng dụng có Firebase Crashlytics, gửi một báo cáo chẩn đoán khi ứng dụng gặp sự cố - stack trace, kiểu thiết bị và phiên bản ứng dụng. Nó tồn tại để lỗi có thể được sửa. Nó không chứa dữ liệu NAS, thông tin đăng nhập hay tệp của bạn."
+        "text": "Dữ liệu NAS của bạn thì không, nhưng có một vài thứ được gửi đi, và mỗi thứ đều được nêu trên trang này. Trên Android và iOS, báo cáo sự cố được gửi tới Firebase Crashlytics: chúng được bật theo mặc định, địa chỉ mạng và tên máy chủ trong lỗi ứng dụng được che đi trước, và bạn có thể tắt chúng tại Cài đặt > Giới thiệu > Pháp lý. Phân tích sử dụng được gửi tới Firebase Analytics chỉ khi bạn đồng ý với một câu hỏi hiển thị một lần, và bạn có thể đổi câu trả lời đó ở cùng chỗ. Đăng nhập bằng QuickConnect yêu cầu máy chủ của Synology tìm NAS của bạn, còn việc kiểm tra bản cập nhật DSM chỉ gửi cho Synology kiểu máy NAS của bạn, với công tắc riêng trong Cài đặt. Ứng dụng macOS và Windows không bao giờ khởi chạy Firebase."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/vi/">Trang chủ</a> &rsaquo; Quyền riêng tư</div>
     <div class="eyebrow">Quyền riêng tư</div>
     <h1>Điều gì rời khỏi điện thoại, <span class="g">và điều gì không</span></h1>
-    <p>Cụ thể thay vì trấn an. Dưới đây là những gì ứng dụng thực sự làm, kể cả thứ duy nhất có được truyền đi.</p>
+    <p>Cụ thể chứ không trấn an suông. Dưới đây là những gì ứng dụng thực sự làm, gồm mọi thứ có được truyền đi và công tắc để chặn nó.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Tên người dùng, mật khẩu DSM và token thiết bị 2FA của bạn</td><td class="yes">Keychain hoặc keystore của thiết bị. Không bao giờ được truyền đi đâu ngoài NAS của bạn, để đăng nhập.</td></tr>
         <tr><td>Câu hỏi bạn đặt cho trợ lý và câu trả lời</td><td class="yes">Không đâu cả. Được xử lý bởi một mô hình trên thiết bị.</td></tr>
         <tr><td>Cài đặt ứng dụng - giao diện, bố cục, thăm dò, đơn vị</td><td class="yes">Thiết bị, trừ khi bạn tự xuất chúng.</td></tr>
-        <tr><td><b>Báo cáo sự cố</b></td><td><b>Firebase Crashlytics.</b> Thứ duy nhất rời đi. Xem bên dưới.</td></tr>
+        <tr><td><b>Báo cáo sự cố</b></td><td><b>Firebase Crashlytics</b>, trên Android và iOS. Bật theo mặc định, với công tắc tại Cài đặt &rsaquo; Giới thiệu &rsaquo; Pháp lý. Xem bên dưới.</td></tr>
+        <tr><td><b>Phân tích sử dụng</b></td><td><b>Firebase Analytics</b>, trên Android và iOS, và chỉ khi bạn chọn bật. Tắt cho đến khi bạn đồng ý. Xem bên dưới.</td></tr>
+        <tr><td><b>Kiểu máy NAS của bạn</b>, dùng cho việc kiểm tra bản cập nhật DSM</td><td><b>Synology</b> (www.synology.com). Bật theo mặc định, với công tắc trong Cài đặt; khi tắt, không có gì được gửi đi.</td></tr>
+        <tr><td><b>ID QuickConnect của bạn</b>, nếu bạn đăng nhập bằng ID đó</td><td><b>Máy chủ QuickConnect của Synology</b>, để tìm NAS của bạn. Không có tên tài khoản hay mật khẩu nào được gửi tới họ.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Ngoại lệ</div>
-      <h2>Báo cáo sự cố</h2>
-      <p class="lead">Ứng dụng có <b>Firebase Crashlytics</b>, và nó được bật. Khi ứng dụng gặp sự cố, một báo cáo chẩn đoán được gửi đi để có thể tìm và sửa lỗi.</p>
+      <div class="eyebrow">Chẩn đoán</div>
+      <h2>Báo cáo sự cố và phân tích sử dụng</h2>
+      <p class="lead">Cả hai đều nằm trong <b>Cài đặt &rsaquo; Giới thiệu &rsaquo; Pháp lý</b>, cả hai chỉ chạy trên Android và iOS, còn ứng dụng macOS và Windows hoàn toàn không khởi chạy Firebase.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>Một báo cáo sự cố chứa gì</h3>
+        <h3>Báo cáo sự cố: bật theo mặc định</h3>
         <ul class="plain">
-          <li>Stack trace - đoạn mã nào lỗi, và ở đâu.</li>
-          <li>Kiểu thiết bị và phiên bản hệ điều hành.</li>
-          <li>Phiên bản ứng dụng và số bản dựng.</li>
+          <li>Ứng dụng có tích hợp <b>Firebase Crashlytics</b>. Khi ứng dụng gặp sự cố hoặc lỗi nghiêm trọng, một báo cáo được gửi tới Google để tìm và sửa lỗi.</li>
+          <li>Một báo cáo mang theo lỗi, vị trí trong mã, phiên bản ứng dụng, kiểu thiết bị và phiên bản hệ thống. Google ghi trong tài liệu rằng SDK của họ thêm các mã định danh cài đặt ngẫu nhiên, và Google thấy địa chỉ IP mà báo cáo được tải lên từ đó; các trường chính xác chưa được đo từ ứng dụng.</li>
+          <li>Trước khi một lỗi ứng dụng được ghi lại, các địa chỉ mạng, tên máy chủ, ID QuickConnect, địa chỉ MAC và số sê-ri trong nội dung của nó được che đi. Các sự cố trong mã gốc của chính nền tảng không đi qua bước che này, và việc chúng có thể mang những chi tiết như vậy hay không vẫn chưa được xác nhận.</li>
+          <li>Khi <b>Báo cáo sự cố</b> bị tắt, không có gì được gửi đi, và các báo cáo đã lưu từ những phiên trước sẽ bị xóa khi khởi chạy thay vì được gửi.</li>
         </ul>
       </div>
       <div>
-        <h3>Nó không chứa gì</h3>
+        <h3>Phân tích sử dụng: chỉ khi bạn chọn bật</h3>
         <ul class="plain">
-          <li>Địa chỉ, tên hay cấu hình của NAS của bạn.</li>
-          <li>Tên người dùng, mật khẩu hay token DSM của bạn.</li>
-          <li>Tệp, ảnh, video camera hay nhật ký của bạn.</li>
-          <li>Bất cứ điều gì bạn đã hỏi trợ lý.</li>
+          <li>Ứng dụng có tích hợp <b>Firebase Analytics</b>, và nó tắt cho đến khi bạn trả lời. Ứng dụng hỏi một lần, <b>Giúp cải thiện Syno Manager?</b>, và chỉ <b>Chia sẻ phân tích</b> mới bật nó; <b>Không, cảm ơn</b> giữ nó ở trạng thái tắt.</li>
+          <li>Nó gửi những gì: một sự kiện mở ứng dụng, cùng các sự kiện tự động mà Firebase tự ghi lại. Danh sách đầy đủ các sự kiện tự động đó chưa được xác nhận.</li>
+          <li>Nó không bao giờ gồm tên, địa chỉ hay mật khẩu NAS của bạn.</li>
+          <li>Đổi câu trả lời của bạn bất cứ lúc nào bằng <b>Chia sẻ phân tích sử dụng</b>. Khôi phục bản sao lưu cài đặt không mang theo câu trả lời này, nên ứng dụng sẽ hỏi lại.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Vì sao nó có ở đây:</b> một sự cố mà không ai thấy là sự cố sẽ không được sửa. Sự đánh đổi là một stack trace để đổi lấy việc lỗi được tìm ra - và nó được nêu rõ ở đây thay vì giấu đi, vì một trang quyền riêng tư âm thầm bỏ qua thứ duy nhất được truyền đi thì không phải là trang quyền riêng tư.</div>
+    <div class="note"><b>Cả hai đều không mang NAS của bạn.</b> Không có tệp, ảnh, cảnh quay camera, nhật ký NAS, thông tin đăng nhập DSM hay câu hỏi dành cho trợ lý nào nằm trong báo cáo sự cố hoặc sự kiện phân tích. <b>Xóa mọi dữ liệu ứng dụng</b>, cũng nằm trong mục Giới thiệu, xóa các báo cáo sự cố chưa gửi, đặt lại dữ liệu phân tích và đưa ứng dụng về trạng thái như lần đầu chạy: báo cáo sự cố bật, phân tích tắt cho đến khi bạn trả lời lại.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Câu hỏi thường gặp về quyền riêng tư</h2>
     </div>
     <details open><summary>Syno Manager có gửi dữ liệu NAS của tôi đi đâu không?</summary><div class="body">Không. Điện thoại của bạn kết nối trực tiếp tới NAS. Không có máy chủ MiyaraHub nào trên đường đi đó, nên tệp, ảnh, video camera, nhật ký, số liệu sử dụng và cấu hình của bạn không bao giờ đến được chúng tôi hay bất kỳ ai khác.</div></details>
-    <details><summary>Có thứ gì rời khỏi điện thoại của tôi không?</summary><div class="body">Một thứ: báo cáo sự cố, qua Firebase Crashlytics - stack trace, kiểu thiết bị và phiên bản ứng dụng. Nó không chứa dữ liệu NAS, thông tin đăng nhập hay tệp của bạn.</div></details>
+    <details><summary>Có thứ gì rời khỏi điện thoại của tôi không?</summary><div class="body">Dữ liệu NAS của bạn thì không, nhưng có một vài thứ được gửi đi. Trên Android và iOS, báo cáo sự cố được gửi tới Firebase Crashlytics: bật theo mặc định, với địa chỉ và tên máy chủ trong lỗi ứng dụng được che đi, và có công tắc tại Cài đặt &rsaquo; Giới thiệu &rsaquo; Pháp lý. Phân tích sử dụng được gửi tới Firebase Analytics chỉ khi bạn chọn bật, và bạn có thể đổi điều đó ở cùng chỗ. Đăng nhập bằng QuickConnect yêu cầu máy chủ của Synology tìm NAS của bạn, còn việc kiểm tra bản cập nhật DSM chỉ gửi cho Synology kiểu máy NAS của bạn. Ứng dụng macOS và Windows không bao giờ khởi chạy Firebase.</div></details>
     <details><summary>Thông tin đăng nhập NAS của tôi được lưu ở đâu?</summary><div class="body">Trong kho bảo mật của nền tảng - Keychain trên iOS, kho dựa trên Keystore trên Android - không bao giờ ở dạng văn bản thuần, và bị loại rõ ràng khỏi sao lưu đám mây và chuyển thiết bị của Android.</div></details>
     <details><summary>Trợ lý có gửi câu hỏi của tôi tới máy chủ không?</summary><div class="body">Không. Nó chạy một mô hình đã có sẵn trên thiết bị của bạn và hoạt động khi tắt mạng. Bản dựng của ứng dụng sẽ thất bại nếu có máy chủ đám mây, SDK hay khóa API xuất hiện ở bất kỳ đâu trong trợ lý.</div></details>
-    <details><summary>Có quảng cáo hay trình theo dõi không?</summary><div class="body">Ứng dụng không có quảng cáo, không thuê bao và không mua trong ứng dụng.</div></details>
+    <details><summary>Có quảng cáo hay trình theo dõi không?</summary><div class="body">Ứng dụng không có quảng cáo, không có gói đăng ký và không có giao dịch mua trong ứng dụng. Phân tích sử dụng bị tắt trừ khi bạn chọn bật, và ứng dụng Android loại bỏ các quyền về ID quảng cáo.</div></details>
   </div>
 </section>
 

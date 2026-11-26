@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>隐私 - Syno Manager 会发送什么</title>
-<meta name="description" content="你的 NAS 数据始终在你的掌控之中：直接连接，没有我们的服务器，凭据保存在钥匙串中。崩溃报告是唯一会离开设备的东西。" />
+<meta name="description" content="你的NAS数据始终属于你。崩溃报告默认开启,分析功能需你主动选择开启。" />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="隐私 - Syno Manager 会发送什么" />
-<meta property="og:description" content="你的 NAS 数据始终在你的掌控之中：直接连接，没有我们的服务器，凭据保存在钥匙串中。崩溃报告是唯一会离开设备的东西。" />
+<meta property="og:description" content="你的NAS数据始终属于你。崩溃报告默认开启,分析功能需你主动选择开启。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/zh-hans/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="隐私 - Syno Manager 会发送什么" />
-<meta name="twitter:description" content="你的 NAS 数据始终在你的掌控之中：直接连接，没有我们的服务器，凭据保存在钥匙串中。崩溃报告是唯一会离开设备的东西。" />
+<meta name="twitter:description" content="你的NAS数据始终属于你。崩溃报告默认开启,分析功能需你主动选择开启。" />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "有任何东西会离开我的手机吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "只有一样：崩溃报告。应用内置了 Firebase Crashlytics，会在应用崩溃时发送诊断报告 - 包含堆栈跟踪、设备型号和应用版本。它的存在是为了能修复崩溃。它不包含你 NAS 的数据、你的凭据或你的文件。"
+        "text": "您的 NAS 数据则不会，但有少数内容会被发送，本页逐一列明。在 Android 和 iOS 上，崩溃报告发送到 Firebase Crashlytics：默认开启，应用错误中的网络地址和主机名会先被屏蔽，您可以在“设置 > 关于 > 法律信息”中将其关闭。使用情况分析仅在您对一次性的询问回答“同意”后才发送到 Firebase Analytics，您可以在同一位置更改该回答。使用 QuickConnect 登录会请求 Synology 的服务器查找您的 NAS，而 DSM 更新检查只会把您的 NAS 型号发送给 Synology，并在设置中有独立的开关。macOS 和 Windows 版应用从不启动 Firebase。"
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; 隐私</div>
     <div class="eyebrow">隐私</div>
     <h1>哪些会离开手机，<span class="g">哪些不会</span></h1>
-    <p>说得具体，而不是笼统地让你放心。下面是应用实际所做的事，包括唯一会被传输的那一样。</p>
+    <p>讲具体，不讲空话。下面是应用实际所做的事，包括每一项确实会被传输的内容，以及能停止它的开关。</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>你的 DSM 用户名、密码和2FA设备令牌</td><td class="yes">设备的钥匙串或密钥库。除了登录时发送给你的 NAS 之外，绝不传输到任何地方。</td></tr>
         <tr><td>你向助手提出的问题及其回答</td><td class="yes">哪里都不去。由设备上的模型处理。</td></tr>
         <tr><td>应用设置 - 主题、布局、轮询、单位</td><td class="yes">留在设备上，除非你自己导出。</td></tr>
-        <tr><td><b>崩溃报告</b></td><td><b>Firebase Crashlytics。</b>唯一会离开设备的东西。详见下文。</td></tr>
+        <tr><td><b>崩溃报告</b></td><td><b>Firebase Crashlytics</b>，用于 Android 和 iOS。默认开启，可在“设置 &rsaquo; 关于 &rsaquo; 法律信息”中关闭。见下文。</td></tr>
+        <tr><td><b>使用分析</b></td><td><b>Firebase Analytics</b>，用于 Android 和 iOS，且仅在您选择加入时启用。在您同意之前保持关闭。见下文。</td></tr>
+        <tr><td><b>您的 NAS 型号</b>，用于 DSM 更新检查</td><td><b>Synology</b>（www.synology.com）。默认开启，可在设置中关闭；关闭后不会发送任何内容。</td></tr>
+        <tr><td><b>您的 QuickConnect ID</b>，如果您使用它登录</td><td><b>Synology 的 QuickConnect 服务器</b>，用于查找您的 NAS。不会向它们发送账户名或密码。</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">唯一的例外</div>
-      <h2>崩溃报告</h2>
-      <p class="lead">应用内置了 <b>Firebase Crashlytics</b>，并且已启用。应用崩溃时会发送一份诊断报告，以便找到并修复崩溃。</p>
+      <div class="eyebrow">诊断</div>
+      <h2>崩溃报告和使用情况分析</h2>
+      <p class="lead">两者都位于<b>设置 &rsaquo; 关于 &rsaquo; 法律信息</b>，都只在 Android 和 iOS 上运行，而 macOS 和 Windows 版应用根本不会启动 Firebase。</p>
     </div>
     <div class="cols">
       <div>
-        <h3>崩溃报告包含什么</h3>
+        <h3>崩溃报告：默认开启</h3>
         <ul class="plain">
-          <li>堆栈跟踪 - 哪段代码出错，以及在哪里。</li>
-          <li>设备型号和操作系统版本。</li>
-          <li>应用版本和构建号。</li>
+          <li>应用包含 <b>Firebase Crashlytics</b>。当应用崩溃或遇到严重错误时，会向 Google 发送一份报告，以便找到并修复故障。</li>
+          <li>报告包含错误信息、代码位置、应用版本、设备型号和系统版本。Google 在文档中说明其 SDK 会添加随机的安装标识符，并且 Google 能看到报告上传时所用的 IP 地址；具体字段尚未从应用中实测。</li>
+          <li>在记录应用错误之前，其文本中的网络地址、主机名、QuickConnect ID、MAC 地址和序列号会被屏蔽。平台自身原生代码中的崩溃不会经过这一屏蔽，它们是否可能携带此类信息尚未得到确认。</li>
+          <li>当<b>崩溃报告</b>关闭时，不会发送任何内容，此前会话保存的报告会在启动时被删除，而不是被发送。</li>
         </ul>
       </div>
       <div>
-        <h3>它不包含什么</h3>
+        <h3>使用情况分析：仅在您选择加入时</h3>
         <ul class="plain">
-          <li>你 NAS 的地址、名称或配置。</li>
-          <li>你的 DSM 用户名、密码或令牌。</li>
-          <li>你的文件、照片、摄像头录像或日志。</li>
-          <li>你向助手提出的任何内容。</li>
+          <li>应用包含 <b>Firebase Analytics</b>，在您作答之前保持关闭。应用只询问一次：<b>帮助改进 Syno Manager？</b>，只有选择<b>分享分析数据</b>才会开启；选择<b>不用了</b>则保持关闭。</li>
+          <li>它发送的内容：一个应用打开事件，以及 Firebase 自行记录的自动事件。这些自动事件的完整列表尚未得到确认。</li>
+          <li>它绝不包含您的 NAS 名称、地址或密码。</li>
+          <li>您可随时通过<b>分享使用情况分析</b>更改回答。恢复设置备份不会带回该回答，因此应用会再次询问。</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>为什么要有它：</b>没人看得到的崩溃，就是不会被修复的崩溃。这是用一份堆栈跟踪换取问题被发现 - 我们在这里明确写出来，而不是藏起来，因为悄悄略去唯一会传输内容的一项的隐私页面，算不上隐私页面。</div>
+    <div class="note"><b>两者都不包含您的 NAS。</b>崩溃报告或分析事件中不含文件、照片、摄像头画面、NAS 日志、DSM 凭据或向助手提出的问题。同样位于“关于”下的<b>清除所有应用数据</b>会删除尚未发送的崩溃报告，重置分析数据，并让应用恢复到首次运行时的状态：崩溃报告开启，分析保持关闭，直到您再次回答。</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>隐私 FAQ</h2>
     </div>
     <details open><summary>Syno Manager 会把我的 NAS 数据发送到别处吗？</summary><div class="body">不会。你的手机直接连接你的 NAS。这条路径上没有 MiyaraHub 的服务器，所以你的文件、照片、摄像头录像、日志、使用数据和配置都不会到达我们或其他任何人手中。</div></details>
-    <details><summary>有任何东西会离开我的手机吗？</summary><div class="body">只有一样：通过 Firebase Crashlytics 发送的崩溃报告 - 包含堆栈跟踪、设备型号和应用版本。它不包含你 NAS 的数据、你的凭据或你的文件。</div></details>
+    <details><summary>有任何东西会离开我的手机吗？</summary><div class="body">您的 NAS 数据则不会，但有少数内容会被发送。在 Android 和 iOS 上，崩溃报告发送到 Firebase Crashlytics：默认开启，应用错误中的地址和主机名会被屏蔽，并可在“设置 &rsaquo; 关于 &rsaquo; 法律信息”中关闭。使用情况分析仅在您选择加入时才发送到 Firebase Analytics，您可以在同一位置更改。使用 QuickConnect 登录会请求 Synology 的服务器查找您的 NAS，而 DSM 更新检查只会把您的 NAS 型号发送给 Synology。macOS 和 Windows 版应用从不启动 Firebase。</div></details>
     <details><summary>我的 NAS 凭据存放在哪里？</summary><div class="body">存放在平台的安全存储中 - iOS 上是钥匙串，Android 上是由 Keystore 支持的存储 - 绝不以明文保存，并且被明确排除在 Android 云备份和设备迁移之外。</div></details>
     <details><summary>助手会把我的问题发送到服务器吗？</summary><div class="body">不会。它运行的是设备上已有的模型，断网也能工作。只要助手中任何位置出现云主机、SDK 或 API 密钥，应用的构建就会失败。</div></details>
-    <details><summary>有广告或追踪器吗？</summary><div class="body">应用中没有广告、没有订阅，也没有应用内购买。</div></details>
+    <details><summary>有广告或追踪器吗？</summary><div class="body">应用中没有广告、没有订阅，也没有应用内购买。使用情况分析除非您选择加入，否则保持关闭，并且 Android 应用移除了广告 ID 权限。</div></details>
   </div>
 </section>
 

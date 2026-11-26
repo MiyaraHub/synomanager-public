@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy - wat Syno Manager verstuurt</title>
-<meta name="description" content="Je NAS-gegevens blijven onder jouw controle: een directe verbinding, geen server van ons, inloggegevens in de keychain. Crashrapporten zijn het enige dat wel vertrekt." />
+<meta name="description" content="Je NAS-gegevens blijven van jou. Crashrapporten staan standaard aan, analytics alleen als je dat kiest." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Privacy - wat Syno Manager verstuurt" />
-<meta property="og:description" content="Je NAS-gegevens blijven onder jouw controle: een directe verbinding, geen server van ons, inloggegevens in de keychain. Crashrapporten zijn het enige dat wel vertrekt." />
+<meta property="og:description" content="Je NAS-gegevens blijven van jou. Crashrapporten staan standaard aan, analytics alleen als je dat kiest." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/nl/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy - wat Syno Manager verstuurt" />
-<meta name="twitter:description" content="Je NAS-gegevens blijven onder jouw controle: een directe verbinding, geen server van ons, inloggegevens in de keychain. Crashrapporten zijn het enige dat wel vertrekt." />
+<meta name="twitter:description" content="Je NAS-gegevens blijven van jou. Crashrapporten staan standaard aan, analytics alleen als je dat kiest." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Verlaat er helemaal niets mijn telefoon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Eén ding: crashrapporten. De app bevat Firebase Crashlytics, dat een diagnostisch rapport stuurt wanneer de app crasht - de stacktrace, het apparaatmodel en de appversie. Het bestaat zodat een crash kan worden opgelost. Het bevat niet de gegevens van je NAS, je inloggegevens of je bestanden."
+        "text": "Je NAS-gegevens niet, maar een paar dingen wel, en elk daarvan wordt op deze pagina benoemd. Op Android en iOS gaan crashrapporten naar Firebase Crashlytics: ze staan standaard aan, netwerkadressen en hostnamen in appfouten worden eerst gemaskeerd, en je kunt ze uitzetten in Instellingen > Info > Juridisch. Gebruiksanalyse gaat alleen naar Firebase Analytics als je ja zegt op een eenmalige vraag, en je kunt dat antwoord op dezelfde plek wijzigen. Bij inloggen met QuickConnect vragen we de servers van Synology om je NAS te vinden, en de DSM-updatecontrole stuurt alleen het model van je NAS naar Synology, met een eigen schakelaar in Instellingen. De apps voor macOS en Windows starten Firebase nooit."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/nl/">Home</a> &rsaquo; Privacy</div>
     <div class="eyebrow">Privacy</div>
     <h1>Wat de telefoon verlaat, <span class="g">en wat niet</span></h1>
-    <p>Specifiek in plaats van geruststellend. Hieronder staat wat de app echt doet, inclusief het ene dat wel wordt verzonden.</p>
+    <p>Concreet in plaats van geruststellend. Hieronder staat wat de app echt doet, inclusief alles wat wordt verzonden en de schakelaar die het stopt.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Je DSM-gebruikersnaam, wachtwoord en 2FA-apparaattoken</td><td class="yes">De keychain of keystore van het apparaat. Nergens naartoe verzonden behalve naar je NAS, om in te loggen.</td></tr>
         <tr><td>Je vragen aan de assistent en de antwoorden</td><td class="yes">Nergens. Verwerkt door een model op het apparaat.</td></tr>
         <tr><td>App-instellingen - thema, indeling, polling, eenheden</td><td class="yes">Het apparaat, tenzij je ze zelf exporteert.</td></tr>
-        <tr><td><b>Crashrapporten</b></td><td><b>Firebase Crashlytics.</b> Het enige dat vertrekt. Zie hieronder.</td></tr>
+        <tr><td><b>Crashrapporten</b></td><td><b>Firebase Crashlytics</b>, op Android en iOS. Standaard aan, met een schakelaar in Instellingen &rsaquo; Info &rsaquo; Juridisch. Zie hieronder.</td></tr>
+        <tr><td><b>Gebruiksanalyse</b></td><td><b>Firebase Analytics</b>, op Android en iOS, en alleen als je ervoor kiest. Uit tot je ja zegt. Zie hieronder.</td></tr>
+        <tr><td><b>Het model van je NAS</b>, voor de DSM-updatecontrole</td><td><b>Synology</b> (www.synology.com). Standaard aan, met een schakelaar in Instellingen; als die uit staat, wordt er niets verzonden.</td></tr>
+        <tr><td><b>Je QuickConnect-ID</b>, als je er een gebruikt om in te loggen</td><td><b>De QuickConnect-servers van Synology</b>, om je NAS te vinden. Er gaat geen accountnaam of wachtwoord naartoe.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">De uitzondering</div>
-      <h2>Crashrapporten</h2>
-      <p class="lead">De app bevat <b>Firebase Crashlytics</b>, en het staat aan. Wanneer de app crasht, wordt een diagnostisch rapport verstuurd zodat de crash kan worden gevonden en opgelost.</p>
+      <div class="eyebrow">Diagnostiek</div>
+      <h2>Crashrapporten en gebruiksanalyse</h2>
+      <p class="lead">Beide staan onder <b>Instellingen &rsaquo; Info &rsaquo; Juridisch</b>, beide werken alleen op Android en iOS, en de apps voor macOS en Windows starten Firebase helemaal niet.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>Wat een crashrapport bevat</h3>
+        <h3>Crashrapporten: standaard aan</h3>
         <ul class="plain">
-          <li>De stacktrace - welke code faalde, en waar.</li>
-          <li>Het apparaatmodel en de versie van het besturingssysteem.</li>
-          <li>De appversie en het buildnummer.</li>
+          <li>De app bevat <b>Firebase Crashlytics</b>. Als de app crasht of een ernstige fout tegenkomt, gaat er een rapport naar Google zodat de fout gevonden en verholpen kan worden.</li>
+          <li>Een rapport bevat de fout, de plek in de code, de appversie en het apparaatmodel en de systeemversie. Google documenteert dat de SDK willekeurige installatie-ID's toevoegt, en Google ziet het IP-adres waarvandaan het rapport wordt geüpload; de exacte velden zijn niet gemeten vanuit de app.</li>
+          <li>Voordat een appfout wordt vastgelegd, worden netwerkadressen, hostnamen, QuickConnect-ID's, MAC-adressen en serienummers in de tekst gemaskeerd. Crashes in de eigen native code van het platform lopen niet via die maskering, en of ze zulke gegevens kunnen bevatten is niet bevestigd.</li>
+          <li>Zolang <b>Crashrapporten</b> is uitgeschakeld, wordt er niets verzonden, en rapporten die uit eerdere sessies zijn opgeslagen worden bij het starten verwijderd in plaats van verzonden.</li>
         </ul>
       </div>
       <div>
-        <h3>Wat het niet bevat</h3>
+        <h3>Gebruiksanalyse: alleen als je ervoor kiest</h3>
         <ul class="plain">
-          <li>Het adres, de naam of de configuratie van je NAS.</li>
-          <li>Je DSM-gebruikersnaam, wachtwoord of tokens.</li>
-          <li>Je bestanden, foto's, camerabeelden of logboeken.</li>
-          <li>Alles wat je aan de assistent hebt gevraagd.</li>
+          <li>De app bevat <b>Firebase Analytics</b>, en die staat uit tot je antwoordt. De app vraagt het één keer, <b>Help je Syno Manager te verbeteren?</b>, en alleen <b>Analyse delen</b> zet het aan; <b>Nee, bedankt</b> houdt het uit.</li>
+          <li>Wat het verzendt: een gebeurtenis bij het openen van de app, plus de automatische gebeurtenissen die Firebase zelf vastlegt. De volledige lijst van die automatische gebeurtenissen is niet bevestigd.</li>
+          <li>Het bevat nooit je NAS-namen, adressen of wachtwoorden.</li>
+          <li>Wijzig je antwoord op elk moment met <b>Gebruiksanalyse delen</b>. Het terugzetten van een back-up van de instellingen neemt het antwoord niet mee, dus de app vraagt het opnieuw.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Waarom het er überhaupt in zit:</b> een crash die niemand kan zien, is een crash die niet wordt opgelost. De ruil is een stacktrace in ruil voor het vinden van de bug - en dat staat hier genoemd in plaats van begraven, want een privacypagina die stilletjes het enige weglaat dat iets verzendt, is geen privacypagina.</div>
+    <div class="note"><b>Geen van beide bevat iets over je NAS.</b> Geen bestanden, foto's, camerabeelden, NAS-logboeken, DSM-inloggegevens of vragen aan de assistent zitten in een crashrapport of een analysegebeurtenis. <b>Alle appgegevens wissen</b>, ook onder Info, verwijdert niet-verzonden crashrapporten, zet analysegegevens terug en laat de app achter zoals bij de eerste start: crashrapporten aan, analyse uit totdat je opnieuw antwoordt.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Privacy-FAQ</h2>
     </div>
     <details open><summary>Stuurt Syno Manager mijn NAS-gegevens ergens naartoe?</summary><div class="body">Nee. Je telefoon verbindt rechtstreeks met je NAS. Er zit geen MiyaraHub-server in dat pad, dus je bestanden, foto's, camerabeelden, logboeken, gebruikscijfers en configuratie bereiken ons of wie dan ook nooit.</div></details>
-    <details><summary>Verlaat er helemaal niets mijn telefoon?</summary><div class="body">Eén ding: crashrapporten, via Firebase Crashlytics - de stacktrace, het apparaatmodel en de appversie. Het bevat niet de gegevens van je NAS, je inloggegevens of je bestanden.</div></details>
+    <details><summary>Verlaat er helemaal niets mijn telefoon?</summary><div class="body">Je NAS-gegevens niet, maar een paar dingen wel. Op Android en iOS gaan crashrapporten naar Firebase Crashlytics: standaard aan, met gemaskeerde adressen en hostnamen in appfouten, en een schakelaar in Instellingen &rsaquo; Info &rsaquo; Juridisch. Gebruiksanalyse gaat alleen naar Firebase Analytics als je ervoor kiest, en dat kun je op dezelfde plek wijzigen. Bij inloggen met QuickConnect vragen we de servers van Synology om je NAS te vinden, en de DSM-updatecontrole stuurt alleen het model van je NAS naar Synology. De apps voor macOS en Windows starten Firebase nooit.</div></details>
     <details><summary>Waar worden mijn NAS-inloggegevens opgeslagen?</summary><div class="body">In de beveiligde opslag van het platform - de Keychain op iOS, de door Keystore ondersteunde opslag op Android - nooit in platte tekst, en uitdrukkelijk uitgesloten van de cloudback-up en apparaatoverdracht van Android.</div></details>
     <details><summary>Stuurt de assistent mijn vragen naar een server?</summary><div class="body">Nee. Hij draait een model dat al op je apparaat staat en werkt zonder netwerk. De build van de app faalt als er ergens in de assistent een cloudhost, SDK of API-sleutel opduikt.</div></details>
-    <details><summary>Zijn er advertenties of trackers?</summary><div class="body">Er zijn geen advertenties, geen abonnementen en geen in-app-aankopen in de app.</div></details>
+    <details><summary>Zijn er advertenties of trackers?</summary><div class="body">De app bevat geen advertenties, geen abonnementen en geen aankopen in de app. Gebruiksanalyse staat uit tenzij je ervoor kiest, en de Android-app verwijdert de machtigingen voor de advertentie-ID.</div></details>
   </div>
 </section>
 

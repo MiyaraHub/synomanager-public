@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Personvern - hva Syno Manager sender</title>
-<meta name="description" content="NAS-dataene dine forlater aldri din kontroll: en direkte tilkobling, ingen server fra oss, pålogging i nøkkelringen. Krasjrapporter er det eneste som forlater enheten." />
+<meta name="description" content="NAS-dataene dine forblir dine. Krasjrapporter er på som standard, analyse bare hvis du velger det." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Personvern - hva Syno Manager sender" />
-<meta property="og:description" content="NAS-dataene dine forlater aldri din kontroll: en direkte tilkobling, ingen server fra oss, pålogging i nøkkelringen. Krasjrapporter er det eneste som forlater enheten." />
+<meta property="og:description" content="NAS-dataene dine forblir dine. Krasjrapporter er på som standard, analyse bare hvis du velger det." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/nb/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Personvern - hva Syno Manager sender" />
-<meta name="twitter:description" content="NAS-dataene dine forlater aldri din kontroll: en direkte tilkobling, ingen server fra oss, pålogging i nøkkelringen. Krasjrapporter er det eneste som forlater enheten." />
+<meta name="twitter:description" content="NAS-dataene dine forblir dine. Krasjrapporter er på som standard, analyse bare hvis du velger det." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Forlater det i det hele tatt noe telefonen min?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Én ting: krasjrapporter. Appen inneholder Firebase Crashlytics, som sender en diagnoserapport når appen krasjer - stack trace, enhetsmodellen og appversjonen. Den finnes slik at en krasj kan rettes. Den inneholder ikke NAS-ens data, påloggingen din eller filene dine."
+        "text": "NAS-dataene dine gjør ikke det, men noen få ting gjør det, og hver av dem er omtalt på denne siden. På Android og iOS sendes krasjrapporter til Firebase Crashlytics: de er på som standard, nettverksadresser og vertsnavn i appfeil maskeres først, og du kan slå dem av i Innstillinger > Om > Juridisk. Bruksanalyse sendes til Firebase Analytics bare hvis du sier ja til et engangsspørsmål, og du kan endre svaret på samme sted. En pålogging med QuickConnect ber Synologys servere om å finne NAS-en din, og DSM-oppdateringssjekken sender bare NAS-modellen din til Synology, med sin egen bryter i Innstillinger. Appene for macOS og Windows starter aldri Firebase."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; Personvern</div>
     <div class="eyebrow">Personvern</div>
     <h1>Hva som forlater telefonen, <span class="g">og hva som ikke gjør det</span></h1>
-    <p>Konkret i stedet for betryggende. Under står hva appen faktisk gjør, inkludert den ene tingen som blir sendt.</p>
+    <p>Konkret i stedet for beroligende. Nedenfor står det hva appen faktisk gjør, med alt som blir sendt og bryteren som stanser det.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>DSM-brukernavnet, passordet og 2FA-enhetstokenet ditt</td><td class="yes">Enhetens nøkkelring eller keystore. Sendes aldri noe annet sted enn til NAS-en din, for å logge inn.</td></tr>
         <tr><td>Spørsmålene dine til assistenten og svarene på dem</td><td class="yes">Ingen steder. Håndteres av en modell på enheten.</td></tr>
         <tr><td>Appinnstillinger - tema, oppsett, oppdatering, enheter</td><td class="yes">Enheten, med mindre du eksporterer dem selv.</td></tr>
-        <tr><td><b>Krasjrapporter</b></td><td><b>Firebase Crashlytics.</b> Det eneste som forlater enheten. Se under.</td></tr>
+        <tr><td><b>Krasjrapporter</b></td><td><b>Firebase Crashlytics</b>, på Android og iOS. På som standard, med en bryter i Innstillinger &rsaquo; Om &rsaquo; Juridisk. Se nedenfor.</td></tr>
+        <tr><td><b>Bruksanalyse</b></td><td><b>Firebase Analytics</b>, på Android og iOS, og bare hvis du samtykker. Av til du sier ja. Se nedenfor.</td></tr>
+        <tr><td><b>NAS-modellen din</b>, for DSM-oppdateringssjekken</td><td><b>Synology</b> (www.synology.com). På som standard, med en bryter i Innstillinger, og når den er av, sendes ingenting.</td></tr>
+        <tr><td><b>QuickConnect-ID-en din</b>, hvis du logger på med en</td><td><b>Synologys QuickConnect-servere</b>, for å finne NAS-en din. Verken kontonavn eller passord sendes til dem.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Unntaket</div>
-      <h2>Krasjrapporter</h2>
-      <p class="lead">Appen inneholder <b>Firebase Crashlytics</b>, og den er slått på. Når appen krasjer, sendes en diagnoserapport slik at krasjen kan finnes og rettes.</p>
+      <div class="eyebrow">Diagnostikk</div>
+      <h2>Krasjrapporter og bruksanalyse</h2>
+      <p class="lead">Begge finnes under <b>Innstillinger &rsaquo; Om &rsaquo; Juridisk</b>, begge kjører bare på Android og iOS, og appene for macOS og Windows starter aldri Firebase i det hele tatt.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>Hva en krasjrapport inneholder</h3>
+        <h3>Krasjrapporter: på som standard</h3>
         <ul class="plain">
-          <li>Stack trace - hvilken kode som feilet, og hvor.</li>
-          <li>Enhetsmodellen og versjonen av operativsystemet.</li>
-          <li>Appversjonen og byggnummeret.</li>
+          <li>Appen inneholder <b>Firebase Crashlytics</b>. Når appen krasjer eller støter på en alvorlig feil, sendes en rapport til Google, slik at feilen kan finnes og rettes.</li>
+          <li>En rapport inneholder feilen, kodeplasseringen, appversjonen samt enhetsmodellen og systemversjonen. Google dokumenterer at SDK-en legger til tilfeldige installasjons-ID-er, og Google ser IP-adressen rapporten lastes opp fra. De nøyaktige feltene er ikke målt fra appen.</li>
+          <li>Før en appfeil registreres, maskeres nettverksadresser, vertsnavn, QuickConnect-ID-er, MAC-adresser og serienumre i teksten. Krasj i plattformens egen native kode går ikke gjennom denne maskeringen, og det er ikke bekreftet om slike krasj kan inneholde slike opplysninger.</li>
+          <li>Så lenge <b>Krasjrapporter</b> er slått av, sendes ingenting, og rapporter som er lagret fra tidligere økter, slettes ved oppstart i stedet for å bli sendt.</li>
         </ul>
       </div>
       <div>
-        <h3>Hva den ikke inneholder</h3>
+        <h3>Bruksanalyse: bare hvis du samtykker</h3>
         <ul class="plain">
-          <li>NAS-ens adresse, navn eller konfigurasjon.</li>
-          <li>DSM-brukernavnet, passordet eller tokenene dine.</li>
-          <li>Filene, bildene, kameraopptakene eller loggene dine.</li>
-          <li>Noe du har spurt assistenten om.</li>
+          <li>Appen inneholder <b>Firebase Analytics</b>, og den er av til du svarer. Appen spør én gang, <b>Vil du hjelpe til med å forbedre Syno Manager?</b>, og bare <b>Del analyse</b> slår den på, mens <b>Nei takk</b> holder den av.</li>
+          <li>Det den sender: en hendelse når appen åpnes, pluss de automatiske hendelsene Firebase registrerer selv. Den fullstendige listen over disse automatiske hendelsene er ikke bekreftet.</li>
+          <li>Den inneholder aldri NAS-navn, adresser eller passord.</li>
+          <li>Endre svaret når som helst med <b>Del bruksanalyse</b>. Gjenoppretting av en sikkerhetskopi av innstillingene tar ikke med svaret, så appen spør på nytt.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Hvorfor den er her i det hele tatt:</b> en krasj ingen kan se er en krasj som ikke blir rettet. Byttehandelen er en stack trace mot at feilen blir funnet - og den nevnes her i stedet for å gjemmes, fordi en personvernside som i det stille utelater det eneste som sendes, ikke er en personvernside.</div>
+    <div class="note"><b>Ingen av dem inneholder noe om NAS-en din.</b> Ingen filer, bilder, kameraopptak, NAS-logger, DSM-legitimasjon eller assistentspørsmål finnes i en krasjrapport eller en analysehendelse. <b>Slett alle appdata</b>, også under Om, sletter usendte krasjrapporter, tilbakestiller analysedata og setter appen tilbake som ved første gangs bruk: krasjrapporter på, analyse av til du svarer igjen.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Vanlige spørsmål om personvern</h2>
     </div>
     <details open><summary>Sender Syno Manager NAS-dataene mine noe sted?</summary><div class="body">Nei. Telefonen din kobler direkte til NAS-en din. Det finnes ingen MiyaraHub-server i den veien, så filene, bildene, kameraopptakene, loggene, brukstallene og konfigurasjonen din når aldri fram til oss eller noen andre.</div></details>
-    <details><summary>Forlater det i det hele tatt noe telefonen min?</summary><div class="body">Én ting: krasjrapporter, via Firebase Crashlytics - stack trace, enhetsmodellen og appversjonen. Den inneholder ikke NAS-ens data, påloggingen din eller filene dine.</div></details>
+    <details><summary>Forlater det i det hele tatt noe telefonen min?</summary><div class="body">NAS-dataene dine gjør ikke det, men noen få ting gjør det. På Android og iOS sendes krasjrapporter til Firebase Crashlytics: på som standard, med adresser og vertsnavn i appfeil maskert, og en bryter i Innstillinger &rsaquo; Om &rsaquo; Juridisk. Bruksanalyse sendes til Firebase Analytics bare hvis du samtykker, og du kan endre det samme sted. En pålogging med QuickConnect ber Synologys servere om å finne NAS-en din, og DSM-oppdateringssjekken sender bare NAS-modellen din til Synology. Appene for macOS og Windows starter aldri Firebase.</div></details>
     <details><summary>Hvor lagres NAS-påloggingen min?</summary><div class="body">I plattformens sikre lagring - Nøkkelringen (Keychain) på iOS, den Keystore-baserte lagringen på Android - aldri i klartekst, og uttrykkelig utelatt fra Androids skysikkerhetskopi og enhetsoverføring.</div></details>
     <details><summary>Sender assistenten spørsmålene mine til en server?</summary><div class="body">Nei. Den kjører en modell som allerede ligger på enheten din og fungerer uten nett. Appens bygg feiler hvis en skytjener, SDK eller API-nøkkel dukker opp hvor som helst i assistenten.</div></details>
-    <details><summary>Finnes det annonser eller sporere?</summary><div class="body">Det finnes ingen annonser, ingen abonnement og ingen kjøp i appen.</div></details>
+    <details><summary>Finnes det annonser eller sporere?</summary><div class="body">Appen har ingen annonser, ingen abonnementer og ingen kjøp i appen. Bruksanalyse er av med mindre du samtykker, og Android-appen fjerner tillatelsene for annonse-ID.</div></details>
   </div>
 </section>
 

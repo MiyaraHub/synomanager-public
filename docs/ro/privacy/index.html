@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Confidențialitate - Ce trimite Syno Manager</title>
-<meta name="description" content="Datele NAS-ului tău nu ies niciodată de sub controlul tău: conexiune directă, niciun server al nostru, date de autentificare în keychain. Rapoartele de eroare sunt singurul lucru care pleacă." />
+<meta name="description" content="Datele NAS-ului tău rămân ale tale. Rapoartele de blocare sunt active implicit, analiza doar dacă o accepți." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Confidențialitate - Ce trimite Syno Manager" />
-<meta property="og:description" content="Datele NAS-ului tău nu ies niciodată de sub controlul tău: conexiune directă, niciun server al nostru, date de autentificare în keychain. Rapoartele de eroare sunt singurul lucru care pleacă." />
+<meta property="og:description" content="Datele NAS-ului tău rămân ale tale. Rapoartele de blocare sunt active implicit, analiza doar dacă o accepți." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/ro/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Confidențialitate - Ce trimite Syno Manager" />
-<meta name="twitter:description" content="Datele NAS-ului tău nu ies niciodată de sub controlul tău: conexiune directă, niciun server al nostru, date de autentificare în keychain. Rapoartele de eroare sunt singurul lucru care pleacă." />
+<meta name="twitter:description" content="Datele NAS-ului tău rămân ale tale. Rapoartele de blocare sunt active implicit, analiza doar dacă o accepți." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Părăsește ceva telefonul meu, totuși?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un singur lucru: rapoartele de eroare. Aplicația include Firebase Crashlytics, care trimite un raport de diagnostic când aplicația se oprește - urma de stivă, modelul dispozitivului și versiunea aplicației. Există ca o eroare să poată fi reparată. Nu conține datele NAS-ului tău, datele tale de autentificare sau fișierele tale."
+        "text": "Datele NAS-ului tău nu, dar câteva lucruri da, fiecare menționat pe această pagină. Pe Android și iOS, rapoartele de erori sunt trimise la Firebase Crashlytics: sunt activate implicit, adresele de rețea și numele de gazdă din erorile aplicației sunt mascate mai întâi, iar le poți dezactiva în Settings > About > Legal. Analiza de utilizare este trimisă la Firebase Analytics doar dacă răspunzi da la o întrebare unică, iar răspunsul îl poți schimba în același loc. O autentificare QuickConnect cere serverelor Synology să găsească NAS-ul tău, iar verificarea actualizărilor DSM trimite către Synology doar modelul NAS-ului tău, cu propriul comutator în Settings. Aplicațiile pentru macOS și Windows nu pornesc niciodată Firebase."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/ro/">Acasă</a> &rsaquo; Confidențialitate</div>
     <div class="eyebrow">Confidențialitate</div>
     <h1>Ce părăsește telefonul, <span class="g">și ce nu</span></h1>
-    <p>Concret, nu liniștitor. Mai jos este ce face aplicația de fapt, inclusiv singurul lucru care este transmis.</p>
+    <p>Concret, nu liniștitor. Mai jos este ce face de fapt aplicația, inclusiv tot ce este transmis și comutatorul care oprește transmiterea.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Numele tău de utilizator DSM, parola și tokenul dispozitivului 2FA</td><td class="yes">Keychain sau keystore-ul dispozitivului. Nu sunt transmise nicăieri altundeva decât la NAS-ul tău, pentru autentificare.</td></tr>
         <tr><td>Întrebările tale către asistent și răspunsurile lor</td><td class="yes">Nicăieri. Sunt tratate de un model de pe dispozitiv.</td></tr>
         <tr><td>Setările aplicației - temă, aspect, interogare, unități</td><td class="yes">Dispozitivul, cu excepția cazului în care le exporți tu.</td></tr>
-        <tr><td><b>Rapoarte de eroare</b></td><td><b>Firebase Crashlytics.</b> Singurul lucru care pleacă. Vezi mai jos.</td></tr>
+        <tr><td><b>Rapoarte de eroare</b></td><td><b>Firebase Crashlytics</b>, pe Android și iOS. Activat implicit, cu un comutator în Settings &rsaquo; About &rsaquo; Legal. Vezi mai jos.</td></tr>
+        <tr><td><b>Analize de utilizare</b></td><td><b>Firebase Analytics</b>, pe Android și iOS, și doar dacă o accepți. Dezactivat până răspunzi da. Vezi mai jos.</td></tr>
+        <tr><td><b>Modelul NAS-ului tău</b>, pentru verificarea actualizărilor DSM</td><td><b>Synology</b> (www.synology.com). Activat implicit, cu un comutator în Settings; dacă este dezactivat, nu se trimite nimic.</td></tr>
+        <tr><td><b>ID-ul tău QuickConnect</b>, dacă te autentifici cu unul</td><td><b>Serverele QuickConnect ale Synology</b>, pentru a găsi NAS-ul tău. Niciun nume de cont și nicio parolă nu ajung la ele.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Excepția</div>
-      <h2>Rapoarte de eroare</h2>
-      <p class="lead">Aplicația include <b>Firebase Crashlytics</b>, iar acesta este activat. Când aplicația se oprește, este trimis un raport de diagnostic ca eroarea să poată fi găsită și reparată.</p>
+      <div class="eyebrow">Diagnosticare</div>
+      <h2>Rapoarte de erori și analiză de utilizare</h2>
+      <p class="lead">Ambele se găsesc în <b>Settings &rsaquo; About &rsaquo; Legal</b>, ambele funcționează doar pe Android și iOS, iar aplicațiile pentru macOS și Windows nu pornesc Firebase deloc.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>Ce conține un raport de eroare</h3>
+        <h3>Rapoarte de erori: activate implicit</h3>
         <ul class="plain">
-          <li>Urma de stivă - ce cod a eșuat și unde.</li>
-          <li>Modelul dispozitivului și versiunea sistemului de operare.</li>
-          <li>Versiunea aplicației și numărul build-ului.</li>
+          <li>Aplicația include <b>Firebase Crashlytics</b>. Când aplicația se oprește din cauza unei erori sau întâlnește o eroare gravă, un raport este trimis la Google pentru ca defecțiunea să poată fi găsită și remediată.</li>
+          <li>Un raport conține eroarea, locul din cod, versiunea aplicației, modelul dispozitivului și versiunea sistemului. Google documentează că SDK-ul său adaugă identificatori aleatori de instalare, iar Google vede adresa IP de pe care este încărcat raportul; câmpurile exacte nu au fost măsurate din aplicație.</li>
+          <li>Înainte ca o eroare a aplicației să fie înregistrată, adresele de rețea, numele de gazdă, ID-urile QuickConnect, adresele MAC și numerele de serie din textul ei sunt mascate. Căderile din codul nativ al platformei nu trec prin această mascare, iar dacă pot conține astfel de detalii nu a fost confirmat.</li>
+          <li>Cât timp <b>Crash reports</b> este dezactivat, nu se trimite nimic, iar rapoartele salvate din sesiunile anterioare sunt șterse la pornire, nu trimise.</li>
         </ul>
       </div>
       <div>
-        <h3>Ce nu conține</h3>
+        <h3>Analiză de utilizare: doar dacă o accepți</h3>
         <ul class="plain">
-          <li>Adresa, numele sau configurația NAS-ului tău.</li>
-          <li>Numele tău de utilizator DSM, parola sau tokenurile.</li>
-          <li>Fișierele, fotografiile, imaginile camerelor sau jurnalele tale.</li>
-          <li>Nimic din ce ai cerut asistentului.</li>
+          <li>Aplicația include <b>Firebase Analytics</b>, iar aceasta este dezactivată până răspunzi. Aplicația întreabă o singură dată, <b>Help improve Syno Manager?</b>, iar doar <b>Share analytics</b> o activează; <b>No thanks</b> o ține dezactivată.</li>
+          <li>Ce trimite: un eveniment de deschidere a aplicației, plus evenimentele automate pe care Firebase le înregistrează singur. Lista completă a acestor evenimente automate nu a fost confirmată.</li>
+          <li>Nu include niciodată numele, adresele sau parolele NAS-urilor tale.</li>
+          <li>Îți poți schimba răspunsul oricând din <b>Share usage analytics</b>. Restaurarea unei copii de siguranță a setărilor nu păstrează răspunsul, așa că aplicația întreabă din nou.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>De ce este aici, în fond:</b> o eroare pe care nu o vede nimeni este o eroare care nu se repară. Schimbul este o urmă de stivă în favoarea găsirii erorii - și este numit aici, nu îngropat, pentru că o pagină de confidențialitate care omite pe tăcute singurul lucru care transmite ceva nu este o pagină de confidențialitate.</div>
+    <div class="note"><b>Niciuna nu conține nimic despre NAS-ul tău.</b> Niciun fișier, fotografie, imagine de la camere, jurnal al NAS-ului, date de autentificare DSM sau întrebare către asistent nu se află într-un raport de erori sau într-un eveniment de analiză. <b>Șterge toate datele aplicației</b>, tot în Despre, șterge rapoartele de erori netrimise, resetează datele de analiză și lasă aplicația ca la prima pornire: rapoartele de erori activate, analiza dezactivată până răspunzi din nou.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Întrebări frecvente despre confidențialitate</h2>
     </div>
     <details open><summary>Trimite Syno Manager datele NAS-ului meu undeva?</summary><div class="body">Nu. Telefonul tău se conectează direct la NAS. Nu există niciun server MiyaraHub pe acel traseu, deci fișierele, fotografiile, imaginile camerelor, jurnalele, cifrele de utilizare și configurația ta nu ajung niciodată la noi sau la altcineva.</div></details>
-    <details><summary>Părăsește ceva telefonul meu, totuși?</summary><div class="body">Un singur lucru: rapoartele de eroare, prin Firebase Crashlytics - urma de stivă, modelul dispozitivului și versiunea aplicației. Nu conține datele NAS-ului tău, datele tale de autentificare sau fișierele tale.</div></details>
+    <details><summary>Părăsește ceva telefonul meu, totuși?</summary><div class="body">Datele NAS-ului tău nu, dar câteva lucruri da. Pe Android și iOS, rapoartele de erori sunt trimise la Firebase Crashlytics: activate implicit, cu adresele și numele de gazdă din erorile aplicației mascate și cu un comutator în Settings &rsaquo; About &rsaquo; Legal. Analiza de utilizare este trimisă la Firebase Analytics doar dacă o accepți, iar o poți schimba în același loc. O autentificare QuickConnect cere serverelor Synology să găsească NAS-ul tău, iar verificarea actualizărilor DSM trimite către Synology doar modelul NAS-ului tău. Aplicațiile pentru macOS și Windows nu pornesc niciodată Firebase.</div></details>
     <details><summary>Unde sunt stocate datele de autentificare ale NAS-ului?</summary><div class="body">În stocarea securizată a platformei - Keychain pe iOS, stocarea bazată pe Keystore pe Android - niciodată în text simplu și exclusă explicit din backupul cloud Android și din transferul între dispozitive.</div></details>
     <details><summary>Trimite asistentul întrebările mele unui server?</summary><div class="body">Nu. Rulează un model aflat deja pe dispozitivul tău și funcționează cu rețeaua oprită. Build-ul aplicației eșuează dacă apare oriunde în asistent o gazdă cloud, un SDK sau o cheie API.</div></details>
-    <details><summary>Există reclame sau trackere?</summary><div class="body">Nu există reclame, abonamente sau achiziții în aplicație.</div></details>
+    <details><summary>Există reclame sau trackere?</summary><div class="body">Aplicația nu conține reclame, abonamente sau achiziții în aplicație. Analiza de utilizare este dezactivată dacă nu o accepți, iar aplicația Android elimină permisiunile pentru ID-ul de publicitate.</div></details>
   </div>
 </section>
 

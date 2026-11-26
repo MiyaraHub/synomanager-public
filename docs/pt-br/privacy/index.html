@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacidade - o que o Syno Manager envia</title>
-<meta name="description" content="Os dados do seu NAS nunca saem do seu controle: conexão direta, nenhum servidor nosso, credenciais no keychain. Relatórios de falha são a única coisa que sai." />
+<meta name="description" content="Os dados do seu NAS continuam seus. Relatórios de falhas ativados por padrão, análises só se você optar." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Privacidade - o que o Syno Manager envia" />
-<meta property="og:description" content="Os dados do seu NAS nunca saem do seu controle: conexão direta, nenhum servidor nosso, credenciais no keychain. Relatórios de falha são a única coisa que sai." />
+<meta property="og:description" content="Os dados do seu NAS continuam seus. Relatórios de falhas ativados por padrão, análises só se você optar." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/pt-br/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacidade - o que o Syno Manager envia" />
-<meta name="twitter:description" content="Os dados do seu NAS nunca saem do seu controle: conexão direta, nenhum servidor nosso, credenciais no keychain. Relatórios de falha são a única coisa que sai." />
+<meta name="twitter:description" content="Os dados do seu NAS continuam seus. Relatórios de falhas ativados por padrão, análises só se você optar." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Alguma coisa sai do meu celular?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Uma coisa: relatórios de falha. O app inclui o Firebase Crashlytics, que envia um relatório de diagnóstico quando o app trava - o stack trace, o modelo do dispositivo e a versão do app. Ele existe para que uma falha possa ser corrigida. Não leva os dados do seu NAS, suas credenciais nem seus arquivos."
+        "text": "Os dados do seu NAS não, mas algumas coisas sim, e cada uma está descrita nesta página. No Android e no iOS, os relatórios de falhas vão para o Firebase Crashlytics: vêm ativados por padrão, endereços de rede e nomes de host nos erros do app são mascarados antes, e você pode desativá-los em Ajustes > Sobre > Jurídico. A análise de uso vai para o Firebase Analytics somente se você disser sim a uma pergunta única, e você pode mudar essa resposta no mesmo lugar. Um login por QuickConnect pede aos servidores da Synology que encontrem o seu NAS, e a verificação de atualização do DSM envia à Synology somente o modelo do seu NAS, com uma chave própria em Ajustes. Os apps para macOS e Windows nunca iniciam o Firebase."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/pt-br/">Início</a> &rsaquo; Privacidade</div>
     <div class="eyebrow">Privacidade</div>
     <h1>O que sai do celular, <span class="g">e o que não sai</span></h1>
-    <p>Específico em vez de tranquilizador. Abaixo está o que o app realmente faz, inclusive a única coisa que é transmitida.</p>
+    <p>Específico, em vez de tranquilizador. Abaixo está o que o app realmente faz, incluindo tudo o que é transmitido e a chave que interrompe isso.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Seu usuário, senha e token de dispositivo 2FA do DSM</td><td class="yes">O keychain ou keystore do dispositivo. Nunca transmitidos a lugar nenhum além do seu NAS, para fazer login.</td></tr>
         <tr><td>Suas perguntas ao assistente e as respostas</td><td class="yes">Lugar nenhum. Tratadas por um modelo no dispositivo.</td></tr>
         <tr><td>Configurações do app - tema, layout, atualização, unidades</td><td class="yes">O dispositivo, a menos que você mesmo as exporte.</td></tr>
-        <tr><td><b>Relatórios de falha</b></td><td><b>Firebase Crashlytics.</b> A única coisa que sai. Veja abaixo.</td></tr>
+        <tr><td><b>Relatórios de falha</b></td><td><b>Firebase Crashlytics</b>, no Android e no iOS. Ativado por padrão, com uma chave em Ajustes &rsaquo; Sobre &rsaquo; Jurídico. Veja abaixo.</td></tr>
+        <tr><td><b>Dados analíticos de uso</b></td><td><b>Firebase Analytics</b>, no Android e no iOS, e somente se você aceitar. Desativado até você dizer sim. Veja abaixo.</td></tr>
+        <tr><td><b>O modelo do seu NAS</b>, para a verificação de atualização do DSM</td><td><b>Synology</b> (www.synology.com). Ativado por padrão, com uma chave em Ajustes; desativado, nada é enviado.</td></tr>
+        <tr><td><b>Seu ID do QuickConnect</b>, se você entrar com um</td><td><b>Os servidores QuickConnect da Synology</b>, para encontrar o seu NAS. Nenhum nome de conta ou senha vai para eles.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">A exceção</div>
-      <h2>Relatórios de falha</h2>
-      <p class="lead">O app inclui o <b>Firebase Crashlytics</b>, e ele está ativado. Quando o app trava, um relatório de diagnóstico é enviado para que a falha possa ser encontrada e corrigida.</p>
+      <div class="eyebrow">Diagnóstico</div>
+      <h2>Relatórios de falhas e análise de uso</h2>
+      <p class="lead">Ambos ficam em <b>Ajustes &rsaquo; Sobre &rsaquo; Jurídico</b>, ambos funcionam somente no Android e no iOS, e os apps para macOS e Windows nunca iniciam o Firebase.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>O que um relatório de falha contém</h3>
+        <h3>Relatórios de falhas: ativados por padrão</h3>
         <ul class="plain">
-          <li>O stack trace - qual código falhou e onde.</li>
-          <li>O modelo do dispositivo e a versão do sistema operacional.</li>
-          <li>A versão do app e o número da compilação.</li>
+          <li>O app inclui o <b>Firebase Crashlytics</b>. Quando o app falha ou encontra um erro grave, um relatório vai para o Google para que o problema possa ser encontrado e corrigido.</li>
+          <li>Um relatório traz o erro, o local no código, a versão do app, o modelo do dispositivo e a versão do sistema. O Google documenta que seu SDK adiciona identificadores de instalação aleatórios, e o Google vê o endereço IP de onde o relatório é enviado; os campos exatos não foram medidos a partir do app.</li>
+          <li>Antes de um erro do app ser registrado, endereços de rede, nomes de host, IDs do QuickConnect, endereços MAC e números de série no texto dele são mascarados. Falhas no código nativo da própria plataforma não passam por esse mascaramento, e não foi confirmado se elas podem trazer esses detalhes.</li>
+          <li>Enquanto <b>Relatórios de falhas</b> estiver desativado, nada é enviado, e os relatórios salvos de sessões anteriores são excluídos na abertura em vez de enviados.</li>
         </ul>
       </div>
       <div>
-        <h3>O que ele não contém</h3>
+        <h3>Análise de uso: somente se você aceitar</h3>
         <ul class="plain">
-          <li>O endereço, o nome ou a configuração do seu NAS.</li>
-          <li>Seu usuário, senha ou tokens do DSM.</li>
-          <li>Seus arquivos, fotos, imagens de câmeras ou logs.</li>
-          <li>Qualquer coisa que você tenha perguntado ao assistente.</li>
+          <li>O app inclui o <b>Firebase Analytics</b>, que fica desativado até você responder. O app pergunta uma vez, <b>Ajudar a melhorar o Syno Manager?</b>, e somente <b>Compartilhar análise</b> o ativa; <b>Não, obrigado</b> o mantém desativado.</li>
+          <li>O que ele envia: um evento de abertura do app, mais os eventos automáticos que o Firebase registra por conta própria. A lista completa desses eventos automáticos não foi confirmada.</li>
+          <li>Nunca inclui os nomes, endereços ou senhas do seu NAS.</li>
+          <li>Mude sua resposta quando quiser em <b>Compartilhar análise de uso</b>. Restaurar um backup dos ajustes não leva a resposta junto, então o app pergunta de novo.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Por que ele está aqui:</b> uma falha que ninguém vê é uma falha que não é corrigida. A troca é um stack trace em favor de o bug ser encontrado - e isso está dito aqui, e não escondido, porque uma página de privacidade que omite em silêncio a única coisa que é transmitida não é uma página de privacidade.</div>
+    <div class="note"><b>Nenhum dos dois traz nada sobre o seu NAS.</b> Nenhum arquivo, foto, imagem de câmera, log do NAS, credencial do DSM ou pergunta ao assistente está em um relatório de falha ou em um evento de análise. <b>Apagar todos os dados do app</b>, também em Sobre, exclui relatórios de falhas não enviados, redefine os dados de análise e deixa o app como na primeira abertura: relatórios de falhas ativados, análise desativada até você responder de novo.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Perguntas frequentes sobre privacidade</h2>
     </div>
     <details open><summary>O Syno Manager envia os dados do meu NAS para algum lugar?</summary><div class="body">Não. Seu celular se conecta diretamente ao seu NAS. Não há nenhum servidor da MiyaraHub nesse caminho, então seus arquivos, fotos, imagens de câmeras, logs, números de uso e configurações nunca chegam até nós nem a mais ninguém.</div></details>
-    <details><summary>Alguma coisa sai do meu celular?</summary><div class="body">Uma coisa: relatórios de falha, pelo Firebase Crashlytics - o stack trace, o modelo do dispositivo e a versão do app. Não leva os dados do seu NAS, suas credenciais nem seus arquivos.</div></details>
+    <details><summary>Alguma coisa sai do meu celular?</summary><div class="body">Os dados do seu NAS não, mas algumas coisas sim. No Android e no iOS, os relatórios de falhas vão para o Firebase Crashlytics: ativados por padrão, com endereços e nomes de host mascarados nos erros do app, e uma chave em Ajustes &rsaquo; Sobre &rsaquo; Jurídico. A análise de uso vai para o Firebase Analytics somente se você aceitar, e você pode mudar isso no mesmo lugar. Um login por QuickConnect pede aos servidores da Synology que encontrem o seu NAS, e a verificação de atualização do DSM envia à Synology somente o modelo do seu NAS. Os apps para macOS e Windows nunca iniciam o Firebase.</div></details>
     <details><summary>Onde ficam armazenadas as credenciais do meu NAS?</summary><div class="body">No armazenamento seguro da plataforma - o Keychain no iOS, o armazenamento protegido pelo Keystore no Android - nunca em texto simples, e explicitamente excluídas do backup na nuvem do Android e da transferência de dispositivo.</div></details>
     <details><summary>O assistente envia minhas perguntas para um servidor?</summary><div class="body">Não. Ele executa um modelo que já está no seu dispositivo e funciona sem rede. A compilação do app falha se um host de nuvem, um SDK ou uma chave de API aparecer em qualquer lugar do assistente.</div></details>
-    <details><summary>Há anúncios ou rastreadores?</summary><div class="body">Não há anúncios, assinaturas nem compras no app.</div></details>
+    <details><summary>Há anúncios ou rastreadores?</summary><div class="body">Não há anúncios, assinaturas nem compras dentro do app. A análise de uso fica desativada a menos que você aceite, e o app Android remove as permissões do ID de publicidade.</div></details>
   </div>
 </section>
 

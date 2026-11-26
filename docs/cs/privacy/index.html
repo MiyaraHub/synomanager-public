@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Soukromí - co Syno Manager odesílá</title>
-<meta name="description" content="Data z vašeho NAS nikdy neopustí vaši kontrolu: přímé připojení, žádný náš server, přihlašovací údaje v klíčence. Jediné, co odchází, jsou zprávy o pádech." />
+<meta name="description" content="Data z vašeho NAS zůstávají vaše. Hlášení o pádech je ve výchozím stavu zapnuté, analytika jen se souhlasem." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Soukromí - co Syno Manager odesílá" />
-<meta property="og:description" content="Data z vašeho NAS nikdy neopustí vaši kontrolu: přímé připojení, žádný náš server, přihlašovací údaje v klíčence. Jediné, co odchází, jsou zprávy o pádech." />
+<meta property="og:description" content="Data z vašeho NAS zůstávají vaše. Hlášení o pádech je ve výchozím stavu zapnuté, analytika jen se souhlasem." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/cs/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Soukromí - co Syno Manager odesílá" />
-<meta name="twitter:description" content="Data z vašeho NAS nikdy neopustí vaši kontrolu: přímé připojení, žádný náš server, přihlašovací údaje v klíčence. Jediné, co odchází, jsou zprávy o pádech." />
+<meta name="twitter:description" content="Data z vašeho NAS zůstávají vaše. Hlášení o pádech je ve výchozím stavu zapnuté, analytika jen se souhlasem." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Opouští můj telefon vůbec něco?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jedna věc: zprávy o pádech. Aplikace obsahuje Firebase Crashlytics, který při pádu aplikace odešle diagnostickou zprávu - výpis zásobníku, model zařízení a verzi aplikace. Existuje proto, aby šel pád opravit. Neobsahuje data vašeho NAS, vaše přihlašovací údaje ani soubory."
+        "text": "Data z vašeho NAS ne, ale několik věcí ano, a každá je na této stránce pojmenovaná. V systémech Android a iOS se zprávy o pádech odesílají do Firebase Crashlytics: jsou ve výchozím stavu zapnuté, síťové adresy a názvy hostitelů v chybách aplikace se nejdřív zamaskují a můžete je vypnout v Nastavení > O aplikaci > Právní informace. Analytika používání se odesílá do Firebase Analytics, jen pokud na jednorázovou otázku odpovíte ano, a svou odpověď můžete změnit na stejném místě. Přihlášení přes QuickConnect žádá servery Synology, aby našly váš NAS, a kontrola aktualizací DSM posílá společnosti Synology jen model vašeho NAS, s vlastním přepínačem v Nastavení. Aplikace pro macOS a Windows Firebase nikdy nespouštějí."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/cs/">Domů</a> &rsaquo; Soukromí</div>
     <div class="eyebrow">Soukromí</div>
     <h1>Co telefon opouští, <span class="g">a co ne</span></h1>
-    <p>Konkrétně, ne uklidňujícími slovy. Níže je to, co aplikace skutečně dělá, včetně jediné věci, která se skutečně přenáší.</p>
+    <p>Konkrétně, ne uklidňujícími frázemi. Níže je vše, co aplikace skutečně dělá, včetně všeho, co se skutečně odesílá, a přepínače, který to zastaví.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Vaše uživatelské jméno a heslo k DSM a token zařízení pro 2FA</td><td class="yes">Klíčenka nebo úložiště klíčů zařízení. Nikdy se nepřenáší nikam jinam než do vašeho NAS, k přihlášení.</td></tr>
         <tr><td>Vaše otázky asistentovi a jeho odpovědi</td><td class="yes">Nikam. Zpracovává je model v zařízení.</td></tr>
         <tr><td>Nastavení aplikace - motiv, rozložení, dotazování, jednotky</td><td class="yes">Zařízení, pokud je sami neexportujete.</td></tr>
-        <tr><td><b>Zprávy o pádech</b></td><td><b>Firebase Crashlytics.</b> Jediná věc, která odchází. Viz níže.</td></tr>
+        <tr><td><b>Zprávy o pádech</b></td><td><b>Firebase Crashlytics</b> v systémech Android a iOS. Ve výchozím stavu zapnuto, s přepínačem v Nastavení &rsaquo; O aplikaci &rsaquo; Právní informace. Viz níže.</td></tr>
+        <tr><td><b>Analytika používání</b></td><td><b>Firebase Analytics</b> v systémech Android a iOS, a jen pokud ji povolíte. Vypnuto, dokud neodpovíte ano. Viz níže.</td></tr>
+        <tr><td><b>Model vašeho NAS</b> pro kontrolu aktualizací DSM</td><td><b>Synology</b> (www.synology.com). Ve výchozím stavu zapnuto, s přepínačem v Nastavení; po vypnutí se nic neodesílá.</td></tr>
+        <tr><td><b>Vaše ID QuickConnect</b>, pokud se přihlašujete pomocí něj</td><td><b>Servery QuickConnect společnosti Synology</b>, aby našly váš NAS. Nepředává se jim žádné jméno účtu ani heslo.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Výjimka</div>
-      <h2>Zprávy o pádech</h2>
-      <p class="lead">Aplikace obsahuje <b>Firebase Crashlytics</b> a je zapnutý. Když aplikace spadne, odešle se diagnostická zpráva, aby šel pád najít a opravit.</p>
+      <div class="eyebrow">Diagnostika</div>
+      <h2>Zprávy o pádech a analytika používání</h2>
+      <p class="lead">Obojí najdete v <b>Nastavení &rsaquo; O aplikaci &rsaquo; Právní informace</b>, obojí běží jen v systémech Android a iOS a aplikace pro macOS a Windows Firebase nikdy nespouštějí.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>Co zpráva o pádu obsahuje</h3>
+        <h3>Zprávy o pádech: ve výchozím stavu zapnuté</h3>
         <ul class="plain">
-          <li>Výpis zásobníku - který kód selhal a kde.</li>
-          <li>Model zařízení a verzi operačního systému.</li>
-          <li>Verzi aplikace a číslo sestavení.</li>
+          <li>Aplikace obsahuje <b>Firebase Crashlytics</b>. Když aplikace spadne nebo narazí na závažnou chybu, odešle se společnosti Google zpráva, aby bylo možné závadu najít a opravit.</li>
+          <li>Zpráva obsahuje chybu, místo v kódu, verzi aplikace, model zařízení a verzi systému. Google dokumentuje, že jeho SDK přidává náhodné identifikátory instalace, a Google vidí IP adresu, ze které se zpráva nahrává; přesná pole se z aplikace neměřila.</li>
+          <li>Než se chyba aplikace zaznamená, síťové adresy, názvy hostitelů, ID QuickConnect, adresy MAC a sériová čísla v jejím textu se zamaskují. Pády v nativním kódu samotné platformy tímto maskováním neprocházejí a nebylo potvrzeno, zda mohou takové údaje nést.</li>
+          <li>Dokud jsou <b>Zprávy o pádech</b> vypnuté, nic se neodesílá a zprávy uložené z dřívějších relací se při spuštění smažou, místo aby se odeslaly.</li>
         </ul>
       </div>
       <div>
-        <h3>Co neobsahuje</h3>
+        <h3>Analytika používání: jen pokud ji povolíte</h3>
         <ul class="plain">
-          <li>Adresu, název ani konfiguraci vašeho NAS.</li>
-          <li>Vaše uživatelské jméno, heslo ani tokeny k DSM.</li>
-          <li>Vaše soubory, fotky, záběry z kamer ani protokoly.</li>
-          <li>Cokoli, na co jste se ptali asistenta.</li>
+          <li>Aplikace obsahuje <b>Firebase Analytics</b> a ta je vypnutá, dokud neodpovíte. Aplikace se zeptá jednou, <b>Pomoci vylepšit Syno Manager?</b>, a zapne ji jen <b>Sdílet analytiku</b>; <b>Ne, děkuji</b> ji nechá vypnutou.</li>
+          <li>Co odesílá: událost otevření aplikace a automatické události, které Firebase zaznamenává sám. Úplný seznam těchto automatických událostí nebyl potvrzen.</li>
+          <li>Nikdy neobsahuje názvy, adresy ani hesla vašich NAS.</li>
+          <li>Svou odpověď můžete kdykoli změnit v <b>Sdílet analytiku používání</b>. Obnovení zálohy nastavení odpověď nepřenáší, takže se aplikace zeptá znovu.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Proč tu vůbec je:</b> pád, který nikdo nevidí, je pád, který se neopraví. Výměnou za nalezení chyby je výpis zásobníku - a je tu pojmenován, ne schován, protože stránka o soukromí, která tiše vynechá jedinou věc, která se přenáší, není stránka o soukromí.</div>
+    <div class="note"><b>Ani jedno nenese váš NAS.</b> Ve zprávě o pádu ani v události analytiky nejsou žádné soubory, fotografie, záběry z kamer, protokoly NAS, přihlašovací údaje DSM ani dotazy asistentovi. <b>Vymazat všechna data aplikace</b>, rovněž v části O aplikaci, smaže neodeslané zprávy o pádech, resetuje data analytiky a ponechá aplikaci tak, jak byla při prvním spuštění: zprávy o pádech zapnuté, analytika vypnutá, dokud znovu neodpovíte.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Časté dotazy k soukromí</h2>
     </div>
     <details open><summary>Posílá Syno Manager data z mého NAS někam?</summary><div class="body">Ne. Váš telefon se k NAS připojuje přímo. V této cestě není žádný server MiyaraHub, takže vaše soubory, fotky, záběry z kamer, protokoly, údaje o využití ani konfigurace se nikdy nedostanou k nám ani k nikomu jinému.</div></details>
-    <details><summary>Opouští můj telefon vůbec něco?</summary><div class="body">Jedna věc: zprávy o pádech přes Firebase Crashlytics - výpis zásobníku, model zařízení a verze aplikace. Neobsahují data vašeho NAS, vaše přihlašovací údaje ani soubory.</div></details>
+    <details><summary>Opouští můj telefon vůbec něco?</summary><div class="body">Data z vašeho NAS ne, ale několik věcí ano. V systémech Android a iOS se zprávy o pádech odesílají do Firebase Crashlytics: jsou ve výchozím stavu zapnuté, adresy a názvy hostitelů v chybách aplikace jsou zamaskované a přepínač je v Nastavení &rsaquo; O aplikaci &rsaquo; Právní informace. Analytika používání se odesílá do Firebase Analytics, jen pokud ji povolíte, a můžete to změnit na stejném místě. Přihlášení přes QuickConnect žádá servery Synology, aby našly váš NAS, a kontrola aktualizací DSM posílá společnosti Synology jen model vašeho NAS. Aplikace pro macOS a Windows Firebase nikdy nespouštějí.</div></details>
     <details><summary>Kde jsou uloženy přihlašovací údaje k mému NAS?</summary><div class="body">V zabezpečeném úložišti platformy - v Klíčence v iOS, v úložišti opřeném o Keystore v Androidu - nikdy ve formě prostého textu a výslovně vyloučeno z cloudové zálohy Androidu a přenosu zařízení.</div></details>
     <details><summary>Posílá asistent moje otázky na server?</summary><div class="body">Ne. Spouští model, který už je ve vašem zařízení, a funguje i s vypnutou sítí. Sestavení aplikace selže, pokud se kdekoli v asistentovi objeví cloudový hostitel, SDK nebo klíč API.</div></details>
-    <details><summary>Jsou tam reklamy nebo sledovače?</summary><div class="body">V aplikaci nejsou žádné reklamy, žádné předplatné a žádné nákupy v aplikaci.</div></details>
+    <details><summary>Jsou tam reklamy nebo sledovače?</summary><div class="body">V aplikaci nejsou žádné reklamy, žádná předplatná ani nákupy v aplikaci. Analytika používání je vypnutá, dokud ji nepovolíte, a aplikace pro Android odebírá oprávnění k reklamnímu ID.</div></details>
   </div>
 </section>
 

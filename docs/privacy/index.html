@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy - What Syno Manager Sends</title>
-<meta name="description" content="Your NAS data never leaves your control: a direct connection, no server of ours, credentials in the keychain. Crash reports are the one thing that leaves." />
+<meta name="description" content="Your NAS data stays yours. Crash reports on by default, analytics opt-in." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Privacy - What Syno Manager Sends" />
-<meta property="og:description" content="Your NAS data never leaves your control: a direct connection, no server of ours, credentials in the keychain. Crash reports are the one thing that leaves." />
+<meta property="og:description" content="Your NAS data stays yours. Crash reports on by default, analytics opt-in." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy - What Syno Manager Sends" />
-<meta name="twitter:description" content="Your NAS data never leaves your control: a direct connection, no server of ours, credentials in the keychain. Crash reports are the one thing that leaves." />
+<meta name="twitter:description" content="Your NAS data stays yours. Crash reports on by default, analytics opt-in." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="../assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Does anything leave my phone at all?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One thing: crash reports. The app includes Firebase Crashlytics, which sends a diagnostic report when the app crashes - the stack trace, the device model and the app version. It exists so a crash can be fixed. It does not carry your NAS's data, your credentials or your files."
+        "text": "Your NAS data does not, but a few things do, each named on this page. On Android and iOS, crash reports go to Firebase Crashlytics: they are on by default, network addresses and host names in app errors are masked first, and you can switch them off in Settings > About > Legal. Usage analytics go to Firebase Analytics only if you say yes to a one-time question, and you can change that answer in the same place. A QuickConnect sign-in asks Synology's servers to find your NAS, and the DSM update check sends only your NAS model to Synology, with its own switch in Settings. The macOS and Windows apps never start Firebase."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/">Home</a> &rsaquo; Privacy</div>
     <div class="eyebrow">Privacy</div>
     <h1>What leaves the phone, <span class="g">and what does not</span></h1>
-    <p>Specific rather than reassuring. Below is what the app actually does, including the one thing that does get transmitted.</p>
+    <p>Specific rather than reassuring. Below is what the app actually does, including every thing that does get transmitted and the switch that stops it.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Your DSM username, password and 2FA device token</td><td class="yes">The device keychain or keystore. Never transmitted anywhere but to your NAS, to sign in.</td></tr>
         <tr><td>Your assistant questions and their answers</td><td class="yes">Nowhere. Handled by a model on the device.</td></tr>
         <tr><td>App settings - theme, layout, polling, units</td><td class="yes">The device, unless you export them yourself.</td></tr>
-        <tr><td><b>Crash reports</b></td><td><b>Firebase Crashlytics.</b> The one thing that leaves. See below.</td></tr>
+        <tr><td><b>Crash reports</b></td><td><b>Firebase Crashlytics</b>, on Android and iOS. On by default, with a switch in Settings &rsaquo; About &rsaquo; Legal. See below.</td></tr>
+        <tr><td><b>Usage analytics</b></td><td><b>Firebase Analytics</b>, on Android and iOS, and only if you opt in. Off until you say yes. See below.</td></tr>
+        <tr><td><b>Your NAS model</b>, for the DSM update check</td><td><b>Synology</b> (www.synology.com). On by default, with a switch in Settings; off, nothing is sent.</td></tr>
+        <tr><td><b>Your QuickConnect ID</b>, if you sign in with one</td><td><b>Synology's QuickConnect servers</b>, to find your NAS. No account name or password goes to them.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">The exception</div>
-      <h2>Crash reports</h2>
-      <p class="lead">The app includes <b>Firebase Crashlytics</b>, and it is enabled. When the app crashes, a diagnostic report is sent so the crash can be found and fixed.</p>
+      <div class="eyebrow">Diagnostics</div>
+      <h2>Crash reports and usage analytics</h2>
+      <p class="lead">Both live under <b>Settings &rsaquo; About &rsaquo; Legal</b>, both run on Android and iOS only, and the macOS and Windows apps never start Firebase at all.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>What a crash report contains</h3>
+        <h3>Crash reports: on by default</h3>
         <ul class="plain">
-          <li>The stack trace - which code failed, and where.</li>
-          <li>The device model and operating system version.</li>
-          <li>The app version and build number.</li>
+          <li>The app includes <b>Firebase Crashlytics</b>. When the app crashes or hits a serious error, a report goes to Google so the fault can be found and fixed.</li>
+          <li>A report carries the error, the code location, the app version and the device model and system version. Google documents that its SDK adds random installation identifiers, and Google sees the IP address the report is uploaded from; the exact fields have not been measured from the app.</li>
+          <li>Before an app error is recorded, network addresses, host names, QuickConnect IDs, MAC addresses and serial numbers in its text are masked. Crashes in the platform's own native code do not pass through that masking, and whether they can carry such details has not been confirmed.</li>
+          <li>While <b>Crash reports</b> is switched off, nothing is sent, and reports saved from earlier sessions are deleted at launch instead of being sent.</li>
         </ul>
       </div>
       <div>
-        <h3>What it does not contain</h3>
+        <h3>Usage analytics: only if you opt in</h3>
         <ul class="plain">
-          <li>Your NAS's address, name or configuration.</li>
-          <li>Your DSM username, password or tokens.</li>
-          <li>Your files, photos, camera footage or logs.</li>
-          <li>Anything you asked the assistant.</li>
+          <li>The app includes <b>Firebase Analytics</b>, and it is off until you answer. The app asks once, <b>Help improve Syno Manager?</b>, and only <b>Share analytics</b> turns it on; <b>No thanks</b> keeps it off.</li>
+          <li>What it sends: an app open event, plus the automatic events Firebase records on its own. The full list of those automatic events has not been confirmed.</li>
+          <li>It never includes your NAS names, addresses or passwords.</li>
+          <li>Change your answer any time with <b>Share usage analytics</b>. Restoring a settings backup does not carry the answer, so the app asks again.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Why it is here at all:</b> a crash that nobody can see is a crash that does not get fixed. The trade is a stack trace in exchange for the bug being found - and it is named here rather than buried, because a privacy page that quietly omits the one thing that transmits is not a privacy page.</div>
+    <div class="note"><b>Neither one carries your NAS.</b> No files, photos, camera footage, NAS logs, DSM credentials or assistant questions are in a crash report or an analytics event. <b>Erase all app data</b>, also under About, deletes unsent crash reports, resets analytics data and leaves the app as on first run: crash reports on, analytics off until you answer again.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>Privacy FAQ</h2>
     </div>
     <details open><summary>Does Syno Manager send my NAS data anywhere?</summary><div class="body">No. Your phone connects to your NAS directly. There is no MiyaraHub server in that path, so your files, photos, camera footage, logs, usage figures and configuration never reach us or anybody else.</div></details>
-    <details><summary>Does anything leave my phone at all?</summary><div class="body">One thing: crash reports, through Firebase Crashlytics - the stack trace, the device model and the app version. It does not carry your NAS's data, your credentials or your files.</div></details>
+    <details><summary>Does anything leave my phone at all?</summary><div class="body">Your NAS data does not, but a few things do. On Android and iOS, crash reports go to Firebase Crashlytics: on by default, with addresses and host names in app errors masked, and a switch in Settings &rsaquo; About &rsaquo; Legal. Usage analytics go to Firebase Analytics only if you opt in, and you can change that in the same place. A QuickConnect sign-in asks Synology's servers to find your NAS, and the DSM update check sends only your NAS model to Synology. The macOS and Windows apps never start Firebase.</div></details>
     <details><summary>Where are my NAS credentials stored?</summary><div class="body">In the platform's secure storage - the Keychain on iOS, the Keystore-backed store on Android - never in plain text, and explicitly excluded from Android cloud backup and device transfer.</div></details>
     <details><summary>Does the assistant send my questions to a server?</summary><div class="body">No. It runs a model already on your device and works with the network off. The app's build fails if a cloud host, SDK or API key appears anywhere in the assistant.</div></details>
-    <details><summary>Are there ads or trackers?</summary><div class="body">There are no ads, no subscriptions and no in-app purchases in the app.</div></details>
+    <details><summary>Are there ads or trackers?</summary><div class="body">There are no ads, no subscriptions and no in-app purchases in the app. Usage analytics are off unless you opt in, and the Android app removes the advertising ID permissions.</div></details>
   </div>
 </section>
 

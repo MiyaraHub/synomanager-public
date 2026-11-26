@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privasi - Apa yang Dikirim Syno Manager</title>
-<meta name="description" content="Data NAS Anda tidak pernah lepas dari kendali Anda: koneksi langsung, tanpa server kami, kredensial di keychain. Laporan crash adalah satu-satunya yang keluar." />
+<meta name="description" content="Data NAS Anda tetap milik Anda. Laporan crash aktif secara default, analitik hanya jika Anda memilihnya." />
 <meta name="keywords" content="Syno Manager privacy, Synology app privacy, NAS app data collection, does the app send my data" />
 <meta name="author" content="MiyaraHub Technologies LLC" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -45,7 +45,7 @@
 <!--/hreflang-->
 <meta name="apple-itunes-app" content="app-id=6763011668" />
 <meta property="og:title" content="Privasi - Apa yang Dikirim Syno Manager" />
-<meta property="og:description" content="Data NAS Anda tidak pernah lepas dari kendali Anda: koneksi langsung, tanpa server kami, kredensial di keychain. Laporan crash adalah satu-satunya yang keluar." />
+<meta property="og:description" content="Data NAS Anda tetap milik Anda. Laporan crash aktif secara default, analitik hanya jika Anda memilihnya." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://synomanager.com/id/privacy/" />
 <meta property="og:site_name" content="Syno Manager" />
@@ -84,10 +84,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-11-25" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privasi - Apa yang Dikirim Syno Manager" />
-<meta name="twitter:description" content="Data NAS Anda tidak pernah lepas dari kendali Anda: koneksi langsung, tanpa server kami, kredensial di keychain. Laporan crash adalah satu-satunya yang keluar." />
+<meta name="twitter:description" content="Data NAS Anda tetap milik Anda. Laporan crash aktif secara default, analitik hanya jika Anda memilihnya." />
 <meta name="twitter:image" content="https://synomanager.com/assets/og-card.png" />
 <meta name="twitter:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
@@ -163,7 +163,7 @@
       "name": "Apakah ada yang meninggalkan ponsel saya sama sekali?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Satu hal: laporan crash. Aplikasi menyertakan Firebase Crashlytics, yang mengirim laporan diagnostik saat aplikasi crash - stack trace, model perangkat, dan versi aplikasi. Tujuannya agar crash bisa diperbaiki. Laporan itu tidak berisi data NAS, kredensial, atau file Anda."
+        "text": "Data NAS Anda tidak, tetapi ada beberapa hal yang dikirim, masing-masing disebutkan di halaman ini. Di Android dan iOS, laporan kerusakan dikirim ke Firebase Crashlytics: aktif secara default, alamat jaringan dan nama host dalam galat aplikasi disamarkan terlebih dahulu, dan Anda dapat menonaktifkannya di Pengaturan > Tentang > Legal. Analitik penggunaan dikirim ke Firebase Analytics hanya jika Anda menjawab ya pada satu pertanyaan sekali saja, dan Anda dapat mengubah jawaban itu di tempat yang sama. Masuk dengan QuickConnect meminta server Synology untuk menemukan NAS Anda, dan pemeriksaan pembaruan DSM hanya mengirim model NAS Anda ke Synology, dengan sakelarnya sendiri di Pengaturan. Aplikasi macOS dan Windows tidak pernah memulai Firebase."
       }
     },
     {
@@ -209,7 +209,7 @@
     <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; Privasi</div>
     <div class="eyebrow">Privasi</div>
     <h1>Apa yang meninggalkan ponsel, <span class="g">dan apa yang tidak</span></h1>
-    <p>Spesifik, bukan sekadar menenangkan. Berikut ini apa yang sebenarnya dilakukan aplikasi, termasuk satu hal yang memang dikirimkan.</p>
+    <p>Spesifik, bukan sekadar menenangkan. Berikut ini yang sebenarnya dilakukan aplikasi, termasuk setiap hal yang memang dikirim dan sakelar yang menghentikannya.</p>
   </div>
 </div>
 
@@ -227,7 +227,10 @@
         <tr><td>Nama pengguna, kata sandi, dan token perangkat 2FA DSM Anda</td><td class="yes">Keychain atau keystore perangkat. Tidak pernah dikirim ke mana pun selain ke NAS Anda, untuk masuk.</td></tr>
         <tr><td>Pertanyaan asisten Anda dan jawabannya</td><td class="yes">Tidak ke mana-mana. Ditangani oleh model di perangkat.</td></tr>
         <tr><td>Pengaturan aplikasi - tema, tata letak, polling, satuan</td><td class="yes">Perangkat, kecuali Anda mengekspornya sendiri.</td></tr>
-        <tr><td><b>Laporan crash</b></td><td><b>Firebase Crashlytics.</b> Satu-satunya yang keluar. Lihat di bawah.</td></tr>
+        <tr><td><b>Laporan crash</b></td><td><b>Firebase Crashlytics</b>, di Android dan iOS. Aktif secara default, dengan sakelar di Pengaturan &rsaquo; Tentang &rsaquo; Legal. Lihat di bawah.</td></tr>
+        <tr><td><b>Analitik penggunaan</b></td><td><b>Firebase Analytics</b>, di Android dan iOS, dan hanya jika Anda ikut serta. Nonaktif sampai Anda menjawab ya. Lihat di bawah.</td></tr>
+        <tr><td><b>Model NAS Anda</b>, untuk pemeriksaan pembaruan DSM</td><td><b>Synology</b> (www.synology.com). Aktif secara default, dengan sakelar di Pengaturan; jika dinonaktifkan, tidak ada yang dikirim.</td></tr>
+        <tr><td><b>ID QuickConnect Anda</b>, jika Anda masuk dengan ID tersebut</td><td><b>Server QuickConnect milik Synology</b>, untuk menemukan NAS Anda. Tidak ada nama akun atau kata sandi yang dikirim ke sana.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -267,30 +270,31 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Pengecualiannya</div>
-      <h2>Laporan crash</h2>
-      <p class="lead">Aplikasi menyertakan <b>Firebase Crashlytics</b>, dan fitur itu aktif. Saat aplikasi crash, laporan diagnostik dikirim agar crash bisa ditemukan dan diperbaiki.</p>
+      <div class="eyebrow">Diagnostik</div>
+      <h2>Laporan kerusakan dan analitik penggunaan</h2>
+      <p class="lead">Keduanya ada di <b>Pengaturan &rsaquo; Tentang &rsaquo; Legal</b>, keduanya hanya berjalan di Android dan iOS, dan aplikasi macOS dan Windows tidak pernah memulai Firebase sama sekali.</p>
     </div>
     <div class="cols">
       <div>
-        <h3>Isi laporan crash</h3>
+        <h3>Laporan kerusakan: aktif secara default</h3>
         <ul class="plain">
-          <li>Stack trace - kode mana yang gagal, dan di mana.</li>
-          <li>Model perangkat dan versi sistem operasi.</li>
-          <li>Versi aplikasi dan nomor build.</li>
+          <li>Aplikasi ini menyertakan <b>Firebase Crashlytics</b>. Ketika aplikasi mengalami kerusakan atau galat serius, sebuah laporan dikirim ke Google agar kesalahannya dapat ditemukan dan diperbaiki.</li>
+          <li>Laporan berisi galat, lokasi kode, versi aplikasi, serta model perangkat dan versi sistemnya. Google mendokumentasikan bahwa SDK-nya menambahkan pengenal instalasi acak, dan Google melihat alamat IP tempat laporan diunggah; kolom yang persis tidak diukur dari aplikasi.</li>
+          <li>Sebelum galat aplikasi dicatat, alamat jaringan, nama host, ID QuickConnect, alamat MAC, dan nomor seri dalam teksnya disamarkan. Kerusakan pada kode native milik platform itu sendiri tidak melewati penyamaran tersebut, dan belum dipastikan apakah kerusakan itu dapat membawa detail semacam itu.</li>
+          <li>Selama <b>Laporan kerusakan</b> dinonaktifkan, tidak ada yang dikirim, dan laporan yang tersimpan dari sesi sebelumnya dihapus saat aplikasi dibuka alih-alih dikirim.</li>
         </ul>
       </div>
       <div>
-        <h3>Yang tidak ada di dalamnya</h3>
+        <h3>Analitik penggunaan: hanya jika Anda ikut serta</h3>
         <ul class="plain">
-          <li>Alamat, nama, atau konfigurasi NAS Anda.</li>
-          <li>Nama pengguna, kata sandi, atau token DSM Anda.</li>
-          <li>File, foto, rekaman kamera, atau log Anda.</li>
-          <li>Apa pun yang Anda tanyakan kepada asisten.</li>
+          <li>Aplikasi ini menyertakan <b>Firebase Analytics</b>, dan nonaktif sampai Anda menjawab. Aplikasi bertanya sekali, <b>Bantu tingkatkan Syno Manager?</b>, dan hanya <b>Bagikan analitik</b> yang mengaktifkannya; <b>Tidak, terima kasih</b> membuatnya tetap nonaktif.</li>
+          <li>Yang dikirim: satu peristiwa aplikasi dibuka, ditambah peristiwa otomatis yang dicatat Firebase sendiri. Daftar lengkap peristiwa otomatis tersebut belum dipastikan.</li>
+          <li>Tidak pernah menyertakan nama, alamat, atau kata sandi NAS Anda.</li>
+          <li>Ubah jawaban Anda kapan saja dengan <b>Bagikan analitik penggunaan</b>. Memulihkan cadangan pengaturan tidak membawa jawaban itu, sehingga aplikasi bertanya lagi.</li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Mengapa ini ada sama sekali:</b> crash yang tidak bisa dilihat siapa pun adalah crash yang tidak akan diperbaiki. Imbal baliknya adalah stack trace demi ditemukannya bug - dan hal ini disebutkan di sini, bukan dikubur, karena halaman privasi yang diam-diam menghilangkan satu-satunya hal yang dikirim bukanlah halaman privasi.</div>
+    <div class="note"><b>Tidak satu pun membawa NAS Anda.</b> Tidak ada file, foto, rekaman kamera, log NAS, kredensial DSM, atau pertanyaan asisten dalam laporan kerusakan maupun peristiwa analitik. <b>Hapus semua data aplikasi</b>, juga di bawah Tentang, menghapus laporan kerusakan yang belum terkirim, mengatur ulang data analitik, dan mengembalikan aplikasi seperti saat pertama kali dijalankan: laporan kerusakan aktif, analitik nonaktif sampai Anda menjawab lagi.</div>
   </div>
 </section>
 
@@ -341,10 +345,10 @@
       <h2>FAQ Privasi</h2>
     </div>
     <details open><summary>Apakah Syno Manager mengirim data NAS saya ke mana pun?</summary><div class="body">Tidak. Ponsel Anda terhubung langsung ke NAS Anda. Tidak ada server MiyaraHub di jalur itu, sehingga file, foto, rekaman kamera, log, angka penggunaan, dan konfigurasi Anda tidak pernah sampai ke kami maupun siapa pun.</div></details>
-    <details><summary>Apakah ada yang meninggalkan ponsel saya sama sekali?</summary><div class="body">Satu hal: laporan crash, melalui Firebase Crashlytics - stack trace, model perangkat, dan versi aplikasi. Laporan itu tidak berisi data NAS, kredensial, atau file Anda.</div></details>
+    <details><summary>Apakah ada yang meninggalkan ponsel saya sama sekali?</summary><div class="body">Data NAS Anda tidak, tetapi ada beberapa hal yang dikirim. Di Android dan iOS, laporan kerusakan dikirim ke Firebase Crashlytics: aktif secara default, dengan alamat dan nama host dalam galat aplikasi disamarkan, dan sakelar di Pengaturan &rsaquo; Tentang &rsaquo; Legal. Analitik penggunaan dikirim ke Firebase Analytics hanya jika Anda ikut serta, dan Anda dapat mengubahnya di tempat yang sama. Masuk dengan QuickConnect meminta server Synology untuk menemukan NAS Anda, dan pemeriksaan pembaruan DSM hanya mengirim model NAS Anda ke Synology. Aplikasi macOS dan Windows tidak pernah memulai Firebase.</div></details>
     <details><summary>Di mana kredensial NAS saya disimpan?</summary><div class="body">Di penyimpanan aman platform - Keychain di iOS, penyimpanan berbasis Keystore di Android - tidak pernah dalam teks biasa, dan secara eksplisit dikecualikan dari cadangan cloud Android dan transfer perangkat.</div></details>
     <details><summary>Apakah asisten mengirim pertanyaan saya ke server?</summary><div class="body">Tidak. Asisten menjalankan model yang sudah ada di perangkat Anda dan berfungsi tanpa jaringan. Build aplikasi gagal jika host cloud, SDK, atau kunci API muncul di bagian mana pun dari asisten.</div></details>
-    <details><summary>Apakah ada iklan atau pelacak?</summary><div class="body">Tidak ada iklan, tidak ada langganan, dan tidak ada pembelian dalam aplikasi.</div></details>
+    <details><summary>Apakah ada iklan atau pelacak?</summary><div class="body">Tidak ada iklan, langganan, atau pembelian dalam aplikasi di aplikasi ini. Analitik penggunaan nonaktif kecuali Anda memilih ikut serta, dan aplikasi Android menghapus izin ID iklan.</div></details>
   </div>
 </section>
 

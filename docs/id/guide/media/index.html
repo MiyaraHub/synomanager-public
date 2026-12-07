@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Photos, Drive &amp; Kamera di Seluler - Syno Manager" />
 <meta name="twitter:description" content="Jelajahi Synology Photos per folder, geser antar foto layar penuh, dekode HEIC di perangkat, buka Synology Drive, dan tonton Surveillance Station langsung." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Aplikasi independen untuk memantau dan mengelola NAS Synology dari Android, iOS, macOS, dan Windows. Pembacaan sistem, penyimpanan, dan jaringan secara langsung, kontrol Docker dan Package Center, tampilan langsung Surveillance Station, Synology Photos dan Drive, Hyper Backup dan Active Backup, Download Station, Wake-on-LAN, dan asisten di perangkat. Tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "id",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Bisakah saya menggeser antar foto dalam layar penuh?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bisa. Buka foto mana pun dan geser ke kiri atau kanan untuk pindah ke foto berikutnya atau sebelumnya tanpa kembali ke kisi - cara biasa penampil foto layar penuh berperilaku, dan sekarang begitu juga yang ini."
+        "text": "Bisa. Buka foto mana pun lalu geser ke kiri atau kanan untuk pindah ke foto berikutnya atau sebelumnya tanpa kembali ke tampilan kisi dulu."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Mengapa sebagian foto iPhone saya tampil sebagai petak kosong di aplikasi lain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pada DSM 7.2.2 dan yang lebih baru, NAS berhenti membuat gambar pratinjau untuk file HEIC. Syno Manager mendekode foto tersebut di perangkat Anda, seperti yang dilakukan aplikasi resmi Synology, sehingga foto iPhone terbaru tampil sebagai gambar, bukan petak rusak."
+        "text": "Pada DSM 7.2.2 dan yang lebih baru, NAS tidak lagi membuat gambar pratinjau untuk file HEIC. Syno Manager mendekode foto tersebut di perangkat Anda, sehingga foto iPhone terbaru muncul sebagai gambar, bukan kotak rusak."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Bisakah saya menonton kamera saat tidak di rumah?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bisa. Aktifkan Terowongkan tampilan langsung kamera lewat port DSM saat menambahkan NAS, dan tampilan langsung dibawa lewat port HTTPS DSM yang sudah Anda pakai, sehingga port RTSP 554 tidak perlu dibuka. Dengan sakelar nonaktif, tampilan langsung terhubung langsung ke RTSP - lebih cepat di jaringan Anda sendiri, tetapi port itu harus bisa dijangkau."
+        "text": "Bisa. Aktifkan Tunnel camera live view through DSM port saat menambahkan NAS, dan tampilan langsung akan disalurkan melalui port HTTPS DSM yang sudah Anda gunakan, sehingga port RTSP 554 tidak perlu dibuka."
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "Mengapa sebagian kamera menampilkan ketuk untuk melihat, bukan gambar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Karena kamera tersebut H.265. DSM hanya menghasilkan gambar snapshot langsung untuk kamera H.264, jadi kamera H.265 tidak punya gambar diam untuk ditampilkan sampai Anda membuka alirannya. Kartu menyatakannya, bukan menampilkan kotak kosong."
+        "text": "Karena kamera tersebut H.265. DSM hanya membuat gambar snapshot langsung untuk kamera H.264, jadi kamera H.265 tidak punya gambar diam untuk ditampilkan sampai Anda membuka streaming-nya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah saya memutar ulang rekaman?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aplikasi menampilkan tampilan langsung. Meninjau dan mengekspor rekaman ada di Surveillance Station sendiri, tempat linimasa dan alat ekspor berada."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; <a href="/id/guide/">Panduan Pengguna</a> &rsaquo; Media</div>
       <div class="eyebrow">Media</div>
       <h1>Gambar, file, dan <span class="g">pintu depan</span></h1>
-      <p>Tiga sub-tampilan: <b>Foto</b> untuk pustaka Synology Photos Anda, <b>Drive</b> untuk Synology Drive dan folder tim, dan <b>Kamera</b> untuk tampilan langsung Surveillance Station. Ketiganya bekerja lewat QuickConnect, bukan hanya di jaringan Anda sendiri.</p>
+      <p>Di Syno Manager, tab Media membuka tiga aplikasi Synology: <b>Foto</b> untuk pustaka Synology Photos Anda, <b>Drive</b> untuk Synology Drive dan folder tim, dan <b>Kamera</b> untuk tampilan langsung <a href="/id/guide/glossary/#surveillance-station">Surveillance Station</a>. Ketiganya bekerja lewat <a href="/id/guide/glossary/#quickconnect">QuickConnect</a>, tidak hanya di jaringan Anda sendiri.</p>
     </div>
     <div class="hero-shot"><img alt="Pustaka Synology Photos dengan pratinjau thumbnail" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">Cara tampilan langsung terhubung</a></li>
+      <li><a href="#if-it-fails">Jika tidak berfungsi</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Di aplikasi:</b> <span class="path">Lainnya &rsaquo; Media &rsaquo; Foto</span>, <span class="path">Lainnya &rsaquo; Media &rsaquo; Drive</span>, <span class="path">Lainnya &rsaquo; Media &rsaquo; Kamera</span>. Tab yang tidak ada di bilah bawah Anda ada di bawah Lainnya.</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>Album, milik Anda dan yang dibagikan.</b> Album Anda sendiri ditambah album yang dibagikan orang lain kepada Anda, dibuka dengan kunci aksesnya.</li>
       <li><b>Layar penuh dengan cubit untuk zoom.</b> Ketuk foto mana pun.</li>
       <li><b>Unduh atau bagikan</b> foto mana pun langsung dari ponsel.</li>
-      <li><b>Indeks ulang pustaka.</b> Minta NAS membangun ulang thumbnail-nya saat petak tampil kosong - operasi yang sama dengan indeks ulang DSM sendiri, dimulai dari sini.</li>
-      <li><b>Bekerja saat jauh dari rumah.</b> Thumbnail dan gambar penuh dimuat lewat QuickConnect, VPN, atau data seluler, bukan hanya di LAN.</li>
+      <li><b>Indeks ulang pustaka.</b> Minta NAS membangun ulang thumbnail-nya saat ubin tampil kosong - operasi yang sama dengan indeks ulang <a href="/id/guide/glossary/#dsm">DSM</a> sendiri, dimulai dari sini.</li>
+      <li><b>Berfungsi di luar rumah.</b> Thumbnail dan gambar penuh dimuat lewat QuickConnect, <a href="/id/guide/glossary/#vpn">VPN</a>, atau data seluler, tidak hanya di LAN.</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">Layar penuh</div>
       <h2>Geser dari satu foto ke foto berikutnya</h2>
       <p class="lead">Buka foto dan <b>geser ke kiri atau kanan</b> untuk pindah ke foto berikutnya atau sebelumnya, tanpa keluar ke kisi di antaranya. Cubit untuk zoom tetap bekerja pada foto mana pun yang ada di layar.</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">Kamera</div>
-      <h2>Tampilan langsung Surveillance Station</h2>
+      <h2>Bisakah saya menonton tampilan langsung Surveillance Station di ponsel?</h2>
     </div>
     <div class="with-shot left">
       <img alt="Kisi kamera Surveillance Station" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Pemecahan masalah</div>
+      <h2>Jika tidak berfungsi</h2>
+    </div>
+    <ul>
+      <li>Ubin foto kosong: lihat <a href="/id/help/#photos">Ubin kosong di pustaka foto</a>.</li>
+      <li>Tampilan langsung berfungsi di rumah tetapi tidak di luar: aktifkan terowongan tampilan langsung di konfigurasi NAS. Lihat <a href="/id/help/#cameras">Kamera di luar rumah</a>.</li>
+      <li>Sebuah tampilan tidak ada: paketnya belum terpasang, dipasang setelah Anda terhubung (tarik ke bawah untuk menyegarkan), atau disembunyikan di menu &#8942; tab &rsaquo; Sesuaikan tampilan. Lihat <a href="/id/help/#missing">Bantuan</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Pertanyaan umum</div>
       <h2>FAQ Media</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Terakhir diperbarui <time datetime="2026-12-06">6 Desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath untuk HDFury</a> mengendalikan VRRooM, VERTEX2, DIVA, dan prosesor HDMI HDFury lainnya melalui jaringan Anda: EDID, HDR, Dolby Vision, CEC, dan eARC, di iPhone, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> memantau UPS di jaringan Anda, dari CyberPower, APC, Eaton, atau Tripp Lite: baterai, perkiraan waktu operasi, beban, dan tegangan secara langsung lewat SNMP atau NUT, dengan peringatan begitu perangkat beralih ke baterai.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro untuk Denon dan Marantz</a> adalah remote untuk receiver AV Anda: zona, mode suara, Audyssey, dan HEOS, di iPhone, iPad, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote untuk Unfolded Circle</a> adalah aplikasi Android gratis untuk Remote Two dan Remote 3: aktivitas, entitas, sedang diputar, dan widget layar utama.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot untuk Epson</a> mengendalikan proyektor Epson Anda lewat Wi-Fi dengan ESC/VP21 dan PJLink: daya, gambar, HDR, memori lensa, dan keystone, di Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/id/">Beranda</a><a href="/id/guide/">Panduan Pengguna</a><a href="/id/guide/getting-started/">Memulai</a><a href="/id/compatible-nas/">Kompatibilitas</a><a href="/id/best-synology-nas-app/">Mengapa beralih</a><a href="/id/synology-app-for-iphone/">iPhone & iPad</a><a href="/id/synology-app-for-android/">Android</a><a href="/id/synology-app-for-mac-windows/">Mac & Windows</a><a href="/id/ds-finder-alternative/">vs DS finder</a><a href="/id/help/">Bantuan</a><a href="/id/privacy/">Privasi</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Laporkan bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Rilis terbaru: Syno Manager <span class="release-version">3.9.1</span> untuk <span class="release-os">Android, iOS, macOS dan Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager adalah aplikasi independen dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, dan QuickConnect adalah merek dagang Synology Inc.</p>
   </div>
 </footer>

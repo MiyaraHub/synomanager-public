@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Lưu trữ, RAID &amp; tình trạng SMART của Synology - Syno Manager" />
 <meta name="twitter:description" content="Ổ đĩa và pool Synology với loại RAID và dung lượng trống, trạng thái SMART và nhiệt độ từng ổ, Quick SMART Test, và tháo an toàn cho USB và eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Một ứng dụng độc lập để giám sát và quản lý Synology NAS từ Android, iOS, macOS và Windows. Số liệu hệ thống, lưu trữ và mạng trực tiếp, điều khiển Docker và Package Center, xem trực tiếp Surveillance Station, Synology Photos và Drive, Hyper Backup và Active Backup, Download Station, Wake-on-LAN và một trợ lý chạy trên thiết bị. Không liên kết với, không được bảo trợ hay tài trợ bởi Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "vi",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Nhiệt độ bao nhiêu là quá nóng với ổ đĩa NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ứng dụng tô màu hổ phách cho ổ đĩa khi vượt 45 độ C và đỏ khi vượt 55 độ C, còn nhiệt độ hệ thống hổ phách khi vượt 50 và đỏ khi vượt 60. Các ngưỡng này cũng đưa vào huy hiệu tình trạng trên màn hình chính, nên một ổ nóng sẽ hiện ở đó mà bạn không cần đi tìm."
+        "text": "Ứng dụng tô ổ đĩa màu hổ phách khi vượt 45°C và đỏ khi vượt 55°C, còn nhiệt độ hệ thống hổ phách khi vượt 50°C và đỏ khi vượt 60°C. Huy hiệu sức khỏe ở màn hình chính không dùng các ngưỡng này; nó theo cảnh báo ổ đĩa và nhiệt độ của chính DSM."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Tôi có thể tháo an toàn ổ USB từ ứng dụng không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Có, từ chế độ xem phụ External. Việc tháo được xác nhận khi ổ đĩa thực sự biến mất khỏi danh sách thiết bị, chứ không phải khi yêu cầu được chấp nhận - nên ổ đĩa báo đã tháo là thực sự đã tháo. Ổ đang định dạng hoặc khởi tạo thì không thể tháo."
+        "text": "Có, từ chế độ xem phụ External. Việc tháo được xác nhận khi ổ đĩa thực sự biến mất khỏi danh sách thiết bị, chứ không phải khi yêu cầu được chấp nhận. Ổ đang định dạng hoặc khởi tạo thì không thể tháo."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Không. Việc tạo, mở rộng và sửa chữa volume và pool được thực hiện trong Storage Manager của DSM. Ứng dụng báo cáo lưu trữ của bạn đang làm gì và cho phép bạn thao tác với ổ đĩa; nó không cấu trúc lại mảng của bạn từ điện thoại."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vì sao hãng của một ổ đĩa hiển thị Unknown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vì NAS không báo cáo hãng. Ứng dụng hiển thị những gì nó được cho biết thay vì suy ra nhà sản xuất từ chuỗi kiểu máy, vốn là một phỏng đoán được trình bày như sự thật."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/vi/">Trang chủ</a> &rsaquo; <a href="/vi/guide/">Hướng dẫn sử dụng</a> &rsaquo; Lưu trữ</div>
       <div class="eyebrow">Lưu trữ</div>
       <h1>Mọi volume, <span class="g">mọi ổ đĩa</span></h1>
-      <p>Ba chế độ xem phụ: <b>Volumes &amp; Pools</b> cho dung lượng và RAID, <b>Disk Health</b> cho SMART và nhiệt độ từng ổ, và <b>External</b> cho mọi thứ cắm ở phía sau.</p>
+      <p>Trong Syno Manager, tab Storage cho thấy mọi volume và mọi ổ đĩa, qua ba chế độ xem phụ: <b>Volumes &amp; Pools</b> cho dung lượng và <a href="/vi/guide/glossary/#raid">RAID</a>, <b>Disk Health</b> cho <a href="/vi/guide/glossary/#smart">SMART</a> và nhiệt độ từng ổ, và <b>External</b> cho mọi thứ cắm ở phía sau.</p>
     </div>
     <div class="hero-shot"><img alt="Các volume và ổ đĩa lưu trữ trong Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Hiển thị</th><th>Ý nghĩa</th></tr></thead>
       <tbody>
-        <tr><td>Tên volume</td><td>Theo cách DSM đặt tên - <code>VOLUME_1</code>, và tương tự.</td></tr>
-        <tr><td>Loại RAID</td><td>RAID 5, SHR, RAID 1, Basic - pool bên dưới thực sự là gì.</td></tr>
+        <tr><td>Tên volume</td><td>Theo tên mà <a href="/vi/guide/glossary/#dsm">DSM</a> đặt - <code>VOLUME_1</code>, và cứ thế.</td></tr>
+        <tr><td>Loại RAID</td><td>RAID 5, <a href="/vi/guide/glossary/#shr">SHR</a>, RAID 1, Basic - bất kể nhóm bên dưới thật sự là gì.</td></tr>
         <tr><td>Trạng thái</td><td>Trạng thái của chính volume: <b>normal</b>, degraded, crashed. Mảng degraded là thứ duy nhất trên màn hình này đáng xử lý ngay hôm nay.</td></tr>
         <tr><td>Số ổ đĩa</td><td>Volume trải trên bao nhiêu ổ đĩa vật lý.</td></tr>
-        <tr><td>Thanh dung lượng</td><td>Xanh lá bình thường, hổ phách khi vượt 80% và đỏ khi vượt 90%. Đó là các ngưỡng mà <a href="/vi/guide/home/#header">huy hiệu tình trạng</a> cũng dùng.</td></tr>
+        <tr><td>Thanh dung lượng</td><td>Xanh lục khi bình thường, hổ phách khi vượt 80% và đỏ khi vượt 90%. Mức sử dụng không làm đổi <a href="/vi/guide/home/#header">huy hiệu sức khỏe</a>; trạng thái của volume thì có.</td></tr>
         <tr><td>Used / Total / Free</td><td>Cả ba, vì "đầy 70%" và "còn trống 13 TB" trả lời hai câu hỏi khác nhau.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Model</b> - chuỗi kiểu máy của chính ổ đĩa.</li>
       <li><b>Hãng và loại</b> - nhà sản xuất và là HDD hay SSD. Ổ đĩa mà NAS không nhận diện được hãng sẽ hiển thị là <b>Unknown</b> thay vì bị đoán mò.</li>
       <li><b>Nhiệt độ</b>, được tô màu theo các ngưỡng bên dưới.</li>
-      <li><b>Kết luận SMART</b> - <b>SMART OK</b> khi bản tự đánh giá của ổ đĩa là khỏe mạnh.</li>
+      <li><b>Kết luận SMART</b> - <b>SMART: normal</b> khi tự đánh giá của ổ khỏe mạnh, <b>SMART: abnormal</b> khi không.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Tình trạng ổ đĩa</div>
-      <h2>SMART, và một bài kiểm tra bạn có thể bắt đầu</h2>
+      <h2>Làm sao kiểm tra sức khỏe đĩa Synology từ điện thoại?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Những con số đằng sau các màu</div>
       <h2>Ngưỡng</h2>
-      <p class="lead">Không có gì ở đây là đoán mò về phần cứng của bạn - đây là các điểm mà ứng dụng đổi màu và, khi liên quan, đổi huy hiệu tình trạng của màn hình chính.</p>
+      <p class="lead">Không có gì ở đây là phỏng đoán về phần cứng của bạn - đây là các điểm mà ứng dụng đổi màu. Huy hiệu sức khỏe ở màn hình chính không dùng chúng.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Chỉ số</th><th>Hổ phách tại</th><th>Đỏ tại</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Nhiệt độ ổ đĩa</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Nhiệt độ hệ thống</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Mức dùng volume</td><td>80%</td><td>90%</td></tr>
-        <tr><td>Mức sạc UPS</td><td>dưới 50%</td><td>dưới 20%</td></tr>
+        <tr><td>Mức sạc <a href="/vi/guide/glossary/#ups">UPS</a></td><td>dưới 50%</td><td>dưới 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Chuyển đổi giữa &deg;C và &deg;F trong <a href="/vi/guide/settings/#preferences">Settings &rsaquo; Temperature Unit</a>. Mọi nhiệt độ trong ứng dụng đổi theo ngay lập tức, kể cả những nhiệt độ trên màn hình chính và trong widget.</div>
@@ -424,7 +435,7 @@
       <h2>Câu hỏi thường gặp về lưu trữ</h2>
     </div>
     <details open><summary>Tôi có thể xem trạng thái SMART của từng ổ đĩa không?</summary><div class="body">Có. Chế độ xem phụ Disk Health liệt kê mọi ổ đĩa với kiểu máy, là HDD hay SSD, dung lượng, nhiệt độ và kết luận SMART. Bạn cũng có thể chạy Quick SMART Test trên bất kỳ ổ nào từ điện thoại.</div></details>
-    <details><summary>Nhiệt độ bao nhiêu là quá nóng với ổ đĩa NAS?</summary><div class="body">Ứng dụng tô màu hổ phách cho ổ đĩa khi vượt 45&deg;C và đỏ khi vượt 55&deg;C, còn nhiệt độ hệ thống hổ phách khi vượt 50&deg;C và đỏ khi vượt 60&deg;C. Các ngưỡng này cũng đưa vào huy hiệu tình trạng trên màn hình chính.</div></details>
+    <details><summary>Nhiệt độ bao nhiêu là quá nóng với ổ đĩa NAS?</summary><div class="body">Ứng dụng tô ổ đĩa màu hổ phách khi vượt 45&deg;C và đỏ khi vượt 55&deg;C, còn nhiệt độ hệ thống hổ phách khi vượt 50&deg;C và đỏ khi vượt 60&deg;C. Huy hiệu sức khỏe ở màn hình chính không dùng các ngưỡng này; nó theo cảnh báo ổ đĩa và nhiệt độ của chính DSM.</div></details>
     <details><summary>Tôi có thể tháo an toàn ổ USB từ ứng dụng không?</summary><div class="body">Có, từ chế độ xem phụ External. Việc tháo được xác nhận khi ổ đĩa thực sự biến mất khỏi danh sách thiết bị, chứ không phải khi yêu cầu được chấp nhận. Ổ đang định dạng hoặc khởi tạo thì không thể tháo.</div></details>
     <details><summary>Tôi có thể tạo hoặc mở rộng volume từ ứng dụng không?</summary><div class="body">Không. Việc tạo, mở rộng và sửa chữa volume và pool được thực hiện trong Storage Manager của DSM. Ứng dụng báo cáo lưu trữ của bạn đang làm gì và cho phép bạn thao tác với ổ đĩa; nó không cấu trúc lại mảng của bạn từ điện thoại.</div></details>
     <details><summary>Vì sao hãng của một ổ đĩa hiển thị Unknown?</summary><div class="body">Vì NAS không báo cáo hãng. Ứng dụng hiển thị những gì nó được cho biết thay vì suy ra nhà sản xuất từ chuỗi kiểu máy, vốn là một phỏng đoán được trình bày như sự thật.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Cập nhật lần cuối <time datetime="2026-12-06">6 tháng 12, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath cho HDFury</a> điều khiển VRRooM, VERTEX2, DIVA và các bộ xử lý HDMI HDFury khác qua mạng của bạn: EDID, HDR, Dolby Vision, CEC và eARC, trên iPhone, Android, Mac và Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> giám sát UPS trên mạng của bạn, từ CyberPower, APC, Eaton hoặc Tripp Lite: pin, thời gian chạy, tải và điện áp trực tiếp qua SNMP hoặc NUT, kèm cảnh báo ngay khi UPS chuyển sang dùng pin.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro cho Denon và Marantz</a> là điều khiển từ xa cho đầu thu AV của bạn: vùng, chế độ âm thanh, Audyssey và HEOS, trên iPhone, iPad, Android, Mac và Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote cho Unfolded Circle</a> là ứng dụng Android miễn phí cho Remote Two và Remote 3: hoạt động, thực thể, đang phát và tiện ích màn hình chính.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot cho Epson</a> điều khiển máy chiếu Epson của bạn qua Wi-Fi bằng ESC/VP21 và PJLink: nguồn, hình ảnh, HDR, bộ nhớ ống kính và chỉnh keystone, trên Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/vi/">Trang chủ</a><a href="/vi/guide/">Hướng dẫn sử dụng</a><a href="/vi/guide/getting-started/">Bắt đầu</a><a href="/vi/compatible-nas/">Tương thích</a><a href="/vi/best-synology-nas-app/">Vì sao nên chuyển</a><a href="/vi/synology-app-for-iphone/">iPhone & iPad</a><a href="/vi/synology-app-for-android/">Android</a><a href="/vi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/vi/ds-finder-alternative/">So với DS finder</a><a href="/vi/help/">Trợ giúp</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Báo lỗi</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Bản phát hành mới nhất: Syno Manager <span class="release-version">3.9.1</span> cho <span class="release-os">Android, iOS, macOS và Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager là ứng dụng độc lập, không liên kết, không được bảo trợ hay xác nhận bởi Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station và QuickConnect là các nhãn hiệu của Synology Inc.</p>
   </div>
 </footer>

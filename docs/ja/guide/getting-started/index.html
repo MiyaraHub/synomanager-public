@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS に接続 - Syno Manager のセットアップ" />
 <meta name="twitter:description" content="1分以内に Synology NAS を追加できます。アドレスとポート、HTTPS と自己署名証明書、QuickConnect、2FA、接続できないときの対処法を解説します。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "ja",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Syno Manager を使うには何が必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DSM 7.0 以降を実行している Synology NAS と、その DSM アカウント、そして Android 7+、iOS 16+、macOS 11+、または Windows が動作するデバイスです。NAS には何もインストールする必要はありません。アプリは、すでに存在する DSM 自身の APIs を使用します。"
+        "text": "DSM 7.0以降が動作するSynology NAS、そのNAS上のDSMアカウント、そしてAndroid 7以降、iOS 16以降、macOS 12以降、またはWindowsの端末。NASには何もインストールする必要はありません。アプリはDSM自身のAPIを使い、それらはすでに存在します。"
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "「接続タイムアウト」と表示されます。どうすればよいですか？",
+      "name": "接続がタイムアウトしたと表示されます。どうすればよいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "このメッセージは、アプリが応答を得られなかったことを意味し、原因はほとんどの場合、アドレス、ポート、またはスマートフォンが接続しているネットワークです。HTTPS の設定がポートと一致しているか、ローカル IP を使っている場合はスマートフォンが NAS と同じネットワークにあるか、そしてスマートフォンのブラウザで同じアドレスとポートの DSM の Web インターフェースが表示されるかを確認してください。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "複数の NAS を追加できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、いくつでも追加できます。それぞれが自分の認証情報を保持します。ダッシュボードのレイアウトと設定はすべてで共有され、デバイス一覧から切り替えます。複数のNAS (https://synomanager.com/guide/multi-nas/) をご覧ください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "2段階認証",
+  "inLanguage": "ja",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "NAS の追加フォームでトグルをオンにします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "認証アプリに表示されている現在の6桁のコードを、パスワードの隣のTOTP Code欄に入力します。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connectをタップします。アプリは両方を使って一度にサインインします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "デバイスは記憶されます。最初のログイン後にDSMがデバイストークンを発行し、以降のログインではコードが不要になります。トークンはパスワードと同じ方法で、プラットフォームのキーチェーンに保存されます。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "後でDSMから再び求められた場合は、Two-Factor Authentication画面でコードまたはバックアップコードのいずれかを入力します。Remember this deviceチェックボックスもあります。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "簡単なチェックリスト",
+  "inLanguage": "ja",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "スマートフォンのブラウザで DSM を開き、入力したのとまったく同じアドレスとポートにアクセスします。ブラウザでも到達できない場合、問題はアプリではなく、ネットワークまたはアドレスにあります。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "HTTPS の設定がポートと一致しているか確認します。HTTPS オフでポート 5001、またはオンでポート 5000 を使うと、タイムアウトします。待ち受けているポートが別だからです。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "NAS が出荷時の証明書を使っている場合は、SSL 証明書を検証をオフにします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "スマートフォンのネットワークを確認します。ローカル IP には、モバイルデータ通信からは到達できません。Wi-Fi に接続するか、QuickConnect、ドメイン、VPN を使ってください。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "iOS では、ローカルネットワークへのアクセスを許可します。設定 › アプリ › Syno Manager › ローカルネットワーク。これを許可しないと、iOS は同じネットワーク上のアドレスへの接続を黙ってブロックします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "DSM のファイアウォールを確認します。コントロールパネル › セキュリティ › ファイアウォール。特定のアドレスだけを許可するルールがあると、それに該当しないスマートフォンはブロックされます。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "自動ブロックを確認します。コントロールパネル › セキュリティ › アカウント。サインインの失敗が繰り返されると、スマートフォンのアドレスがブロックされることがあります。そこに一覧表示されており、削除できます。"
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; はじめに</div>
       <div class="eyebrow">はじめに</div>
       <h1><span class="g">1分以内に</span>接続できます</h1>
-      <p>NAS には何もインストールされません。Syno Manager は、すでに動作している DSM 自身の APIs と通信します。DiskStation の場所と、あなたが誰かを伝えるだけです。</p>
+      <p>Syno Managerアプリは、NASに何もインストールせずにSynology NASへ接続します。すでに動作している<a href="/ja/guide/glossary/#dsm">DSM</a>自身のAPIと通信するので、DiskStationの場所と自分が誰かを伝えるだけです。</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager の NAS 追加フォーム" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Synology NAS</td><td><b>DSM 7.0 以降</b>を実行しているモデルであれば、どれでも構いません。NAS には何もインストールされません。アプリは、DSM の Web インターフェースが使うのと同じ APIs を使います。</td></tr>
         <tr><td>DSM アカウント</td><td>いつもお使いの DSM のユーザー名とパスワードです。管理者アカウントではすべてが表示され、管理者以外のアカウントでは DSM が許可する範囲が表示されます。アプリは、拒否される操作を表示する代わりに、それ以外を非表示にします。</td></tr>
-        <tr><td>お使いのデバイス</td><td><b>Android 7.0</b> 以降、<b>iOS 16.0</b> 以降、<b>macOS 11.0</b> 以降、または <b>Windows</b>。4つとも同じアプリです。</td></tr>
-        <tr><td>NAS への経路</td><td>同じローカルネットワーク、そこへの VPN、カスタムドメイン、または QuickConnect のいずれかです。どれか1つで十分です。</td></tr>
+        <tr><td>お使いのデバイス</td><td><b>Android 7.0</b>以降、<b>iOS 16.0</b>以降、<b>macOS 12.0</b>以降、または<b>Windows</b>。4つとも同じアプリです。</td></tr>
+        <tr><td>NAS への経路</td><td>同じローカルネットワーク、そこへの<a href="/ja/guide/glossary/#vpn">VPN</a>、独自ドメイン、または<a href="/ja/guide/glossary/#quickconnect">QuickConnect</a>。どれか1つで十分です。</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>見るだけなら、管理者アカウントは不要です。</b>監視はどの DSM ユーザーでも行えます。コンテナの再起動、バックアップの実行、ドライブの取り外しなどの操作には、DSM 自体がその操作に必要とする権限が必要で、拒否された場合、アプリは成功したふりをせず、拒否されたことを報告します。</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>ID の場所。</b>DSM の<b>コントロールパネル &rsaquo; 外部アクセス &rsaquo; QuickConnect</b> にあります。先にそこで有効にしておく必要があります。</li>
       <li><b>代償。</b>リレーを経由するため遅延が増え、サムネイルやライブビューの読み込みは、自宅のネットワークより遅くなります。それでもすべて動作します。</li>
-      <li><b>得られるもの。</b>ポート転送も、最新に保つ必要のあるダイナミック DNS も不要で、こちら側でインターネットに公開するものもありません。</li>
+      <li><b>得られるメリット。</b><a href="/ja/guide/glossary/#port-forwarding">ポートフォワーディング</a>は不要で、最新に保つ必要のあるダイナミックDNSも不要です。お使いの側からインターネットに公開されるものもありません。</li>
     </ul>
-    <div class="note"><b>両方を使うこともできます。</b>同じ NAS をローカル IP と QuickConnect の2通りで追加すると、自宅用の高速なエントリと、外出先用の確実なエントリが手に入ります。別々のエントリで、レイアウトも別々なので、今いる場所に近いほうを選んでください。</div>
+    <div class="note"><b>両方を使えます。</b>同じNASを、ローカルIPとQuickConnectで2回追加すると、自宅用の高速なエントリと、外出先用の確実なエントリが手に入ります。これらは別々のエントリなので、近いほうを選んでください。</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>2段階認証</h2>
-      <p class="lead">DSM アカウントが認証アプリで保護されている場合は、保存する前に<b>2段階認証(2FA)</b>をオンにしてください。パスワードが受け付けられた直後に、アプリが6桁のコードを求めます。</p>
+      <p class="lead">DSMアカウントが認証アプリで保護されている場合は、保存する前に<b>Two-Factor Authentication (2FA)</b>をオンにしてください。すると、Add NASフォーム自体に<b>TOTP Code</b>欄が表示されます。</p>
     </div>
     <ol class="steps">
       <li>NAS の追加フォームで<b>トグルをオン</b>にします。</li>
-      <li><b>保存 &amp; 接続</b>をタップします。アプリがサインインし、DSM が第2要素を求めます。</li>
-      <li>認証アプリの<b>コードを入力</b>します。</li>
-      <li><b>このデバイスを記憶するかどうかを選びます。</b>記憶すると、DSM がデバイストークンを発行し、このスマートフォンではコードを再度求められません。トークンは、パスワードと同じようにプラットフォームのキーチェーンに保存されます。</li>
+      <li>認証アプリに表示されている<b>現在の6桁のコードを</b>、パスワードの隣の<b>TOTP Code</b>欄に入力します。</li>
+      <li><b>Save &amp; Connect</b>をタップします。アプリは両方を使って一度にサインインします。</li>
+      <li><b>デバイスは記憶されます。</b>最初のログイン後にDSMがデバイストークンを発行し、以降のログインではコードが不要になります。トークンはパスワードと同じ方法で、プラットフォームのキーチェーンに保存されます。</li>
+      <li><b>後でDSMから再び求められた場合</b>は、<b>Two-Factor Authentication</b>画面でコードまたはバックアップコードのいずれかを入力します。<b>Remember this device</b>チェックボックスもあります。</li>
     </ol>
     <div class="note warn"><b>コードが拒否される場合</b>は、時計を確認してください。認証コードは現在時刻から生成されるため、スマートフォンまたは NAS の時計がずれていると、誤った数字が生成または要求されます。NAS の時刻ソースは、<a href="/ja/guide/home/">ホーム画面</a>のクイック統計行に表示されます。</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>表示される内容</th><th>意味</th></tr></thead>
       <tbody>
-        <tr><td>接続タイムアウト</td><td>何も応答がありませんでした。原因は、アドレス、ポート、またはスマートフォンのネットワークです。認証情報はまだ試されていません。</td></tr>
-        <tr><td>認証情報が無効</td><td>NAS が応答し、サインインを拒否しました。アドレスとポートは正しく、ユーザー名またはパスワードが誤っています。</td></tr>
+        <tr><td>接続がタイムアウトしました</td><td>何も応答がありませんでした。原因は、アドレス、ポート、またはスマートフォンのネットワークです。認証情報はまだ試されていません。</td></tr>
+        <tr><td>アカウントがない、またはパスワードが違います</td><td>NAS が応答し、サインインを拒否しました。アドレスとポートは正しく、ユーザー名またはパスワードが誤っています。</td></tr>
         <tr><td>証明書エラー</td><td>HTTPS がオンで、自己署名証明書に対して<b>SSL 証明書を検証</b>もオンになっています。検証をオフにしてください。</td></tr>
         <tr><td>2FA が必要</td><td>アカウントが2段階認証を使っていますが、トグルがオフです。オンにして、もう一度お試しください。</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="接続後の Syno Manager のホーム画面" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>アプリが NAS にできることを問い合わせます。</b>DSM の API カタログを照会し、その一覧を保持します。これが、Surveillance Station のない NAS にカメラのタブが表示されない理由であり、パッケージをインストールするとその画面が現れる理由です。</li>
+          <li><b>アプリはNASに何ができるかを尋ねます。</b>DSMのAPIカタログを照会し、その一覧を保持します。そのため、<a href="/ja/guide/glossary/#surveillance-station">Surveillance Station</a>のないNASにはCamerasタブが表示されず、パッケージをインストールするとその画面が表示されます。</li>
           <li><b>対応するすべてのカードがオンになります。</b>新しいカードは非表示ではなく表示された状態で追加されるため、NAS が対応する機能は目に見えます。<a href="/ja/guide/customizing/">カスタマイズ</a>は何かをオフにする場所であり、探す場所ではありません。</li>
           <li><b>NAS の MAC アドレスを取得します。</b>これにより、あとで調べなくても<a href="/ja/guide/wake-on-lan/">Wake-on-LAN</a> が使えます。</li>
           <li><b>短いウェルカム画面が1回だけ表示されます。</b>アプリの機能と設定を変更できる場所を説明します。次回から表示しないためのチェックボックスもあります。</li>
@@ -477,7 +571,7 @@
       <li><b>DSM のファイアウォールを確認します。</b>コントロールパネル &rsaquo; セキュリティ &rsaquo; ファイアウォール。特定のアドレスだけを許可するルールがあると、それに該当しないスマートフォンはブロックされます。</li>
       <li><b>自動ブロックを確認します。</b>コントロールパネル &rsaquo; セキュリティ &rsaquo; アカウント。サインインの失敗が繰り返されると、スマートフォンのアドレスがブロックされることがあります。そこに一覧表示されており、削除できます。</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/ja/help/">トラブルシューティングガイド全文</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/ja/guide/cannot-connect/">すべての接続メッセージを、確認ごとに</a> &nbsp; <a class="btn ghost" href="/ja/help/">トラブルシューティングガイド全文</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">よくある質問</div>
       <h2>セットアップ FAQ</h2>
     </div>
-    <details open><summary>Syno Manager を使うには何が必要ですか？</summary><div class="body">DSM 7.0 以降を実行している Synology NAS と、その DSM アカウント、そして Android 7+、iOS 16+、macOS 11+、または Windows が動作するデバイスです。NAS には何もインストールする必要はありません。アプリは、すでに存在する DSM 自身の APIs を使用します。</div></details>
+    <details open><summary>Syno Manager を使うには何が必要ですか？</summary><div class="body">DSM 7.0以降が動作するSynology NAS、そのNAS上のDSMアカウント、そしてAndroid 7以降、iOS 16以降、macOS 12以降、またはWindowsの端末。NASには何もインストールする必要はありません。アプリはDSM自身のAPIを使い、それらはすでに存在します。</div></details>
     <details><summary>どのアドレスとポートを入力すればよいですか？</summary><div class="body">自宅のネットワーク内では、NAS のローカル IP アドレスと DSM のポート（HTTPS オンなら 5001、オフなら 5000）を入力します。ホスト名やカスタムドメインも使えます。アドレスを扱いたくない場合は、接続タイプを QuickConnect に切り替えて、QuickConnect ID を入力してください。</div></details>
     <details><summary>「SSL 証明書を検証」が既定でオフなのはなぜですか？</summary><div class="body">ほとんどの DiskStation は自己署名証明書を提示します。これは公的な認証局による署名がないため、接続自体は暗号化されていても検証に失敗します。検証をオフにしておくと、その証明書を受け入れます。Let's Encrypt などの正規の証明書をインストールしている場合は、検証をオンにしてください。</div></details>
     <details><summary>ルーターのポートを開放する必要はありますか？</summary><div class="body">いいえ。自宅のネットワーク内では、転送の設定は不要です。外部からは、QuickConnect が接続を中継するほか、VPN も利用できます。ポート転送が必要なのは、インターネットからの直接経路が特に必要な場合や、ネットワーク外から RTSP でカメラのライブビューを見たい場合だけです。</div></details>
-    <details><summary>「接続タイムアウト」と表示されます。どうすればよいですか？</summary><div class="body">このメッセージは、アプリが応答を得られなかったことを意味し、原因はほとんどの場合、アドレス、ポート、またはスマートフォンが接続しているネットワークです。HTTPS の設定がポートと一致しているか、ローカル IP を使っている場合はスマートフォンが NAS と同じネットワークにあるか、そしてスマートフォンのブラウザで同じアドレスとポートの DSM の Web インターフェースが表示されるかを確認してください。</div></details>
-    <details><summary>複数の NAS を追加できますか？</summary><div class="body">はい、いくつでも追加できます。それぞれが独自の認証情報、ダッシュボードのレイアウト、設定を保持し、デバイス一覧から切り替えられます。<a href="/ja/guide/multi-nas/">複数の NAS デバイス</a>をご覧ください。</div></details>
+    <details><summary>接続がタイムアウトしたと表示されます。どうすればよいですか？</summary><div class="body">このメッセージは、アプリが応答を得られなかったことを意味し、原因はほとんどの場合、アドレス、ポート、またはスマートフォンが接続しているネットワークです。HTTPS の設定がポートと一致しているか、ローカル IP を使っている場合はスマートフォンが NAS と同じネットワークにあるか、そしてスマートフォンのブラウザで同じアドレスとポートの DSM の Web インターフェースが表示されるかを確認してください。</div></details>
+    <details><summary>複数の NAS を追加できますか？</summary><div class="body">はい、いくつでも追加できます。それぞれが自分の認証情報を保持します。ダッシュボードのレイアウトと設定はすべてで共有され、デバイス一覧から切り替えます。<a href="/ja/guide/multi-nas/">複数のNAS</a>をご覧ください。</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="順番にセットアップ">順番に設定します。5つのうちステップ1と2：必要なものとNASの追加。<a href="/ja/guide/home/">次の設定：最初のダッシュボード &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

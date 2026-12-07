@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CPU, RAM, temperatur och fläktar på Synology - Syno Manager" />
 <meta name="twitter:description" content="Följ CPU, RAM, belastning, disk-I/O och temperatur, ändra fläktläge, kontrollera DSM-uppdateringar och starta om eller stäng av din Synology från telefonen." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En oberoende app för att övervaka och hantera en Synology NAS från Android, iOS, macOS och Windows. System-, lagrings- och nätverksavläsningar i realtid, styrning av Docker och Paketcenter, livevy från Surveillance Station, Synology Photos och Drive, Hyper Backup och Active Backup, Download Station, Wake-on-LAN och en assistent på enheten. Inte ansluten till, godkänd av eller sponsrad av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/system/",
   "mainEntityOfPage": "https://synomanager.com/guide/system/",
   "inLanguage": "sv",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Kan jag ändra fläkthastigheten från appen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Systemhälsa har ett Kylkort med Full hastighet, Svalt och Tyst. Appen läser vilket läge NAS-enheten är i, skriver ditt val och läser tillbaka för att bekräfta. En NAS som rapporterar ett läge utanför de tre behåller en skrivskyddad visning i stället för att bli felaktigt återgiven."
+        "text": "Ja. System Health har ett Cooling-kort med Full, Cool och Quiet. Appen läser det läge som NAS:en är i, skriver ditt val och läser tillbaka det för att bekräfta. En NAS som rapporterar ett läge utanför dessa tre får en skrivskyddad visning i stället för att missrepresenteras."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Kan jag starta om eller stänga av min NAS från telefonen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, från kortet Strömkontroller längst ned i Systemhälsa. Båda bekräftas innan de körs, eftersom de påverkar alla anslutna användare. Att stänga av på distans är värt att tänka om på - en avstängd NAS kan inte väckas över internet utan ett VPN eller en router konfigurerad för Wake-on-LAN."
+        "text": "Ja, från Strömkontroller längst ned i Systemhälsa. Båda bekräftas innan de körs. Att stänga av på distans är värt att tänka om på - en avstängd NAS kan inte väckas över internet utan ett VPN eller en router konfigurerad för Wake-on-LAN."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Vad är Identifiera NAS till för?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Den blinkar med NAS-enhetens statuslampa så att du kan se vilken låda i ett rack eller ett skåp du tittar på. Tysta pip stoppar larmsummern utan att tysta det tillstånd som utlöste den - åtgärda orsaken också."
+        "text": "Den blinkar med NAS-enhetens statuslampa så att du kan se vilken låda i ett rack eller ett skåp du tittar på. Tysta pip stoppar larmsummern utan att tysta det tillstånd som utlöste den."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Uppdateras loggarna av sig själva?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nej, och det är avsiktligt. En logg brukade läsas om på en timer oavsett om du läste den, vilket kostade batteri och nätverk i onödan. Nu läses den in en gång och ligger still. Tryck på play för att följa den live, tryck igen för att pausa, och den slutar följa av sig själv när du lämnar skärmen."
+        "text": "Nej, och det är avsiktligt. En logg läses in en gång och ligger still så att du kan läsa den. Tryck på play för att följa den live, tryck igen för att pausa, och den slutar följa av sig själv när du lämnar skärmen eller skickar appen till bakgrunden."
       }
     },
     {
@@ -265,6 +268,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ja. Tryck länge på en rad för systemets fält Kopiera / Markera alla / Dela, eller använd exportknappen bredvid live-växeln i fliken System, eller ovanför listan i fliken Anslutning. Den öppnar ett blad med Spara till en fil, Dela eller e-posta och Kopiera till urklipp, och exporterar exakt de poster som syns på skärmen efter nivåfiltret och sökningen - en post per rad, med tid, nivå, användare och beskrivning avskilda med tabbar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Varför är min medelbelastning hög när CPU:n ser bra ut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Medelbelastningen räknar processer som väntar, och de väntar ofta på diskar snarare än CPU. Kontrollera belastningen i Disk-I/O på samma skärm - en hög belastningsprocent med låg CPU är den vanliga förklaringen."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; System</div>
       <div class="eyebrow">System</div>
       <h1>Vad lådan <span class="g">faktiskt gör</span></h1>
-      <p>Tre delvyer: <b>Systemhälsa</b> för maskinens tillstånd, <b>Resurser</b> för diagram i realtid och <b>Loggar</b> för vad DSM har registrerat. Dessutom kontrollerna som ändrar något - fläktläge, identifieringslampan, DSM-uppdateringar, omstart och avstängning.</p>
+      <p>I Syno Manager visar fliken System vad din NAS faktiskt gör, i tre undervyer: <b>System Health</b> för maskinens tillstånd, <b>Resources</b> för diagram i realtid och <b>Logs</b> för vad <a href="/sv/guide/glossary/#dsm">DSM</a> har antecknat. Dessutom reglagen som ändrar något - fläktläge, identifieringsljuset, DSM-uppdateringar, omstart och avstängning.</p>
     </div>
     <div class="hero-shot"><img alt="Systemhälsa med CPU- och RAM-mätare, medelbelastning, disk-I/O och temperaturhistorik" src="/screenshots/system-health.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -311,7 +322,10 @@
       <li><a href="#power">Strömkontroller</a></li>
       <li><a href="#resources">Resurser</a></li>
       <li><a href="#logs">Loggar</a></li>
+      <li><a href="#if-it-fails">Om det inte fungerar</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>I appen:</b> <span class="path">System &rsaquo; System Health</span>, <span class="path">System &rsaquo; Resources</span>, <span class="path">System &rsaquo; Logs</span>.</div>
 
     <div class="section-head" id="health">
       <div class="eyebrow">Systemhälsa</div>
@@ -341,14 +355,14 @@
       <div>
         <p class="lead">Kylkortet visar fläktstatus och vilket läge NAS-enheten är i, som en kontroll med tre lägen:</p>
         <ul class="plain">
-          <li><b>Full hastighet</b> - maximalt luftflöde, maximalt buller. Rätt för ett rack eller ett skåp.</li>
+          <li><b>Full</b> - maximalt luftflöde, maximalt buller. Rätt för ett rack eller ett skåp.</li>
           <li><b>Svalt</b> - den balanserade standarden.</li>
           <li><b>Tyst</b> - lägre hastighet, högre temperaturer. Rätt för en NAS i ett vardagsrum, om diskarna klarar det.</li>
         </ul>
         <div class="note"><b>Bekräftat, inte antaget.</b> Appen läser det aktuella läget från NAS-enheten, skriver ditt val och <b>läser sedan tillbaka</b>. Ett läge som NAS-enheten tyst nekade rapporteras som nekat, i stället för att ligga kvar på skärmen som om det hade tillämpats.</div>
         <div class="note" style="margin-top:14px"><b>Ett okänt läge förblir skrivskyddat.</b> Om din NAS rapporterar ett kylningsläge utanför de tre visar kortet vad den rapporterade och erbjuder inte att ändra det - i stället för att felbeteckna det som ett av de tre den känner till.</div>
       </div>
-      <img alt="Kylkortet med Full hastighet, Svalt och Tyst, plus Identifiera och Strömkontroller" src="/screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
+      <img alt="Kortet Cooling med Full, Cool och Quiet, plus Identify och Power Controls" src="/screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
   </div>
 </section>
@@ -381,14 +395,14 @@
   <div class="wrap">
     <div class="section-head" id="power">
       <div class="eyebrow">Strömkontroller</div>
-      <h2>Starta om och stäng av</h2>
+      <h2>Kan jag starta om eller stänga av min Synology från telefonen?</h2>
       <p class="lead">Längst ned i Systemhälsa och markerade i rött, eftersom de påverkar alla anslutna användare - även den som är mitt i en filkopiering.</p>
     </div>
     <ul class="plain">
       <li><b>Starta om NAS</b> - en ren omstart. Bekräftas innan den körs.</li>
       <li><b>Stäng av NAS</b> - en ren avstängning. Bekräftas innan den körs.</li>
     </ul>
-    <div class="note stop"><b>Tänk efter före avstängning på distans.</b> En avstängd NAS kan inte förmedla sitt eget väckningspaket. Att få igång den utifrån kräver ett VPN in till den, eller en router inställd på att vidarebefordra Wake-on-LAN. Se <a href="/sv/guide/wake-on-lan/">Wake-on-LAN</a> för vad som fungerar varifrån.</div>
+    <div class="note stop"><b>Tänk efter innan du stänger av på distans.</b> En avstängd NAS kan inte vidarebefordra sitt eget väckningspaket. Att få igång den utifrån ditt nätverk kräver ett <a href="/sv/guide/glossary/#vpn">VPN</a> in till den, eller en router som är inställd på att vidarebefordra <a href="/sv/guide/glossary/#wake-on-lan">Wake-on-LAN</a>. Se <a href="/sv/guide/wake-on-lan/">Wake-on-LAN</a> för vad som fungerar varifrån.</div>
     <div class="note" style="margin-top:14px"><b>Genvägar hoppar inte över bekräftelsen.</b> Länkarna <code>synomanager://reboot</code> och <code>synomanager://shutdown</code> <a href="/sv/guide/shortcuts/">öppnar</a> med flit bara <em>appen</em> på den här skärmen. En destruktiv åtgärd blir inte ett tryck bara för att den utlöstes från ett startprogram.</div>
   </div>
 </section>
@@ -409,7 +423,7 @@
           <li><b>Diskläsning</b> och <b>Diskskrivning</b>, var och en med eget diagram, plus total diskbelastning.</li>
           <li><b>Medelbelastning</b> över en, fem och femton minuter.</li>
         </ul>
-        <div class="note">Diagrammen fylls i <a href="/sv/guide/settings/#preferences">avfrågningsintervallet</a>. Ett kortare intervall ger finare detaljer och kostar mer batteri; ett längre är snällare och grövre.</div>
+        <div class="note">Diagrammen tar en ny avläsning var femte sekund medan skärmen är öppen.</div>
       </div>
     </div>
   </div>
@@ -426,22 +440,36 @@
       <li><b>Den läses in en gång och ligger still.</b> En logg som läses om på en timer medan du försöker läsa en rad är oanvändbar, och den kostar batteri och nätverk i onödan.</li>
       <li><b>Tryck på play för att följa live.</b> Tryck igen för att pausa. Följandet slutar av sig själv när du lämnar skärmen eller skickar appen till bakgrunden, så en bortglömd loggflik inte tyst avfrågar i din ficka.</li>
       <li><b>Det finns en sökruta</b> för att hitta en enda rad i en lång logg.</li>
-      <li><b>Container- och stacklogg fungerar likadant</b> - se <a href="/sv/guide/apps/#docker">Docker</a>.</li>
+      <li><b>Container- och stackloggar är enklare</b>: ingen liveuppföljning och ingen sökning - se <a href="/sv/guide/apps/#logs">Docker-loggar</a>.</li>
       <li><b>Texten går att markera.</b> Tryck länge på en rad så visas systemets fält Kopiera / Markera alla / Dela, precis som överallt annars där text finns på skärmen.</li>
       <li><b>Exportera det du tittar på.</b> En exportknapp sitter bredvid live-växeln i fliken System och ovanför listan i fliken Anslutning. Den öppnar ett blad med tre vägar ut: <b>Spara till en fil</b>, <b>Dela</b> för att skicka eller e-posta den, eller <b>Kopiera till urklipp</b>.</li>
     </ul>
     <div class="note"><b>Den exporterar det som syns på skärmen, inte hela loggen.</b> Det som nivåfiltret och sökrutan har smalnat av listan till är det som går ut - inget du redan har filtrerat bort kommer tillbaka i exporten. Filen är ren text, en post per rad, med tid, nivå, användare och beskrivning avskilda med tabbar.</div>
-    <div class="note warn"><b>Om loggen inte läses in</b> och rapporterar en tidsgräns för anslutningen medan resten av appen fungerar, är det tjänsten Log Center på NAS-enheten som inte svarar, inte din anslutning. Kontrollera att Log Center är installerat och körs i DSM:s Paketcenter - systemloggens API ingår i det.</div>
+    <div class="note warn"><b>Om loggen inte läses in</b> och rapporterar en tidsgräns för anslutningen medan resten av appen fungerar, är det tjänsten <a href="/sv/guide/glossary/#log-center">Log Center</a> på NAS:en som inte svarar, inte din anslutning. Kontrollera att Log Center är installerat och körs i DSM:s <a href="/sv/guide/glossary/#package-center">Package Center</a> - systemloggens API ingår i det.</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Felsökning</div>
+      <h2>Om det inte fungerar</h2>
+    </div>
+    <ul>
+      <li>Systemloggen läses inte in medan allt annat fungerar: Log Center på NAS:en svarar inte, eller så saknar kontot behörighet. Se <a href="/sv/help/#logs">Hjälp</a>.</li>
+      <li>En omstart eller avstängning ber om bekräftelse varje gång: det är med flit, genvägar inräknade.</li>
+      <li>Ingenting läses in alls: appen når inte NAS:en. Gå igenom <a href="/sv/guide/cannot-connect/">Appen kan inte ansluta till din NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Vanliga frågor</div>
       <h2>FAQ om system</h2>
     </div>
-    <details open><summary>Kan jag ändra fläkthastigheten från appen?</summary><div class="body">Ja. Systemhälsa har ett Kylkort med Full hastighet, Svalt och Tyst. Appen läser vilket läge NAS-enheten är i, skriver ditt val och läser tillbaka för att bekräfta. En NAS som rapporterar ett läge utanför de tre behåller en skrivskyddad visning i stället för att bli felaktigt återgiven.</div></details>
+    <details open><summary>Kan jag ändra fläkthastigheten från appen?</summary><div class="body">Ja. System Health har ett Cooling-kort med Full, Cool och Quiet. Appen läser det läge som NAS:en är i, skriver ditt val och läser tillbaka det för att bekräfta. En NAS som rapporterar ett läge utanför dessa tre får en skrivskyddad visning i stället för att missrepresenteras.</div></details>
     <details><summary>Kan jag starta om eller stänga av min NAS från telefonen?</summary><div class="body">Ja, från Strömkontroller längst ned i Systemhälsa. Båda bekräftas innan de körs. Att stänga av på distans är värt att tänka om på - en avstängd NAS kan inte väckas över internet utan ett VPN eller en router konfigurerad för Wake-on-LAN.</div></details>
     <details><summary>Vad är Identifiera NAS till för?</summary><div class="body">Den blinkar med NAS-enhetens statuslampa så att du kan se vilken låda i ett rack eller ett skåp du tittar på. Tysta pip stoppar larmsummern utan att tysta det tillstånd som utlöste den.</div></details>
     <details><summary>Uppdateras loggarna av sig själva?</summary><div class="body">Nej, och det är avsiktligt. En logg läses in en gång och ligger still så att du kan läsa den. Tryck på play för att följa den live, tryck igen för att pausa, och den slutar följa av sig själv när du lämnar skärmen eller skickar appen till bakgrunden.</div></details>
@@ -458,6 +486,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Senast uppdaterad <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -465,6 +495,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath för HDFury</a> styr VRRooM, VERTEX2, DIVA och andra HDMI-processorer från HDFury över ditt nätverk: EDID, HDR, Dolby Vision, CEC och eARC, på iPhone, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> övervakar UPS:er på ditt nätverk, från CyberPower, APC, Eaton eller Tripp Lite: batteri, drifttid, belastning och spänning live via SNMP eller NUT, med ett larm i samma stund som den växlar till batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro för Denon och Marantz</a> är fjärrkontrollen till din AV-receiver: zoner, ljudlägen, Audyssey och HEOS, på iPhone, iPad, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote för Unfolded Circle</a> är en gratis Android-app för Remote Two och Remote 3: aktiviteter, entiteter, nu spelas och widgets för startskärmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot för Epson</a> styr din Epson-projektor över Wi-Fi med ESC/VP21 och PJLink: ström, bild, HDR, linsminne och keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/sv/">Hem</a><a href="/sv/guide/">Användarguide</a><a href="/sv/guide/getting-started/">Kom igång</a><a href="/sv/compatible-nas/">Kompatibilitet</a><a href="/sv/best-synology-nas-app/">Varför byta</a><a href="/sv/synology-app-for-iphone/">iPhone & iPad</a><a href="/sv/synology-app-for-android/">Android</a><a href="/sv/synology-app-for-mac-windows/">Mac & Windows</a><a href="/sv/ds-finder-alternative/">mot DS finder</a><a href="/sv/help/">Hjälp</a><a href="/sv/privacy/">Integritet</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-system">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportera en bugg</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Senaste version: Syno Manager <span class="release-version">3.9.1</span> för <span class="release-os">Android, iOS, macOS och Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager är en oberoende app och är inte knuten till, godkänd av eller sponsrad av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station och QuickConnect är varumärken som tillhör Synology Inc.</p>
   </div>
 </footer>

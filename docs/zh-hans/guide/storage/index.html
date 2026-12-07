@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology 存储、RAID 与 SMART 健康状况 - Syno Manager" />
 <meta name="twitter:description" content="查看 Synology 的存储空间和存储池，包括 RAID 类型与可用空间、每块硬盘的 SMART 状态和温度、快速 SMART 检测，以及 USB 和 eSATA 设备的安全弹出。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "NAS 硬盘多少度算过热？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "应用会在硬盘超过 45 摄氏度时标为琥珀色，超过 55 摄氏度时标为红色；系统温度超过 50 度标为琥珀色，超过 60 度标为红色。这些阈值也会影响主屏幕上的健康徽章，所以硬盘过热时无需你去查看就会在那里显示出来。"
+        "text": "硬盘温度超过 45°C 时应用将其标为琥珀色，超过 55°C 时标为红色；系统温度超过 50°C 时标为琥珀色，超过 60°C 时标为红色。主屏幕的健康徽章不使用这些阈值，而是遵循 DSM 自身的硬盘和温度警告。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "能在应用中安全弹出 USB 硬盘吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，在“外接设备”子视图中操作。是否弹出成功，以硬盘真正从设备列表中消失为准，而不是请求被接受 - 所以显示已弹出的硬盘确实已经弹出。正在格式化或初始化的硬盘无法弹出。"
+        "text": "可以，在“外接设备”子视图中操作。是否弹出成功，以硬盘真正从设备列表中消失为准，而不是请求被接受。正在格式化或初始化的硬盘无法弹出。"
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "不能。创建、扩容和修复存储卷与存储池需要在 DSM 的存储管理器中完成。应用会报告你的存储在做什么，并允许你对硬盘进行操作；但不会在手机上重构你的阵列。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么硬盘的厂商显示为“未知”？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为 NAS 没有报告厂商。应用只显示它收到的信息，而不会根据型号字符串推断制造商，那样做是把猜测当成事实。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 存储</div>
       <div class="eyebrow">存储</div>
       <h1>每个存储卷，<span class="g">每块硬盘</span></h1>
-      <p>三个子视图：<b>存储卷 &amp; 存储池</b>查看容量和 RAID，<b>硬盘健康</b>查看每块硬盘的 SMART 和温度，<b>外接设备</b>查看插在背面的所有设备。</p>
+      <p>在 Syno Manager 中，Storage 标签页显示每个存储卷和每块硬盘，分为三个子视图：<b>Volumes &amp; Pools</b> 用于容量和 <a href="/zh-hans/guide/glossary/#raid">RAID</a>，<b>Disk Health</b> 用于每块硬盘的 <a href="/zh-hans/guide/glossary/#smart">SMART</a> 和温度，<b>External</b> 用于背面插入的任何设备。</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager 中的存储卷和硬盘" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>显示内容</th><th>含义</th></tr></thead>
       <tbody>
-        <tr><td>存储卷名称</td><td>按 DSM 的命名显示 - <code>VOLUME_1</code> 等等。</td></tr>
-        <tr><td>RAID 类型</td><td>RAID 5、SHR、RAID 1、Basic - 取决于底层存储池实际是什么。</td></tr>
+        <tr><td>存储卷名称</td><td>按 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 的命名，例如 <code>VOLUME_1</code> 等等。</td></tr>
+        <tr><td>RAID 类型</td><td>RAID 5、<a href="/zh-hans/guide/glossary/#shr">SHR</a>、RAID 1、Basic，取决于底层存储池实际是什么类型。</td></tr>
         <tr><td>状态</td><td>存储卷自身的状态：<b>正常</b>、降级、崩溃。降级的阵列是这个界面上唯一值得你今天就处理的事。</td></tr>
         <tr><td>硬盘数量</td><td>该存储卷横跨多少块物理硬盘。</td></tr>
-        <tr><td>用量条</td><td>正常为绿色，超过 80% 为琥珀色，超过 90% 为红色。这与<a href="/zh-hans/guide/home/#header">健康徽章</a>使用的阈值相同。</td></tr>
+        <tr><td>用量条</td><td>正常时为绿色，超过 80% 为琥珀色，超过 90% 为红色。使用率不会改变<a href="/zh-hans/guide/home/#header">健康徽章</a>；存储卷的状态才会。</td></tr>
         <tr><td>已用 / 总量 / 可用</td><td>三项都显示，因为“已用 70%”和“剩余 13 TB”回答的是不同的问题。</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>型号</b> - 硬盘自身的型号字符串。</li>
       <li><b>厂商和类型</b> - 制造商，以及是 HDD 还是 SSD。NAS 无法识别厂商的硬盘会显示为<b>未知</b>，而不是靠猜测。</li>
       <li><b>温度</b>，按下方的阈值着色。</li>
-      <li><b>SMART 结论</b> - 当硬盘自身评估为健康时，显示 <b>SMART OK</b>。</li>
+      <li><b>SMART 结论</b>：硬盘自身评估健康时为 <b>SMART: normal</b>，否则为 <b>SMART: abnormal</b>。</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">硬盘健康</div>
-      <h2>SMART，以及你可以启动的检测</h2>
+      <h2>我如何用手机检查 Synology 硬盘的健康状况？</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">颜色背后的数值</div>
       <h2>阈值</h2>
-      <p class="lead">这里没有任何关于你硬件的猜测 - 这些是应用改变颜色的临界点，相关时也是主屏幕健康徽章变化的临界点。</p>
+      <p class="lead">这里没有任何关于你硬件的猜测，这些只是应用改变颜色的分界点。主屏幕的健康徽章不使用它们。</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>读数</th><th>琥珀色起点</th><th>红色起点</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>硬盘温度</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>系统温度</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>存储卷用量</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS 电量</td><td>低于 50%</td><td>低于 20%</td></tr>
+        <tr><td><a href="/zh-hans/guide/glossary/#ups">UPS</a> 电量</td><td>低于 50%</td><td>低于 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">可在<a href="/zh-hans/guide/settings/#preferences">设置 &rsaquo; 温度单位</a>中切换 &deg;C 和 &deg;F。应用中的所有温度都会立即跟随变化，包括主屏幕和小组件上的温度。</div>
@@ -424,7 +435,7 @@
       <h2>存储 FAQ</h2>
     </div>
     <details open><summary>能看到每块硬盘的 SMART 状态吗？</summary><div class="body">可以。“硬盘健康”子视图会列出每块硬盘的型号、是 HDD 还是 SSD、容量、温度和 SMART 结论。你还可以直接用手机对任意硬盘启动快速 SMART 检测。</div></details>
-    <details><summary>NAS 硬盘多少度算过热？</summary><div class="body">应用会在硬盘超过 45&deg;C 时标为琥珀色，超过 55&deg;C 时标为红色；系统温度超过 50&deg;C 标为琥珀色，超过 60&deg;C 标为红色。这些阈值也会影响主屏幕上的健康徽章。</div></details>
+    <details><summary>NAS 硬盘多少度算过热？</summary><div class="body">硬盘温度超过 45&deg;C 时应用将其标为琥珀色，超过 55&deg;C 时标为红色；系统温度超过 50&deg;C 时标为琥珀色，超过 60&deg;C 时标为红色。主屏幕的健康徽章不使用这些阈值，而是遵循 DSM 自身的硬盘和温度警告。</div></details>
     <details><summary>能在应用中安全弹出 USB 硬盘吗？</summary><div class="body">可以，在“外接设备”子视图中操作。是否弹出成功，以硬盘真正从设备列表中消失为准，而不是请求被接受。正在格式化或初始化的硬盘无法弹出。</div></details>
     <details><summary>能在应用中创建或扩容存储卷吗？</summary><div class="body">不能。创建、扩容和修复存储卷与存储池需要在 DSM 的存储管理器中完成。应用会报告你的存储在做什么，并允许你对硬盘进行操作；但不会在手机上重构你的阵列。</div></details>
     <details><summary>为什么硬盘的厂商显示为“未知”？</summary><div class="body">因为 NAS 没有报告厂商。应用只显示它收到的信息，而不会根据型号字符串推断制造商，那样做是把猜测当成事实。</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

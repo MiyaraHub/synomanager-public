@@ -1,0 +1,2509 @@
+# Syno Manager user guide, full text
+
+> The text of the 24 pages of the Syno Manager user guide at https://synomanager.com/guide/, read off the published pages. The index of the whole site is https://synomanager.com/llms.txt.
+
+---
+
+## Syno Manager User Guide - The Complete Manual
+
+Source: https://synomanager.com/guide/
+
+### Syno Manager User Guide
+
+This guide covers everything Syno Manager does, screen by screen and control by control - including the things it deliberately will not do, and why. Every screen adapts to your NAS, so yours may show fewer sections than a page here lists: the app hides what your DiskStation does not run rather than showing you a button that cannot work.
+
+DSM 7.0+AndroidiOSmacOSWindows
+
+#### New to the app
+
+Three pages get you from a fresh install to a NAS you can see from anywhere, and one more gets you unstuck when it will not connect.
+
+Set up in order:
+
+- What you need (https://synomanager.com/guide/getting-started/)
+- Add your NAS (https://synomanager.com/guide/getting-started/#form)
+- Your first dashboard (https://synomanager.com/guide/home/)
+- Away from home (https://synomanager.com/guide/remote-access/)
+- Widgets on the home screen (https://synomanager.com/guide/widgets/)
+
+🚀
+
+##### Getting started
+
+What you need, how to add your NAS, ports and HTTPS, two-factor authentication, and what to do when it will not connect.
+
+🏠
+
+##### The home screen
+
+The health header, the quick-stats row and the card grid - and how to reorder, collapse and hide any of it.
+
+🌐
+
+##### Away from home
+
+QuickConnect, a custom domain or a VPN, and which features work over which route.
+
+🔌
+
+##### Cannot connect
+
+Nine checks in order, the exact message the app shows for each, and what to do when every check passes.
+
+#### The tabs, in order
+
+The bottom bar holds up to nine tabs plus More. Each tab is a group of sub-views you can reorder or hide.
+
+🧠
+
+##### System
+
+System Health, Resources and Logs. Gauges, load average, disk I/O, temperature history, fan mode, identify, DSM update and power.
+
+💾
+
+##### Storage
+
+Volumes & Pools, Disk Health and External. RAID type, free space, SMART per drive, Quick SMART Test and safe eject.
+
+📡
+
+##### Network
+
+Throughput, Connections, Services, VPN and DDNS with your public address.
+
+📁
+
+##### Files
+
+File Station, copy and move on the NAS itself, Shared Folders, Note Station, Synology Office and Contacts.
+
+⬇️
+
+##### Download Station
+
+Add by link, magnet or .torrent, control running tasks, and change the settings your NAS reported.
+
+📦
+
+##### Apps
+
+Package Center, Docker, Docker Projects and Virtual Machine Manager.
+
+📷
+
+##### Media
+
+Synology Photos with a swipeable full-screen viewer, Synology Drive and Surveillance Station live view.
+
+🔄
+
+##### Backup
+
+Hyper Backup tasks with real destination sizes, and Active Backup for Business devices and workloads.
+
+🔧
+
+##### Control Panel
+
+Users, Task Scheduler, UPS and the app's own Settings.
+
+✨
+
+##### The Assistant
+
+Ask about your NAS in plain words, get the health verdict back, and rate its answers - it learns on your device only.
+
+#### Everything else
+
+⚙️
+
+##### Settings
+
+Every preference: theme and accent, dashboard cards, bottom bar, 28 languages, launch behaviour, card view, temperature unit, help cards and backup.
+
+🖥️
+
+##### Multiple NAS devices
+
+Add, rename, reorder and switch. Each keeps its own credentials; layout and settings are shared.
+
+🔌
+
+##### Wake-on-LAN
+
+Wake the NAS, or any other machine through it - and exactly which of those works from outside your network.
+
+📱
+
+##### Home screen widgets
+
+Twelve widgets, each with a preview and a timestamp so a stale reading never looks current.
+
+🔗
+
+##### Shortcuts & links
+
+The synomanager:// URL scheme, launcher shortcuts, and native Siri and Shortcuts on the Mac.
+
+🔍
+
+##### Search
+
+Type what you want in your own language or in English, typos forgiven, and land on the setting or page.
+
+🎨
+
+##### Customizing the app
+
+Reorder and hide cards, tabs and sub-views, collapse what you do not read, and dismiss the help cards.
+
+💾
+
+##### Backup & restore settings
+
+Export the app's own settings to a file and restore them on a new phone.
+
+🔧
+
+##### Troubleshooting
+
+Connection failures, blank tiles, missing tabs, stale widgets - and what each message actually means.
+
+📖
+
+##### Glossary
+
+DSM, QuickConnect, SHR, SMART and 26 more Synology terms in plain words, each with where it lives in the app.
+
+---
+
+## Connect Your Synology NAS - Syno Manager Setup
+
+Source: https://synomanager.com/guide/getting-started/
+
+### Connected in under a minute
+
+Syno Manager connects to your Synology NAS without installing anything on it. It talks to DSM (https://synomanager.com/guide/glossary/#dsm)'s own APIs, which are already running - you just tell it where your DiskStation is and who you are.
+
+#### What you need
+
+- Requirement; Detail
+- A Synology NAS; Any model running DSM 7.0 or later. Nothing is installed on it - the app uses the same APIs DSM's web interface uses.
+- A DSM account; Your normal DSM username and password. An administrator account sees everything; a non-administrator sees what DSM lets it see, and the app hides the rest rather than showing controls that will be refused.
+- Your device; Android 7.0 or later, iOS 16.0 or later, macOS 12.0 or later, or Windows. Same app on all four.
+- A route to the NAS; The same local network, a VPN (https://synomanager.com/guide/glossary/#vpn) into it, a custom domain, or QuickConnect (https://synomanager.com/guide/glossary/#quickconnect). Any one of them is enough.
+
+You do not need an administrator account just to look. Monitoring works for any DSM user. Control actions - restarting a container, running a backup, ejecting a drive - need whatever permission DSM itself requires for that action, and the app reports a refusal rather than pretending it worked.
+
+#### Finding your NAS address
+
+If you already open DSM in a browser, the address bar has everything you need: the host and the port are the two values the app asks for.
+
+##### From DSM itself
+
+- Control Panel › Network › Network Interface shows the NAS's IP address on each interface.
+- Control Panel › Network › DSM Settings shows the HTTP and HTTPS ports DSM is listening on. These are 5000 and 5001 unless somebody changed them.
+
+##### From your browser
+
+Whatever you type to reach DSM is what the app wants. In https://192.168.1.20:5001 the host is 192.168.1.20, the port is 5001, and HTTPS is on.
+
+##### From your router
+
+Most routers list connected devices by name. The NAS appears under its server name - the one set in Control Panel › Info Center.
+
+Give it a fixed address. If your router hands the NAS a different IP after a reboot, the app will stop finding it. A DHCP reservation on the router, or a static address on the NAS, prevents that. A hostname or a custom domain works too and does not care what the IP is.
+
+#### Every field on the form
+
+Tap + Add NAS on the device list. The form is short, and only three fields have no sensible default.
+
+- Field; What to put in it
+- NAS Nickname; Any name you like - it is only ever shown to you. Useful once you have more than one.
+- Connection Type; Direct IP for an address you type, or QuickConnect for a QuickConnect ID. See below (https://synomanager.com/guide/getting-started/#quickconnect).
+- Host / IP Address; The NAS's local IP, its hostname, or a custom domain that points at it.
+- Port; 5001 with HTTPS on, 5000 with it off - unless DSM was moved to different ports, in which case use those.
+- HTTPS; On by default, and worth leaving on. Everything between the phone and the NAS is encrypted, including your password.
+- Verify SSL Certificate; Off by default, because most DiskStations present a self-signed certificate that cannot be verified against a public authority. The connection is still encrypted either way. Turn this on only if you have installed a real certificate.
+- Username; Your DSM account name. Usernames containing spaces are supported - the app quotes them correctly, which is a common reason other clients fail.
+- Password; Your DSM password. The eye reveals it while you type. It is written to the platform keychain or keystore and never stored in plain text.
+- Two-Factor Authentication; Turn on if your DSM account uses an authenticator app. See below (https://synomanager.com/guide/getting-started/#twofactor).
+- Tunnel camera live view through DSM port; Off by default. Off means camera live view connects straight to RTSP on port 554, which is faster on your own network but needs that port reachable from wherever you are. On tunnels the stream through the DSM HTTPS port you already use, so live view works from outside without exposing 554. See Surveillance Station (https://synomanager.com/guide/media/#cameras).
+
+#### QuickConnect
+
+Switch Connection Type to QuickConnect and enter your QuickConnect ID instead of a host and port. Synology's relay finds your NAS wherever it is, and no router configuration is involved.
+
+- Where your ID lives. DSM, under Control Panel › External Access › QuickConnect. It has to be enabled there first.
+- What it costs you. The relay adds latency, so thumbnails and live view load more slowly than they do on your own network. Everything still works.
+- What it saves you. No port forwarding (https://synomanager.com/guide/glossary/#port-forwarding), no dynamic-DNS to keep current, and nothing exposed to the internet on your side.
+
+You can have both. Adding the same NAS twice - once by local IP, once by QuickConnect - gives you a fast entry for home and a reliable one for away. They are separate entries, so pick whichever you are nearer to.
+
+#### Two-factor authentication
+
+If your DSM account is protected by an authenticator app, turn Two-Factor Authentication (2FA) on before saving. A TOTP Code field then appears on the Add NAS form itself.
+
+- Enable the toggle on the Add NAS form.
+- Type the current six-digit code from your authenticator into the TOTP Code field, next to the password.
+- Save & Connect. The app signs in with both at once.
+- The device is remembered. After the first login DSM issues a device token, and later logins skip the code. The token is stored the same way the password is, in the platform keychain.
+- If DSM asks again later, a Two-Factor Authentication screen takes the code or one of your backup codes, with a Remember this device checkbox.
+
+If codes are rejected, check the clock. Authenticator codes are derived from the current time, so a phone or a NAS whose clock has drifted will generate or expect the wrong number. The NAS's time source is shown on the home screen (https://synomanager.com/guide/home/) quick-stats row.
+
+#### Test Connection, then save
+
+Test Connection tries the address, the port and the credentials and tells you what happened without saving anything. It is the fastest way to find a typo, because it separates "cannot reach the NAS" from "reached it, but that password is wrong".
+
+- What it says; What it means
+- The connection timed out; Nothing answered. The address, the port, or the network the phone is on - not the credentials, which were never tried.
+- No such account or incorrect password; The NAS answered and rejected the sign-in. The address and port are right; the username or password is not.
+- Certificate error; HTTPS is on and Verify SSL Certificate is also on against a self-signed certificate. Turn verification off.
+- 2FA required; The account uses two-factor authentication and the toggle is off. Turn it on and try again.
+
+Save & Connect stores the entry and signs in. You land on the home screen with your NAS already loading.
+
+#### What happens on first connect
+
+- The app asks what your NAS can do. It queries DSM's API catalogue and keeps the list. That is why a NAS without Surveillance Station (https://synomanager.com/guide/glossary/#surveillance-station) never shows a Cameras tab, and why installing a package makes its screen appear.
+- Every supported card is switched on. New cards arrive visible rather than hidden, so a feature your NAS supports is one you can see. Customize (https://synomanager.com/guide/customizing/) is where you turn things off, not where you go to find them.
+- The NAS's MAC address is captured so Wake-on-LAN (https://synomanager.com/guide/wake-on-lan/) can work later without you looking it up.
+- A short welcome appears once. It says what the app does and where to change things. There is a checkbox to stop it appearing again.
+- Help cards appear on screens that need explaining. Long-press one to dismiss it; restore them individually from Settings (https://synomanager.com/guide/settings/#help).
+
+Installed a package after connecting? The capability list is read at connect time, so a package installed since then will not have a tab yet. Pull to refresh, or reopen the app, and the new screen appears.
+
+#### The short checklist
+
+- Open DSM in the phone's browser at exactly the address and port you typed. If the browser cannot reach it either, the problem is the network or the address, not the app.
+- Check HTTPS matches the port. Port 5001 with HTTPS off, or 5000 with it on, will time out. They are different listeners.
+- Turn off Verify SSL Certificate if the NAS uses the certificate it shipped with.
+- Check the phone's network. A local IP is unreachable over mobile data. Either join the Wi-Fi, or use QuickConnect, a domain or a VPN.
+- On iOS, allow local network access. Settings › Apps › Syno Manager › Local Network. Without it, iOS silently blocks connections to addresses on your own network.
+- Check DSM's firewall. Control Panel › Security › Firewall. A rule that allows only certain addresses will block a phone that is not one of them.
+- Check auto-block. Control Panel › Security › Account. Repeated failed sign-ins can block your phone's address; it will be listed there and can be removed.
+
+Every connection message, check by check (https://synomanager.com/guide/cannot-connect/) Full troubleshooting guide (https://synomanager.com/help/)
+
+#### Setup FAQ
+
+What do I need to use Syno Manager?
+
+A Synology NAS running DSM 7.0 or later, a DSM account on it, and a device running Android 7+, iOS 16+, macOS 12+ or Windows. Nothing has to be installed on the NAS - the app uses DSM's own APIs, which are already there.
+
+What address and port do I enter?
+
+On your own network, the NAS's local IP address and DSM's port - 5001 with HTTPS on, or 5000 with HTTPS off. You can also enter a hostname or a custom domain. If you would rather not deal with addresses at all, switch Connection Type to QuickConnect and enter your QuickConnect ID.
+
+Why is Verify SSL Certificate off by default?
+
+Because most DiskStations present a self-signed certificate, which is not signed by a public authority and therefore fails verification even though the connection is still encrypted. Leaving verification off accepts that certificate. If you have installed a real certificate - from Let's Encrypt, for example - turn verification on.
+
+Do I need to open ports on my router?
+
+No. On your own network nothing needs forwarding. From outside, QuickConnect relays the connection for you, and a VPN works too. Port forwarding is only needed if you specifically want a direct route from the internet, or if you want camera live view over RTSP from outside your network.
+
+It says the connection timed out. What now?
+
+That message means the app never got an answer, which is almost always the address, the port, or the network the phone is on. Check that HTTPS matches the port, that the phone is on the same network as the NAS if you are using a local IP, and that DSM's own web interface loads in the phone's browser at the same address and port.
+
+Can I add more than one NAS?
+
+Yes, as many as you like. Each keeps its own credentials. The dashboard layout and settings are shared by all of them, and you switch between them from the device list. See multiple NAS devices (https://synomanager.com/guide/multi-nas/).
+
+Set up in order, steps 1 and 2 of 5: What you need and add your NAS. Set-up next: your first dashboard → (https://synomanager.com/guide/home/)
+
+---
+
+## Docker, Packages & VMs for Synology NAS - Syno Manager
+
+Source: https://synomanager.com/guide/apps/
+
+### Everything your NAS runs
+
+In Syno Manager, the Apps tab manages what your NAS runs, in four sub-views: Package Center for DSM (https://synomanager.com/guide/glossary/#dsm) packages, Docker for containers, Projects for Compose stacks, and Virtual Machines when VMM is installed.
+
+#### The whole catalogue, searchable
+
+The same four filters DSM has, and a search box across all of them.
+
+- Filter; What it lists
+- Installed; What is on your NAS now, with its version, its size and a running indicator.
+- All packages; Synology's full catalogue for your model.
+- Beta; Pre-release packages.
+- Community; Packages from third-party sources you have added in DSM.
+
+Each entry carries its version and download size, its description, and any dependency it needs - Needs Python2, Needs SynoFinder - so a surprise second install is not a surprise.
+
+Searching All packages for a package that is not installed yet.
+
+#### What happens when you tap Install
+
+- Search or filter to the package you want.
+- Install. A dialog names the package, lists any dependency, and asks which volume to install to - showing each volume's free space so you are not choosing blind.
+- Confirm. The NAS installs it, dependencies included.
+- The list re-reads itself. The button flips to Uninstall because the package list now says it is installed - not because the request returned OK.
+
+That last step is the point. A request that succeeds and an install that finished are different events. The app waits for the second one.
+
+Installing a package adds screens to the app. The tab list is built from what your NAS reports on connect, so after installing something like Download Station (https://synomanager.com/guide/glossary/#download-station), pull to refresh or reopen the app and its sub-view appears.
+
+#### Can I manage Docker containers from my phone?
+
+A status header - running out of total - then every container the NAS has, in one list.
+
+- Name and image tag on every row, so two containers from the same image are still distinguishable.
+- State as a chip: Running, Exited, and whatever else Docker reports. A container Docker calls healthy says so - Up 2 hours (healthy).
+- Uptime for anything running.
+- Start, stop and restart, with the control that fits the state: a stopped container is offered start, not a stop that would do nothing.
+- Logs from the button on each row.
+- Expand a row for its detail - memory and network figures among them.
+- Collapse the whole list with the control at the top when you only want the count.
+
+#### Read once, refresh when you ask
+
+Container and stack logs are simpler than the system log (https://synomanager.com/guide/system/#logs): they have no follow-live and no search.
+
+- It loads once and holds still, so a line does not scroll away while you are reading it.
+- Refresh re-reads the log, from the button or by pulling down.
+- Jump to the bottom of a container log with the arrow button; it shows the last 500 lines.
+- The text is selectable, so you can copy a line out.
+
+#### Compose stacks, as stacks
+
+A Compose project is several containers that belong together. The Projects sub-view treats them that way: start or stop the whole stack rather than hunting down each container in the Docker list and hoping you got them all.
+
+- Each project shows its name and how many of its containers are up.
+- Start or stop the project as a unit.
+- Stack logs open as read-only text with a refresh button.
+- No projects says so - "Docker Compose projects will appear here" - rather than an empty screen.
+
+#### Virtual Machine Manager
+
+Present when VMM is installed. Every virtual machine on the NAS, what it is doing, and the three power actions.
+
+- Action; What it does
+- Start; Powers the machine on.
+- Shut down; Asks the guest operating system to shut down cleanly.
+- Force off; Cuts the power. Hold to confirm, because it is the equivalent of pulling the plug on a running computer - a tap is too cheap for that.
+
+A machine in an in-between state is described as one. If the NAS reports a state it does not call running or off - starting, suspending, crashed - the app shows exactly that word and offers the recovery control, rather than a Start button it cannot honour or a green tick that is not true.
+
+#### Apps FAQ
+
+Can I install a DSM package from my phone?
+
+Yes. Package Center in the app has the same catalogue DSM has - Installed, All packages, Beta and Community - with a search box. Pick a package, choose the volume, and install. Update and uninstall work the same way, and each action is confirmed by re-reading the package list.
+
+Can I restart a Docker container from the app?
+
+Yes. Each container has start, stop and restart, plus a button that opens its logs. A container that has exited shows a start button rather than a stop it could not honour.
+
+Can I control Docker Compose stacks?
+
+Yes. The Projects sub-view lists your Compose projects and starts or stops the whole stack. Stack logs open from the project as read-only text.
+
+Can I start and stop virtual machines?
+
+Yes, if Virtual Machine Manager is installed. Start, shut down or force off any machine. Force off is hold-to-confirm because it is the equivalent of pulling the plug.
+
+Can I create a new container from the app?
+
+No. Creating a container means image selection, port mappings, volume mounts and environment variables - a form that belongs on a screen where you can see all of it at once. The app runs and monitors what you have created in DSM or Portainer.
+
+---
+
+## On-Device AI Assistant for Synology NAS - Syno Manager
+
+Source: https://synomanager.com/guide/assistant/
+
+### Ask your NAS, in plain words
+
+The Syno Manager assistant answers plain questions about your NAS from what the NAS reported, with a model running on your phone, offline, that never sends anything anywhere. "Is anything about my storage worth worrying about?" otherwise means opening four screens.
+
+#### Type it or say it
+
+The Assistant tab has two sub-views: Ask, and How it works. Ask opens with four suggestions, which are there to show the shape of a good question rather than to limit you.
+
+- Type a question into the box at the bottom, or tap one of the suggestions.
+- Speak it with the microphone, if you would rather.
+- Have the answer read back with the speaker control at the top right.
+- The answer is written out as it is produced, rather than appearing all at once - so you can start reading before it has finished.
+- Clear empties the conversation.
+
+The model is loaded when you open the screen, not when you send the first question, so the first answer is not the slowest one.
+
+#### There is no list of topics
+
+This is the part that is easy to miss. The assistant is not a set of canned answers about storage and backups - it is pointed at whatever your NAS actually publishes.
+
+- Your NAS publishes everything it can report - over a thousand entries on a typical one - and the assistant searches that catalogue and reads whatever your question is about.
+- Install a package and it can answer about that too, straight away, with no app update. Nothing about the catalogue is written into the app; it is discovered from your device.
+- It gets quicker as you use it. How to read each part of DSM (https://synomanager.com/guide/glossary/#dsm) is worked out once and remembered, so later questions about the same thing are faster.
+- "How is my NAS doing?" answers with the health verdict - the same Healthy, Warning or Critical reading the home screen shows, with the reasons behind it, not a raw temperature or a single reading pulled out of context.
+
+Good questions look like questions. "How is my NAS doing?", "Are my backups healthy?", "What is using the most space?", "What can you see about this NAS?" - the last one is worth asking once, because the answer tells you what it can reach on your NAS.
+
+#### Nothing leaves the phone
+
+The model belongs to the device. Your question, your NAS's data and the answer are all handled on the phone, and it works with the network switched off.
+
+- There is no cloud tier to fall back to. Not "we choose not to use one" - a test in the app's suite fails if the assistant's code names a Gemini, Vertex AI or OpenAI cloud endpoint or a hard-coded API key. The promise is checked, not remembered.
+- Because nothing is transmitted, there is no copy to store, share, or train anything on.
+- It is free and needs no account, because the model is already on your device.
+
+#### It only ever reads
+
+The assistant cannot start, stop, delete or restart anything. Not because it has been asked nicely not to - because it is not given those tools in the first place.
+
+That matters more than it sounds. A model that is instructed not to do something can be talked into doing it. A model that has no way to do it cannot. If you want to restart a container, the Docker screen (https://synomanager.com/guide/apps/#docker) is three taps away and it will ask you to confirm.
+
+#### It can be wrong, and the screen says so
+
+This is a small model running on a phone, not a large one in a data centre. It can misread a number or sound more certain than it should. The app says this on the screen rather than in a footnote.
+
+- Check anything that matters on the screen that owns it. Every answer is about something the app also shows you directly.
+- It is marked BETA in the tab header for exactly this reason.
+
+##### When it cannot answer right now, it says why
+
+Not a generic error. One of three named reasons, and roughly how long to wait.
+
+- Reason; What it means
+- Usage limit; This app has used its share of the on-device model for now. The device shares one model between every app that uses it; it answers again once your share renews, typically within a minute or few.
+- Busy; The on-device model is mid-answer for another request right now. Try again in a moment.
+- In the background; The on-device model only answers while Syno Manager is open on screen. Bring the app back to the front and ask again.
+
+Nothing is lost when any of these happen. Your question stays in the conversation; ask it again once the reason clears.
+
+#### It learns from your ratings, on this device
+
+A thumbs up or down sits under every answer. Rate one and similar questions start from where that answer was read - the assistant gets better at reading your NAS the more you use it, without anything leaving the phone.
+
+- Good answer or Not a good answer - the two thumbs under an answer, tapped once.
+- Kept per NAS. Ratings are stored against the NAS that answered, on this device, so switching to a different NAS starts fresh for that one.
+- Never sent anywhere. Ratings are as local as the model itself - no account, no sync, no upload.
+
+What it has learned here, on the How it works tab, counts how many answers on the current NAS were rated good and reads them back in plain words.
+
+- No answer on this NAS has been rated good yet is what it says before your first rating - not a zero, because a zero would read as a measurement rather than an absence.
+- Forget ratings for this NAS deletes every rating kept for the current NAS on this device, in one tap.
+
+#### Which devices have it
+
+- Platform; Model; Requirement
+- Android; Gemini Nano; A device with AICore and a Gemini Nano model available to it.
+- iOS and macOS; Apple Intelligence; A device where Apple Intelligence is supported and enabled.
+- Anything else; -; The tab is not shown at all.
+
+A device without a usable model does not show the feature. Not greyed out, not a teaser - absent. A control that cannot work is worse than no control, so the tab simply is not there.
+
+The How it works sub-view tells you which state your own device is in, and what it found.
+
+#### Assistant FAQ
+
+Where does the assistant run?
+
+On your phone. Gemini Nano through AICore on Android, Apple Intelligence on iOS and macOS. There is no cloud tier to fall back to - a test in the app's suite fails if the assistant's code names a Gemini, Vertex AI or OpenAI cloud endpoint or a hard-coded API key.
+
+Does my NAS data get sent anywhere?
+
+No. Your question, your NAS's data and the answer never leave the device, and it works with the network switched off. Because nothing is transmitted, there is no copy to store, share or train on.
+
+What can I ask it?
+
+There is no fixed list. Your NAS publishes everything it can report - over a thousand entries on a typical one - and the assistant searches that. Install a package and it can answer about that too, with no app update.
+
+Can it change anything on my NAS?
+
+No. It only ever reads. It cannot start, stop, delete or restart anything - because it is not given those tools.
+
+Does it cost anything?
+
+No. It uses the model already built into your device, so there is nothing to pay and no account to make.
+
+Why can I not see the Assistant tab?
+
+Because the device has no usable on-device model. Rather than showing a feature that cannot work, the app hides it entirely on hardware that cannot run it.
+
+Does the assistant learn anything?
+
+It learns from your ratings, on this device only. Rate an answer with the thumbs underneath it and similar questions start from where that answer was read. Ratings never leave the device, and Forget ratings for this NAS clears them.
+
+Why does it say the model is busy or out of turns?
+
+The on-device model is shared with every other app on your phone, and it only runs while Syno Manager is open on screen. The assistant names which of those it hit, rather than showing a generic error.
+
+---
+
+## Back Up Your App Settings - Syno Manager
+
+Source: https://synomanager.com/guide/backup-restore/
+
+### Your setup, on the next phone
+
+Syno Manager saves every preference you have set - theme, bottom bar, dashboard layout, units - to one file you can restore on another device. It deliberately holds no credentials at all.
+
+#### And what is not
+
+##### Included
+
+- Theme, surface and accent colour.
+- The bottom navigation bar and its order.
+- Dashboard layout and which cards are on.
+- Dashboard categories and their order.
+- Launch behaviour.
+- Card view and which cards are collapsed.
+- Camera refresh and mute defaults.
+- Where search appears.
+- Temperature unit.
+
+##### Never included
+
+- NAS connections - addresses, ports and options.
+- Passwords.
+- Sessions and 2FA device tokens.
+
+That exclusion is the point. A file you can email to yourself and drop in a cloud folder is a file that can leak. Credentials live in the device keychain or keystore precisely so an export cannot reach them, and the app does not make an exception for its own convenience.
+
+#### Getting the file out
+
+Settings › Backup & Restore, then one of two buttons.
+
+- Download saves the JSON file straight to the device.
+- Share hands it to the share sheet, so you can send it to Files, Drive, another app or yourself.
+
+#### Putting it back
+
+- Open the backup file and copy its contents.
+- Paste into the Restore box, or tap Paste from clipboard.
+- Tap Restore settings.
+- Add your NAS again - that part was never in the file.
+
+Unknown entries are ignored, not rejected. Only settings the app recognises are applied, so a backup taken from an older version restores cleanly into a newer one - the settings that did not exist then simply stay at their defaults.
+
+#### Not to be confused with
+
+- Hyper Backup and Active Backup (https://synomanager.com/guide/backup/) - your NAS backing up your data. Nothing to do with this screen.
+- DSM configuration backup - the NAS's own settings, exported from DSM (https://synomanager.com/guide/glossary/#dsm)'s Control Panel.
+- Device backups. On Android, Syno Manager's stored credentials are deliberately excluded from device backups, so restoring a phone from a backup will not carry NAS passwords with it. On iPhone and iPad they sit in the keychain, which an encrypted device backup includes, so a phone restored from one keeps them.
+
+#### Backup & restore FAQ
+
+What does the settings backup include?
+
+App settings only: theme, navigation, dashboard layout, launch behaviour, categories, card view, camera defaults, search placement and temperature unit. NAS connections, passwords and sessions are never included.
+
+Why are my NAS credentials not backed up?
+
+Because a portable file containing NAS passwords is a portable file containing NAS passwords. Credentials live in the device keychain or keystore, which an export deliberately cannot reach.
+
+How do I move to a new phone?
+
+Export on the old one, get the file across, install the app, paste the contents into Restore, and add your NAS again.
+
+What happens to settings the file does not know about?
+
+Only known settings are applied and anything else is ignored, so an older backup restored into a newer app leaves the new settings at their defaults.
+
+---
+
+## Synology Hyper Backup Monitor on Your Phone - Syno Manager
+
+Source: https://synomanager.com/guide/backup/
+
+### Did the backup actually run?
+
+Syno Manager shows whether your Synology backups actually ran, in one screen: Backup covers Hyper Backup (https://synomanager.com/guide/glossary/#hyper-backup) and Active Backup covers Active Backup for Business.
+
+#### Did my Hyper Backup tasks run?
+
+A summary at the top - how many tasks, how many healthy, how many in trouble - then a card per task.
+
+- Shown; Meaning
+- Task name; As you named it in Hyper Backup.
+- Destination; Where it backs up to - Synology C2, a remote NAS, a local folder, a cloud provider.
+- State; Idle, running, or a failure. A running task shows a live progress bar.
+- Backup size; How much space the task takes up at its destination.
+- Source size; How much data it is backing up.
+- Last backup; How long ago the last run finished.
+- Next backup; When the schedule fires next.
+- Run Now; Starts the task immediately. A running task can be cancelled.
+
+#### Backup size next to source size
+
+Most tools show you one or the other. Shown together they answer questions neither can answer alone.
+
+- What deduplication and compression are saving you. A 758 GB source occupying 814 GB at the destination is telling you something quite different from one occupying 300 GB - and only the pair reveals it.
+- Whether a destination is about to fill up. Source growth and destination growth are not the same curve, and the one that matters for "will this fail next month" is the destination.
+- Whether versioning is running away. A destination growing much faster than its source usually means a retention policy that is keeping more than you meant.
+
+#### Can I check Active Backup for Business from my phone?
+
+A header with the device and task count, then the repository size, then the devices themselves.
+
+##### Backup size
+
+- The total deduplicated size of the repository, per volume.
+- Broken down by workload - PCs, servers, virtual machines and DSM (https://synomanager.com/guide/glossary/#dsm) devices - each with its own device count and size.
+- Labelled as what it is: deduplicated size on the destination, as reported by Active Backup. Not a sum of source sizes dressed up as one.
+
+##### Devices
+
+- Each protected device with its address and operating system.
+- Last backup, or Never when it has not run - which is the entry worth noticing.
+- Backup Now per device.
+
+#### Active Backup for Google Workspace
+
+When the Active Backup for Google Workspace package is installed on your NAS, the Backup tab gets a Workspace view.
+
+- Each task with its status and when it last ran.
+- How many items succeeded and how many need attention.
+- The latest log lines for the task.
+- A status the app does not recognise is shown as unknown, never guessed, and a failed read is reported as an error instead of an empty list.
+
+#### You find out without looking
+
+- The task says so on its card, with the state the NAS reported.
+- The home screen's Backup card marks it with a red error icon, so a failed backup surfaces on the first screen you see rather than three taps in.
+- A device that has never been backed up is shown as Never rather than as a blank or a zero - those would read as "fine".
+
+What the app will not do: create or edit a backup task, change a retention policy, or restore from a backup. Those are Hyper Backup's own job, and a restore in particular is not something to start by accident on a phone.
+
+#### Backup FAQ
+
+Can I start a backup from my phone?
+
+Yes. Every Hyper Backup task has a Run Now button, and a running task shows a live progress bar you can cancel.
+
+What is the difference between backup size and source size?
+
+Source size is how much data the task is backing up. Backup size is how much space it actually occupies at the destination, after deduplication and compression. Seeing both together shows what those are saving you, and whether a destination is filling faster than its source is growing.
+
+Does it show Active Backup for Business?
+
+Yes - the deduplicated repository size broken down by workload, each with its device count, plus every protected device with its last backup time and a Backup Now button.
+
+Will it tell me if a backup failed?
+
+Yes. Task state is shown per task, and a failed task shows a red error icon on the home screen's Backup card.
+
+Can I restore from a backup in the app?
+
+No. Restores are done in Hyper Backup or Active Backup, where the version picker and the target selection live. The app monitors and triggers backups; it does not put data back.
+
+---
+
+## Syno Manager Cannot Connect to Your NAS? Fixes
+
+Source: https://synomanager.com/guide/cannot-connect/
+
+### The app cannot connect to your NAS? Check these in order
+
+When Syno Manager cannot connect to your NAS, the cause is almost always one of nine things, listed here from the most common to the least. Work down the list and stop when Test Connection succeeds. Each check names the message the app shows, so you can jump straight to yours.
+
+In the app: Home › Settings › Manage NAS Devices › Add NAS, then Test Connection. For a NAS you already added, open its entry in Manage NAS Devices and choose Edit Configuration. When a test fails, the app shows the message from the list below, and often a suggestion with a button that applies the fix and tests again, such as Switch to HTTPS and test or Use the NAS address.
+
+#### Does DSM open in the phone's browser?
+
+Open the phone's browser and go to exactly the address and port you typed, for example https://192.168.1.20:5001. If the DSM sign-in page does not load there either, the problem is the network or the address, not the app, and checks 3 to 5 apply. A NAS that is asleep or switched off does not answer at all; wake it first.
+
+#### Does HTTPS match the port?
+
+DSM listens for HTTPS on 5001 and for plain HTTP on 5000 unless you changed them. Crossing them fails. The app shows Could not connect (HTTP 400). Check the address, port, and HTTP/HTTPS setting. or The secure connection failed., and suggests This port only answers over HTTPS. Switch to HTTPS and test again. with a button that does it for you.
+
+#### Is the phone on a network that reaches the NAS?
+
+The app shows The connection timed out. Check the NAS address and your network., Cannot reach the NAS. Check that the address and port are correct. or The NAS took too long to answer. It may be busy or unreachable. Nothing answered, so your password was never tried. A local address such as 192.168.1.20 does not exist on mobile data or on another Wi-Fi: join the NAS's network, or use QuickConnect, a domain or a VPN. See Away from home (https://synomanager.com/guide/remote-access/).
+
+#### On iPhone, iPad or Mac: is local network access allowed?
+
+Without it, the system blocks every request to your own network and it looks exactly like a wrong address. On iPhone and iPad the app says to check Settings › Apps › Syno Manager › Local Network; on a Mac, System Settings › Privacy & Security › Local Network. Turn Syno Manager on and test again.
+
+#### Does the name resolve?
+
+If you typed a hostname or a domain, the app shows Could not find the host and suggests That name did not resolve. Check the spelling, or use the NAS IP address instead. A name that only your router knows does not resolve on mobile data.
+
+#### Is the certificate refused?
+
+The app shows The NAS certificate was rejected. This is normal when Verify SSL Certificate is on and the NAS uses the self-signed certificate it shipped with. Tap Stop verifying and test, or turn Verify SSL Certificate off for that NAS. The connection stays encrypted either way. Leave verification on only if you installed a certificate from a public authority, such as Let's Encrypt.
+
+#### Is QuickConnect set up for DSM?
+
+Each QuickConnect message names its own fix:
+
+- The QuickConnect ID is empty or invalid. Re-enter the ID shown in DSM (https://synomanager.com/guide/glossary/#dsm) under Control Panel › External Access › QuickConnect (https://synomanager.com/guide/glossary/#quickconnect).
+- QuickConnect could not find a NAS for the ID Check the ID, and that QuickConnect is enabled on the NAS.
+- QuickConnect is enabled for ... but DSM is not available through it. In DSM, open QuickConnect's advanced settings and enable the DSM service.
+- The NAS is offline, or a firewall blocks every address QuickConnect knows. If you are at home, tap Use the NAS address to switch to Direct IP.
+
+#### Is the sign-in refused?
+
+These mean the NAS answered, so the address and port are right and only the account is in question.
+
+- No such account or incorrect password. Check the username and password for a typo.
+- A two-factor authentication code is required. Turn on Two-Factor Authentication (2FA) in the NAS's configuration and enter the current code.
+- The two-factor authentication code is wrong. Codes change every 30 seconds and depend on the clock, so check the phone's time.
+- Too many failed attempts. DSM blocked this phone's address. Remove it from the auto-block (https://synomanager.com/guide/glossary/#auto-block) list under Control Panel › Security › Account, or wait for the block to expire.
+- This account is disabled. or This account is locked. An administrator has to re-enable it in DSM.
+
+#### Is DSM's firewall blocking the phone?
+
+In DSM, open Control Panel › Security › Firewall. A rule that allows only certain addresses blocks a phone that is not one of them, and the symptom is a timeout from check 3. Allow the phone's network, or the DSM port, and test again.
+
+#### If every check passes
+
+- Report it in the public tracker, where it gets a number and a reply: Report a bug (https://github.com/MiyaraHub/synomanager-public/issues).
+- Connected, but something else is wrong: see Help (https://synomanager.com/help/).
+
+What to include: the exact message the app showed, the app version, your DSM version and NAS model, whether you typed an address or a QuickConnect ID, and whether you were on your own network. Crop anything private out of a screenshot.
+
+#### Connection FAQ
+
+What does "The connection timed out" mean?
+
+Nothing answered at the address and port you entered, so your password was never tried. Check that the phone is on a network that can reach the NAS, that HTTPS matches the port, and that DSM opens in the phone's browser at the same address.
+
+Why does it say "No such account or incorrect password" when my password is right?
+
+The NAS answered and refused the sign-in, so the address and port are right. Check for a typo, whether the account uses two-factor authentication, and DSM's auto-block list under Control Panel › Security › Account.
+
+Why does it connect at home but not on mobile data?
+
+A local address such as 192.168.1.20 only exists on your own network. Away from home, use QuickConnect, a domain pointing at your NAS, or a VPN into your network.
+
+Why does the app say the NAS certificate was rejected?
+
+Verify SSL Certificate is on and the NAS uses the self-signed certificate it shipped with. Turn Verify SSL Certificate off for that NAS; the connection stays encrypted.
+
+---
+
+## Manage Synology Users, Tasks & UPS - Syno Manager
+
+Source: https://synomanager.com/guide/control-panel/
+
+### Accounts, schedules and power
+
+In Syno Manager, the Control Panel tab covers accounts, schedules and power in four sub-views: Users, Tasks, Power for the UPS (https://synomanager.com/guide/glossary/#ups), and Settings - the app's own preferences, reachable without leaving the tab you are in.
+
+In the app: More › Control Panel › Users, More › Control Panel › Tasks, More › Control Panel › Power, More › Control Panel › Settings. Tabs that are not in your bottom bar are under More.
+
+#### DSM accounts
+
+Every account on the NAS, with its display name, its description and its email address where one is set. An Expired chip marks accounts DSM has disabled.
+
+##### What you can do
+
+- Add a user with the details DSM (https://synomanager.com/guide/glossary/#dsm) asks for.
+- Edit an existing account.
+- Change a password.
+- Delete an account you created.
+
+System accounts cannot be deleted. admin, guest and the service accounts DSM creates for its own packages are detected and protected. Removing one of those breaks the NAS in ways that are tedious to undo, and a phone is not the place to find that out.
+
+Two accounts in this screenshot are blurred - they are real people's names and addresses.
+
+#### What is scheduled, and what runs next
+
+Every task DSM has, whether it is enabled, what it does and when it next fires.
+
+- A filter at the top - All, Active or Inactive. Pick Inactive to see only the tasks you run by hand, or Active to hide them.
+- The task name and its type - a Hyper Backup (https://synomanager.com/guide/glossary/#hyper-backup) task, a user-defined script, a recycle-bin clean-up - each labelled with what kind of thing it is.
+- What it actually does. A script task shows the command it runs; a backup task shows its description.
+- Next run, as a date and time.
+- A switch per task to enable or disable it without opening DSM.
+- Run Now on tasks DSM allows to be triggered on demand.
+
+Run Now runs it now. A scheduled script that expects to run at 3am on an idle NAS will behave differently at 6pm during a file copy. The button does what it says.
+
+#### Can I monitor my Synology UPS from my phone?
+
+Present when a UPS is attached. One card, everything on it.
+
+- Shown; Meaning
+- Manufacturer and model; As the UPS reports itself.
+- Status; Online on mains, or on battery.
+- Charge; Percentage and a bar. Amber below 50%, red below 20%.
+- Mode; How the NAS is talking to it - USB, or over the network.
+- Runtime; How long the UPS estimates it can hold the load.
+- Enabled; Whether UPS support is switched on in DSM at all.
+
+Charge is on the home screen too. The UPS card on the home screen (https://synomanager.com/guide/home/) shows a discharging UPS without you opening this tab - which is the point, because by the time you think to check, you may not have long.
+
+#### The app's own preferences
+
+The fourth sub-view is Settings, embedded here so you can change the theme or the accent colour without leaving the tab. It is the same screen the gear icon opens.
+
+Every setting, explained (https://synomanager.com/guide/settings/)
+
+#### If it does not work
+
+- An account cannot be deleted: admin, guest and the service accounts DSM creates for its packages are protected on purpose.
+- Power is missing: it appears only when a UPS is attached to the NAS.
+- Nothing loads at all: the app cannot reach the NAS. Work through The app cannot connect to your NAS (https://synomanager.com/guide/cannot-connect/).
+
+#### Control Panel FAQ
+
+Can I add or edit DSM users from the app?
+
+Yes. Add a user, edit their details, change a password or delete an account. System accounts - admin, guest and the service accounts DSM creates - are detected and protected from deletion.
+
+Can I run a scheduled task manually?
+
+Yes, for tasks DSM allows to be triggered. You can also enable or disable any task without opening DSM.
+
+What does the UPS screen show?
+
+The UPS model, whether it is online or on battery, its charge as a percentage and a bar, how it is connected, the estimated runtime left, and whether UPS support is enabled on the NAS.
+
+Can I change the shutdown-on-battery policy?
+
+No. The app reports UPS state; the policy is set in DSM under Hardware and Power, where the consequences are spelled out.
+
+Why is the Power sub-view missing?
+
+Because no UPS is attached, or UPS support is switched off in DSM. The app hides screens for hardware that is not there.
+
+---
+
+## Customize Cards, Tabs & Views - Syno Manager
+
+Source: https://synomanager.com/guide/customizing/
+
+### Four layers, all remembered
+
+Syno Manager lets you reorder, switch off and reset four layers of its layout - cards, tabs, sub-views and collapse state - and remembers every one of them between launches.
+
+In the app: Home › Settings › Customize Navigation, Home › Settings › Dashboard Categories. Inside any tab, the ⋮ menu holds Customize views.
+
+#### Where each one lives
+
+- Layer; Where; Stored
+- Dashboard cards; The pencil on the home screen, or Settings › Dashboard Categories; App-wide
+- Bottom navigation bar; Settings › Customize Navigation; App-wide
+- Sub-views inside a tab; The tab's ⋮ menu › Customize views; App-wide
+- Collapsed or expanded; The chevron on any card, with the default in Settings › Default Card View; App-wide
+- Help cards; Dismiss on the card; restore in Settings › Help; App-wide
+
+#### Customize views
+
+Every tab with more than one section has a ⋮ menu at the top right, and Customize views in it.
+
+- A live preview of the sub-view row sits at the top, so you can see the result before saving.
+- A checkbox per view to show or hide it.
+- A drag handle to reorder - the first one in the list is the one the tab opens on.
+- At least one view must stay visible, so a tab cannot be made empty.
+- Reset restores the defaults; Save applies.
+
+This is how you make a tab open where you want. If you always want the System tab to land on Logs, drag Logs to the top. The tab now opens there.
+
+#### Nothing you hide becomes a dead end
+
+Hiding things creates a trap: a dashboard card whose screen you have hidden. Tap it, and where does it go?
+
+It used to go to whatever that tab's first section happened to be - so hiding Disk Health and then tapping the Disk Health card landed you on Volumes & Pools, with no explanation. That reads as a broken app.
+
+Now the card tells you. If the view is hidden it says so and offers a Customize button that takes you straight to the setting that would bring it back. If your NAS does not run the service at all, it says that instead - a different problem with a different answer, and the app does not confuse the two.
+
+#### Putting it all back
+
+- Dashboard: Reset in the edit toolbar restores the default cards and order.
+- Bottom bar: Reset in Customize Navigation.
+- Sub-views: Reset in each tab's Customize views.
+- Help cards: Restore all in Settings › Help, or restore them one at a time.
+- Everything, on a new phone: export and restore (https://synomanager.com/guide/backup-restore/) the app's settings.
+
+New cards arrive switched on. When a version adds a card your NAS supports, it appears rather than waiting to be discovered in a settings screen. Customize is where you turn things off - not where you go to find out what exists.
+
+#### If it does not work
+
+- Something you hid is needed again: Reset in Customize Navigation, in each tab's Customize views, or in the dashboard's edit toolbar puts the defaults back.
+- A card says its view is hidden: tap Customize on it to turn the view back on.
+- A view is not offered at all: your NAS does not have the package behind it. See Help (https://synomanager.com/help/#missing).
+
+#### Customizing FAQ
+
+What can I rearrange?
+
+Which dashboard cards appear and in what order, which tabs are in the bottom bar and in what order, which sub-views appear inside each tab and in what order, and whether each card is expanded or collapsed. All four are remembered.
+
+How do I hide a section inside a tab?
+
+Open the tab, tap the three-dot menu at the top right and choose Customize views. Untick what you do not want and drag the rest into order. At least one view has to stay visible.
+
+I hid something and now a card does nothing.
+
+It tells you the view is hidden and offers a Customize button that takes you to the setting. It will not silently open a different screen.
+
+Is my layout stored on the NAS or on the phone?
+
+On the phone, one layout for every NAS. To move it to a new phone, use Backup and Restore.
+
+---
+
+## Synology Download Station from Your Phone - Syno Manager
+
+Source: https://synomanager.com/guide/downloads/
+
+### Send it to the NAS, not the phone
+
+Syno Manager runs Synology Download Station (https://synomanager.com/guide/glossary/#download-station) from your phone: paste a link or a magnet, or pick a .torrent, and the NAS does the downloading. Watch progress, pause and resume, and change the settings it is actually configured with.
+
+#### What is running
+
+A speed header at the top - total download and upload across every task - then the tasks themselves.
+
+- Each task shows its name, its state, a progress bar, its current speed and an estimated time remaining.
+- Pause, resume or delete any task.
+- Nothing running says so - "No active downloads", rather than an empty box you have to interpret.
+- Settings is one tap from the header.
+- Both API generations work. Download Station has had two API versions; the app speaks whichever your NAS offers.
+
+#### Three ways in
+
+Tap + at the bottom right.
+
+- Paste a link or a magnet. An https:// URL or a magnet:?xt= link both go in the same field.
+- Or choose a .torrent file from the device, which opens the file picker.
+- Pick where it saves with Save to, or leave it and Download Station uses its own default folder.
+- Add. The task appears in the list.
+
+The phone is only the remote control. The file is fetched by the NAS over its own connection, so you can close the app, leave the house, and it carries on.
+
+#### Every setting, read from your NAS
+
+Its own sub-view, grouped the way Download Station groups them. Editable values carry a tick to confirm the change; read-only ones are shown as facts.
+
+- Group; Setting; What it does
+- BitTorrent; Listening port; The TCP port Download Station listens on. Editable.
+- Download limit; In KB/s. 0 means no limit. Editable.
+- Upload limit; In KB/s. 0 means no limit. Editable.
+- Maximum peers; How many peers a torrent may connect to.
+- DHT; Whether the distributed hash table is on, and on which port.
+- FTP and HTTP; Download limit; A separate cap for plain HTTP and FTP downloads. 0 means no limit. Editable.
+- Tasks and schedule; Tasks at once; How many downloads run simultaneously - and the app tells you the maximum your NAS allows, so you are not guessing at the ceiling. Editable.
+- Alternative schedule; Whether a different speed schedule is in force at certain hours.
+- Destination; Default folder; Where downloads land when a task does not name a folder. Shown as Not set when there is none, rather than blank.
+- Runs on; Which volume the Download Station package itself is installed on.
+- eMule; Whether the eMule service is enabled.
+
+Every change is confirmed by reading it back. The app writes your value, then re-reads the setting from the NAS. If the NAS quietly clamped or refused it, you are told - instead of the number you typed sitting there looking as though it took.
+
+#### Why an unread section is named, not zeroed
+
+Only the settings your NAS actually reported are shown. A section the app could not read is named as unread rather than drawn as zero.
+
+That is not pedantry. Here, 0 means no limit - so a failed read rendered as 0 would tell you your downloads are uncapped when the truth is that nobody knows. A value that could mean two things is worth naming as unknown, and this screen names it.
+
+#### If the Download Station tab is missing
+
+- Check the package is installed. Download Station is not part of DSM - it comes from Package Center. You can install it from this app (https://synomanager.com/guide/apps/#package-center).
+- Refresh the app's view of your NAS. The capability list is read on connect, so a package installed since then has no tab yet. Pull to refresh, or reopen the app.
+- Check it is not hidden. The overflow menu on the Files tab has Customize views, where a sub-view can be switched off.
+
+Download Station needs Python2 on most DSM (https://synomanager.com/guide/glossary/#dsm) 7 versions, and Package Center (https://synomanager.com/guide/glossary/#package-center) installs it for you as a dependency when you install the package.
+
+#### Download Station FAQ
+
+Can I add a torrent from my phone?
+
+Yes, three ways: paste a URL, paste a magnet link, or pick a .torrent file from the device. You can also choose which folder it saves to before you add it.
+
+Can I change Download Station's settings from the app?
+
+Yes - the BitTorrent listening port, download and upload speed caps, maximum peers, how many tasks run at once, and the destination folder. Every change is read back from the NAS afterwards, so a value the NAS refused is reported as refused.
+
+What does a download limit of 0 mean?
+
+No limit. That is Download Station's own convention, and it is why the app never shows a section it could not read as zero - a missing reading dressed up as zero would be a different and wrong statement.
+
+Why is the Download Station tab missing?
+
+Because the package is not installed on that NAS. Install Download Station from Package Center, then pull to refresh or reopen the app, and the tab appears.
+
+Does the download continue if I close the app?
+
+Yes. The NAS does the downloading over its own connection. The phone is only the remote control.
+
+---
+
+## Synology File Station, Copy & Move on Mobile - Syno Manager
+
+Source: https://synomanager.com/guide/files/
+
+### Your shares, from anywhere
+
+In Syno Manager, the Files tab holds File Station and Shared Folders, copy and move on the NAS itself, plus the three DSM (https://synomanager.com/guide/glossary/#dsm) apps that are really about content: Note Station, Synology Office and Contacts. If Download Station (https://synomanager.com/guide/glossary/#download-station) is installed it lives here too - it has its own page (https://synomanager.com/guide/downloads/).
+
+In the app: Files › File Station, Files › Shared Folders, Files › Notes, Files › Office, Files › Contacts.
+
+#### Browse and download
+
+Starts at Root - every shared folder your account can see - and walks down from there. The breadcrumb at the top shows where you are and takes you back up.
+
+- Folders and files, each with the detail DSM holds: size, created and modified dates, owner and permissions.
+- Download any file. On Android and iOS the share sheet opens, so you can save it, open it elsewhere or send it on. On Windows and macOS you get a native Save As dialog.
+- It works away from home. Downloads go over whatever route the NAS is reachable on, QuickConnect (https://synomanager.com/guide/glossary/#quickconnect) relay included.
+
+What you can see is what DSM lets you see. File Station here respects your DSM account's permissions exactly - a folder your account cannot read does not appear, the same as in the web interface.
+
+#### Copy and move, on the NAS itself
+
+Pick files or folders, choose Copy to or Move to, and the NAS carries out the transfer - not your phone. Even hundreds of gigabytes never pass through the device in your hand.
+
+- Long-press to select one or more files and folders. The bar at the top switches to Copy to... and Move to....
+- Pick a destination the same way you browse File Station - open a share or a folder and confirm. Every share the NAS lists is a destination, an external drive plugged into the NAS included: it appears exactly like a shared folder, because the NAS mounts it as one.
+- A name clash asks first. If an item already exists at the destination, you choose overwrite it or skip it and keep the existing one before anything starts.
+- A move is held to confirm. Moving deletes the originals once the copy lands, so the confirm button has to be pressed and held rather than tapped - a beat of friction on purpose, before something that cannot be undone from the app.
+
+The destination picker is File Station again, scoped to choosing a folder rather than opening a file.
+
+- Progress while it runs - bytes moved and a percentage, read from the NAS itself. A total the NAS is still working out shows as sizing rather than a number that means nothing yet, and while it is sizing the banner still shows how much has copied so far, for example "6.82 GB so far", with a moving bar rather than a stalled one.
+- Speed shows whenever the NAS reports one. If the NAS goes quiet for a while - common while it writes to a slow USB drive - the banner keeps the amount already copied, hides the speed until a fresh reading arrives, and checks in less often until the NAS answers again. The copy itself keeps running on the NAS the whole time.
+- Cancel stops it on the NAS, mid-transfer. Whatever already copied stays at the destination; nothing is rolled back.
+- Close the app and it keeps going. The task belongs to the NAS, not to a screen you have to keep open. Reopen File Station and the app reattaches to the same task rather than losing track of it.
+
+Why hold instead of tap. A copy leaves the originals in place, so a mis-tap costs nothing - that one is a single tap. A move deletes them once the copy lands, so it gets the same hold-to-confirm pattern as the reboot and shutdown controls elsewhere in the app.
+
+#### The shares themselves
+
+Not the files - the shares. Each entry shows its name, the volume it sits on, its description and an ACL chip when it carries access-control permissions.
+
+- Create a shared folder with the button at the bottom right.
+- The overflow on each row holds what you can do to that share.
+- Encrypted shares carry an Encrypted marker, so you can tell at a glance which ones need unlocking after a reboot.
+
+Where a share lives matters. The volume is shown on every row, which is the fastest way to answer "which volume is filling up" when you are looking at a full one on the Storage (https://synomanager.com/guide/storage/) screen.
+
+#### Notebooks and notes
+
+A summary at the top - total notes, notebooks and tags - then All Notes and each notebook with its own count.
+
+- Open any note and read its full content.
+- Images show where they sit in the note, between its paragraphs rather than stripped out or bunched at the end.
+- An image the NAS cannot send shows Image could not be loaded in its place instead of just disappearing - including images the web clipper added from outside web pages, which a NAS sometimes cannot serve back.
+- Create a notebook or add a note with the two buttons at the bottom right.
+- Delete a notebook from its row.
+
+Three notebook titles in this screenshot are blurred - they are a real NAS's.
+
+#### Installed, and what it supports
+
+A status screen rather than an editor: the version of Synology Office your NAS runs, and which document types it supports - Documents, Spreadsheets and Slides - each with a tick.
+
+Why it stops there. Office documents are stored in and opened through Synology Drive. Rather than build half a spreadsheet editor into a NAS monitor, the app tells you Office is there and points you at Drive, which is where the documents actually live.
+
+#### Address books
+
+A total across every address book, then each book with its own count - including books imported from Google, which appear alongside the ones created on the NAS.
+
+- Search across everything from the box at the top.
+- Expand a book to see the contacts in it; the sections collapse so a book with two thousand entries does not swamp one with six.
+- Add a contact to a specific book from its row, or with the button at the bottom right.
+- Edit or delete an existing contact.
+
+One address book name is blurred - it is a real address.
+
+#### If it does not work
+
+- A folder is empty or refused: the app shows what your DSM account may see, so check the account's permissions on that shared folder in DSM.
+- A view is missing: its package is not installed, it was installed after you connected (pull down to refresh), or it is hidden in the tab's ⋮ menu › Customize views. See Help (https://synomanager.com/help/#missing).
+- Nothing loads at all: the app cannot reach the NAS. Work through The app cannot connect to your NAS (https://synomanager.com/guide/cannot-connect/).
+
+#### Files FAQ
+
+Can I download a file from my NAS to my phone?
+
+Yes. Open File Station, find the file and download it. On mobile the share sheet takes over; on Windows and macOS you get a native Save As dialog. Downloads work over QuickConnect too.
+
+Can I copy or move files to a USB drive plugged into the NAS?
+
+Yes. An external drive shows up as a destination the same way a shared folder does, because the NAS mounts it as one. Pick Copy to or Move to, open the drive and confirm - the NAS writes to it directly.
+
+Does copying or moving pass through my phone?
+
+No. The NAS does the work itself. Your phone sends the request and watches progress, so a transfer of hundreds of gigabytes never touches your data plan, and it keeps running if you close the app.
+
+Can I create a shared folder from the app?
+
+Yes, from the Shared Folders sub-view. Existing shares show their name, their volume, their description and whether they carry ACL permissions.
+
+Can I read my Note Station notes?
+
+Yes. The Notes sub-view shows your notebooks with a note count and a tag count, and you can open any note to read it in full, create a notebook, or add a note. Images inside a note show where they sit in the note, and an image the NAS cannot send shows a could-not-be-loaded placeholder instead of disappearing.
+
+Why does Synology Office only show a status?
+
+Because Office documents are stored in and opened through Synology Drive. The app reports that Office is installed and which document types it supports; editing a document belongs in Synology's Drive app.
+
+Why can I not see a folder I know exists?
+
+File Station here respects your DSM account's permissions exactly. A folder your account cannot read does not appear, the same as in the web interface. Sign in as an account that can see it.
+
+---
+
+## Synology NAS Glossary: DSM, QuickConnect, SHR - Syno Manager
+
+Source: https://synomanager.com/guide/glossary/
+
+### Synology terms, in plain words
+
+This glossary explains the 30 Synology terms the Syno Manager guide uses, from DSM and QuickConnect to SHR and Hyper Backup, and names where each one lives in the app. Guide pages link the most used of these terms here.
+
+In the app: a term that has its own screen names it after its definition, such as More › Network › DDNS for DDNS. A term without one, such as port, is something you type on the Add NAS form at Home › Settings › Manage NAS Devices › Add NAS.
+
+#### DSM and signing in
+
+DSM
+
+DiskStation Manager, the operating system Synology runs on its NAS. You open it in a browser at the NAS address, and Syno Manager signs in to it with a DSM account.
+
+Port
+
+The number after the address that picks which service on the NAS answers. DSM listens for HTTPS on 5001 and for plain HTTP on 5000 unless you changed them.
+
+HTTPS
+
+HTTP over an encrypted connection, on port 5001 in DSM by default. HTTPS with port 5000, or HTTP with port 5001, fails to connect.
+
+SSL certificate
+
+What a NAS presents over HTTPS to prove its name. DSM ships with a self-signed one, which a phone cannot verify, so Verify SSL Certificate is off by default in the app. The connection stays encrypted either way.
+
+Two-factor authentication (2FA)
+
+A sign-in that asks for a one-time code as well as the password. DSM's codes come from an authenticator app, change every 30 seconds and only match when the phone's clock is right. In the app: the two-factor toggle on the Add NAS form.
+
+Auto-block
+
+A DSM security setting that blocks an address after repeated failed sign-ins, so the right password from that address is refused too. DSM sets it under Control Panel › Security › Account. In the app: More › Network › Connections.
+
+Control Panel
+
+DSM's settings app, where accounts, network, security and external access are configured. The app's own Control Panel tab covers users, scheduled tasks, power and the app's settings. In the app: More › Control Panel › Users.
+
+DS finder
+
+Synology's own mobile app for setting up a NAS and receiving its notifications and status. Syno Manager is a separate app that manages a NAS that is already set up.
+
+#### Reaching the NAS from away
+
+QuickConnect
+
+Synology's relay service that reaches your NAS from outside your network by a QuickConnect ID, with no port forwarding. You enable it in DSM under Control Panel › External Access › QuickConnect and type the ID on the Add NAS form.
+
+DDNS
+
+Dynamic DNS: a hostname that follows your connection's public address as it changes, so the name keeps pointing at your NAS. In the app: More › Network › DDNS.
+
+Port forwarding
+
+A router rule that sends what arrives at a port on your public address on to the NAS. QuickConnect does not need one.
+
+VPN
+
+A virtual private network: an encrypted tunnel that puts a phone away from home on your home network, so the NAS's local address, such as 192.168.1.20, works from anywhere.
+
+Wake-on-LAN
+
+A magic packet sent on the local network to a device's MAC address that wakes it. It has to be enabled on the NAS too. Syno Manager captures the NAS's MAC address the first time you connect.
+
+MAC address
+
+The hardware address of a network adapter, six pairs of hexadecimal digits. Wake-on-LAN sends its packet to it.
+
+#### Drives, pools and power
+
+RAID
+
+Drives combined into one storage pool so that, depending on the type, the data survives a failed drive. The app shows the type DSM reports, such as RAID 5, SHR, RAID 1 or Basic.
+
+SHR
+
+Synology Hybrid RAID, Synology's RAID type that makes use of drives of different sizes in one pool.
+
+Storage pool
+
+The drives DSM combines under one RAID type. Volumes are created on a storage pool. In the app: Storage › Volumes & Pools.
+
+Volume
+
+The space DSM creates on a storage pool to hold shared folders and packages. The app shows each volume's RAID type, its status (normal, degraded or crashed) and how full it is.
+
+SMART
+
+Self-Monitoring, Analysis and Reporting Technology: each drive's own health self-assessment. The app shows SMART: normal or SMART: abnormal per drive, and a Quick SMART Test runs the drive's short self-test. In the app: Storage › Disk Health.
+
+UPS
+
+An uninterruptible power supply: a battery the NAS runs on when the power fails. Its shutdown policy is set in DSM under Hardware & Power. In the app: More › Control Panel › Power.
+
+#### Packages and Synology apps
+
+Package Center
+
+DSM's catalogue of packages, such as Download Station, Hyper Backup and Container Manager. The app hides a tab or sub-view whose package is not installed. In the app: More › Apps › Package Center.
+
+Container Manager
+
+The DSM 7.2 package that runs Docker containers; earlier DSM versions call it Docker. In the app: More › Apps › Docker.
+
+Download Station
+
+The DSM package that downloads files to the NAS from links and magnets. It comes from Package Center. In the app: Files › Download Station.
+
+File Station
+
+DSM's file manager for the shared folders on the NAS. In the app: Files › File Station.
+
+Synology Photos
+
+Synology's photo library package. In the app: More › Media › Photos.
+
+Synology Drive
+
+Synology's package for syncing and sharing files, including team folders. In the app: More › Media › Drive.
+
+Surveillance Station
+
+Synology's package for IP cameras and their recordings. The app shows its live view. In the app: More › Media › Cameras.
+
+Hyper Backup
+
+Synology's package that backs up the NAS's data to another destination on a schedule. The app shows whether each task ran. In the app: Backup › Backup.
+
+Active Backup for Business
+
+Synology's package that backs up PCs, servers and virtual machines to the NAS. In the app: Backup › Active Backup.
+
+Log Center
+
+The DSM package that collects the NAS's logs; the app's system log is read from it. In the app: System › Logs.
+
+#### If a term is missing
+
+- Search the guide with the search box at the top of every page.
+- Ask for it in the public tracker, where it gets a number and a reply: Report a bug (https://github.com/MiyaraHub/synomanager-public/issues).
+- For a message the app shows, see Cannot connect (https://synomanager.com/guide/cannot-connect/) and Help (https://synomanager.com/help/).
+
+---
+
+## Synology NAS Dashboard on Your Phone - Syno Manager
+
+Source: https://synomanager.com/guide/home/
+
+### The whole NAS, one screen down
+
+The Syno Manager home screen shows the whole NAS at once: a health header that names what is wrong, a row of the five numbers you check most, and a grid of cards you can reorder, collapse or switch off. It opens the way you left it.
+
+#### A badge that says why
+
+The top card names your model, your nickname for it and its DSM version, with a health badge on the right. The badge is not decorative - tap it and it lists what fed the verdict.
+
+##### What it weighs up
+
+- DSM's own health status - a critical, crashed or failed status turns it red; anything other than normal turns it amber.
+- Drive health - a drive DSM (https://synomanager.com/guide/glossary/#dsm) marks critical, or a failing SMART (https://synomanager.com/guide/glossary/#smart) result, turns it red; a drive in warning turns it amber.
+- Volume status - a crashed volume, or one DSM calls in danger, turns it red; a degraded volume turns it amber.
+- System temperature - amber when DSM raises its own temperature warning.
+
+##### What it will not do
+
+Volume usage, drive temperature, UPS (https://synomanager.com/guide/glossary/#ups) charge, fans and load are not part of the verdict; they colour their own cards. If the app is still loading or cannot reach the NAS, the header says that rather than showing a verdict.
+
+It folds too. The header is the tallest thing on the screen and it collapses like everything else. Folded, it still reports the state it is actually in: the health it read, that it is still loading, or that it cannot reach the NAS.
+
+#### The quick-stats row
+
+Five readings that answer "is it fine?" without scrolling.
+
+- Reading; What it tells you
+- Temp; System temperature, in °C or °F depending on your preference (https://synomanager.com/guide/settings/#preferences). Colours shift amber then red as it climbs.
+- Cooling; The fan speed mode the NAS is actually in - Full, Cool or Quiet. Change it from System (https://synomanager.com/guide/system/#cooling).
+- Sessions; How many connections DSM currently holds. Tap through to Active Connections (https://synomanager.com/guide/network/#connections) to see who they are.
+- Uptime; How long since the NAS last booted.
+- Time; The NAS's own clock and the time source it syncs against. A NAS whose clock has drifted breaks two-factor codes and makes log timestamps lie.
+
+#### Every card you can put on it
+
+Each card is a summary with a way into the full screen. Only cards your NAS supports are offered - the app asks DSM what it can do and never shows a card for a package that is not installed. Tap a card's title to open the screen it summarises.
+
+- Card; What it shows; Opens
+- System; CPU and RAM gauges with the user share broken out.; System Health (https://synomanager.com/guide/system/)
+- Storage; Each volume with RAID (https://synomanager.com/guide/glossary/#raid) type, a usage bar, used and free.; Volumes & Pools (https://synomanager.com/guide/storage/)
+- Network; Live download and upload on the primary interface, with a sparkline.; Network (https://synomanager.com/guide/network/)
+- Resource Monitor; Rolling CPU, memory and disk I/O charts.; Resources (https://synomanager.com/guide/system/#resources)
+- Disk Health; SMART state and temperature per drive.; Disk Health (https://synomanager.com/guide/storage/#disk-health)
+- Firmware; DSM version and whether an update is waiting.; System Health (https://synomanager.com/guide/system/#dsm-update)
+- Packages; How many DSM packages are installed and running.; Package Center (https://synomanager.com/guide/apps/#package-center)
+- Docker; Running versus total containers, and the first few by name with uptime.; Docker (https://synomanager.com/guide/apps/#docker)
+- Docker Projects; Compose stacks and how many are up.; Projects (https://synomanager.com/guide/apps/#projects)
+- Virtual Machines; Virtual machines and their power state.; Virtual Machines (https://synomanager.com/guide/apps/#virtual-machines)
+- Surveillance; How many cameras are online out of the total.; Cameras (https://synomanager.com/guide/media/#cameras)
+- Photos; Library size and album count.; Photos (https://synomanager.com/guide/media/#photos)
+- Drive; Synology Drive and team folders.; Drive (https://synomanager.com/guide/media/#drive)
+- Backup; Hyper Backup (https://synomanager.com/guide/glossary/#hyper-backup) tasks with size and next run.; Backup (https://synomanager.com/guide/backup/)
+- Active Backup; Devices and tasks under Active Backup for Business.; Active Backup (https://synomanager.com/guide/backup/#active)
+- Download Station (https://synomanager.com/guide/glossary/#download-station); Active downloads with speed and progress.; Download Station (https://synomanager.com/guide/downloads/)
+- Task Scheduler; Enabled versus disabled tasks and the next few to run.; Tasks (https://synomanager.com/guide/control-panel/#tasks)
+- UPS Status; Model, charge, estimated runtime and whether it is online.; Power (https://synomanager.com/guide/control-panel/#ups)
+- DDNS (https://synomanager.com/guide/glossary/#ddns) & External IP; Your public address and the hostname the NAS publishes, with a refresh.; DDNS (https://synomanager.com/guide/network/#ddns)
+- Log Center (https://synomanager.com/guide/glossary/#log-center); The most recent system log entries, read once with a refresh button.; Logs (https://synomanager.com/guide/system/#logs)
+- Shared Folders; Share names, their volume and whether they carry ACLs.; Shared Folders (https://synomanager.com/guide/files/#shares)
+- Active Connections; Who is signed in, from where, over which protocol.; Connections (https://synomanager.com/guide/network/#connections)
+- Services; Running versus stopped DSM services.; Services (https://synomanager.com/guide/network/#services)
+- Users; DSM accounts and their state.; Users (https://synomanager.com/guide/control-panel/#users)
+- File Browser; A way into File Station.; File Station (https://synomanager.com/guide/files/)
+- USB Devices / External Storage; Attached USB and eSATA devices, with safe eject.; External (https://synomanager.com/guide/storage/#external)
+- VPN (https://synomanager.com/guide/glossary/#vpn); VPN client profiles configured on the NAS.; VPN (https://synomanager.com/guide/network/#vpn)
+- Notifications; How DSM is set to notify you - push, email, SMS.; Notification settings
+- Note Station / Office / Contacts; Notebooks, documents and address books.; Files (https://synomanager.com/guide/files/)
+
+Two cards in the grid: each summarises, then opens the full screen.
+
+A card that goes nowhere tells you why. If you hide a sub-view and then tap the card that opens it, the app says it is hidden and offers to take you to Customize - rather than silently landing you on some other screen, which is what a broken link feels like.
+
+#### Collapsing, and what survives it
+
+Tap the chevron on any card to fold it. The choice is remembered per view and survives closing the app, so the dashboard opens the way you left it rather than resetting every launch.
+
+- A collapsed card still reports. The row keeps a status glyph, and each glyph has its own shape - a tick for healthy, a triangle for warning, a cross for a problem, a dash for unknown, an hourglass while it loads. It reads the same to anyone who cannot separate red from green, and every glyph names itself to a screen reader.
+- Long titles scroll rather than being cut. A title too wide for the collapsed row moves rather than being clipped mid-word.
+- The header folds too, and keeps reporting its real state when it does.
+
+#### Reorder, remove, reset
+
+Tap the pencil at the top left of the home screen. The toolbar appears and every card grows a drag handle and a red minus.
+
+- Drag a card by its handle to move it.
+- Tap the red minus to take a card off the dashboard. It is not deleted, only hidden.
+- Add opens the list of cards you have removed, so you can put one back.
+- Reset restores the default set and order.
+- Done leaves edit mode. The layout is saved as you go.
+
+Cards keep working while you edit. They render live data in edit mode rather than turning into grey boxes, so you can see what you are moving. A card that is still fetching when you enter edit mode may look empty for a moment - that is the fetch, not the card.
+
+One layout for every NAS. The dashboard you arrange is kept on this device and every NAS you add opens with it.
+
+#### How often it refreshes
+
+Live readings refresh on fixed timers: CPU, memory and network every five seconds, system status and storage every thirty, because volume usage does not change every five seconds and asking costs battery.
+
+- Pull down to refresh everything at once, without waiting for a timer.
+- Logs do not poll. The Log Center card reads once and has a refresh button, rather than re-reading on a timer whether or not you are looking at it.
+
+#### Back means back, everywhere
+
+Every screen carries a back arrow, and a back gesture or the device back button does the same thing it points to.
+
+- Anywhere past the home screen, back takes you up one page - the same place the back arrow in the app bar goes.
+- On the home screen itself, a back gesture or back button asks Exit Syno Manager? with Stay and Exit app, instead of just closing on you.
+- To go straight to a setting or a view, tap the Search settings and pages box at the top of Home, or the search icon in any tab's top bar. Search (https://synomanager.com/guide/search/) covers what it finds and how it reads a typo.
+
+#### Home screen FAQ
+
+What does the health badge actually mean?
+
+It combines four things: DSM's own system health status, each drive's status and SMART result, each volume's status, and DSM's system temperature warning. Tap it and it tells you which of those is responsible rather than just saying Warning. If the app cannot reach the NAS, the header says so instead of showing a verdict.
+
+Can I choose which cards appear?
+
+Yes - tap the pencil to enter Edit Dashboard, then drag to reorder, tap the red minus to remove, Add to bring one back, Reset for defaults, Done to finish. Cards for services your NAS does not run are never offered.
+
+Do collapsed cards stay collapsed?
+
+Yes, per view, and it survives closing the app. A collapsed row still carries a status glyph with its own shape, so it reads correctly without relying on colour.
+
+Why is a card I want missing?
+
+Either it is switched off in Edit Dashboard, or your NAS does not run the service behind it. Every card the NAS supports is on by default, so a missing one you never touched means the package is not installed.
+
+Can the home screen differ per NAS?
+
+No. Layout, order and collapse state are kept once on this device and apply to every NAS you add.
+
+What happens if I hit back on the home screen?
+
+The app asks Exit Syno Manager? with Stay and Exit app, rather than closing on you. Every other screen has a back arrow, and a back gesture or back button there just goes back one page.
+
+Set up in order, step 3 of 5: Your first dashboard. ← Previous: add your NAS (https://synomanager.com/guide/getting-started/#form) Set-up next: away from home → (https://synomanager.com/guide/remote-access/)
+
+---
+
+## Synology Photos, Drive & Cameras on Mobile - Syno Manager
+
+Source: https://synomanager.com/guide/media/
+
+### Pictures, files and the front door
+
+In Syno Manager, the Media tab opens three Synology apps: Photos for your Synology Photos library, Drive for Synology Drive and team folders, and Cameras for Surveillance Station (https://synomanager.com/guide/glossary/#surveillance-station) live view. All three work over QuickConnect (https://synomanager.com/guide/glossary/#quickconnect), not just on your own network.
+
+In the app: More › Media › Photos, More › Media › Drive, More › Media › Cameras. Tabs that are not in your bottom bar are under More.
+
+#### Your whole library, not just albums
+
+A summary at the top - how many photos, how many albums - then Recent Photos as a grid, and everything else a tap away.
+
+- Browse by folder. Walk the library's actual folder structure, the way DS Photo let you, without creating an album first. This is the thing people miss most when they move to Synology Photos.
+- Albums, yours and shared. Your own albums plus albums other people shared with you, opened with their access key.
+- Full screen with pinch to zoom. Tap any photo.
+- Download or share any photo straight from the phone.
+- Re-index the library. Ask the NAS to rebuild its thumbnails when tiles come up blank - the same operation as DSM (https://synomanager.com/guide/glossary/#dsm)'s own re-index, started from here.
+- It works away from home. Thumbnails and full images load over QuickConnect, a VPN (https://synomanager.com/guide/glossary/#vpn) or mobile data, not just on the LAN.
+
+#### Swipe from one photo to the next
+
+Open a photo and swipe left or right to move to the next or previous one, without backing out to the grid in between. Pinch to zoom still works on whichever photo is on screen.
+
+Open
+
+Swiped to the next one
+
+Photo content is blurred on this page, the same rule as everywhere else on this site - these are real photos off a real library, not stock images.
+
+#### Why your iPhone photos are not blank here
+
+On DSM 7.2.2 and later, the NAS stopped generating preview images for HEIC files - the format every recent iPhone shoots in. Clients that expect the NAS to have made a thumbnail get nothing, and show a broken tile.
+
+Syno Manager decodes those photos on your device instead, which is what Synology's own app does. Your recent iPhone shots appear as pictures. It costs a little more work on the phone and nothing at all on the NAS.
+
+Still seeing blanks on older photos? Those are usually genuinely missing thumbnails rather than HEIC. Use re-index and let the NAS rebuild them - it takes a while on a big library, and it runs on the NAS, so you can close the app.
+
+#### Personal Drive and team folders
+
+Starts at /mydrive and navigates like a file browser, with team folders alongside your personal one.
+
+- Folders show their modified date; files show size and date.
+- Open a file's detail for the rest of what Drive holds about it.
+- Download and share - and downloads work off-LAN over QuickConnect, which is the part that usually does not.
+- Synology Office documents live here, which is why the Office screen (https://synomanager.com/guide/files/#office) is a status page rather than an editor.
+
+#### Can I watch Surveillance Station live view on my phone?
+
+Every camera Surveillance Station knows about, with a count at the top and a grid-or-list switch on the right. Your choice of layout is remembered.
+
+- Two dots per camera. The left one is whether the camera is online; the right one is whether it is recording.
+- H.264 cameras show a live snapshot on their tile, so the grid is a wall of current stills.
+- H.265 cameras say Tap to view. DSM does not produce snapshot images for H.265, so there is no still to show until the stream opens. The card says that rather than showing an empty box and letting you wonder.
+- Tap any camera for full-screen live view, with a mute control and a LIVE indicator.
+- Stream time follows the NAS clock, daylight saving included, so the timestamp burned into the picture matches the recordings.
+
+#### How live view actually connects
+
+There is one per-NAS toggle behind this, set when you add the NAS (https://synomanager.com/guide/getting-started/#form) and changeable later: Tunnel camera live view through DSM port.
+
+- Toggle; How the stream travels; Best for
+- Off (default); Straight to RTSP on port 554.; Your own network. Lower latency, fewer hops. Needs port 554 reachable from wherever you are watching.
+- On; Tunnelled over the DSM HTTPS port you already connect on, as a secure WebSocket.; Watching from outside. Nothing extra to expose, because it reuses the port you already reach DSM on.
+
+If live view works at home and not away, this toggle is the first thing to change. Turning it on is almost always the fix, and it does not require any router configuration.
+
+The camera view here is a real one. Nothing on this site is a mock-up, which is also why several other screenshots carry a blur.
+
+Full-screen live view carries the camera name, a LIVE indicator while the stream is running, and a mute control. The timestamp burned into the picture follows the NAS clock, so it matches the recordings.
+
+#### If it does not work
+
+- Photo tiles are blank: see Blank tiles in the photo library (https://synomanager.com/help/#photos).
+- Live view works at home but not away: turn on the live-view tunnel in the NAS's configuration. See Cameras away from home (https://synomanager.com/help/#cameras).
+- A view is missing: its package is not installed, it was installed after you connected (pull down to refresh), or it is hidden in the tab's ⋮ menu › Customize views. See Help (https://synomanager.com/help/#missing).
+
+#### Media FAQ
+
+Can I browse my Synology Photos library by folder?
+
+Yes. You can walk the library's actual folder structure the way DS Photo did, without having to create an album first, and you can also open your own albums and albums shared with you.
+
+Can I swipe between photos in full screen?
+
+Yes. Open any photo and swipe left or right to move to the next or previous one without going back to the grid first.
+
+Why do some of my iPhone photos show as blank tiles in other apps?
+
+On DSM 7.2.2 and later the NAS stops building preview images for HEIC files. Syno Manager decodes those photos on your device instead, so recent iPhone shots appear as pictures rather than broken tiles.
+
+Can I watch my cameras when I am not at home?
+
+Yes. Turn on Tunnel camera live view through DSM port when you add the NAS, and live view is carried over the DSM HTTPS port you already use, so RTSP port 554 does not need to be exposed.
+
+Why do some cameras say tap to view instead of showing a picture?
+
+Because they are H.265. DSM only produces live snapshot images for H.264 cameras, so an H.265 camera has no still to show until you open its stream.
+
+Can I play back a recording?
+
+The app shows live view. Reviewing and exporting recorded footage belongs in Surveillance Station itself, where the timeline and the export tools are.
+
+---
+
+## Manage Multiple Synology NAS - Syno Manager
+
+Source: https://synomanager.com/guide/multi-nas/
+
+### One app, every DiskStation
+
+Syno Manager holds as many Synology NAS units as you like. Each keeps its own address, credentials and connection settings, and switching between them takes one tap.
+
+In the app: Home › Settings › Manage NAS Devices. Each entry's overflow menu holds Rename, Change IP, Edit Configuration, Test Connection and Remove NAS.
+
+#### What each entry shows
+
+Reached from Settings › Manage NAS Devices, or as the screen the app opens on when you have more than one and have set it to ask.
+
+- Nickname and address - your name for it, and the host and port it connects on.
+- Chips for the things worth seeing without opening the form: whether it is HTTPS, which port, and which account it signs in as.
+- A highlighted border on the active one.
+- Connect to switch to it, and Wake to send it a magic packet if it is asleep.
+- A drag handle - reorder the list so the one you use most is at the top.
+
+#### Five things you can do to an entry
+
+- Action; What it does
+- Rename; Changes the display name only - the app's label for it. The NAS's own server name is untouched; that lives in DSM (https://synomanager.com/guide/glossary/#dsm)'s Control Panel.
+- Change IP; A shortcut for the field that changes most often - the address and port - without walking the whole form.
+- Edit Configuration; The full form: HTTPS, certificate verification, credentials, two-factor authentication and the camera live-view tunnel.
+- Test Connection; Checks reachability without changing anything, and distinguishes "cannot reach it" from "reached it and the credentials were refused".
+- Remove NAS; Deletes the entry and its stored credentials from the app. Nothing on the NAS is touched.
+
+#### What each device remembers on its own
+
+##### Per NAS
+
+- Address, port, HTTPS and QuickConnect (https://synomanager.com/guide/glossary/#quickconnect) ID.
+- Credentials and the 2FA device token.
+- The camera password and live-view tunnel setting.
+- Wake on LAN details.
+
+##### App-wide
+
+- Theme, surface, accent and text size.
+- Which dashboard cards are on, their order and which are collapsed.
+- Which sub-views are hidden in each tab, and their order.
+- The bottom navigation bar.
+- Temperature unit.
+- Launch behaviour.
+- Which help cards you have dismissed.
+
+The same NAS twice is a legitimate setup. One entry by local IP for home, one by QuickConnect for away. They are separate entries with separate connection settings, and switching takes one tap.
+
+#### If it does not work
+
+- An entry worked yesterday and not today: the address probably changed. Use Change IP, then Test Connection.
+- It works at home and not away: a local address only exists on your own network. Add the same NAS a second time by QuickConnect, as Away from home (https://synomanager.com/guide/remote-access/) suggests.
+- Nothing loads at all: the app cannot reach the NAS. Work through The app cannot connect to your NAS (https://synomanager.com/guide/cannot-connect/).
+
+#### Multi-NAS FAQ
+
+How many NAS devices can I add?
+
+As many as you like. Each keeps its own credentials; the dashboard layout, card order and collapse state are shared by all of them.
+
+Does renaming a NAS change anything on the NAS itself?
+
+No. Rename changes the display name in the app only. To change the NAS's own server name, use DSM's Control Panel.
+
+What is the difference between Change IP and Edit Configuration?
+
+Change IP is a shortcut for the address and port. Edit Configuration opens the whole form, including HTTPS, certificate verification, credentials, 2FA and the camera tunnel toggle.
+
+What happens when I remove a NAS?
+
+The entry and its stored credentials are deleted from the app. Nothing on the NAS is touched.
+
+Which one does the app open on?
+
+Whatever you set in Launch Behavior (https://synomanager.com/guide/settings/#launch) - the device picker, the last one you used, or always a specific one.
+
+---
+
+## Synology Network, VPN & DDNS Monitor - Syno Manager
+
+Source: https://synomanager.com/guide/network/
+
+### What is going in and out
+
+In Syno Manager, the Network tab shows what is going in and out of your NAS, in five sub-views: live Network throughput, Connections with auto-block (https://synomanager.com/guide/glossary/#auto-block), Services you can toggle, VPN profiles, and DDNS with your public address.
+
+In the app: More › Network › Network, More › Network › Connections, More › Network › Services, More › Network › VPN, More › Network › DDNS. Tabs that are not in your bottom bar are under More.
+
+#### Live, per interface
+
+Every interface the NAS has gets its own card - and that includes bonds and Open vSwitch interfaces, which many tools skip.
+
+- Shown; Meaning
+- Interface name and speed; The name DSM (https://synomanager.com/guide/glossary/#dsm) uses and its negotiated speed - bond0 (20 Gbps) for a two-port aggregate, for example.
+- Address; The IP the interface currently holds.
+- LIVE indicator; Green while the figures are updating.
+- Download / Upload; Current throughput, each with a rolling chart underneath so a burst is distinguishable from sustained traffic.
+- Network Info; Server name, gateway and primary DNS - the three values you want when something on the network is not resolving.
+- Active Connections; A count, with a way into the detail.
+
+Direction is from the NAS's point of view. "Download" is traffic arriving at the NAS; when you copy a file to the NAS, that is its download.
+
+#### Who is on it, and who is banned
+
+Three things, in the order you usually want them:
+
+- Auto Block - whether DSM's brute-force protection is on, how many failed attempts trigger it and over what window. This is the setting that locks out a phone after a few wrong passwords.
+- Blocked IPs - every address your NAS currently bans, behind a count, with the real total and no cut-off at 100. A hundred blocked addresses is normal on an internet-facing NAS and would otherwise bury the screen, so the list stays collapsed until you open it. Inside it you can search for an address and sort by newest, oldest or IP address, and each entry has an Unblock button. If the NAS reports more entries than the app could read, the card says how many it loaded.
+- Active Connections - who is signed in, from which address, over which protocol, and when the session started. HTTP/HTTPS, SMB, NFS, FTP - each session is named.
+
+You can end a session. An active connection can be kicked from here, which is the fast answer to "something is holding a file open" or "why is that address still connected".
+
+The Blocked IPs list opened, sorted newest first.
+
+#### What DSM is running
+
+A count at the top - running out of total - then every service DSM exposes, each with a state dot and a switch.
+
+- File and connection services - SMB, NFS, AFP, FTP, FTPS, SFTP, rsync, iSCSI. Turn one on or off from the phone.
+- Discovery and printing - Bonjour Printer Broadcast, WS-Discovery, the CUPS printer daemon.
+- Infrastructure - NTP, KMIP and the rest.
+- System-managed services carry a lock. DSM runs those on its own terms, so the app shows their state and does not offer a switch that would be refused. A control that cannot work is worse than no control.
+
+Turning off SMB will disconnect anyone using it. These are live switches on a running server, not a preferences screen.
+
+#### Client profiles
+
+The VPN sub-view lists the VPN client profiles configured on your NAS - the connections it makes out to somewhere else - and lets you ask it to connect or disconnect one.
+
+It does not claim which profile is connected, and that is deliberate. The NAS acknowledges a connect or disconnect request but the DSM record the app reads carries no status field, so there is nothing to read a verdict from. Rather than infer one and be confidently wrong, the app says so and points you at DSM's Network page, which is the place that knows.
+
+With no profiles set up, the screen says so and tells you where to add one: DSM, under Network › Network Interface.
+
+#### Your public address, and the name that points at it
+
+One card, two independent halves:
+
+- External IP - the public address your connection currently has.
+- Each DDNS hostname your NAS publishes, the status DSM holds for it, when it last updated and when it will update next.
+
+##### Refresh and Update
+
+- Refresh re-reads what DSM currently holds.
+- Update now asks the NAS to publish its address again - the same thing DSM's own button does.
+
+Each half fails on its own. A DDNS (https://synomanager.com/guide/glossary/#ddns) provider that is down does not take the public-IP reading with it, and an unreadable IP does not blank the hostname status. Two readings, two verdicts.
+
+It reports what DSM stores, not a live test. The app does not resolve your hostname itself to check it points at you. A provider that answers a request says nothing about whether your record is correct, so the app relays DSM's own verdict rather than inventing a second one.
+
+The address and hostname in this screenshot are blurred - they are a real NAS's.
+
+#### If it does not work
+
+- An interface you expect has no card: the app shows the interfaces DSM reports, so check it is enabled in DSM under Control Panel › Network.
+- A view is missing: its package is not installed, it was installed after you connected (pull down to refresh), or it is hidden in the tab's ⋮ menu › Customize views. See Help (https://synomanager.com/help/#missing).
+- Nothing loads at all: the app cannot reach the NAS. Work through The app cannot connect to your NAS (https://synomanager.com/guide/cannot-connect/).
+
+#### Network FAQ
+
+Can I see how fast my NAS is transferring right now?
+
+Yes. The Network sub-view shows live download and upload for every interface the NAS has, each with its own chart, its link speed and its address. Bonded interfaces appear as the bond, with the aggregate speed.
+
+Can I start and stop DSM services from the app?
+
+Yes, for services DSM lets a client control - SMB, NFS, FTP, rsync and the rest each have a toggle. Some are marked system-managed, which means DSM runs them on its own terms and the app shows their state without offering to change it.
+
+Does the app show which IP addresses are blocked?
+
+Yes. The Connections sub-view shows the auto-block policy and the list of addresses currently blocked, collapsed behind a count so a hundred entries do not bury the rest of the screen.
+
+Can I tell whether my VPN is connected?
+
+The app lists the VPN client profiles your NAS has and lets you ask it to connect or disconnect one. It does not claim which one is up, because the DSM record it reads carries no status field. DSM's Network page is the place that knows.
+
+Why is my public IP different from what a website tells me?
+
+Because this is the address your NAS's connection has, read through DSM. If your phone is on mobile data it has a different one. They are two different networks and both readings are correct.
+
+---
+
+## Access Your Synology NAS Remotely - Syno Manager
+
+Source: https://synomanager.com/guide/remote-access/
+
+### The same app, a different route
+
+Syno Manager works the same whether you are next to your NAS or on the other side of the world. What changes is how the connection gets there, and each route has different trade-offs worth knowing.
+
+#### Pick the one that fits
+
+- Route; Setup; Speed; Exposes anything?
+- QuickConnect; Enable it in DSM (https://synomanager.com/guide/glossary/#dsm) and enter the ID. Nothing on the router.; Slower - traffic goes via Synology's relay.; Nothing. No open ports on your side.
+- Custom domain / DDNS; A hostname pointing at your address, plus a port forward on the router.; Direct, so as fast as your upload allows.; Yes - the DSM port is reachable from the internet.
+- VPN; A VPN (https://synomanager.com/guide/glossary/#vpn) server on your router or NAS, and a client on the phone.; Direct once connected.; Only the VPN port. Everything else stays private.
+
+If you are unsure, use QuickConnect. It is the option that requires no router knowledge and opens nothing, and every feature in the app works over it.
+
+#### Everything, with two footnotes
+
+The app does not have a reduced feature set when you are away. The two things that need a moment's thought are camera live view and waking a NAS that is off.
+
+- Feature; Away from home
+- Monitoring - system, storage, network, health; Works on any route.
+- Docker, packages, services, tasks, users; Works on any route.
+- Synology Photos - thumbnails and full images; Works, relay included.
+- File Station and Drive downloads; Works, relay included.
+- Backups - status and Run Now; Works on any route.
+- Waking another device through the NAS; Works, as long as the NAS itself is on.
+- Camera live view; Turn on Tunnel camera live view through DSM port. Without it, live view wants RTSP on port 554, which is usually not reachable from outside. See how live view connects (https://synomanager.com/guide/media/#streaming).
+- Waking the NAS itself while it is off; Needs a VPN or a router Wake-on-LAN (https://synomanager.com/guide/glossary/#wake-on-lan) forward. QuickConnect (https://synomanager.com/guide/glossary/#quickconnect) cannot reach a NAS that is off. See Wake-on-LAN (https://synomanager.com/guide/wake-on-lan/).
+
+#### Setting it up
+
+- In DSM: Control Panel › External Access › QuickConnect. Enable it and note the QuickConnect ID.
+- In the app: add a NAS and switch Connection Type to QuickConnect.
+- Enter the ID - not a host and port.
+- Your DSM credentials, and 2FA if the account uses it.
+- Save & Connect.
+
+Expect it to be slower. The relay adds a hop and Synology rate-limits it, so a photo library scrolls less smoothly than it does at home. Everything still works - it is a latency difference, not a capability one.
+
+#### Add the same NAS twice
+
+One entry by local IP, one by QuickConnect. Name them so you can tell them apart - "NAS (home)" and "NAS (away)".
+
+- At home, use the direct one: no relay, full speed, instant thumbnails.
+- Out, switch to the QuickConnect one.
+- Switching is one tap from the device list.
+
+Set Launch Behavior (https://synomanager.com/guide/settings/#launch) to Last NAS I used and the app will keep whichever you were on.
+
+#### Remote access FAQ
+
+Do I need to forward ports to use my NAS remotely?
+
+No. QuickConnect relays the connection without any router configuration, and a VPN works too. Port forwarding is only needed if you specifically want a direct route from the internet.
+
+Do photos and camera live view work over QuickConnect?
+
+Yes. Thumbnails, full images, camera live view, and File Station and Drive downloads all go over whatever route is active, relay included. Camera live view needs the DSM-port tunnel toggle on.
+
+Should I add my NAS twice?
+
+It is a good pattern - one entry by local IP for home and one by QuickConnect for away, with one-tap switching.
+
+Is QuickConnect secure?
+
+The connection is encrypted end to end when you use HTTPS, and the relay passes traffic through rather than holding your data. Your DSM credentials and two-factor authentication still apply.
+
+Why is my local-IP entry not working on mobile data?
+
+Because a private address like 192.168.x.x only exists on your own network. Use the QuickConnect entry, a domain, or connect to your VPN first.
+
+Set up in order, step 4 of 5: Away from home. ← Previous: your first dashboard (https://synomanager.com/guide/home/) Set-up next: widgets on the home screen → (https://synomanager.com/guide/widgets/)
+
+---
+
+## Search Settings & Pages - Syno Manager
+
+Source: https://synomanager.com/guide/search/
+
+### Type it, land on it
+
+Syno Manager search opens the setting or page you type, in your own language or in English, because a Synology NAS is packed with features and nobody remembers where they all live.
+
+In the app: Home › Settings › Search. Search itself opens from the box at the top of Home, or the magnifier in any tab's top bar.
+
+#### Search is always one tap away
+
+- Where; What you do
+- Home screen; Tap the Search settings and pages box at the top of the dashboard.
+- Top bar; Tap the search icon in the top bar of any tab.
+
+Same search either way. The top bar icon is there so you never have to go back to Home first.
+
+#### Every setting, every tab view
+
+Search covers the app's settings and every view inside every tab. Each result shows where it lives, so Restore reads Backup & Restore underneath.
+
+- Your language or English. Type the words you see on screen, or the English name, or a word you would naturally use for it. Backup also turns up Restore and Export.
+- Tap a result and the app opens the page that holds it.
+- Results appear as you type, best match first, so a short start is usually enough.
+
+#### One slip is forgiven
+
+A wrong letter, a missing letter, an extra letter or two swapped letters still finds the right thing.
+
+- You type; It finds
+- bakcup; Backup
+- bakup; Backup
+- volumme; Volume
+- dokcer; Docker
+
+Short words are exact. Typo forgiveness starts at four letters, and it is off for scripts written without spaces, so a near miss is never guessed at.
+
+#### Search follows your layout and your NAS
+
+- Locked: a view you hid in Customize views (https://synomanager.com/guide/customizing/) is still listed but marked locked, so you know it exists and how to bring it back.
+- Not on your NAS: a view your NAS does not have stays out of the results, so search never sends you to an empty page.
+
+#### If it does not work
+
+- There is no search box or magnifier: both were switched off. Turn one back on in Settings › Search.
+- A result is marked locked: you hid that view. Turn it back on in the tab's Customize views.
+- A feature is not found at all: your NAS does not have it, so search leaves it out.
+
+#### Search FAQ
+
+Where do I find search?
+
+The search box at the top of Home, and the search icon in the top bar of every tab, next to the three-dot menu. Both open the same search.
+
+Does it work in my own language?
+
+Yes. It matches the words the app shows in your language and it also understands English, so you can type either.
+
+What if I make a typo?
+
+One slip is forgiven: a wrong, missing, extra or swapped letter. Typing bakcup still finds Backup. Very short words are matched exactly.
+
+Why does a result show as locked?
+
+You hid that view in Customize views. It is still listed, marked locked. Turn it back on in the tab's Customize views and it opens like any other.
+
+Why can I not find a feature my NAS does not have?
+
+Search only lists what your NAS offers. A view your NAS lacks stays out of the results instead of leading you to an empty page.
+
+---
+
+## Settings, Themes & Language - Syno Manager
+
+Source: https://synomanager.com/guide/settings/
+
+### Make it yours
+
+Syno Manager settings sit behind the gear on the home screen, or in the last sub-view of the Control Panel tab. Six groups, and every one of them changes something you can see.
+
+In the app: Home › Settings, More › Control Panel › Settings. The gear on Home and the Settings sub-view open the same screen.
+
+#### Devices and waking
+
+- Manage NAS Devices - add, edit, reorder, rename and switch between them. See multiple NAS devices (https://synomanager.com/guide/multi-nas/).
+- Wake devices - other machines on your network you can wake through the NAS. See Wake-on-LAN (https://synomanager.com/guide/wake-on-lan/).
+
+Settings is reachable two ways: the gear on the home screen, or the last sub-view of the Control Panel (https://synomanager.com/guide/control-panel/) tab.
+
+#### Theme & Colors
+
+A live preview sits at the top - accent and surface update instantly, and a Sample button shows what a button looks like before you commit.
+
+- Setting; Options; What it does
+- Brightness; Auto / Light / Dark; Auto follows your device's own light-dark setting.
+- Surface; Light / Dark / AMOLED; The exact background style. AMOLED is true black, which switches those pixels off entirely on an OLED screen - noticeably easier on the battery, and on your eyes at 2am.
+- Text Size; Small / Default / Large; Scales in-app text. Independent of the system font-size setting, so you can have large text everywhere else and compact text here, or the reverse.
+- Accent Color; Blue, Cyan, Purple, Green, Amber, Pink, Custom; Drives the whole app, not just a seed colour - buttons, highlights, card borders and chrome all follow it. Custom opens a picker for any colour you like.
+- Clear custom color; -; Reverts to the Blue accent.
+
+Brightness and Surface are two controls on purpose. One decides whether the app is light or dark; the other decides which dark. That is how you get "follow my phone, but use true black when it goes dark".
+
+#### Six named accents
+
+The accent is not a button tint. It drives the card borders, the icons, the section headings, the brand line and the bottom bar - so picking one changes the whole app, not one control. Here is the identical home screen in each named accent.
+
+Blue · default
+
+Cyan
+
+Purple
+
+Green
+
+Amber
+
+Pink
+
+And any colour you like. Custom opens a colour picker, so the accent does not have to be one of the six. Clear custom color puts it back to Blue.
+
+Status colours do not follow the accent, and that is deliberate. Green for healthy, amber for warning and red for a problem stay put whichever accent you choose - a health signal that changed colour with a theme would stop being a signal.
+
+#### Dashboard Categories
+
+The full list of dashboard cards with a switch each, and a running count of how many are on. It is the same set you get from the home screen's edit mode, laid out as a list when you want to review everything at once rather than scroll the dashboard.
+
+- Every card your NAS supports appears here, on by default.
+- Drag to reorder, the same order the home screen uses.
+- Cards for packages you do not have are not listed, because there is nothing behind them.
+
+#### Customize Navigation
+
+Pick between two and nine items for the bottom bar, with a live preview of the bar itself above the list so you can see the labels fit.
+
+- Selected - drag to reorder, tap the red minus to remove. Home is locked and always first.
+- Available - everything else, with a checkbox to add it.
+- Anything not in the bar goes under More, so nothing becomes unreachable by removing it.
+- Reset restores the defaults; Save applies your choice.
+
+Only tabs your NAS supports are offered. A NAS without Surveillance Station (https://synomanager.com/guide/glossary/#surveillance-station) never lists Media's camera view, so you cannot pin a tab that would be empty.
+
+#### Launch Behavior
+
+What the app opens on from a cold start, when you have more than one NAS.
+
+- Option; What happens on a cold start
+- Always show NAS selector; Lands on the device picker so you choose which NAS to open.
+- Last NAS I used; Auto-selects whichever NAS you most recently switched to.
+- Specific NAS; Always opens the same one, regardless of which you last used.
+
+With one NAS configured, this setting does nothing and says so. The screen tells you it only takes effect from two NAS upward, rather than letting you set a preference that quietly has no effect - which is why the options are greyed out in the screenshot.
+
+#### Default Card View
+
+Whether cards remember how you left them.
+
+- Option; Behaviour
+- Remember last view; Each card reopens exactly how you left it - your expanded and collapsed cards are kept between launches. The default.
+- Always expanded; Every card starts open on each launch.
+- Always collapsed; Every card starts collapsed, for a compact overview you expand as needed.
+
+Always collapsed is worth trying on a NAS with a lot of cards. Every collapsed row still carries its status glyph, so a fully-folded dashboard is a one-screen status board.
+
+#### Search
+
+Settings, then Search, chooses where the search shortcuts appear.
+
+- The top bar magnifier sits next to the three-dot menu on every tab screen. It opens search for settings and pages (https://synomanager.com/guide/search/).
+- The dashboard search box is the field at the top of the home screen.
+- Each has its own switch, both on by default, and both travel with Backup & Restore.
+
+#### App lock
+
+Settings, then App lock. Ask for a fingerprint, face or your device passcode before Syno Manager shows anything.
+
+- When it asks: when the app opens, and after 30 seconds in the background.
+- It hides the content in the app switcher. On Android that also blocks screenshots while the lock is on.
+- Off by default. Turning it on or off needs a confirmed check, so nobody else can switch it off for you.
+- It will not lock you out. If the device has no fingerprint, face or passcode set up, the app says so plainly instead of enabling a lock you cannot open.
+- Where: Android, iPhone, iPad, Mac and Windows.
+
+#### 28 languages
+
+Settings, then Language. System default sits at the top and follows whatever your phone is set to; every shipped language is listed below it by its own native name - Deutsch, not German - with English first and the rest alphabetical.
+
+- 28 languages: Arabic, Chinese (Simplified and Traditional), Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.
+- Synology's own wording. Packages, statuses and DSM (https://synomanager.com/guide/glossary/#dsm) terms follow the words Synology's own web interface uses in that language, not a generic retranslation of them.
+- Takes effect immediately, everywhere in the app - no restart.
+
+Follow the system, or pin one. Leave it on System default and the app moves with your phone's language setting. Pick a specific language instead and it stays put even if you change your phone's language later.
+
+#### Temperature and backup
+
+- Setting; What it does
+- Temperature Unit; °C or °F. Everything follows immediately - the home screen, the system charts, the drive list and the widgets.
+- Backup & Restore; Export the app's own settings to a file, and restore them on another device. See Backup & restore (https://synomanager.com/guide/backup-restore/).
+
+Keyboard shortcut on the Mac and Windows apps. Press Cmd+comma on a Mac or Ctrl+comma on Windows to open Settings from anywhere, including while typing in a field. It does nothing if Settings is already open.
+
+#### The explanation cards
+
+Several screens carry a short card explaining what that view can and cannot do - how live view streams, how remote Wake-on-LAN works, what the system panel is showing. Useful once, clutter afterwards.
+
+- Show help cards - the master switch.
+- Tap a card to expand it; tap the X to dismiss it. Long-press also dismisses.
+- Hidden help cards lists everything you have dismissed, with a Restore per card and a Restore all. Dismissing one is never a one-way door.
+
+#### Version, rating and the rest
+
+- Rate Syno Manager - opens the store listing for your platform.
+- About Syno Manager - the version and build number, what the app does, the Synology trademark notice, and links to the website, the community and the privacy policy.
+- Version is shown inline in Settings too, so you can read it without opening About - useful when reporting a bug.
+- Browse all our apps - the rest of the MiyaraHub catalogue.
+
+Also on this screen: an On-Device AI row under Appearance, which reports whether this device has a usable model for the assistant (https://synomanager.com/guide/assistant/) and what it found.
+
+#### If it does not work
+
+- A change does not show after a restore: force-close and reopen the app, as the restore message says.
+- The Assistant tab is missing: Settings shows what On-Device AI found on this device. See Help (https://synomanager.com/help/#assistant).
+- Nothing loads at all: the app cannot reach the NAS. Work through The app cannot connect to your NAS (https://synomanager.com/guide/cannot-connect/).
+
+#### Settings FAQ
+
+Can I change the app's accent colour?
+
+Yes. Theme and Colors has six named accents - Blue, Cyan, Purple, Green, Amber and Pink - plus Custom, where you pick any colour you like. The accent drives the whole app, and a live preview shows the change as you make it.
+
+Is there a true black mode for OLED screens?
+
+Yes. Surface has Light, Dark and AMOLED, and AMOLED uses true black. Brightness and Surface are separate controls, so you can follow the system for light and dark while pinning the exact background style.
+
+Can I put my most-used screens in the bottom bar?
+
+Yes. Customize Navigation lets you pick between two and nine items and drag them into order, with a live preview. Home is always first and cannot be removed.
+
+Can I switch to Fahrenheit?
+
+Yes, under Temperature Unit. Every temperature in the app changes immediately, widgets included.
+
+What language does Syno Manager speak?
+
+Whichever of 28 you pick, or your device's own. Settings under Language lists System default first, then every shipped language by its own native name. Synology's screens, packages and statuses use Synology's own DSM wording.
+
+Do settings apply to all my NAS devices?
+
+Yes. Appearance, preferences, dashboard layout, card order and collapse state are app-wide. Only the connection details - address, credentials, QuickConnect, camera settings and Wake on LAN - belong to each NAS.
+
+---
+
+## Shortcuts, Siri & Deep Links - Syno Manager
+
+Source: https://synomanager.com/guide/shortcuts/
+
+### Straight to the screen you want
+
+Syno Manager registers the synomanager:// URL scheme, so a Siri phrase, a launcher shortcut or an automation app can open the app exactly where you need it instead of on the home screen. On the Mac, Siri and the Shortcuts app see Syno Manager natively, with no URL to type at all.
+
+#### Every shortcut
+
+- Link; Opens
+- synomanager://dashboard; The home screen.
+- synomanager://storage; Storage (https://synomanager.com/guide/storage/) - volumes, disk health, external.
+- synomanager://system; System (https://synomanager.com/guide/system/) - health, resources, logs.
+- synomanager://network; Network (https://synomanager.com/guide/network/) - throughput, connections, services, VPN (https://synomanager.com/guide/glossary/#vpn), DDNS (https://synomanager.com/guide/glossary/#ddns).
+- synomanager://apps; Apps (https://synomanager.com/guide/apps/) - packages, Docker, projects, virtual machines.
+- synomanager://backup; Backup (https://synomanager.com/guide/backup/) - Hyper Backup (https://synomanager.com/guide/glossary/#hyper-backup) and Active Backup.
+- synomanager://files; Files (https://synomanager.com/guide/files/) - File Station and shares.
+- synomanager://wake; The Wake devices (https://synomanager.com/guide/wake-on-lan/) screen.
+- synomanager://reboot; The power controls. Opens only - see below.
+- synomanager://shutdown; The power controls. Opens only - see below.
+
+#### Why reboot and shutdown only open the app
+
+They take you to the power controls. They do not restart or shut down anything on their own.
+
+A shortcut is a thing you can hit by accident - a mis-tapped launcher icon, a misheard voice phrase, an automation that fires on the wrong trigger. Restarting a NAS disconnects everyone using it and interrupts whatever it was doing. Those two facts do not belong together, so the link stops at the screen and the existing confirmation (https://synomanager.com/guide/system/#power) still applies.
+
+Every other link is safe by nature, because all it does is show you something. That is why the rest are one tap and these two are not.
+
+#### On each platform
+
+##### iOS - Siri and Shortcuts
+
+- Open Shortcuts and create a new shortcut.
+- Add the Open URLs action.
+- Enter the link, for example synomanager://storage.
+- Name it something you would say out loud - "Check my NAS storage".
+- Add it to the home screen, or just ask Siri.
+
+##### Android - launchers and automation
+
+- Most launchers can place a shortcut that opens a URL.
+- Automation apps - Tasker, MacroDroid and the like - can open one from any trigger.
+- An <a href="synomanager://system"> link in a note or a page works too.
+
+Which NAS it opens on follows your Launch Behavior (https://synomanager.com/guide/settings/#launch) setting. A shortcut chooses a screen, not a device - so with "Last NAS I used" set, synomanager://storage shows the storage of whichever NAS you were last on.
+
+#### Siri and Shortcuts, natively
+
+On the Mac, Syno Manager does not need a URL at all. It registers three actions directly with Apple's App Intents, so Siri and the Shortcuts app see Syno Manager as an app with its own vocabulary, the same way they see Apple's own apps.
+
+- Action; What it does; Say to Siri
+- Open a section; Opens Syno Manager at whichever section you pick - Dashboard, Storage, System, Network, Apps, Backup, Files or Wake.; "Open Syno Manager"
+- Restart NAS; Asks you to confirm, then opens the app at the power controls. Nothing is sent to the NAS until you confirm again there.; "Restart my NAS with Syno Manager"
+- Shut down NAS; Same shape as Restart: confirm with Siri or Shortcuts, then the app opens at the power controls.; "Shut down my NAS with Syno Manager"
+
+Restart and shut down still confirm twice. Siri or Shortcuts asks first - "Open Syno Manager to restart the NAS? Nothing is sent to the NAS yet - you confirm it in the app" - and the app's own power controls ask again. A voice command that reboots a NAS on the first misheard word is not a feature worth having.
+
+Build your own automations on top of these. Because they are ordinary Shortcuts actions, Open a section drops into any shortcut you build - run it on a schedule, trigger it from a Home Hub, or chain it after something else - exactly like an action from any other Mac app.
+
+#### Shortcuts FAQ
+
+Does Syno Manager have a URL scheme?
+
+Yes. synomanager://<name> opens the app on a specific screen. Dashboard, storage, system, network, apps, backup, files and wake each have one.
+
+Can a shortcut restart my NAS in one tap?
+
+No, and deliberately. The reboot and shutdown links only open the app at the power controls, where the existing confirmation applies.
+
+Can I use these with Siri?
+
+Yes. Create a shortcut in Apple's Shortcuts app that opens the URL, give it a phrase, and Siri will take you straight there.
+
+Do shortcuts pick a specific NAS?
+
+No. A shortcut opens a screen; which NAS it opens on follows your Launch Behavior setting.
+
+Does Syno Manager work with the Shortcuts app on a Mac?
+
+Yes, natively. Open a section, Restart NAS and Shut down NAS appear as Syno Manager actions in Apple's Shortcuts app on macOS, with no URL to type. The two power actions ask Siri or Shortcuts to confirm before doing anything, then only open the app to the power controls.
+
+---
+
+## Synology Storage, RAID & SMART Health - Syno Manager
+
+Source: https://synomanager.com/guide/storage/
+
+### Every volume, every drive
+
+In Syno Manager, the Storage tab shows every volume and every drive, in three sub-views: Volumes & Pools for capacity and RAID (https://synomanager.com/guide/glossary/#raid), Disk Health for SMART (https://synomanager.com/guide/glossary/#smart) and temperature per drive, and External for anything plugged into the back.
+
+#### Capacity, at a glance
+
+Each volume gets a card with its name, its RAID type, its status and how many drives back it, over a usage bar with used, percentage, total and free.
+
+- Shown; Meaning
+- Volume name; As DSM (https://synomanager.com/guide/glossary/#dsm) names it - VOLUME_1, and so on.
+- RAID type; RAID 5, SHR (https://synomanager.com/guide/glossary/#shr), RAID 1, Basic - whatever the pool underneath actually is.
+- Status; The volume's own state: normal, degraded, crashed. A degraded array is the one thing on this screen worth acting on today.
+- Drive count; How many physical drives the volume spans.
+- Usage bar; Green normally, amber past 80% and red past 90%. Usage does not change the health badge (https://synomanager.com/guide/home/#header); a volume's status does.
+- Used / Total / Free; All three, because "70% full" and "13 TB free" answer different questions.
+
+#### What is in each bay
+
+Below the volumes, every physical drive by bay number.
+
+- Bay - Disk 1, Disk 2, and so on, matching the labels on the chassis.
+- Model - the drive's own model string.
+- Vendor and type - the manufacturer and whether it is an HDD or an SSD. A drive whose vendor the NAS could not identify is shown as Unknown rather than being guessed at.
+- Temperature, coloured against the thresholds below.
+- SMART verdict - SMART: normal when the drive's own self-assessment is healthy, SMART: abnormal when it is not.
+
+#### How do I check Synology disk health from my phone?
+
+The Disk Health sub-view is the same drives with more room: capacity, type, temperature and SMART state each get their own chip, and every drive carries a Quick SMART Test button.
+
+- Quick SMART Test asks the drive to run its own short self-assessment. It takes a couple of minutes and does not interrupt anything using the volume.
+- The verdict is the drive's, not ours. SMART is the drive reporting on itself; the app relays it. A drive that says it is fine and then fails is a limitation of SMART, not of the reading.
+- An unreadable SMART state is shown as unknown, never as healthy. A missing reading and a good reading are different things and are never merged.
+
+#### Thresholds
+
+Nothing here is a guess about your hardware - these are the points at which the app changes a colour. The home screen's health badge does not use them.
+
+- Reading; Amber at; Red at
+- Drive temperature; 45°C; 55°C
+- System temperature; 50°C; 60°C
+- Volume usage; 80%; 90%
+- UPS (https://synomanager.com/guide/glossary/#ups) charge; below 50%; below 20%
+
+Switch between °C and °F in Settings › Temperature Unit (https://synomanager.com/guide/settings/#preferences). Every temperature in the app follows it immediately, including the ones on the home screen and in the widgets.
+
+#### USB, eSATA and safe eject
+
+Two sections: External Storage for drives you can mount and eject, and USB Devices for everything else plugged in - a UPS, a printer, a dongle.
+
+- Eject is confirmed by the drive leaving. The app does not report success because the request came back OK; it re-reads the device list and only says the drive is ejected once it is genuinely gone. That is the difference between "safe to unplug" and "probably safe to unplug".
+- A busy drive cannot be ejected. One that is formatting or initialising is refused, with the reason, rather than being yanked mid-write.
+- Nothing attached says so plainly. An empty list reads "No external drives attached" - not an empty box you have to interpret.
+
+#### What this screen will not do
+
+Storage is the one place where a mistaken tap is not recoverable, so the app reads far more than it writes.
+
+- It will not create, expand or delete a volume or pool. Those live in DSM's Storage Manager, on a screen big enough to show what you are about to do.
+- It will not repair a degraded array. It will tell you, clearly and on the home screen, that one is degraded.
+- It will not format anything.
+- It will not run a full SMART test - only the quick one. A full surface scan takes hours and belongs somewhere you are not going to walk away from.
+
+Scrubbing, rebuilds and parity checks show up as running operations while they are in progress, so you can watch one finish from the app even though you started it in DSM.
+
+#### Storage FAQ
+
+Can I see SMART status for each drive?
+
+Yes. The Disk Health sub-view lists every drive with its model, whether it is an HDD or SSD, its capacity, its temperature and its SMART verdict. You can also start a Quick SMART Test on any drive from the phone.
+
+What temperature is too hot for a NAS drive?
+
+The app colours a drive amber past 45°C and red past 55°C, and the system temperature amber past 50°C and red past 60°C. The home screen's health badge does not use these thresholds; it follows DSM's own drive and temperature warnings.
+
+Can I safely eject a USB drive from the app?
+
+Yes, from the External sub-view. The eject is confirmed by the drive actually leaving the device list, not by the request being accepted. A drive that is formatting or initialising cannot be ejected.
+
+Can I create or expand a volume from the app?
+
+No. Creating, expanding and repairing volumes and pools are done in DSM's Storage Manager. The app reports what your storage is doing and lets you act on drives; it does not restructure your array from a phone.
+
+Why does a drive say Unknown for its vendor?
+
+Because the NAS did not report one. The app shows what it was told rather than inferring a manufacturer from the model string, which would be a guess presented as a fact.
+
+---
+
+## Synology CPU, RAM, Temperature & Fans - Syno Manager
+
+Source: https://synomanager.com/guide/system/
+
+### What the box is actually doing
+
+In Syno Manager, the System tab shows what your NAS is actually doing, in three sub-views: System Health for the state of the machine, Resources for live charts, and Logs for what DSM (https://synomanager.com/guide/glossary/#dsm) has recorded. Plus the controls that change something - fan mode, the identify light, DSM updates, restart and shutdown.
+
+In the app: System › System Health, System › Resources, System › Logs.
+
+#### The readings
+
+- Card; What it shows
+- CPU & RAM gauges; Total CPU as a ring, with the user share called out underneath so you can tell your own workload from system overhead. RAM shows the percentage and the absolute figures.
+- Memory; Used against total, as a bar. Green until it matters.
+- CPU Load Average; One, five and fifteen minute figures - processes waiting for CPU time, not a percentage. Judged against your core count, so a healthy figure on an eight-core rackmount is a busy one on a two-bay.
+- Disk I/O; Read and write throughput plus the utilisation percentage - how much of the time the disks were busy, which is often the real answer when a NAS feels slow while the CPU looks idle.
+- Temperature History; A rolling chart with the current figure. In °C or °F per your preference (https://synomanager.com/guide/settings/#preferences).
+- Processes; How many processes the NAS is running.
+
+#### Fan speed mode, changed from your phone
+
+The Cooling card shows fan status and the mode the NAS is in, as a three-way control:
+
+- Full - maximum airflow, maximum noise. Right for a rack or a cupboard.
+- Cool - the balanced default.
+- Quiet - lower speed, higher temperatures. Right for a NAS in a living room, if the drives can take it.
+
+Confirmed, not assumed. The app reads the current mode from the NAS, writes your choice, then reads it back. A mode the NAS quietly refused is reported as refused, rather than sitting on screen looking as though it applied.
+
+An unrecognised mode stays read-only. If your NAS reports a cooling mode outside those three, the card shows what it reported and does not offer to change it - rather than mislabelling it as one of the three it knows.
+
+#### Find the box, silence the buzzer
+
+- Identify blinks the NAS's status light so you can tell which unit you are standing in front of. Stop ends it.
+- Silence beep stops the alarm buzzer. It silences the noise, not the condition - whatever set the alarm off is still true, and the health header will still say so.
+
+#### Is there a firmware update
+
+The DSM Update card reports the version you are on and whether Synology has something newer. Check for update asks the NAS to look again.
+
+This is your NAS's firmware, not the app. Syno Manager updates itself through the App Store or Google Play like any other app. This card is DSM's own update surface, the same one in Control Panel.
+
+#### Can I restart or shut down my Synology from my phone?
+
+At the bottom of System Health, and marked in red, because they affect every connected user - including the person mid-way through a file copy.
+
+- Restart NAS - a clean reboot. Confirmed before it runs.
+- Shutdown NAS - a clean power-off. Confirmed before it runs.
+
+Think before shutting down remotely. A powered-off NAS cannot relay its own wake packet. Bringing it back from outside your network needs a VPN (https://synomanager.com/guide/glossary/#vpn) into it, or a router set up to forward Wake-on-LAN (https://synomanager.com/guide/glossary/#wake-on-lan). See Wake-on-LAN (https://synomanager.com/guide/wake-on-lan/) for what works from where.
+
+Shortcuts do not skip the confirmation. The synomanager://reboot and synomanager://shutdown links (https://synomanager.com/guide/shortcuts/) deliberately only open the app at this screen. A destructive action does not become one-tap because it was triggered from a launcher.
+
+#### Live charts
+
+The Resources sub-view is the same data as a rolling graph, which is what you want when the question is "is this a spike or is this constant?"
+
+- CPU Usage with the user and system split.
+- Memory Usage with used against total.
+- Disk Read and Disk Write, each with its own chart, plus overall disk utilisation.
+- Load Averages over one, five and fifteen minutes.
+
+Charts take a new reading every five seconds while the screen is open.
+
+#### What DSM recorded
+
+Two tabs: System for DSM's own log, and Connection for sign-ins and file access. Both are read when you ask for them.
+
+- It loads once and holds still. A log that re-reads on a timer while you are trying to read a line is useless, and it costs battery and network for nothing.
+- Press play to follow live. Press it again to pause. Following stops on its own when you leave the screen or send the app to the background, so a forgotten log tab is not quietly polling in your pocket.
+- There is a search box for finding one line in a long log.
+- Container and stack logs are simpler: no follow-live and no search - see Docker logs (https://synomanager.com/guide/apps/#logs).
+- The text is selectable. Long-press a line and the system Copy / Select all / Share bar comes up, the same as anywhere else text sits on the screen.
+- Export what you are looking at. An export button sits beside the live toggle on the System tab, and above the list on the Connection tab. It opens a sheet with three ways out: Save to a file, Share to send it or email it, or Copy to clipboard.
+
+It exports what is on screen, not the whole log. Whatever the level filter chip and the search box have narrowed the list down to is what goes out - nothing you have already filtered away comes back in the export. The file is plain text, one entry per line, with time, level, user and description separated by tabs.
+
+If the log will not load and reports a connection timeout while the rest of the app is fine, the Log Center (https://synomanager.com/guide/glossary/#log-center) service on the NAS is the thing not answering, not your connection. Check that Log Center is installed and running in DSM's Package Center (https://synomanager.com/guide/glossary/#package-center) - the system log API is part of it.
+
+#### If it does not work
+
+- The system log will not load while everything else works: Log Center on the NAS is not answering, or the account lacks the rights. See Help (https://synomanager.com/help/#logs).
+- A restart or shutdown asks for confirmation every time: that is deliberate, shortcuts included.
+- Nothing loads at all: the app cannot reach the NAS. Work through The app cannot connect to your NAS (https://synomanager.com/guide/cannot-connect/).
+
+#### System FAQ
+
+Can I change the fan speed from the app?
+
+Yes. System Health has a Cooling card with Full, Cool and Quiet. The app reads the mode the NAS is currently in, writes your choice, and reads it back to confirm. A NAS reporting a mode outside those three keeps a read-only display rather than being misrepresented.
+
+Can I restart or shut down my NAS from my phone?
+
+Yes, from Power Controls at the bottom of System Health. Both are confirmed before they run. Shutting down remotely is worth thinking twice about - a powered-off NAS cannot be woken over the internet without a VPN or a router configured for Wake-on-LAN.
+
+What is Identify NAS for?
+
+It blinks the NAS's status light so you can tell which box in a rack or a cupboard you are looking at. Silence beep stops the alarm buzzer without silencing the condition that set it off.
+
+Do the logs refresh by themselves?
+
+No, and deliberately. A log loads once and holds still so you can read it. Press play to follow it live, press again to pause, and it stops following on its own when you leave the screen or background the app.
+
+Can I export or copy the log I am looking at?
+
+Yes. Long-press any line for the system Copy / Select all / Share bar, or use the export button beside the live toggle on the System tab, or above the list on the Connection tab. It opens a sheet with Save to a file, Share or email, and Copy to clipboard, and it exports exactly the entries on screen after the level filter and the search - one entry per line, with time, level, user and description separated by tabs.
+
+Why is my load average high when CPU looks fine?
+
+Load average counts processes waiting, and they are often waiting on disks rather than CPU. Check Disk I/O utilisation on the same screen - a high utilisation percentage with low CPU is the usual explanation.
+
+---
+
+## Wake-on-LAN for Synology NAS - Syno Manager
+
+Source: https://synomanager.com/guide/wake-on-lan/
+
+### Turn things on from the sofa
+
+Syno Manager wakes a sleeping NAS with the Wake button next to Connect in the device list, and anything else on your network from the Wake devices screen. One of those works from anywhere; the other has an honest caveat.
+
+#### What works from where
+
+Wake-on-LAN is a broadcast on a local network. Everything about what does and does not work follows from that one fact, so here it is plainly rather than buried in a footnote.
+
+- What you want to wake; Where you are; Works?; Why
+- The NAS; On the same network; Yes; Your phone broadcasts the packet directly. Nothing to set up.
+- Another device; On the same network; Yes; Same - either your phone or the NAS can send it.
+- Another device, NAS is on; Anywhere; Yes; The NAS relays it for you. You reach the NAS over your normal connection and it broadcasts on the LAN. This is the DS Router path.
+- The NAS itself, while it is off; Outside your network; Needs setup; A powered-off NAS cannot relay its own wake, and QuickConnect (https://synomanager.com/guide/glossary/#quickconnect) cannot reach a NAS that is off. You need a VPN into the network, or a router forwarding UDP port 9 to the LAN broadcast address.
+
+The middle row is the useful one. Waking a desktop at home from a train works, and needs no router configuration at all - because the always-on NAS is doing the broadcasting.
+
+#### Waking your DiskStation
+
+- Nothing to configure. The app captures the NAS's MAC address the first time you connect, so the button is ready before you need it.
+- Open Settings › Manage NAS Devices.
+- Tap Wake next to the NAS.
+- Give it a moment and tap Connect. A NAS takes a while to boot, and the app will not pretend it is up before it answers.
+
+Wake-on-LAN has to be enabled on the NAS too. DSM (https://synomanager.com/guide/glossary/#dsm), under Control Panel › Hardware & Power › General. A NAS with it switched off will ignore the packet no matter who sends it.
+
+#### Waking other devices through the NAS
+
+Settings › Wake devices. Add any machine on your network by name and MAC address, and the NAS sends the magic packet for you from inside the network.
+
+- Tap Add device.
+- Give it a name you will recognise - "Desktop", "Games PC", "Server".
+- Enter its MAC address. Your router's device list is usually the easiest place to find it.
+- Save. It appears in the list with its own Wake button.
+
+Because the NAS does the sending, this works while you are away - over mobile data, over QuickConnect, from anywhere you can reach the NAS. That is the same way Synology's own router app does it, and it is why this is worth setting up even if you never wake the NAS itself.
+
+#### What has to be true for a wake to land
+
+If a packet is sent and nothing happens, it is almost always one of these - none of which the app can see or fix from outside.
+
+- Wake-on-LAN enabled in the machine's BIOS or UEFI, often called "Wake on PCIe" or "Power on by PCI-E".
+- Enabled on the network adapter too. On Windows: Device Manager, the adapter's properties, Power Management, "Allow this device to wake the computer".
+- Fast Startup off on Windows. With it on, a shut-down PC is really hibernating and will often ignore the packet.
+- Wired, usually. Wake over Wi-Fi needs specific hardware and driver support; Ethernet is far more reliable.
+- The machine still powered at the wall. A magic packet needs the network adapter to have standby power.
+
+#### Wake-on-LAN FAQ
+
+Can I wake my NAS from anywhere?
+
+Only if there is a route to your network that does not depend on the NAS being awake - a VPN, or a router configured to forward Wake-on-LAN. A powered-off NAS cannot relay its own wake packet, and QuickConnect cannot reach a NAS that is off. On the same network it just works.
+
+Can I wake my PC through the NAS?
+
+Yes, and this does work from anywhere as long as the NAS itself is on. You ask the NAS over your normal connection and it broadcasts the magic packet on the LAN for you.
+
+Where does the NAS's MAC address come from?
+
+The app captures it automatically the first time you connect, so you never have to look it up.
+
+What do I need to add another device?
+
+A name you will recognise and its MAC address, which is usually in your router's device list.
+
+I sent a wake and nothing happened.
+
+Check Wake-on-LAN is enabled on the target machine - in its BIOS, on its network adapter, and with Windows Fast Startup off. Also check it is on wired Ethernet, and that the NAS has Wake-on-LAN enabled in Control Panel if it is the NAS you are waking.
+
+---
+
+## Synology NAS Home Screen Widgets - Syno Manager
+
+Source: https://synomanager.com/guide/widgets/
+
+### Your NAS on the home screen
+
+Syno Manager has twelve widgets on both Android and iOS, each with its own preview in the picker - and each one tells you when its numbers were taken, which turns out to matter more than the numbers.
+
+#### What each widget shows
+
+Nine of these joined the original three: System Status, Storage Overview and Quick Actions. Every one carries a preview in the launcher's widget picker, so you can see roughly what it looks like before you place it.
+
+- Widget; Shows; Needs
+- System Status; NAS health at a glance - the state of the machine, without opening anything.; -
+- Storage Overview; Volume usage, so a volume filling up is visible from the launcher.; -
+- Quick Actions; Straight into a screen you use often, without going through the home screen first.; -
+- NAS Health; Whether anything is wrong, and what.; -
+- Backup; Last and next backup, and any failures.; A backup task configured
+- Temperature and Fan; System temperature with the fan mode.; -
+- Docker; Containers running, with their names.; Container Manager
+- Cameras; Cameras online.; Surveillance Station (https://synomanager.com/guide/glossary/#surveillance-station)
+- Network; Live traffic on the busiest interface.; -
+- UPS (https://synomanager.com/guide/glossary/#ups); UPS charge and estimated runtime.; A UPS attached
+- Downloads; Active downloads and their speed.; Download Station (https://synomanager.com/guide/glossary/#download-station)
+- Volumes; Usage for every volume.; -
+
+A widget for a service your NAS does not run is not offered. Docker, Cameras, Backup, UPS, Downloads and Volumes only appear in the picker once the app has seen your NAS report that capability - the same rule the dashboard cards follow, applied to the launcher.
+
+On Android every widget resizes both ways, wider or taller, and settles on whichever layout fits the space you give it. All twelve appear under Syno Manager in your launcher's widget picker.
+
+No picker screenshot on this page. The picker only shows what it shows once a widget is actually on a home screen, and every device this site photographs is somebody's real, in-use phone - not a spare set up to be rearranged for a screenshot.
+
+#### How to place a widget
+
+##### Android
+
+- Long-press an empty part of the home screen.
+- Tap Widgets.
+- Find Syno Manager in the list.
+- Drag the widget you want onto the home screen and resize it.
+
+##### iOS
+
+- Long-press the home screen until the icons wobble.
+- Tap the plus at the top.
+- Search for Syno Manager.
+- Pick a size and tap Add Widget.
+
+#### Why every widget carries a timestamp
+
+A widget only refreshes when the operating system lets it. Android and iOS both ration widget updates aggressively to save battery, so a figure on your home screen can be hours older than it looks - and a stale reading that looks current is worse than no reading at all.
+
+- What it says; What it means
+- just now; Read within the last minute.
+- 12m ago; Under an hour old, in minutes.
+- 5h ago; Under a day old, in hours.
+- 2d ago; A day or more. Treat as historical.
+- never updated; No successful reading yet - freshly added, or the app has not run since. Never shown as a zero, because a zero reads as a measurement.
+
+Anything older than six hours is treated as stale and marked as such, rather than presented as the current state of your NAS.
+
+The distinction this preserves is a real one: a quiet NAS and a stale widget look identical without a timestamp. "CPU 4%, taken 3 minutes ago" and "CPU 4%, taken yesterday" are different facts, and only one of them is worth acting on.
+
+#### If a widget is not refreshing
+
+- Open the app. The surest refresh is the app running and reading the NAS.
+- Check battery optimisation on Android. An app restricted in the background gets fewer widget refreshes. Excluding Syno Manager from optimisation helps.
+- Check Background App Refresh on iOS. Settings, then the app - if it is off, iOS will rarely wake the widget.
+- Remember the NAS has to be reachable. A widget cannot read a NAS the phone cannot reach - on mobile data with a local-IP-only entry, it will not update until you are home.
+
+Neither platform guarantees a refresh interval. No app can force one, which is exactly why the timestamp is there instead of a promise.
+
+#### Widget FAQ
+
+What widgets does Syno Manager have?
+
+Twelve: System Status, Storage Overview, Quick Actions, NAS Health, Backup, Temperature and Fan, Docker, Cameras, Network, UPS, Downloads and Volumes. All twelve are available on Android and iOS, each with a preview in the widget picker.
+
+Why does my widget show an old number?
+
+Because the operating system decides when a widget may refresh, not the app. That is why each widget shows when its data was captured - so an old reading looks old instead of looking current.
+
+What does never updated mean?
+
+That the widget has not managed a successful reading yet - usually because it was just added, or the app has not been opened since. It is shown as never updated rather than as a zero.
+
+How do I add a widget?
+
+On Android, long-press the home screen, choose Widgets, find Syno Manager and drag one across. On iOS, long-press the home screen, tap the plus, search for Syno Manager and pick a size.
+
+Set up in order, step 5 of 5: Widgets on the home screen. ← Previous: away from home (https://synomanager.com/guide/remote-access/) Done: back to the guide → (https://synomanager.com/guide/)

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS-instrumentpanel på din telefon - Syno Manager" />
 <meta name="twitter:description" content="Startskärmen i Syno Manager: en hälsoindikator som anger orsaken, en rad med snabbstatistik och alla kort på instrumentpanelen - ordna om, fäll ihop eller dölj." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En oberoende app för att övervaka och hantera en Synology NAS från Android, iOS, macOS och Windows. System-, lagrings- och nätverksavläsningar i realtid, styrning av Docker och Paketcenter, livevy från Surveillance Station, Synology Photos och Drive, Hyper Backup och Active Backup, Download Station, Wake-on-LAN och en assistent på enheten. Inte ansluten till, godkänd av eller sponsrad av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "sv",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "Vad betyder hälsoindikatorn egentligen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Den är en sammanfattning av allt appen kan läsa: SMART-status för diskar, volymanvändning, systemtemperatur, UPS-laddning, fläktstatus och medelbelastning. Tryck på den så berättar den vilket av dessa som ligger bakom, i stället för att bara säga Varning. En indikator som inte kan läsa något säger det i stället för att visa en frisk bock över en misslyckad läsning."
+        "text": "Den kombinerar fyra saker: DSM:s egen systemhälsostatus, varje disks status och SMART-resultat, varje volyms status och DSM:s varning för systemtemperatur. Tryck på den så talar den om vilken av dessa som ligger bakom, i stället för att bara säga Varning. Om appen inte når NAS:en säger rubriken det i stället för att visa ett utlåtande."
       }
     },
     {
       "@type": "Question",
-      "name": "Kan jag välja vilka kort som visas på startskärmen?",
+      "name": "Kan jag välja vilka kort som visas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Tryck på pennan uppe till vänster för att öppna Redigera instrumentpanel, dra sedan för att ordna om, tryck på det röda minustecknet för att ta bort ett kort, Lägg till för att få tillbaka ett, Återställ för standardvärdena och Klar för att avsluta. Kort för tjänster din NAS inte kör erbjuds aldrig."
+        "text": "Ja - tryck på pennan för att öppna Redigera instrumentpanel, dra sedan för att ordna om, tryck på det röda minustecknet för att ta bort, Lägg till för att få tillbaka ett, Återställ för standardvärden, Klar för att avsluta. Kort för tjänster din NAS inte kör erbjuds aldrig."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Förblir hopfällda kort hopfällda?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Hopfällningstillståndet kommer ihåg per vy och överlever att appen stängs. En hopfälld rad har ändå en statussymbol med egen form - en bock, en triangel, ett kryss, ett streck för okänt, ett timglas medan den läses in - så den läses rätt av alla som inte kan skilja rött från grönt."
+        "text": "Ja, per vy, och det överlever att appen stängs. En hopfälld rad har ändå en statussymbol med egen form, så den läses rätt utan att förlita sig på färg."
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "Kan startskärmen skilja sig per NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Layout, ordning och hopfällningsläge sparas en gång på den här enheten och gäller för varje NAS du lägger till."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Vad händer om jag trycker på tillbaka på startskärmen?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Appen frågar Avsluta Syno Manager? med Stanna och Stäng appen, i stället för att stängas. Alla andra skärmar har en bakåtpil, och en bakåtgest eller bakåtknapp där går bara tillbaka en sida."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "Ordna om, ta bort, återställ",
+  "inLanguage": "sv",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Dra ett kort i dess reglage för att flytta det."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Tryck på det röda minustecknet för att ta bort ett kort från instrumentpanelen. Det tas inte bort, bara döljs."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Lägg till öppnar listan över kort du har tagit bort, så att du kan lägga tillbaka ett."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Återställ återställer standarduppsättningen och ordningen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Klar lämnar redigeringsläget. Layouten sparas allt eftersom."
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; Startskärmen</div>
       <div class="eyebrow">Startskärmen</div>
       <h1>Hela NAS-enheten, <span class="g">en skärm ned</span></h1>
-      <p>En hälsorubrik som anger vad som är fel, en rad med de fem tal du oftast kollar och ett rutnät av kort som du kan ordna om, fälla ihop eller stänga av. Den öppnas som du lämnade den.</p>
+      <p>Hemskärmen i Syno Manager visar hela NAS:en på en gång: en hälsorubrik som anger vad som är fel, en rad med de fem siffror du kontrollerar oftast och ett rutnät av kort som du kan ordna om, fälla ihop eller stänga av. Den öppnas som du lämnade den.</p>
     </div>
     <div class="hero-shot"><img alt="Startskärmen i Syno Manager" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>Vad den väger samman</h3>
         <ul class="plain">
-          <li><b>Diskhälsa</b> - SMART-status för varje disk.</li>
-          <li><b>Volymanvändning</b> - gul över 80% full, röd över 90%.</li>
-          <li><b>Systemtemperatur</b> - gul över 50&deg;C, röd över 60&deg;C.</li>
-          <li><b>Disktemperatur</b> - gul över 45&deg;C, röd över 55&deg;C.</li>
-          <li><b>UPS-laddning</b>, när en UPS är ansluten.</li>
-          <li><b>Fläktstatus</b> och <b>medelbelastning</b> i förhållande till antalet kärnor.</li>
+          <li><b>DSM:s egen hälsostatus</b> - en kritisk, kraschad eller misslyckad status gör den röd. Allt annat än normal gör den gul.</li>
+          <li><b>Diskhälsa</b> - en disk som <a href="/sv/guide/glossary/#dsm">DSM</a> markerar som kritisk, eller ett misslyckat <a href="/sv/guide/glossary/#smart">SMART</a>-resultat, gör den röd. En disk med varning gör den gul.</li>
+          <li><b>Volymstatus</b> - en kraschad volym, eller en som DSM kallar riskfylld, gör den röd. En degraderad volym gör den gul.</li>
+          <li><b>Systemtemperatur</b> - gul när DSM utfärdar sin egen temperaturvarning.</li>
         </ul>
       </div>
       <div>
         <h3>Vad den inte gör</h3>
-        <p style="color:var(--steel)">Den visar inte en frisk bock över ett värde som inte kunde läsas. Om appen inte når NAS-enheten, eller ett värde kom tillbaka saknat, säger rubriken <b>det</b> - läses in, eller onåbar - i stället för att i tysthet behandla ett saknat tal som ett bra.</p>
+        <p style="color:var(--steel)">Volymanvändning, disktemperatur, <a href="/sv/guide/glossary/#ups">UPS</a>-laddning, fläktar och belastning ingår inte i utlåtandet. De färgar sina egna kort. Om appen fortfarande läser in eller inte når NAS:en säger rubriken <b>det</b> i stället för att visa ett utlåtande.</p>
         <div class="note"><b>Den viks ihop också.</b> Rubriken är det högsta på skärmen och viks ihop som allt annat. Hopvikt rapporterar den fortfarande det tillstånd den faktiskt är i: hälsan den läste, att den fortfarande läses in, eller att den inte når NAS-enheten.</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>Avläsning</th><th>Vad den berättar</th></tr></thead>
       <tbody>
         <tr><td>Temp</td><td>Systemtemperatur, i &deg;C eller &deg;F beroende på din <a href="/sv/guide/settings/#preferences">inställning</a>. Färgerna skiftar till gult och sedan rött när den stiger.</td></tr>
-        <tr><td>Kylning</td><td>Det fläkthastighetsläge NAS-enheten faktiskt är i - Full hastighet, Sval eller Tyst. Ändra det från <a href="/sv/guide/system/#cooling">System</a>.</td></tr>
+        <tr><td>Kylning</td><td>Det fläkthastighetsläge som NAS:en faktiskt är i - Full, Cool eller Quiet. Ändra det från <a href="/sv/guide/system/#cooling">System</a>.</td></tr>
         <tr><td>Sessioner</td><td>Hur många anslutningar DSM för närvarande håller. Tryck vidare till <a href="/sv/guide/network/#connections">Aktiva anslutningar</a> för att se vilka de är.</td></tr>
         <tr><td>Drifttid</td><td>Hur länge sedan NAS-enheten senast startades.</td></tr>
         <tr><td>Tid</td><td>NAS-enhetens egen klocka och den tidskälla den synkar mot. En NAS vars klocka gått fel förstör tvåfaktorskoder och får tidsstämplar i loggen att ljuga.</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>Kort</th><th>Vad det visar</th><th>Öppnar</th></tr></thead>
       <tbody>
         <tr><td>System</td><td>CPU- och RAM-mätare med användarandelen specificerad.</td><td><a href="/sv/guide/system/">Systemhälsa</a></td></tr>
-        <tr><td>Lagring</td><td>Varje volym med RAID-typ, en användningsstapel, använt och ledigt.</td><td><a href="/sv/guide/storage/">Volymer &amp; pooler</a></td></tr>
+        <tr><td>Lagring</td><td>Varje volym med <a href="/sv/guide/glossary/#raid">RAID</a>-typ, ett användningsfält, använt och ledigt.</td><td><a href="/sv/guide/storage/">Volymer &amp; pooler</a></td></tr>
         <tr><td>Nätverk</td><td>Nedladdning och uppladdning i realtid på det primära gränssnittet, med en sparkline.</td><td><a href="/sv/guide/network/">Nätverk</a></td></tr>
         <tr><td>Resursövervakare</td><td>Rullande diagram över CPU, minne och disk-I/O.</td><td><a href="/sv/guide/system/#resources">Resurser</a></td></tr>
         <tr><td>Diskhälsa</td><td>SMART-tillstånd och temperatur per disk.</td><td><a href="/sv/guide/storage/#disk-health">Diskhälsa</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>Övervakning</td><td>Hur många kameror som är online av det totala antalet.</td><td><a href="/sv/guide/media/#cameras">Kameror</a></td></tr>
         <tr><td>Photos</td><td>Bibliotekets storlek och antal album.</td><td><a href="/sv/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive och teammappar.</td><td><a href="/sv/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>Säkerhetskopia</td><td>Hyper Backup-uppgifter med storlek och nästa körning.</td><td><a href="/sv/guide/backup/">Säkerhetskopia</a></td></tr>
+        <tr><td>Säkerhetskopia</td><td><a href="/sv/guide/glossary/#hyper-backup">Hyper Backup</a>-uppgifter med storlek och nästa körning.</td><td><a href="/sv/guide/backup/">Säkerhetskopia</a></td></tr>
         <tr><td>Active Backup</td><td>Enheter och uppgifter under Active Backup for Business.</td><td><a href="/sv/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>Aktiva nedladdningar med hastighet och förlopp.</td><td><a href="/sv/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/sv/guide/glossary/#download-station">Download Station</a></td><td>Aktiva nedladdningar med hastighet och förlopp.</td><td><a href="/sv/guide/downloads/">Download Station</a></td></tr>
         <tr><td>Aktivitetsschemaläggare</td><td>Aktiverade jämfört med inaktiverade aktiviteter och de närmaste som ska köras.</td><td><a href="/sv/guide/control-panel/#tasks">Aktiviteter</a></td></tr>
         <tr><td>UPS-status</td><td>Modell, laddning, beräknad drifttid och om den är online.</td><td><a href="/sv/guide/control-panel/#ups">Ström</a></td></tr>
-        <tr><td>DDNS &amp; extern IP</td><td>Din publika adress och värdnamnet NAS-enheten publicerar, med uppdatering.</td><td><a href="/sv/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>Loggcenter</td><td>De senaste posterna i systemloggen, lästa en gång med en uppdateringsknapp.</td><td><a href="/sv/guide/system/#logs">Loggar</a></td></tr>
+        <tr><td><a href="/sv/guide/glossary/#ddns">DDNS</a> &amp; extern IP</td><td>Din publika adress och värdnamnet NAS-enheten publicerar, med uppdatering.</td><td><a href="/sv/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/sv/guide/glossary/#log-center">Loggcenter</a></td><td>De senaste posterna i systemloggen, lästa en gång med en uppdateringsknapp.</td><td><a href="/sv/guide/system/#logs">Loggar</a></td></tr>
         <tr><td>Delade mappar</td><td>Delningsnamn, deras volym och om de har ACL.</td><td><a href="/sv/guide/files/#shares">Delade mappar</a></td></tr>
         <tr><td>Aktiva anslutningar</td><td>Vem som är inloggad, varifrån, över vilket protokoll.</td><td><a href="/sv/guide/network/#connections">Anslutningar</a></td></tr>
         <tr><td>Tjänster</td><td>Körande jämfört med stoppade DSM-tjänster.</td><td><a href="/sv/guide/network/#services">Tjänster</a></td></tr>
         <tr><td>Användare</td><td>DSM-konton och deras tillstånd.</td><td><a href="/sv/guide/control-panel/#users">Användare</a></td></tr>
         <tr><td>Filbläddrare</td><td>En väg in till File Station.</td><td><a href="/sv/guide/files/">File Station</a></td></tr>
         <tr><td>USB-enheter / extern lagring</td><td>Anslutna USB- och eSATA-enheter, med säker utmatning.</td><td><a href="/sv/guide/storage/#external">Extern</a></td></tr>
-        <tr><td>VPN</td><td>VPN-klientprofiler som är konfigurerade på NAS-enheten.</td><td><a href="/sv/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/sv/guide/glossary/#vpn">VPN</a></td><td>VPN-klientprofiler som är konfigurerade på NAS-enheten.</td><td><a href="/sv/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>Aviseringar</td><td>Hur DSM är inställt att avisera dig - push, e-post, SMS.</td><td>Aviseringsinställningar</td></tr>
         <tr><td>Note Station / Office / Contacts</td><td>Anteckningsböcker, dokument och adressböcker.</td><td><a href="/sv/guide/files/">Filer</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>Klar</b> lämnar redigeringsläget. Layouten sparas allt eftersom.</li>
         </ol>
         <div class="note"><b>Korten fortsätter fungera medan du redigerar.</b> De visar livedata i redigeringsläget i stället för att bli grå rutor, så du ser vad du flyttar. Ett kort som fortfarande hämtar när du går in i redigeringsläget kan se tomt ut en stund - det är hämtningen, inte kortet.</div>
-        <div class="note" style="margin-top:14px"><b>Per NAS, inte per app.</b> Varje NAS du lägger till behåller sin egen layout, så en mediaserver och ett säkerhetskopieringsmål behöver inte se likadana ut.</div>
+        <div class="note" style="margin-top:14px"><b>En layout för alla NAS-enheter.</b> Instrumentpanelen du ordnar sparas på den här enheten, och varje NAS du lägger till öppnas med den.</div>
       </div>
       <img alt="Redigeringsläget för instrumentpanelen med verktygsfältet, dragreglagen och borttagningsknapparna" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">Hålla sig aktuell</div>
       <h2>Hur ofta den uppdateras</h2>
-      <p class="lead">Livevärden avfrågas med en timer du ställer in i <a href="/sv/guide/settings/#preferences">Inställningar &rsaquo; Avfrågningsintervall</a>: systemvärden med det korta intervallet, lagring med ett längre, eftersom volymanvändningen inte ändras var femte sekund och att fråga kostar batteri.</p>
+      <p class="lead">Liveavläsningar uppdateras med fasta timers: CPU, minne och nätverk var femte sekund, systemstatus och lagring var trettionde, eftersom volymanvändningen inte ändras var femte sekund och frågandet kostar batteri.</p>
     </div>
     <ul class="plain">
-      <li><b>Dra nedåt för att uppdatera</b> allt på en gång, oavsett vilket intervall som är inställt.</li>
+      <li><b>Dra nedåt för att uppdatera</b> allt på en gång, utan att vänta på en timer.</li>
       <li><b>Loggar avfrågas inte.</b> Kortet Loggcenter läser en gång och har en uppdateringsknapp, i stället för att läsa om på en timer oavsett om du tittar på det.</li>
-      <li><b>Avfrågningen stoppar i bakgrunden.</b> Appen drar inte batteri medan den inte är på skärmen.</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>Var som helst efter startskärmen</b> tar tillbaka dig upp en sida - samma ställe som bakåtpilen i appfältet går till.</li>
       <li><b>På själva startskärmen</b> frågar en bakåtgest eller bakåtknapp <b>Avsluta Syno Manager?</b> med <b>Stanna</b> och <b>Stäng appen</b>, i stället för att bara stänga.</li>
+      <li><b>För att gå direkt till en inställning eller en vy</b> trycker du på rutan <b>Search settings and pages</b> högst upp på Home, eller på sökikonen i valfri flik. <a href="/sv/guide/search/">Search</a> beskriver vad den hittar och hur den tolkar ett stavfel.</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">Vanliga frågor</div>
       <h2>FAQ om startskärmen</h2>
     </div>
-    <details open><summary>Vad betyder hälsoindikatorn egentligen?</summary><div class="body">Den är en sammanfattning av allt appen kan läsa: SMART-status för diskar, volymanvändning, systemtemperatur, UPS-laddning, fläktstatus och medelbelastning. Tryck på den så berättar den vilket av dessa som ligger bakom, i stället för att bara säga Varning. En indikator som inte kan läsa något säger det i stället för att visa en frisk bock över en misslyckad läsning.</div></details>
+    <details open><summary>Vad betyder hälsoindikatorn egentligen?</summary><div class="body">Den kombinerar fyra saker: DSM:s egen systemhälsostatus, varje disks status och SMART-resultat, varje volyms status och DSM:s varning för systemtemperatur. Tryck på den så talar den om vilken av dessa som ligger bakom, i stället för att bara säga Varning. Om appen inte når NAS:en säger rubriken det i stället för att visa ett utlåtande.</div></details>
     <details><summary>Kan jag välja vilka kort som visas?</summary><div class="body">Ja - tryck på pennan för att öppna Redigera instrumentpanel, dra sedan för att ordna om, tryck på det röda minustecknet för att ta bort, Lägg till för att få tillbaka ett, Återställ för standardvärden, Klar för att avsluta. Kort för tjänster din NAS inte kör erbjuds aldrig.</div></details>
     <details><summary>Förblir hopfällda kort hopfällda?</summary><div class="body">Ja, per vy, och det överlever att appen stängs. En hopfälld rad har ändå en statussymbol med egen form, så den läses rätt utan att förlita sig på färg.</div></details>
     <details><summary>Varför saknas ett kort jag vill ha?</summary><div class="body">Antingen är det avstängt i Redigera instrumentpanel, eller så kör din NAS inte tjänsten bakom det. Varje kort NAS-enheten stöder är på som standard, så ett som saknas och som du aldrig rört betyder att paketet inte är installerat.</div></details>
-    <details><summary>Kan startskärmen skilja sig per NAS?</summary><div class="body">Ja. Layout, ordning och hopfällningstillstånd lagras per NAS, så varje enhet öppnas som du ordnade den.</div></details>
+    <details><summary>Kan startskärmen skilja sig per NAS?</summary><div class="body">Nej. Layout, ordning och hopfällningsläge sparas en gång på den här enheten och gäller för varje NAS du lägger till.</div></details>
     <details><summary>Vad händer om jag trycker på tillbaka på startskärmen?</summary><div class="body">Appen frågar Avsluta Syno Manager? med Stanna och Stäng appen, i stället för att stängas. Alla andra skärmar har en bakåtpil, och en bakåtgest eller bakåtknapp där går bara tillbaka en sida.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Konfigurera i ordning">Installation i ordning, steg 3 av 5: Din första instrumentpanel. <a href="/sv/guide/getting-started/#form">&larr; Föregående: lägg till din NAS</a> &nbsp; <a href="/sv/guide/remote-access/">Nästa installationssteg: borta hemifrån &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Senast uppdaterad <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath för HDFury</a> styr VRRooM, VERTEX2, DIVA och andra HDMI-processorer från HDFury över ditt nätverk: EDID, HDR, Dolby Vision, CEC och eARC, på iPhone, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> övervakar UPS:er på ditt nätverk, från CyberPower, APC, Eaton eller Tripp Lite: batteri, drifttid, belastning och spänning live via SNMP eller NUT, med ett larm i samma stund som den växlar till batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro för Denon och Marantz</a> är fjärrkontrollen till din AV-receiver: zoner, ljudlägen, Audyssey och HEOS, på iPhone, iPad, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote för Unfolded Circle</a> är en gratis Android-app för Remote Two och Remote 3: aktiviteter, entiteter, nu spelas och widgets för startskärmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot för Epson</a> styr din Epson-projektor över Wi-Fi med ESC/VP21 och PJLink: ström, bild, HDR, linsminne och keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/sv/">Hem</a><a href="/sv/guide/">Användarguide</a><a href="/sv/guide/getting-started/">Kom igång</a><a href="/sv/compatible-nas/">Kompatibilitet</a><a href="/sv/best-synology-nas-app/">Varför byta</a><a href="/sv/synology-app-for-iphone/">iPhone & iPad</a><a href="/sv/synology-app-for-android/">Android</a><a href="/sv/synology-app-for-mac-windows/">Mac & Windows</a><a href="/sv/ds-finder-alternative/">mot DS finder</a><a href="/sv/help/">Hjälp</a><a href="/sv/privacy/">Integritet</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportera en bugg</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Senaste version: Syno Manager <span class="release-version">3.9.1</span> för <span class="release-os">Android, iOS, macOS och Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager är en oberoende app och är inte knuten till, godkänd av eller sponsrad av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station och QuickConnect är varumärken som tillhör Synology Inc.</p>
   </div>
 </footer>

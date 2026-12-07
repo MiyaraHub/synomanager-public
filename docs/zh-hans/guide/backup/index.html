@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="手机上的 Synology Hyper Backup 监控 - Syno Manager" />
 <meta name="twitter:description" content="每个 Hyper Backup 任务在目标位置实际占用的空间，以及 Active Backup for Business 设备和按工作负载统计的去重后大小。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "备份大小和源大小有什么区别？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "源大小是任务要备份的数据量。备份大小是它在目标位置经过去重和压缩后实际占用的空间。两者放在一起看，就能知道去重和压缩帮你节省了多少，以及目标位置的增长是否比源数据更快。"
+        "text": "源大小是任务要备份的数据量。备份大小是它在目标位置经过去重和压缩后实际占用的空间。两者放在一起看，就能知道它们帮你节省了多少，以及目标位置的增长是否比源数据更快。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "能显示 Active Backup for Business 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。卡片及其详情视图会显示备份存储库去重后的总大小，并按工作负载细分，包括电脑、服务器、虚拟机和 DSM 设备，各自附带设备数量，还会列出每台受保护设备的上次备份时间和“立即备份”按钮。"
+        "text": "可以，会显示按工作负载细分的去重后存储库大小，各自附带设备数量，还会列出每台受保护设备的上次备份时间和“立即备份”按钮。"
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "备份失败时会通知我吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "会。每个任务都会显示状态，失败的任务还会让主屏幕上的健康徽章变色，所以不必主动去查，你也会知道。"
+        "text": "可以。任务状态按任务分别显示，任务失败时，主屏幕的 Backup 卡片会显示红色错误图标。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能在应用里从备份还原吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。还原要在 Hyper Backup 或 Active Backup 中进行，版本选择器和目标选择都在那里。应用负责监控和触发备份，不负责把数据放回去。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 备份</div>
       <div class="eyebrow">备份</div>
       <h1>备份<span class="g">真的运行了吗？</span></h1>
-      <p>NAS 用户最常问的问题，一个界面就能回答。<b>备份</b>涵盖 Hyper Backup，<b>Active Backup</b>涵盖 Active Backup for Business。</p>
+      <p>Syno Manager 在一个界面中告诉你 Synology 备份是否真的执行了：<b>Backup</b> 涵盖 <a href="/zh-hans/guide/glossary/#hyper-backup">Hyper Backup</a>，<b>Active Backup</b> 涵盖 Active Backup for Business。</p>
     </div>
     <div class="hero-shot"><img alt="显示备份大小、源大小和下次运行时间的 Hyper Backup 任务" src="/screenshots/backup-hyper.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -304,7 +315,7 @@
 
     <div class="section-head" id="hyper">
       <div class="eyebrow">Hyper Backup</div>
-      <h2>每个任务，以及它正在做什么</h2>
+      <h2>我的 Hyper Backup 任务运行了吗？</h2>
       <p class="lead">顶部是摘要，显示共有多少任务、多少正常、多少出现问题，下面是每个任务一张卡片。</p>
     </div>
     <div class="tscroll"><table class="t">
@@ -342,7 +353,7 @@
   <div class="wrap">
     <div class="section-head" id="active">
       <div class="eyebrow">Active Backup</div>
-      <h2>Active Backup for Business</h2>
+      <h2>我能用手机查看 Active Backup for Business 吗？</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -350,7 +361,7 @@
         <h3 style="margin-top:20px">备份大小</h3>
         <ul class="plain">
           <li>存储库去重后的<b>总大小</b>，按存储空间统计。</li>
-          <li><b>按工作负载细分</b>，包括电脑、服务器、虚拟机和 DSM 设备，各自显示设备数量和大小。</li>
+          <li><b>按工作负载细分</b>：电脑、服务器、虚拟机和 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 设备，每类都有各自的设备数量和大小。</li>
           <li><b>如实标注：</b>这是 Active Backup 报告的目标位置去重后大小，而不是把源大小相加后冒充的结果。</li>
         </ul>
         <h3 style="margin-top:22px">设备</h3>
@@ -394,7 +405,7 @@
     </div>
     <ul class="plain">
       <li><b>任务卡片会直接说明</b>，并显示 NAS 上报的状态。</li>
-      <li><b>主屏幕的健康徽章</b>也会反映出来，所以备份失败会出现在你看到的第一个界面上，而不是点了三下之后才发现。</li>
+      <li><b>主屏幕的 Backup 卡片</b>会用红色错误图标标出，这样备份失败会出现在你看到的第一个界面上，而不是藏在三次点按之后。</li>
       <li><b>从未备份过的设备</b>显示为<b>从未</b>，而不是空白或零，因为那样看起来像是“没问题”。</li>
     </ul>
     <div class="note"><b>应用不会做的事：</b>创建或编辑备份任务、更改保留策略、从备份还原。这些是 Hyper Backup 自己的工作，尤其是还原，在手机上不该一不小心就开始。</div>
@@ -410,7 +421,7 @@
     <details open><summary>能在手机上启动备份吗？</summary><div class="body">可以。每个 Hyper Backup 任务都有“立即运行”按钮，运行中的任务会显示实时进度条，并可取消。</div></details>
     <details><summary>备份大小和源大小有什么区别？</summary><div class="body">源大小是任务要备份的数据量。备份大小是它在目标位置经过去重和压缩后实际占用的空间。两者放在一起看，就能知道它们帮你节省了多少，以及目标位置的增长是否比源数据更快。</div></details>
     <details><summary>能显示 Active Backup for Business 吗？</summary><div class="body">可以，会显示按工作负载细分的去重后存储库大小，各自附带设备数量，还会列出每台受保护设备的上次备份时间和“立即备份”按钮。</div></details>
-    <details><summary>备份失败时会通知我吗？</summary><div class="body">会。每个任务都会显示状态，失败的任务还会让主屏幕上的健康徽章变色。</div></details>
+    <details><summary>备份失败时会通知我吗？</summary><div class="body">可以。任务状态按任务分别显示，任务失败时，主屏幕的 Backup 卡片会显示红色错误图标。</div></details>
     <details><summary>能在应用里从备份还原吗？</summary><div class="body">不能。还原要在 Hyper Backup 或 Active Backup 中进行，版本选择器和目标选择都在那里。应用负责监控和触发备份，不负责把数据放回去。</div></details>
   </div>
 </section>
@@ -423,6 +434,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -430,6 +443,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

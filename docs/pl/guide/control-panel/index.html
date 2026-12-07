@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Użytkownicy, zadania i UPS Synology - Syno Manager" />
 <meta name="twitter:description" content="Zarządzaj kontami użytkowników Synology z chronionymi kontami systemowymi, uruchamiaj zaplanowane zadania i sprawdzaj stan UPS oraz czas pracy z telefonu." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Niezależna aplikacja do monitorowania i zarządzania Synology NAS z Androida, iOS, macOS i Windows. Odczyty systemu, pamięci masowej i sieci na żywo, obsługa Docker i Centrum pakietów, podgląd na żywo Surveillance Station, Synology Photos i Drive, Hyper Backup i Active Backup, Download Station, Wake-on-LAN oraz asystent na urządzeniu. Bez powiązań z Synology Inc., bez jej poparcia i sponsoringu.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "pl",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Czy mogę dodawać lub edytować użytkowników DSM z poziomu aplikacji?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tak. Dodaj użytkownika, edytuj jego dane, zmień hasło lub usuń konto. Konta systemowe - admin, guest i konta usług tworzone przez DSM - są wykrywane i chronione przed usunięciem, bo usunięcie jednego psuje NAS-a w sposób żmudny do naprawienia."
+        "text": "Tak. Dodaj użytkownika, edytuj jego dane, zmień hasło lub usuń konto. Konta systemowe - admin, guest i konta usług tworzone przez DSM - są wykrywane i chronione przed usunięciem."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Czy mogę ręcznie uruchomić zaplanowane zadanie?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tak, dla zadań, które DSM pozwala wywołać - każde z nich ma przycisk Uruchom teraz. Możesz też włączyć lub wyłączyć dowolne zadanie bez otwierania DSM."
+        "text": "Tak, dla zadań, które DSM pozwala wywołać. Możesz też włączyć lub wyłączyć dowolne zadanie bez otwierania DSM."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "Czy mogę zmienić, jak długo NAS czeka przed wyłączeniem na baterii?",
+      "name": "Czy mogę zmienić zasady wyłączania na baterii?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nie. Aplikacja zgłasza stan UPS; zasady wyłączania ustawia się w DSM w sekcji Sprzęt i zasilanie, gdzie opisano konsekwencje tego ustawienia."
+        "text": "Nie. Aplikacja zgłasza stan UPS; zasady ustawia się w DSM w sekcji Sprzęt i zasilanie, gdzie opisano konsekwencje."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dlaczego brakuje podwidoku Zasilanie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bo nie jest podłączony żaden UPS albo obsługa UPS jest wyłączona w DSM. Aplikacja ukrywa ekrany dla sprzętu, którego nie ma."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/pl/">Start</a> &rsaquo; <a href="/pl/guide/">Przewodnik</a> &rsaquo; Panel sterowania</div>
       <div class="eyebrow">Panel sterowania</div>
       <h1>Konta, harmonogramy <span class="g">i zasilanie</span></h1>
-      <p>Cztery podwidoki: <b>Użytkownicy</b>, <b>Zadania</b>, <b>Zasilanie</b> dla UPS i <b>Ustawienia</b> - preferencje samej aplikacji, dostępne bez opuszczania bieżącej karty.</p>
+      <p>W Syno Manager karta Control Panel obejmuje konta, harmonogramy i zasilanie w czterech podwidokach: <b>Users</b>, <b>Tasks</b>, <b>Power</b> dla <a href="/pl/guide/glossary/#ups">UPS</a> oraz <b>Settings</b> - własne preferencje aplikacji, dostępne bez opuszczania karty, na której jesteś.</p>
     </div>
     <div class="hero-shot"><img alt="Harmonogram zadań z zaplanowanymi zadaniami, przełącznikami i przyciskiem Uruchom teraz" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Harmonogram zadań</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">Ustawienia</a></li>
+      <li><a href="#if-it-fails">Jeśli nie działa</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>W aplikacji:</b> <span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>. Karty, których nie ma na dolnym pasku, znajdziesz w More.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Użytkownicy</div>
@@ -311,7 +325,7 @@
         <p class="lead">Każde konto na NAS-ie, z nazwą wyświetlaną, opisem i adresem e-mail, jeśli ustawiono. Znacznik <b>Wygasło</b> oznacza konta wyłączone przez DSM.</p>
         <h3 style="margin-top:20px">Co możesz zrobić</h3>
         <ul class="plain">
-          <li><b>Dodaj użytkownika</b> z danymi, o które prosi DSM.</li>
+          <li><b>Dodaj użytkownika</b> z danymi, o które prosi <a href="/pl/guide/glossary/#dsm">DSM</a>.</li>
           <li><b>Edytuj</b> istniejące konto.</li>
           <li><b>Zmień hasło.</b></li>
           <li><b>Usuń</b> konto, które sam utworzyłeś.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Filtr u góry</b> - <b>Wszystkie</b>, <b>Aktywne</b> lub <b>Nieaktywne</b>. Wybierz Nieaktywne, aby zobaczyć tylko zadania uruchamiane ręcznie, albo Aktywne, aby je ukryć.</li>
-      <li><b>Nazwa zadania i jego typ</b> - zadanie Hyper Backup, skrypt zdefiniowany przez użytkownika, czyszczenie kosza - każde opisane tym, czym jest.</li>
+      <li><b>Nazwa zadania i jego typ</b> - zadanie <a href="/pl/guide/glossary/#hyper-backup">Hyper Backup</a>, skrypt zdefiniowany przez użytkownika, czyszczenie kosza - każde oznaczone rodzajem tego, czym jest.</li>
       <li><b>Co faktycznie robi.</b> Zadanie skryptowe pokazuje uruchamiane polecenie; zadanie kopii zapasowej pokazuje swój opis.</li>
       <li><b>Następne uruchomienie</b> jako data i godzina.</li>
       <li><b>Przełącznik przy każdym zadaniu</b>, by je włączyć lub wyłączyć bez otwierania DSM.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Zasilanie</div>
-      <h2>UPS</h2>
+      <h2>Czy mogę monitorować mój UPS Synology z telefonu?</h2>
     </div>
     <div class="with-shot left">
       <img alt="Stan UPS z modelem, poziomem naładowania, trybem połączenia i szacowanym czasem pracy" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Włączone</td><td>Czy obsługa UPS jest w ogóle włączona w DSM.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>Naładowanie zasila wskaźnik kondycji.</b> Rozładowujący się UPS pojawia się na <a href="/pl/guide/home/#header">ekranie głównym</a>, bez otwierania tej karty - i o to chodzi, bo gdy pomyślisz o sprawdzeniu, możesz nie mieć już wiele czasu.</div>
+        <div class="note"><b>Poziom naładowania jest też na ekranie głównym.</b> Karta UPS na <a href="/pl/guide/home/">ekranie głównym</a> pokazuje rozładowujący się UPS bez otwierania tej karty - i o to chodzi, bo zanim pomyślisz o sprawdzeniu, możesz nie mieć dużo czasu.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Ustawienia</div>
       <h2>Preferencje samej aplikacji</h2>
-      <p class="lead">Czwarty podwidok to Ustawienia, osadzone tutaj, byś mógł zmienić interwał odpytywania lub kolor wyróżnienia bez opuszczania karty. To ten sam ekran, który otwiera ikona koła zębatego.</p>
+      <p class="lead">Czwarty podwidok to Settings, osadzony tutaj, abyś mógł zmienić motyw lub kolor akcentu bez opuszczania karty. To ten sam ekran, który otwiera ikona koła zębatego.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/pl/guide/settings/">Każde ustawienie, wyjaśnione</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Rozwiązywanie problemów</div>
+      <h2>Jeśli nie działa</h2>
+    </div>
+    <ul>
+      <li>Konta nie można usunąć: admin, guest oraz konta usług, które DSM tworzy dla swoich pakietów, są celowo chronione.</li>
+      <li>Brakuje Power: pojawia się tylko wtedy, gdy do NAS-a jest podłączony UPS.</li>
+      <li>Nic się nie ładuje: aplikacja nie może połączyć się z NAS-em. Przejdź przez <a href="/pl/guide/cannot-connect/">Aplikacja nie może połączyć się z Twoim NAS-em</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Częste pytania</div>
       <h2>Panel sterowania - najczęstsze pytania</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ostatnia aktualizacja: <time datetime="2026-12-06">6 grudnia 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath dla HDFury</a> steruje procesorami HDMI VRRooM, VERTEX2, DIVA i innymi z rodziny HDFury przez Twoją sieć: EDID, HDR, Dolby Vision, CEC i eARC, na iPhonie, Androidzie, Macu i Windowsie.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitoruje zasilacz UPS w Twojej sieci, firm CyberPower, APC, Eaton lub Tripp Lite: akumulator, czas pracy, obciążenie i napięcie na żywo przez SNMP lub NUT, z alertem w chwili przejścia na zasilanie bateryjne.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro dla Denon i Marantz</a> to pilot do Twojego amplitunera AV: strefy, tryby dźwięku, Audyssey i HEOS, na iPhonie, iPadzie, Androidzie, Macu i Windowsie.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote dla Unfolded Circle</a> to bezpłatna aplikacja na Androida do Remote Two i Remote 3: aktywności, encje, aktualnie odtwarzane i widżety ekranu głównego.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot dla Epson</a> steruje Twoim projektorem Epson przez Wi-Fi z użyciem ESC/VP21 i PJLink: zasilanie, obraz, HDR, pamięć obiektywu i korekcja trapezowa, na Androidzie.</li></ul>
     </nav>
     <div class="flinks"><a href="/pl/">Start</a><a href="/pl/guide/">Przewodnik</a><a href="/pl/guide/getting-started/">Pierwsze kroki</a><a href="/pl/compatible-nas/">Zgodność</a><a href="/pl/best-synology-nas-app/">Dlaczego warto</a><a href="/pl/synology-app-for-iphone/">iPhone & iPad</a><a href="/pl/synology-app-for-android/">Android</a><a href="/pl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pl/ds-finder-alternative/">vs DS finder</a><a href="/pl/help/">Pomoc</a><a href="/pl/privacy/">Prywatność</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Zgłoś błąd</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Najnowsza wersja: Syno Manager <span class="release-version">3.9.1</span> na <span class="release-os">Android, iOS, macOS i Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager jest niezależną aplikacją i nie jest powiązany z firmą Synology Inc., przez nią zatwierdzony ani sponsorowany. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station i QuickConnect są znakami towarowymi firmy Synology Inc.</p>
   </div>
 </footer>

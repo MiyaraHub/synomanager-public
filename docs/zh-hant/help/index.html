@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS 說明與疑難排解 - Syno Manager" />
 <meta name="twitter:description" content="連線逾時、憑證錯誤、雙重驗證、找不到分頁、相片空白方塊、外出時攝影機失效，以及過期的小工具 - 各自代表什麼意思。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款獨立的 App，可在 Android、iOS、macOS 與 Windows 上監控並管理 Synology NAS。提供即時的系統、儲存空間與網路讀數，Docker 與套件中心控制、Surveillance Station 即時檢視、Synology Photos 與 Drive、Hyper Backup 與 Active Backup、Download Station、Wake-on-LAN，以及裝置端助理。與 Synology Inc. 無關聯，亦未獲其認可或贊助。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager 顯示連線逾時。這是什麼意思？",
+      "name": "它說連線逾時。這是什麼意思？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "表示在你輸入的位址與連接埠上沒有任何回應，憑證根本還沒被嘗試。請檢查 HTTPS 與連接埠是否相符 - 開啟 HTTPS 用 5001，關閉則用 5000 - 檢查手機是否在能連到 NAS 的網路上，並確認 DSM 自己的網頁介面在手機瀏覽器中、以相同的位址能夠載入。"
+        "text": "表示在你輸入的位址與連接埠上沒有任何回應 - 憑證根本還沒被嘗試。請檢查 HTTPS 與連接埠是否相符，手機是否在能連到 NAS 的網路上，並確認 DSM 自己的網頁介面在手機瀏覽器中、以相同的位址能夠載入。"
       }
     },
     {
       "@type": "Question",
-      "name": "為什麼我的密碼明明正確，App 卻說憑證無效？",
+      "name": "為什麼我的密碼正確，卻顯示沒有此帳號或密碼不正確？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "因為 NAS 有回應，並拒絕了登入。請檢查是否打錯字，檢查帳號是否使用雙重驗證 - 雙重驗證開關必須開啟 - 並檢查 DSM 在控制台、安全性、帳號下的自動封鎖清單，看看是否因為重複嘗試而封鎖了你手機的位址。"
+        "text": "因為 NAS 有回應，並拒絕了登入。請檢查是否打錯字，檢查帳號是否使用雙重驗證，並檢查 DSM 的自動封鎖清單，看看是否因為重複嘗試而封鎖了你手機的位址。"
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "為什麼我看不到預期中的分頁？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不是該 NAS 上沒有安裝背後的套件，就是子檢視被隱藏了。App 會在連線時讀取你的 NAS 能做什麼，所以在那之後才安裝的套件需要重新整理 - 下拉重新整理，或重新開啟 App。"
+        "text": "不是沒有安裝背後的套件，就是子檢視被隱藏了。在你連線之後才安裝的套件需要重新整理 - 下拉重新整理，或重新開啟 App。"
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "我的攝影機在家能用，出門就不行。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "請在 NAS 的設定中開啟「透過 DSM 連接埠以通道傳送攝影機即時檢視」。關閉時，即時檢視會直接連到連接埠 554 上的 RTSP，而這通常無法從你的網路外部連到。"
+        "text": "請開啟「透過 DSM 連接埠以通道傳送攝影機即時檢視」。關閉時，即時檢視需要連接埠 554 上的 RTSP，而這通常無法從外部連到。"
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "我的相片顯示為空白方塊。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "在 DSM 7.2.2 及更新版本中，NAS 不再為 HEIC 檔案建立預覽圖，Syno Manager 會改在裝置上解碼。如果較舊的非 HEIC 相片也是空白，代表 NAS 的縮圖確實遺失了 - 請在相片畫面使用重新建立索引，讓 NAS 重新建立。"
+        "text": "HEIC 相片會在裝置上解碼，因為 DSM 7.2.2 以上版本不再為它們建立預覽圖。如果較舊的相片也是空白，請在相片畫面使用重新建立索引。"
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "為什麼我的小工具顯示舊數字？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "因為決定小工具何時可以重新整理的是 Android 與 iOS，而且兩者為了省電都會限制更新。每個小工具都會顯示資料擷取的時間，正是為了這個原因。開啟 App 是最可靠的重新整理方式。"
+        "text": "因為決定小工具何時可以重新整理的是作業系統。每個小工具都會顯示資料擷取的時間，正是為了這個原因；開啟 App 是最可靠的重新整理方式。"
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/zh-hant/">首頁</a> &rsaquo; 說明</div>
     <div class="eyebrow">說明</div>
     <h1>當事情<span class="g">不太對勁</span>時</h1>
-    <p>大多數問題都屬於少數幾種類型。下方每一項都會說明症狀實際代表什麼，這通常是找到解法最快的路徑。</p>
+    <p>大多數 Syno Manager 的問題可歸納為少數幾種型態。下面每一種都會說明症狀實際代表什麼，這通常是找到解決方法的最快途徑。</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">連線</div>
-      <h2>「連線逾時」</h2>
+      <h2>「The connection timed out」</h2>
       <p class="lead">這表示<b>沒有任何回應</b>。你的憑證根本還沒被嘗試，所以問題出在位址、連接埠或網路 - 絕不是密碼。</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>檢查 DSM 的防火牆。</b>控制台 &rsaquo; 安全性 &rsaquo; 防火牆 - 只允許特定位址的規則，會封鎖不在其中的手機。</li>
       <li><b>檢查 NAS 是否醒著。</b>休眠中的 NAS 不會回應。請先<a href="/zh-hant/guide/wake-on-lan/">喚醒它</a>。</li>
     </ol>
+    <p style="margin-top:18px">連線失敗時應用程式顯示的每一則訊息，以及能解決它的檢查：<a href="/zh-hant/guide/cannot-connect/">應用程式無法連線到您的 NAS</a>。</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">登入</div>
-      <h2>「憑證無效」或憑證錯誤</h2>
+      <h2>「No such account or incorrect password」或憑證錯誤</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>訊息</th><th>意思</th><th>解決方法</th></tr></thead>
       <tbody>
-        <tr><td>憑證無效</td><td>NAS 有回應，但拒絕了登入。位址與連接埠是正確的。</td><td>請檢查使用者名稱與密碼。檢查帳號是否使用雙重驗證 - 該開關必須開啟。檢查 DSM 在<b>控制台 &rsaquo; 安全性 &rsaquo; 帳號</b>下的自動封鎖清單，看看是否因為失敗的嘗試而封鎖了你的位址。</td></tr>
+        <tr><td>沒有此帳號或密碼不正確</td><td>NAS 有回應，但拒絕了登入。位址與連接埠是正確的。</td><td>請檢查使用者名稱與密碼。檢查帳號是否使用雙重驗證 - 該開關必須開啟。檢查 DSM 在<b>控制台 &rsaquo; 安全性 &rsaquo; 帳號</b>下的自動封鎖清單，看看是否因為失敗的嘗試而封鎖了你的位址。</td></tr>
         <tr><td>憑證錯誤</td><td>已啟用 HTTPS，並且也啟用了憑證驗證，但對方使用的是自簽憑證。</td><td>請將<b>驗證 SSL 憑證</b>關閉。大多數 DiskStation 提供的是自簽憑證；不論哪種方式，連線都保持加密。</td></tr>
         <tr><td>需要 2FA</td><td>帳號使用雙重驗證，但開關是關閉的。</td><td>請在 NAS 的設定中開啟<b>雙重驗證 (2FA)</b>，然後重新連線。</td></tr>
         <tr><td>雙重驗證碼遭拒</td><td>通常是時鐘的問題，而不是驗證碼。</td><td>驗證碼是依據目前時間產生的。請檢查手機的時鐘和 NAS 的時鐘 - NAS 的時間來源顯示在主畫面的快速統計列上。</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">常見問題</div>
       <h2>疑難排解常見問題</h2>
     </div>
-    <details open><summary>它顯示連線逾時。這是什麼意思？</summary><div class="body">表示在你輸入的位址與連接埠上沒有任何回應 - 憑證根本還沒被嘗試。請檢查 HTTPS 與連接埠是否相符，手機是否在能連到 NAS 的網路上，並確認 DSM 自己的網頁介面在手機瀏覽器中、以相同的位址能夠載入。</div></details>
-    <details><summary>為什麼我的密碼明明正確，卻顯示憑證無效？</summary><div class="body">因為 NAS 有回應，並拒絕了登入。請檢查是否打錯字，檢查帳號是否使用雙重驗證，並檢查 DSM 的自動封鎖清單，看看是否因為重複嘗試而封鎖了你手機的位址。</div></details>
+    <details open><summary>它說連線逾時。這是什麼意思？</summary><div class="body">表示在你輸入的位址與連接埠上沒有任何回應 - 憑證根本還沒被嘗試。請檢查 HTTPS 與連接埠是否相符，手機是否在能連到 NAS 的網路上，並確認 DSM 自己的網頁介面在手機瀏覽器中、以相同的位址能夠載入。</div></details>
+    <details><summary>為什麼我的密碼正確，卻顯示沒有此帳號或密碼不正確？</summary><div class="body">因為 NAS 有回應，並拒絕了登入。請檢查是否打錯字，檢查帳號是否使用雙重驗證，並檢查 DSM 的自動封鎖清單，看看是否因為重複嘗試而封鎖了你手機的位址。</div></details>
     <details><summary>為什麼我看不到預期中的分頁？</summary><div class="body">不是沒有安裝背後的套件，就是子檢視被隱藏了。在你連線之後才安裝的套件需要重新整理 - 下拉重新整理，或重新開啟 App。</div></details>
     <details><summary>我的攝影機在家能用，出門就不行。</summary><div class="body">請開啟「透過 DSM 連接埠以通道傳送攝影機即時檢視」。關閉時，即時檢視需要連接埠 554 上的 RTSP，而這通常無法從外部連到。</div></details>
     <details><summary>我的相片顯示為空白方塊。</summary><div class="body">HEIC 相片會在裝置上解碼，因為 DSM 7.2.2 以上版本不再為它們建立預覽圖。如果較舊的相片也是空白，請在相片畫面使用重新建立索引。</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">適用於 HDFury 的 FuryPath</a> 透過你的網路控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 處理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支援 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 監控網路上 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：透過 SNMP 或 NUT 即時查看電池、續航時間、負載與電壓，一旦切換到電池供電就立即通知。</li><li><a href="https://miyarahub.com/avr-maestro/">適用於 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收機的遙控器：分區、音效模式、Audyssey 和 HEOS，支援 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">適用於 Unfolded Circle 的 UC Remote</a> 是一款適用於 Remote Two 和 Remote 3 的免費 Android 應用程式：活動、實體、正在播放和主畫面小工具。</li><li><a href="https://miyarahub.com/projector-pilot/">適用於 Epson 的 Projector Pilot</a> 透過 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影機：電源、畫面、HDR、鏡頭記憶和梯形校正，支援 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hant/">首頁</a><a href="/zh-hant/guide/">使用指南</a><a href="/zh-hant/guide/getting-started/">快速上手</a><a href="/zh-hant/compatible-nas/">相容性</a><a href="/zh-hant/best-synology-nas-app/">為何改用</a><a href="/zh-hant/synology-app-for-iphone/">iPhone 與 iPad</a><a href="/zh-hant/synology-app-for-android/">Android</a><a href="/zh-hant/synology-app-for-mac-windows/">Mac 與 Windows</a><a href="/zh-hant/ds-finder-alternative/">與 DS finder 比較</a><a href="/zh-hant/help/">說明</a><a href="/zh-hant/privacy/">隱私權</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">回報問題</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，支援 <span class="release-os">Android、iOS、macOS 與 Windows</span>，售價 <span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 為獨立 App，與 Synology Inc. 無任何隸屬、背書或贊助關係。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 與 QuickConnect 為 Synology Inc. 的商標。</p>
   </div>
 </footer>

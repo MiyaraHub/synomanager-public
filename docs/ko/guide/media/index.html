@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="모바일에서 쓰는 Synology Photos, Drive, 카메라 - Syno Manager" />
 <meta name="twitter:description" content="Synology Photos를 폴더별로 탐색하고, 전체 화면에서 사진을 스와이프하고, 기기에서 HEIC를 디코딩하고, Synology Drive를 탐색하고, Surveillance Station을 실시간으로 시청하세요." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android, iOS, macOS, Windows에서 Synology NAS를 모니터링하고 관리하는 독립 앱입니다. 실시간 시스템, 스토리지, 네트워크 수치, Docker와 패키지 센터 제어, Surveillance Station 실시간 보기, Synology Photos와 Drive, Hyper Backup과 Active Backup, Download Station, Wake-on-LAN, 온디바이스 어시스턴트를 제공합니다. Synology Inc.와 제휴, 보증 또는 후원 관계가 없습니다.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "ko",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "전체 화면에서 사진을 스와이프할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. 사진을 열고 좌우로 스와이프하면 그리드로 돌아가지 않고도 다음 또는 이전 사진으로 이동합니다. 전체 화면 사진 뷰어의 일반적인 동작이며, 이제 이 뷰어도 그렇게 작동합니다."
+        "text": "네. 사진을 열고 좌우로 넘기면 그리드로 돌아가지 않고도 다음 사진이나 이전 사진으로 이동할 수 있습니다."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "다른 앱에서는 iPhone 사진 일부가 빈 타일로 표시되는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DSM 7.2.2 이상에서는 NAS가 HEIC 파일의 미리보기 이미지를 더 이상 만들지 않습니다. Syno Manager는 Synology 공식 앱과 같은 방식으로 해당 사진을 기기에서 디코딩하므로, 최근 iPhone으로 찍은 사진이 깨진 타일이 아닌 사진으로 표시됩니다."
+        "text": "DSM 7.2.2 이상에서는 NAS가 HEIC 파일의 미리보기 이미지를 더 이상 만들지 않습니다. 그래서 Syno Manager가 기기에서 직접 해당 사진을 디코딩하므로, 최신 iPhone 사진도 깨진 타일이 아닌 제대로 된 사진으로 표시됩니다."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "집에 없을 때도 카메라를 볼 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. NAS를 추가할 때 DSM 포트를 통해 카메라 라이브 뷰 터널링을 켜면 이미 사용 중인 DSM HTTPS 포트로 라이브 뷰가 전달되므로 RTSP 포트 554를 노출할 필요가 없습니다. 토글을 끄면 라이브 뷰가 RTSP에 직접 연결되며, 내 네트워크에서는 더 빠르지만 그 포트에 접근할 수 있어야 합니다."
+        "text": "네. NAS를 추가할 때 DSM 포트를 통해 카메라 실시간 보기 터널링을 켜면, 실시간 보기가 이미 사용 중인 DSM HTTPS 포트로 전달되므로 RTSP 포트 554를 열어 둘 필요가 없습니다."
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "일부 카메라에 사진 대신 탭하여 보기라고 표시되는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "H.265 카메라이기 때문입니다. DSM은 H.264 카메라에 대해서만 실시간 스냅샷 이미지를 만들므로, H.265 카메라는 스트림을 열기 전에는 보여 줄 정지 화면이 없습니다. 카드는 빈 상자를 보여 주는 대신 그 사실을 알려 줍니다."
+        "text": "H.265 카메라이기 때문입니다. DSM은 H.264 카메라에만 실시간 스냅샷 이미지를 만들기 때문에, H.265 카메라는 스트림을 열기 전까지 보여 줄 정지 화면이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "녹화본을 재생할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "앱에서는 실시간 보기를 제공합니다. 녹화된 영상의 확인과 내보내기는 타임라인과 내보내기 도구가 있는 Surveillance Station에서 하시면 됩니다."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/ko/">홈</a> &rsaquo; <a href="/ko/guide/">사용 가이드</a> &rsaquo; 미디어</div>
       <div class="eyebrow">미디어</div>
       <h1>사진, 파일, 그리고 <span class="g">현관문</span></h1>
-      <p>세 가지 하위 화면이 있습니다. Synology Photos 라이브러리용 <b>사진</b>, Synology Drive와 팀 폴더용 <b>Drive</b>, Surveillance Station 라이브 뷰용 <b>카메라</b>입니다. 세 가지 모두 내 네트워크뿐 아니라 QuickConnect로도 작동합니다.</p>
+      <p>Syno Manager 앱에서 Media 탭은 세 가지 Synology 앱을 엽니다. Synology Photos 라이브러리를 위한 <b>Photos</b>, Synology Drive와 팀 폴더를 위한 <b>Drive</b>, <a href="/ko/guide/glossary/#surveillance-station">Surveillance Station</a> 라이브 보기를 위한 <b>Cameras</b>입니다. 세 가지 모두 내 네트워크뿐 아니라 <a href="/ko/guide/glossary/#quickconnect">QuickConnect</a>로도 작동합니다.</p>
     </div>
     <div class="hero-shot"><img alt="썸네일 미리보기가 있는 Synology Photos 라이브러리" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">라이브 뷰 연결 방식</a></li>
+      <li><a href="#if-it-fails">작동하지 않을 때</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>앱에서:</b> <span class="path">More &rsaquo; Media &rsaquo; Photos</span>, <span class="path">More &rsaquo; Media &rsaquo; Drive</span>, <span class="path">More &rsaquo; Media &rsaquo; Cameras</span>. 하단 바에 없는 탭은 More 아래에 있습니다.</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>내 앨범과 공유 앨범.</b> 내 앨범과 다른 사람이 공유한 앨범을 액세스 키로 엽니다.</li>
       <li><b>핀치 줌이 되는 전체 화면.</b> 사진을 탭하세요.</li>
       <li>휴대폰에서 바로 사진을 <b>다운로드하거나 공유</b>할 수 있습니다.</li>
-      <li><b>라이브러리 다시 인덱싱.</b> 타일이 비어 있을 때 NAS에 썸네일을 다시 만들도록 요청합니다. DSM 자체의 다시 인덱싱과 같은 작업을 여기서 시작합니다.</li>
-      <li><b>집 밖에서도 작동합니다.</b> 썸네일과 전체 이미지는 LAN뿐 아니라 QuickConnect, VPN, 모바일 데이터로도 로드됩니다.</li>
+      <li><b>라이브러리를 다시 인덱싱합니다.</b> 타일이 비어 보일 때 NAS에 썸네일을 다시 만들도록 요청합니다. <a href="/ko/guide/glossary/#dsm">DSM</a> 자체의 다시 인덱싱과 같은 작업을 여기서 시작합니다.</li>
+      <li><b>집 밖에서도 작동합니다.</b> 썸네일과 전체 이미지는 LAN뿐 아니라 QuickConnect, <a href="/ko/guide/glossary/#vpn">VPN</a>, 모바일 데이터로도 로드됩니다.</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">전체 화면</div>
       <h2>사진에서 다음 사진으로 스와이프</h2>
       <p class="lead">사진을 열고 <b>좌우로 스와이프</b>하면 그리드로 돌아가지 않고 다음 또는 이전 사진으로 이동합니다. 화면에 있는 사진에서는 핀치 줌도 그대로 작동합니다.</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">카메라</div>
-      <h2>Surveillance Station 라이브 뷰</h2>
+      <h2>휴대폰에서 Surveillance Station 라이브 보기를 볼 수 있나요?</h2>
     </div>
     <div class="with-shot left">
       <img alt="Surveillance Station 카메라 그리드" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">문제 해결</div>
+      <h2>작동하지 않을 때</h2>
+    </div>
+    <ul>
+      <li>사진 타일이 비어 있는 경우: <a href="/ko/help/#photos">사진 라이브러리의 빈 타일</a>을 참고하세요.</li>
+      <li>라이브 보기가 집에서는 되는데 밖에서는 안 되는 경우: NAS 구성에서 라이브 보기 터널을 켜세요. <a href="/ko/help/#cameras">집 밖에서의 카메라</a>를 참고하세요.</li>
+      <li>보기가 없는 경우: 패키지가 설치되어 있지 않거나, 연결한 뒤에 설치되었거나(아래로 당겨 새로 고침), 탭의 &#8942; 메뉴 &rsaquo; Customize views에서 숨겨져 있는 것입니다. <a href="/ko/help/#missing">Help</a>를 참고하세요.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">자주 묻는 질문</div>
       <h2>미디어 FAQ</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">최종 업데이트: <time datetime="2026-12-06">2026년 12월 6일</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury용 FuryPath</a>는 네트워크를 통해 VRRooM, VERTEX2, DIVA 및 기타 HDFury HDMI 프로세서를 제어합니다. EDID, HDR, Dolby Vision, CEC, eARC를 지원하며 iPhone, Android, Mac, Windows에서 사용할 수 있습니다.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a>는 네트워크의 UPS(CyberPower, APC, Eaton, Tripp Lite)를 모니터링합니다. 배터리, 예상 가동 시간, 부하, 전압을 SNMP 또는 NUT로 실시간 확인하고, 배터리 전환 즉시 알려 드립니다.</li><li><a href="https://miyarahub.com/avr-maestro/">Denon 및 Marantz용 AVR Maestro</a>는 AV 리시버를 위한 리모컨입니다. 존, 사운드 모드, Audyssey, HEOS를 지원하며 iPhone, iPad, Android, Mac, Windows에서 사용할 수 있습니다.</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle용 UC Remote</a>는 Remote Two와 Remote 3를 위한 무료 Android 앱입니다. 액티비티, 엔티티, 지금 재생 중, 홈 화면 위젯을 지원합니다.</li><li><a href="https://miyarahub.com/projector-pilot/">Epson용 Projector Pilot</a>은 Wi-Fi로 ESC/VP21과 PJLink를 사용해 Epson 프로젝터를 제어합니다. 전원, 화질, HDR, 렌즈 메모리, 키스톤을 지원하며 Android에서 사용할 수 있습니다.</li></ul>
     </nav>
     <div class="flinks"><a href="/ko/">홈</a><a href="/ko/guide/">사용 가이드</a><a href="/ko/guide/getting-started/">시작하기</a><a href="/ko/compatible-nas/">호환성</a><a href="/ko/best-synology-nas-app/">왜 갈아탈까요</a><a href="/ko/synology-app-for-iphone/">iPhone & iPad</a><a href="/ko/synology-app-for-android/">Android</a><a href="/ko/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ko/ds-finder-alternative/">vs DS finder</a><a href="/ko/help/">도움말</a><a href="/ko/privacy/">개인정보 처리방침</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">버그 신고</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">최신 버전: <span class="release-os">Android, iOS, macOS, Windows</span>용 Syno Manager <span class="release-version">3.9.1</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager는 독립 앱이며 Synology Inc.와 제휴, 보증, 후원 관계가 없습니다. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, QuickConnect는 Synology Inc.의 상표입니다.</p>
   </div>
 </footer>

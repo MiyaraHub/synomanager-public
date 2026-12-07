@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Docker, пакеты и ВМ для Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Устанавливайте пакеты DSM из Package Center, запускайте, останавливайте и перезапускайте контейнеры Docker, читайте журналы, стеки Compose и виртуальные машины." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/apps/",
   "mainEntityOfPage": "https://synomanager.com/guide/apps/",
   "inLanguage": "ru",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Можно ли установить пакет DSM с телефона?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. В Package Center приложения тот же каталог, что и в DSM - «Установленные», «Все пакеты», «Бета» и «Сообщество» - с полем поиска. Выберите пакет, выберите том и установите. Обновление и удаление работают так же, а каждое действие подтверждается повторным чтением списка пакетов, а не ответом «OK» на запрос."
+        "text": "Да. В Package Center приложения тот же каталог, что и в DSM - «Установленные», «Все пакеты», «Бета» и «Сообщество» - с полем поиска. Выберите пакет, выберите том и установите. Обновление и удаление работают так же, а каждое действие подтверждается повторным чтением списка пакетов."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Можно ли управлять стеками Docker Compose?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Подраздел «Проекты» перечисляет ваши проекты Compose и запускает или останавливает весь стек целиком, не заставляя искать каждый контейнер. Журналы стека открываются так же, как журналы контейнеров."
+        "text": "Да. Подраздел Projects показывает ваши проекты Compose и запускает или останавливает весь стек целиком. Журналы стека открываются из проекта как текст только для чтения."
       }
     },
     {
@@ -256,8 +259,47 @@
       "name": "Можно ли запускать и останавливать виртуальные машины?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да, если установлен Virtual Machine Manager. Запускайте, завершайте или принудительно выключайте любую машину. Принудительное выключение подтверждается удержанием, потому что это равносильно выдёргиванию вилки из розетки. Машина в состоянии, которое NAS не называет ни запущенным, ни выключенным, показывается именно так и получает элемент восстановления, а не кнопку «Пуск», которая не сработает."
+        "text": "Да, если установлен Virtual Machine Manager. Запускайте, завершайте или принудительно выключайте любую машину. Принудительное выключение подтверждается удержанием, потому что это равносильно выдёргиванию вилки из розетки."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли создать новый контейнер из приложения?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Создание контейнера - это выбор образа, сопоставление портов, тома и переменные окружения, то есть форма, которой место на экране, где видно всё сразу. Приложение запускает и отслеживает то, что вы создали в DSM или Portainer."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/apps/#howto-1",
+  "name": "Что происходит, когда вы нажимаете «Установить»",
+  "inLanguage": "ru",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Найдите или отфильтруйте нужный пакет."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Установить. В диалоге указан пакет, перечислены зависимости и задан вопрос, на какой том устанавливать - со свободным местом каждого тома, чтобы вы выбирали не вслепую."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Подтвердите. NAS устанавливает пакет вместе с зависимостями."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Список перечитывается. Кнопка меняется на Удалить, потому что список пакетов теперь говорит, что пакет установлен, а не потому, что запрос вернул OK."
     }
   ]
 }
@@ -287,7 +329,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство</a> &rsaquo; Приложения</div>
       <div class="eyebrow">Приложения</div>
       <h1>Всё, что <span class="g">работает на вашем NAS</span></h1>
-      <p>Четыре подраздела: <b>Package Center</b> для пакетов DSM, <b>Docker</b> для контейнеров, <b>Проекты</b> для стеков Compose и <b>Виртуальные машины</b>, если установлен VMM.</p>
+      <p>В Syno Manager вкладка Apps управляет тем, что работает на вашем NAS, в четырех подразделах: <b>Package Center</b> для пакетов <a href="/ru/guide/glossary/#dsm">DSM</a>, <b>Docker</b> для контейнеров, <b>Projects</b> для стеков Compose и <b>Virtual Machines</b>, если установлен VMM.</p>
     </div>
     <div class="hero-shot"><img alt="Контейнеры Docker с состоянием и элементами управления" src="/screenshots/docker.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -349,7 +391,7 @@
         <div class="shots one"><img alt="Диалог установки с названием пакета, его зависимостью и томом назначения" src="/screenshots/packages-install.webp" width="1324" height="2644" decoding="async" loading="lazy" /></div>
       </div>
     </div>
-    <div class="note warn" style="margin-top:24px"><b>Установка пакета добавляет экраны в приложение.</b> Список вкладок строится по тому, что ваш NAS сообщает при подключении, поэтому после установки, например, Download Station потяните для обновления или заново откройте приложение - и его подраздел появится.</div>
+    <div class="note warn" style="margin-top:24px"><b>Установка пакета добавляет в приложение экраны.</b> Список вкладок строится из того, что NAS сообщает при подключении, поэтому после установки, например, <a href="/ru/guide/glossary/#download-station">Download Station</a> потяните вниз для обновления или откройте приложение заново, и его подраздел появится.</div>
   </div>
 </section>
 
@@ -357,7 +399,7 @@
   <div class="wrap">
     <div class="section-head" id="docker">
       <div class="eyebrow">Docker</div>
-      <h2>Каждый контейнер, с нужными элементами управления</h2>
+      <h2>Можно ли управлять контейнерами Docker с телефона?</h2>
       <p class="lead">Заголовок состояния - <b>запущено из всего</b> - и затем все контейнеры NAS в одном списке.</p>
     </div>
     <ul class="plain">
@@ -376,14 +418,14 @@
   <div class="wrap">
     <div class="section-head" id="logs">
       <div class="eyebrow">Журналы</div>
-      <h2>Прочитать один раз, следить - намеренно</h2>
-      <p class="lead">Журналы контейнеров и стеков ведут себя так же, как <a href="/ru/guide/system/#logs">системный журнал</a>, и по той же причине.</p>
+      <h2>Читается один раз, обновляется по вашему запросу</h2>
+      <p class="lead">Журналы контейнеров и стеков проще, чем <a href="/ru/guide/system/#logs">системный журнал</a>: в них нет слежения в реальном времени и нет поиска.</p>
     </div>
     <ul class="plain">
       <li><b>Загружается один раз и стоит на месте</b>, поэтому строка не убегает, пока вы её читаете.</li>
-      <li><b>Нажмите «играть», чтобы следить вживую</b>, нажмите ещё раз - пауза.</li>
-      <li><b>Слежение останавливается само</b>, когда вы уходите с экрана или сворачиваете приложение - никакой забытой вкладки, которая опрашивает сервер в вашем кармане.</li>
-      <li><b>Поиск</b> одной строки в длинном журнале.</li>
+      <li><b>Refresh</b> перечитывает журнал - кнопкой или жестом вниз.</li>
+      <li><b>Перейти в конец</b> журнала контейнера можно кнопкой со стрелкой; он показывает последние 500 строк.</li>
+      <li><b>Текст можно выделять</b>, так что строку можно скопировать.</li>
     </ul>
   </div>
 </section>
@@ -401,7 +443,7 @@
         <ul class="plain" style="margin-top:16px">
           <li><b>Каждый проект</b> показывает своё имя и число запущенных контейнеров.</li>
           <li><b>Запуск или остановка проекта</b> как единого целого.</li>
-          <li><b>Журналы стека</b> открываются так же, как журналы контейнеров.</li>
+          <li><b>Журналы стеков</b> открываются как текст только для чтения с кнопкой обновления.</li>
           <li><b>Если проектов нет, так и сказано</b> - «Здесь появятся проекты Docker Compose» - вместо пустого экрана.</li>
         </ul>
       </div>
@@ -436,7 +478,7 @@
     </div>
     <details open><summary>Можно ли установить пакет DSM с телефона?</summary><div class="body">Да. В Package Center приложения тот же каталог, что и в DSM - «Установленные», «Все пакеты», «Бета» и «Сообщество» - с полем поиска. Выберите пакет, выберите том и установите. Обновление и удаление работают так же, а каждое действие подтверждается повторным чтением списка пакетов.</div></details>
     <details><summary>Можно ли перезапустить контейнер Docker из приложения?</summary><div class="body">Да. У каждого контейнера есть запуск, остановка и перезапуск, а также кнопка, открывающая его журналы. У завершившегося контейнера показана кнопка запуска, а не остановка, которую нельзя выполнить.</div></details>
-    <details><summary>Можно ли управлять стеками Docker Compose?</summary><div class="body">Да. Подраздел «Проекты» перечисляет ваши проекты Compose и запускает или останавливает весь стек. Журналы стека открываются так же, как журналы контейнеров.</div></details>
+    <details><summary>Можно ли управлять стеками Docker Compose?</summary><div class="body">Да. Подраздел Projects показывает ваши проекты Compose и запускает или останавливает весь стек целиком. Журналы стека открываются из проекта как текст только для чтения.</div></details>
     <details><summary>Можно ли запускать и останавливать виртуальные машины?</summary><div class="body">Да, если установлен Virtual Machine Manager. Запускайте, завершайте или принудительно выключайте любую машину. Принудительное выключение подтверждается удержанием, потому что это равносильно выдёргиванию вилки из розетки.</div></details>
     <details><summary>Можно ли создать новый контейнер из приложения?</summary><div class="body">Нет. Создание контейнера - это выбор образа, сопоставление портов, тома и переменные окружения, то есть форма, которой место на экране, где видно всё сразу. Приложение запускает и отслеживает то, что вы создали в DSM или Portainer.</div></details>
   </div>
@@ -450,6 +492,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -457,6 +501,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-apps">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

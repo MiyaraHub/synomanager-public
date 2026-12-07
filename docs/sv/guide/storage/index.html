@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Lagring, RAID och SMART-hälsa på Synology - Syno Manager" />
 <meta name="twitter:description" content="Synology-volymer och pooler med RAID-typ och ledigt utrymme, SMART-status och temperatur per disk, ett snabbt SMART-test och säker utmatning av USB och eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En oberoende app för att övervaka och hantera en Synology NAS från Android, iOS, macOS och Windows. System-, lagrings- och nätverksavläsningar i realtid, styrning av Docker och Paketcenter, livevy från Surveillance Station, Synology Photos och Drive, Hyper Backup och Active Backup, Download Station, Wake-on-LAN och en assistent på enheten. Inte ansluten till, godkänd av eller sponsrad av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "sv",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Vilken temperatur är för varm för en NAS-disk?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Appen färgar en disk bärnstensgul över 45 grader C och röd över 55 grader C, och systemtemperaturen bärnstensgul över 50 och röd över 60. Gränserna matar också hälsomärket på startskärmen, så en het disk syns där utan att du behöver leta efter den."
+        "text": "Appen färgar en disk gul över 45°C och röd över 55°C, och systemtemperaturen gul över 50°C och röd över 60°C. Hemskärmens hälsomärke använder inte dessa gränser. Det följer DSM:s egna varningar för disk och temperatur."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Kan jag mata ut en USB-disk på ett säkert sätt från appen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, från delvyn Extern. Utmatningen bekräftas av att disken faktiskt försvinner från enhetslistan, inte av att begäran godtogs - så en disk som säger att den matats ut har verkligen gjort det. En disk som formateras eller initieras kan inte matas ut."
+        "text": "Ja, från delvyn Extern. Utmatningen bekräftas av att disken faktiskt försvinner från enhetslistan, inte av att begäran godtogs. En disk som formateras eller initieras kan inte matas ut."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Nej. Att skapa, utöka och reparera volymer och pooler görs i DSM:s Lagringshanterare. Appen rapporterar vad din lagring gör och låter dig agera på diskar; den bygger inte om ditt diskarray från en telefon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Varför står det Okänd som tillverkare för en disk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "För att NAS-enheten inte rapporterade någon. Appen visar det den fick veta i stället för att sluta sig till en tillverkare från modellsträngen, vilket vore en gissning som presenteras som ett faktum."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; Lagring</div>
       <div class="eyebrow">Lagring</div>
       <h1>Varje volym, <span class="g">varje disk</span></h1>
-      <p>Tre delvyer: <b>Volymer &amp; pooler</b> för kapacitet och RAID, <b>Diskhälsa</b> för SMART och temperatur per disk, och <b>Extern</b> för allt som sitter i baksidan.</p>
+      <p>I Syno Manager visar fliken Storage varje volym och varje disk, i tre undervyer: <b>Volumes &amp; Pools</b> för kapacitet och <a href="/sv/guide/glossary/#raid">RAID</a>, <b>Disk Health</b> för <a href="/sv/guide/glossary/#smart">SMART</a> och temperatur per disk och <b>External</b> för allt som är inkopplat på baksidan.</p>
     </div>
     <div class="hero-shot"><img alt="Lagringsvolymer och diskar i Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Visas</th><th>Betydelse</th></tr></thead>
       <tbody>
-        <tr><td>Volymnamn</td><td>Så som DSM namnger den - <code>VOLUME_1</code>, och så vidare.</td></tr>
-        <tr><td>RAID-typ</td><td>RAID 5, SHR, RAID 1, Basic - vad poolen under än faktiskt är.</td></tr>
+        <tr><td>Volymnamn</td><td>Så som <a href="/sv/guide/glossary/#dsm">DSM</a> namnger den - <code>VOLUME_1</code> och så vidare.</td></tr>
+        <tr><td>RAID-typ</td><td>RAID 5, <a href="/sv/guide/glossary/#shr">SHR</a>, RAID 1, Basic - vad poolen under än faktiskt är.</td></tr>
         <tr><td>Status</td><td>Volymens eget tillstånd: <b>normal</b>, degraderad, havererad. Ett degraderat array är det enda på den här skärmen som är värt att agera på idag.</td></tr>
         <tr><td>Antal diskar</td><td>Hur många fysiska diskar volymen sträcker sig över.</td></tr>
-        <tr><td>Användningsfält</td><td>Grönt normalt, bärnstensgult över 80% och rött över 90%. Det är samma gränser som <a href="/sv/guide/home/#header">hälsomärket</a> använder.</td></tr>
+        <tr><td>Användningsfält</td><td>Grön normalt, gul över 80% och röd över 90%. Användningen ändrar inte <a href="/sv/guide/home/#header">hälsomärket</a>. En volyms status gör det.</td></tr>
         <tr><td>Använt / Totalt / Ledigt</td><td>Alla tre, eftersom ”70% fullt” och ”13 TB ledigt” besvarar olika frågor.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Modell</b> - diskens egen modellsträng.</li>
       <li><b>Tillverkare och typ</b> - tillverkaren och om det är en HDD eller en SSD. En disk vars tillverkare NAS-enheten inte kunde identifiera visas som <b>Okänd</b> i stället för att gissas.</li>
       <li><b>Temperatur</b>, färgad efter gränserna nedan.</li>
-      <li><b>SMART-utlåtande</b> - <b>SMART OK</b> när diskens egen självbedömning är frisk.</li>
+      <li><b>SMART-utlåtande</b> - <b>SMART: normal</b> när diskens egen självbedömning är frisk, <b>SMART: abnormal</b> när den inte är det.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Diskhälsa</div>
-      <h2>SMART, och ett test du kan starta</h2>
+      <h2>Hur kontrollerar jag Synology-diskarnas hälsa från telefonen?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Siffrorna bakom färgerna</div>
       <h2>Gränser</h2>
-      <p class="lead">Inget här är en gissning om din hårdvara - det här är de punkter där appen byter färg och, där det är relevant, startskärmens hälsomärke.</p>
+      <p class="lead">Inget här är en gissning om din hårdvara - det här är de punkter där appen byter färg. Hemskärmens hälsomärke använder dem inte.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Avläsning</th><th>Bärnsten vid</th><th>Röd vid</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Disktemperatur</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Systemtemperatur</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Volymanvändning</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS-laddning</td><td>under 50%</td><td>under 20%</td></tr>
+        <tr><td><a href="/sv/guide/glossary/#ups">UPS</a>-laddning</td><td>under 50%</td><td>under 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Växla mellan &deg;C och &deg;F i <a href="/sv/guide/settings/#preferences">Inställningar &rsaquo; Temperaturenhet</a>. Varje temperatur i appen följer det direkt, även de på startskärmen och i widgetarna.</div>
@@ -424,7 +435,7 @@
       <h2>FAQ om lagring</h2>
     </div>
     <details open><summary>Kan jag se SMART-status för varje disk?</summary><div class="body">Ja. Delvyn Diskhälsa listar varje disk med modell, om det är en HDD eller SSD, kapacitet, temperatur och SMART-utlåtande. Du kan också starta ett snabbt SMART-test på valfri disk från telefonen.</div></details>
-    <details><summary>Vilken temperatur är för varm för en NAS-disk?</summary><div class="body">Appen färgar en disk bärnstensgul över 45&deg;C och röd över 55&deg;C, och systemtemperaturen bärnstensgul över 50&deg;C och röd över 60&deg;C. Gränserna matar också hälsomärket på startskärmen.</div></details>
+    <details><summary>Vilken temperatur är för varm för en NAS-disk?</summary><div class="body">Appen färgar en disk gul över 45&deg;C och röd över 55&deg;C, och systemtemperaturen gul över 50&deg;C och röd över 60&deg;C. Hemskärmens hälsomärke använder inte dessa gränser. Det följer DSM:s egna varningar för disk och temperatur.</div></details>
     <details><summary>Kan jag mata ut en USB-disk på ett säkert sätt från appen?</summary><div class="body">Ja, från delvyn Extern. Utmatningen bekräftas av att disken faktiskt försvinner från enhetslistan, inte av att begäran godtogs. En disk som formateras eller initieras kan inte matas ut.</div></details>
     <details><summary>Kan jag skapa eller utöka en volym från appen?</summary><div class="body">Nej. Att skapa, utöka och reparera volymer och pooler görs i DSM:s Lagringshanterare. Appen rapporterar vad din lagring gör och låter dig agera på diskar; den bygger inte om ditt diskarray från en telefon.</div></details>
     <details><summary>Varför står det Okänd som tillverkare för en disk?</summary><div class="body">För att NAS-enheten inte rapporterade någon. Appen visar det den fick veta i stället för att sluta sig till en tillverkare från modellsträngen, vilket vore en gissning som presenteras som ett faktum.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Senast uppdaterad <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath för HDFury</a> styr VRRooM, VERTEX2, DIVA och andra HDMI-processorer från HDFury över ditt nätverk: EDID, HDR, Dolby Vision, CEC och eARC, på iPhone, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> övervakar UPS:er på ditt nätverk, från CyberPower, APC, Eaton eller Tripp Lite: batteri, drifttid, belastning och spänning live via SNMP eller NUT, med ett larm i samma stund som den växlar till batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro för Denon och Marantz</a> är fjärrkontrollen till din AV-receiver: zoner, ljudlägen, Audyssey och HEOS, på iPhone, iPad, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote för Unfolded Circle</a> är en gratis Android-app för Remote Two och Remote 3: aktiviteter, entiteter, nu spelas och widgets för startskärmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot för Epson</a> styr din Epson-projektor över Wi-Fi med ESC/VP21 och PJLink: ström, bild, HDR, linsminne och keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/sv/">Hem</a><a href="/sv/guide/">Användarguide</a><a href="/sv/guide/getting-started/">Kom igång</a><a href="/sv/compatible-nas/">Kompatibilitet</a><a href="/sv/best-synology-nas-app/">Varför byta</a><a href="/sv/synology-app-for-iphone/">iPhone & iPad</a><a href="/sv/synology-app-for-android/">Android</a><a href="/sv/synology-app-for-mac-windows/">Mac & Windows</a><a href="/sv/ds-finder-alternative/">mot DS finder</a><a href="/sv/help/">Hjälp</a><a href="/sv/privacy/">Integritet</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportera en bugg</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Senaste version: Syno Manager <span class="release-version">3.9.1</span> för <span class="release-os">Android, iOS, macOS och Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager är en oberoende app och är inte knuten till, godkänd av eller sponsrad av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station och QuickConnect är varumärken som tillhör Synology Inc.</p>
   </div>
 </footer>

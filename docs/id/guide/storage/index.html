@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Penyimpanan, RAID &amp; Kesehatan SMART Synology - Syno Manager" />
 <meta name="twitter:description" content="Volume dan pool Synology dengan jenis RAID dan ruang kosong, status SMART dan suhu per drive, Quick SMART Test, serta eject aman untuk USB dan eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Aplikasi independen untuk memantau dan mengelola NAS Synology dari Android, iOS, macOS, dan Windows. Pembacaan sistem, penyimpanan, dan jaringan secara langsung, kontrol Docker dan Package Center, tampilan langsung Surveillance Station, Synology Photos dan Drive, Hyper Backup dan Active Backup, Download Station, Wake-on-LAN, dan asisten di perangkat. Tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "id",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Suhu berapa yang terlalu panas untuk drive NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aplikasi mewarnai drive amber di atas 45 derajat C dan merah di atas 55 derajat C, dan suhu sistem amber di atas 50 dan merah di atas 60. Ambang batas itu juga memengaruhi lencana kesehatan di layar beranda, sehingga drive yang panas muncul di sana tanpa perlu Anda cari."
+        "text": "Aplikasi mewarnai drive kuning di atas 45°C dan merah di atas 55°C, dan suhu sistem kuning di atas 50°C dan merah di atas 60°C. Lencana kesehatan layar beranda tidak memakai ambang ini; ia mengikuti peringatan drive dan suhu DSM sendiri."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Bisakah saya mengeluarkan drive USB dengan aman dari aplikasi?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bisa, dari sub-tampilan Eksternal. Eject dikonfirmasi oleh drive yang benar-benar hilang dari daftar perangkat, bukan oleh permintaan yang diterima - jadi drive yang dinyatakan sudah dikeluarkan memang sudah dikeluarkan. Drive yang sedang diformat atau diinisialisasi tidak bisa dikeluarkan."
+        "text": "Ya, dari sub-tampilan Eksternal. Eject dikonfirmasi oleh drive yang benar-benar hilang dari daftar perangkat, bukan oleh permintaan yang diterima. Drive yang sedang diformat atau diinisialisasi tidak bisa dikeluarkan."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Tidak. Membuat, memperluas, dan memperbaiki volume serta pool dilakukan di Storage Manager DSM. Aplikasi melaporkan apa yang dilakukan penyimpanan Anda dan memungkinkan Anda menindak drive; aplikasi tidak menyusun ulang array Anda dari ponsel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mengapa vendor sebuah drive tertulis Tidak diketahui?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karena NAS tidak melaporkannya. Aplikasi menampilkan apa yang diberitahukan, bukan menyimpulkan produsen dari string model, yang berarti tebakan yang disajikan sebagai fakta."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; <a href="/id/guide/">Panduan Pengguna</a> &rsaquo; Penyimpanan</div>
       <div class="eyebrow">Penyimpanan</div>
       <h1>Setiap volume, <span class="g">setiap drive</span></h1>
-      <p>Tiga sub-tampilan: <b>Volume &amp; Pool</b> untuk kapasitas dan RAID, <b>Kesehatan Disk</b> untuk SMART dan suhu per drive, dan <b>Eksternal</b> untuk apa pun yang dicolokkan di bagian belakang.</p>
+      <p>Di Syno Manager, tab Penyimpanan menampilkan setiap volume dan setiap drive, dalam tiga sub-tampilan: <b>Volume &amp; Kumpulan</b> untuk kapasitas dan <a href="/id/guide/glossary/#raid">RAID</a>, <b>Kesehatan Disk</b> untuk <a href="/id/guide/glossary/#smart">SMART</a> dan suhu per drive, dan <b>Eksternal</b> untuk apa pun yang dicolokkan di bagian belakang.</p>
     </div>
     <div class="hero-shot"><img alt="Volume dan drive penyimpanan di Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Ditampilkan</th><th>Arti</th></tr></thead>
       <tbody>
-        <tr><td>Nama volume</td><td>Sesuai penamaan DSM - <code>VOLUME_1</code>, dan seterusnya.</td></tr>
-        <tr><td>Jenis RAID</td><td>RAID 5, SHR, RAID 1, Basic - apa pun jenis pool yang sebenarnya ada di bawahnya.</td></tr>
+        <tr><td>Nama volume</td><td>Seperti penamaan <a href="/id/guide/glossary/#dsm">DSM</a> - <code>VOLUME_1</code>, dan seterusnya.</td></tr>
+        <tr><td>Jenis RAID</td><td>RAID 5, <a href="/id/guide/glossary/#shr">SHR</a>, RAID 1, Basic - apa pun kumpulan di bawahnya sebenarnya.</td></tr>
         <tr><td>Status</td><td>Status volume itu sendiri: <b>normal</b>, terdegradasi, crash. Array yang terdegradasi adalah satu-satunya hal di layar ini yang layak ditangani hari ini.</td></tr>
         <tr><td>Jumlah drive</td><td>Berapa banyak drive fisik yang dicakup volume.</td></tr>
-        <tr><td>Bilah penggunaan</td><td>Hijau secara normal, amber di atas 80% dan merah di atas 90%. Itu ambang batas yang sama dengan yang dipakai <a href="/id/guide/home/#header">lencana kesehatan</a>.</td></tr>
+        <tr><td>Bilah penggunaan</td><td>Hijau normalnya, kuning di atas 80% dan merah di atas 90%. Penggunaan tidak mengubah <a href="/id/guide/home/#header">lencana kesehatan</a>; status volume yang mengubahnya.</td></tr>
         <tr><td>Terpakai / Total / Kosong</td><td>Ketiganya, karena “70% penuh” dan “13 TB kosong” menjawab pertanyaan yang berbeda.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Model</b> - string model drive itu sendiri.</li>
       <li><b>Vendor dan jenis</b> - produsen dan apakah HDD atau SSD. Drive yang vendornya tidak dapat dikenali NAS ditampilkan sebagai <b>Tidak diketahui</b>, bukan ditebak.</li>
       <li><b>Suhu</b>, diberi warna sesuai ambang batas di bawah.</li>
-      <li><b>Vonis SMART</b> - <b>SMART OK</b> saat penilaian mandiri drive itu sehat.</li>
+      <li><b>Vonis SMART</b> - <b>SMART: normal</b> bila penilaian mandiri drive sehat, <b>SMART: abnormal</b> bila tidak.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Kesehatan Disk</div>
-      <h2>SMART, dan tes yang bisa Anda mulai</h2>
+      <h2>Bagaimana cara memeriksa kesehatan disk Synology dari ponsel?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Angka di balik warna</div>
       <h2>Ambang batas</h2>
-      <p class="lead">Tidak ada yang di sini berupa tebakan tentang perangkat keras Anda - ini adalah titik tempat aplikasi mengubah warna dan, jika relevan, lencana kesehatan di layar beranda.</p>
+      <p class="lead">Tidak ada di sini yang berupa tebakan tentang perangkat keras Anda - ini adalah titik-titik tempat aplikasi mengubah warna. Lencana kesehatan layar beranda tidak memakainya.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Pembacaan</th><th>Amber pada</th><th>Merah pada</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Suhu drive</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Suhu sistem</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Penggunaan volume</td><td>80%</td><td>90%</td></tr>
-        <tr><td>Daya UPS</td><td>di bawah 50%</td><td>di bawah 20%</td></tr>
+        <tr><td>Daya <a href="/id/guide/glossary/#ups">UPS</a></td><td>di bawah 50%</td><td>di bawah 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Beralih antara &deg;C dan &deg;F di <a href="/id/guide/settings/#preferences">Pengaturan &rsaquo; Satuan Suhu</a>. Setiap suhu di aplikasi langsung mengikutinya, termasuk yang ada di layar beranda dan di widget.</div>
@@ -424,7 +435,7 @@
       <h2>FAQ Penyimpanan</h2>
     </div>
     <details open><summary>Bisakah saya melihat status SMART untuk setiap drive?</summary><div class="body">Bisa. Sub-tampilan Kesehatan Disk mencantumkan setiap drive beserta modelnya, apakah HDD atau SSD, kapasitas, suhu, dan vonis SMART-nya. Anda juga bisa memulai Quick SMART Test pada drive mana pun dari ponsel.</div></details>
-    <details><summary>Suhu berapa yang terlalu panas untuk drive NAS?</summary><div class="body">Aplikasi mewarnai drive amber di atas 45&deg;C dan merah di atas 55&deg;C, dan suhu sistem amber di atas 50&deg;C dan merah di atas 60&deg;C. Ambang batas itu juga memengaruhi lencana kesehatan di layar beranda.</div></details>
+    <details><summary>Suhu berapa yang terlalu panas untuk drive NAS?</summary><div class="body">Aplikasi mewarnai drive kuning di atas 45&deg;C dan merah di atas 55&deg;C, dan suhu sistem kuning di atas 50&deg;C dan merah di atas 60&deg;C. Lencana kesehatan layar beranda tidak memakai ambang ini; ia mengikuti peringatan drive dan suhu DSM sendiri.</div></details>
     <details><summary>Bisakah saya mengeluarkan drive USB dengan aman dari aplikasi?</summary><div class="body">Ya, dari sub-tampilan Eksternal. Eject dikonfirmasi oleh drive yang benar-benar hilang dari daftar perangkat, bukan oleh permintaan yang diterima. Drive yang sedang diformat atau diinisialisasi tidak bisa dikeluarkan.</div></details>
     <details><summary>Bisakah saya membuat atau memperluas volume dari aplikasi?</summary><div class="body">Tidak. Membuat, memperluas, dan memperbaiki volume serta pool dilakukan di Storage Manager DSM. Aplikasi melaporkan apa yang dilakukan penyimpanan Anda dan memungkinkan Anda menindak drive; aplikasi tidak menyusun ulang array Anda dari ponsel.</div></details>
     <details><summary>Mengapa vendor sebuah drive tertulis Tidak diketahui?</summary><div class="body">Karena NAS tidak melaporkannya. Aplikasi menampilkan apa yang diberitahukan, bukan menyimpulkan produsen dari string model, yang berarti tebakan yang disajikan sebagai fakta.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Terakhir diperbarui <time datetime="2026-12-06">6 Desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath untuk HDFury</a> mengendalikan VRRooM, VERTEX2, DIVA, dan prosesor HDMI HDFury lainnya melalui jaringan Anda: EDID, HDR, Dolby Vision, CEC, dan eARC, di iPhone, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> memantau UPS di jaringan Anda, dari CyberPower, APC, Eaton, atau Tripp Lite: baterai, perkiraan waktu operasi, beban, dan tegangan secara langsung lewat SNMP atau NUT, dengan peringatan begitu perangkat beralih ke baterai.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro untuk Denon dan Marantz</a> adalah remote untuk receiver AV Anda: zona, mode suara, Audyssey, dan HEOS, di iPhone, iPad, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote untuk Unfolded Circle</a> adalah aplikasi Android gratis untuk Remote Two dan Remote 3: aktivitas, entitas, sedang diputar, dan widget layar utama.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot untuk Epson</a> mengendalikan proyektor Epson Anda lewat Wi-Fi dengan ESC/VP21 dan PJLink: daya, gambar, HDR, memori lensa, dan keystone, di Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/id/">Beranda</a><a href="/id/guide/">Panduan Pengguna</a><a href="/id/guide/getting-started/">Memulai</a><a href="/id/compatible-nas/">Kompatibilitas</a><a href="/id/best-synology-nas-app/">Mengapa beralih</a><a href="/id/synology-app-for-iphone/">iPhone & iPad</a><a href="/id/synology-app-for-android/">Android</a><a href="/id/synology-app-for-mac-windows/">Mac & Windows</a><a href="/id/ds-finder-alternative/">vs DS finder</a><a href="/id/help/">Bantuan</a><a href="/id/privacy/">Privasi</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Laporkan bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Rilis terbaru: Syno Manager <span class="release-version">3.9.1</span> untuk <span class="release-os">Android, iOS, macOS dan Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager adalah aplikasi independen dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, dan QuickConnect adalah merek dagang Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Monitor di Synology Hyper Backup sul telefono - Syno Manager" />
 <meta name="twitter:description" content="Ogni attività di Hyper Backup con lo spazio che occupa davvero nella destinazione, più i dispositivi di Active Backup for Business e la dimensione deduplicata." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Un'app indipendente per monitorare e gestire un NAS Synology da Android, iOS, macOS e Windows. Letture di sistema, archiviazione e rete in tempo reale, controllo di Docker e del Centro pacchetti, visualizzazione live di Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e un assistente sul dispositivo. Non affiliata, approvata né sponsorizzata da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup/",
   "inLanguage": "it",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Qual è la differenza tra dimensione del backup e dimensione dell'origine?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La dimensione dell'origine è la quantità di dati di cui l'attività esegue il backup. La dimensione del backup è lo spazio che occupa davvero nella destinazione, dopo deduplicazione e compressione. Vederle insieme è il modo per capire cosa ti fanno risparmiare - e se una destinazione si sta riempiendo più in fretta di quanto cresce l'origine."
+        "text": "La dimensione dell'origine è la quantità di dati di cui l'attività esegue il backup. La dimensione del backup è lo spazio che occupa davvero nella destinazione, dopo deduplicazione e compressione. Vederle insieme mostra cosa ti fanno risparmiare, e se una destinazione si sta riempiendo più in fretta di quanto cresce la sua origine."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Mostra Active Backup for Business?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. La scheda e la sua vista di dettaglio mostrano la dimensione deduplicata totale del repository di backup, suddivisa per carico di lavoro - PC, server, macchine virtuali e dispositivi DSM - ciascuno con il suo numero di dispositivi, più ogni dispositivo protetto con l'ora dell'ultimo backup e un pulsante Esegui backup ora."
+        "text": "Sì - la dimensione deduplicata del repository suddivisa per carico di lavoro, ciascuno con il suo numero di dispositivi, più ogni dispositivo protetto con l'ora dell'ultimo backup e un pulsante Esegui backup ora."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Mi avvisa se un backup è fallito?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. Lo stato è mostrato per ogni attività, e un'attività fallita fa anche salire l'indicatore di stato nella schermata Home, così lo scopri senza andarlo a cercare."
+        "text": "Sì. Lo stato è mostrato per ogni attività e un'attività non riuscita mostra un'icona di errore rossa sulla scheda Backup della schermata Home."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso ripristinare da un backup nell'app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. I ripristini si fanno in Hyper Backup o Active Backup, dove si trovano il selettore delle versioni e la scelta della destinazione. L'app monitora e avvia i backup; non rimette i dati al loro posto."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/it/">Home</a> &rsaquo; <a href="/it/guide/">Guida utente</a> &rsaquo; Backup</div>
       <div class="eyebrow">Backup</div>
       <h1>Il backup è <span class="g">partito davvero?</span></h1>
-      <p>La domanda che chi ha un NAS si pone più spesso, con risposta in una sola schermata. <b>Backup</b> riguarda Hyper Backup; <b>Active Backup</b> riguarda Active Backup for Business.</p>
+      <p>Syno Manager mostra se i tuoi backup Synology sono davvero stati eseguiti, in una sola schermata: <b>Backup</b> copre <a href="/it/guide/glossary/#hyper-backup">Hyper Backup</a> e <b>Active Backup</b> copre Active Backup for Business.</p>
     </div>
     <div class="hero-shot"><img alt="Attività di Hyper Backup con dimensione del backup, dimensione dell'origine e prossima esecuzione" src="/screenshots/backup-hyper.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -304,7 +315,7 @@
 
     <div class="section-head" id="hyper">
       <div class="eyebrow">Hyper Backup</div>
-      <h2>Ogni attività e cosa sta facendo</h2>
+      <h2>I miei task di Hyper Backup sono stati eseguiti?</h2>
       <p class="lead">Un riepilogo in alto - quante attività, quante integre, quante in difficoltà - poi una scheda per ogni attività.</p>
     </div>
     <div class="tscroll"><table class="t">
@@ -342,7 +353,7 @@
   <div class="wrap">
     <div class="section-head" id="active">
       <div class="eyebrow">Active Backup</div>
-      <h2>Active Backup for Business</h2>
+      <h2>Posso controllare Active Backup for Business dal telefono?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -350,7 +361,7 @@
         <h3 style="margin-top:20px">Dimensione del backup</h3>
         <ul class="plain">
           <li><b>La dimensione deduplicata totale</b> del repository, per volume.</li>
-          <li><b>Suddivisa per carico di lavoro</b> - PC, server, macchine virtuali e dispositivi DSM - ciascuno con il proprio numero di dispositivi e dimensione.</li>
+          <li><b>Suddiviso per carico di lavoro</b> - PC, server, macchine virtuali e dispositivi <a href="/it/guide/glossary/#dsm">DSM</a> - ciascuno con il proprio numero di dispositivi e dimensione.</li>
           <li><b>Etichettata per ciò che è:</b> dimensione deduplicata nella destinazione, come riportata da Active Backup. Non una somma di dimensioni di origine spacciata per tale.</li>
         </ul>
         <h3 style="margin-top:22px">Dispositivi</h3>
@@ -394,7 +405,7 @@
     </div>
     <ul class="plain">
       <li><b>L'attività lo dice</b> sulla sua scheda, con lo stato riportato dal NAS.</li>
-      <li><b>L'indicatore di stato della schermata Home</b> lo riflette, così un backup fallito emerge nella prima schermata che vedi invece che a tre tocchi di distanza.</li>
+      <li><b>La scheda Backup della schermata Home</b> lo segnala con un'icona di errore rossa, così un backup non riuscito emerge nella prima schermata che vedi invece che tre tocchi più in là.</li>
       <li><b>Un dispositivo di cui non è mai stato fatto il backup</b> viene mostrato come <b>Mai</b> invece che come vuoto o zero - che sembrerebbero «tutto a posto».</li>
     </ul>
     <div class="note"><b>Cosa non farà l'app:</b> creare o modificare un'attività di backup, cambiare una politica di conservazione o ripristinare da un backup. Sono compiti propri di Hyper Backup, e un ripristino in particolare non è qualcosa da avviare per sbaglio da un telefono.</div>
@@ -410,7 +421,7 @@
     <details open><summary>Posso avviare un backup dal telefono?</summary><div class="body">Sì. Ogni attività di Hyper Backup ha un pulsante Esegui ora, e un'attività in corso mostra una barra di avanzamento in tempo reale che puoi annullare.</div></details>
     <details><summary>Qual è la differenza tra dimensione del backup e dimensione dell'origine?</summary><div class="body">La dimensione dell'origine è la quantità di dati di cui l'attività esegue il backup. La dimensione del backup è lo spazio che occupa davvero nella destinazione, dopo deduplicazione e compressione. Vederle insieme mostra cosa ti fanno risparmiare, e se una destinazione si sta riempiendo più in fretta di quanto cresce la sua origine.</div></details>
     <details><summary>Mostra Active Backup for Business?</summary><div class="body">Sì - la dimensione deduplicata del repository suddivisa per carico di lavoro, ciascuno con il suo numero di dispositivi, più ogni dispositivo protetto con l'ora dell'ultimo backup e un pulsante Esegui backup ora.</div></details>
-    <details><summary>Mi avvisa se un backup è fallito?</summary><div class="body">Sì. Lo stato è mostrato per ogni attività, e un'attività fallita fa salire anche l'indicatore di stato nella schermata Home.</div></details>
+    <details><summary>Mi avvisa se un backup è fallito?</summary><div class="body">Sì. Lo stato è mostrato per ogni attività e un'attività non riuscita mostra un'icona di errore rossa sulla scheda Backup della schermata Home.</div></details>
     <details><summary>Posso ripristinare da un backup nell'app?</summary><div class="body">No. I ripristini si fanno in Hyper Backup o Active Backup, dove si trovano il selettore delle versioni e la scelta della destinazione. L'app monitora e avvia i backup; non rimette i dati al loro posto.</div></details>
   </div>
 </section>
@@ -423,6 +434,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ultimo aggiornamento: <time datetime="2026-12-06">6 dicembre 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -430,6 +443,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath per HDFury</a> controlla VRRooM, VERTEX2, DIVA e altri processori HDMI HDFury attraverso la tua rete: EDID, HDR, Dolby Vision, CEC ed eARC, su iPhone, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitora il gruppo di continuità sulla tua rete, di CyberPower, APC, Eaton o Tripp Lite: batteria, autonomia, carico e tensione in tempo reale via SNMP o NUT, con un avviso nel momento in cui passa a batteria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro per Denon e Marantz</a> è il telecomando del tuo ricevitore AV: zone, modalità audio, Audyssey e HEOS, su iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote per Unfolded Circle</a> è un'app Android gratuita per Remote Two e Remote 3: attività, entità, riproduzione in corso e widget per la schermata Home.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot per Epson</a> controlla il tuo proiettore Epson via Wi-Fi con ESC/VP21 e PJLink: accensione, immagine, HDR, memoria dell'obiettivo e correzione trapezoidale, su Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/it/">Home</a><a href="/it/guide/">Guida utente</a><a href="/it/guide/getting-started/">Per iniziare</a><a href="/it/compatible-nas/">Compatibilità</a><a href="/it/best-synology-nas-app/">Perché passare</a><a href="/it/synology-app-for-iphone/">iPhone e iPad</a><a href="/it/synology-app-for-android/">Android</a><a href="/it/synology-app-for-mac-windows/">Mac e Windows</a><a href="/it/ds-finder-alternative/">vs DS finder</a><a href="/it/help/">Aiuto</a><a href="/it/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Segnala un bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versione: Syno Manager <span class="release-version">3.9.1</span> per <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager è un'app indipendente e non è affiliata, approvata o sponsorizzata da Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect sono marchi di Synology Inc.</p>
   </div>
 </footer>

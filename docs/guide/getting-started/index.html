@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Connect Your Synology NAS - Syno Manager Setup" />
 <meta name="twitter:description" content="Add your Synology NAS in under a minute: address and port, HTTPS and self-signed certificates, QuickConnect, 2FA, and what to do when it will not connect." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "en",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "What do I need to use Syno Manager?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Synology NAS running DSM 7.0 or later, a DSM account on it, and a device running Android 7+, iOS 16+, macOS 11+ or Windows. Nothing has to be installed on the NAS - the app uses DSM's own APIs, which are already there."
+        "text": "A Synology NAS running DSM 7.0 or later, a DSM account on it, and a device running Android 7+, iOS 16+, macOS 12+ or Windows. Nothing has to be installed on the NAS - the app uses DSM's own APIs, which are already there."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "It says connection timeout. What now?",
+      "name": "It says the connection timed out. What now?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "That message means the app never got an answer, which is almost always the address, the port, or the network the phone is on. Check that HTTPS matches the port, that the phone is on the same network as the NAS if you are using a local IP, and that DSM's own web interface loads in the phone's browser at the same address and port."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add more than one NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as many as you like. Each keeps its own credentials. The dashboard layout and settings are shared by all of them, and you switch between them from the device list. See multiple NAS devices (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Two-factor authentication",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Enable the toggle on the Add NAS form."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Type the current six-digit code from your authenticator into the TOTP Code field, next to the password."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect. The app signs in with both at once."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "The device is remembered. After the first login DSM issues a device token, and later logins skip the code. The token is stored the same way the password is, in the platform keychain."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "If DSM asks again later, a Two-Factor Authentication screen takes the code or one of your backup codes, with a Remember this device checkbox."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "The short checklist",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Open DSM in the phone's browser at exactly the address and port you typed. If the browser cannot reach it either, the problem is the network or the address, not the app."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Check HTTPS matches the port. Port 5001 with HTTPS off, or 5000 with it on, will time out. They are different listeners."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Turn off Verify SSL Certificate if the NAS uses the certificate it shipped with."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Check the phone's network. A local IP is unreachable over mobile data. Either join the Wi-Fi, or use QuickConnect, a domain or a VPN."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "On iOS, allow local network access. Settings \u203a Apps \u203a Syno Manager \u203a Local Network. Without it, iOS silently blocks connections to addresses on your own network."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Check DSM's firewall. Control Panel \u203a Security \u203a Firewall. A rule that allows only certain addresses will block a phone that is not one of them."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Check auto-block. Control Panel \u203a Security \u203a Account. Repeated failed sign-ins can block your phone's address; it will be listed there and can be removed."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; Getting started</div>
       <div class="eyebrow">Getting started</div>
       <h1>Connected in <span class="g">under a minute</span></h1>
-      <p>Nothing gets installed on the NAS. Syno Manager talks to DSM's own APIs, which are already running - you just tell it where your DiskStation is and who you are.</p>
+      <p>Syno Manager connects to your Synology NAS without installing anything on it. It talks to <a href="/guide/glossary/#dsm">DSM</a>'s own APIs, which are already running - you just tell it where your DiskStation is and who you are.</p>
     </div>
     <div class="hero-shot"><img alt="The Add NAS form in Syno Manager" src="../../screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>A Synology NAS</td><td>Any model running <b>DSM 7.0 or later</b>. Nothing is installed on it - the app uses the same APIs DSM's web interface uses.</td></tr>
         <tr><td>A DSM account</td><td>Your normal DSM username and password. An administrator account sees everything; a non-administrator sees what DSM lets it see, and the app hides the rest rather than showing controls that will be refused.</td></tr>
-        <tr><td>Your device</td><td><b>Android 7.0</b> or later, <b>iOS 16.0</b> or later, <b>macOS 11.0</b> or later, or <b>Windows</b>. Same app on all four.</td></tr>
-        <tr><td>A route to the NAS</td><td>The same local network, a VPN into it, a custom domain, or QuickConnect. Any one of them is enough.</td></tr>
+        <tr><td>Your device</td><td><b>Android 7.0</b> or later, <b>iOS 16.0</b> or later, <b>macOS 12.0</b> or later, or <b>Windows</b>. Same app on all four.</td></tr>
+        <tr><td>A route to the NAS</td><td>The same local network, a <a href="/guide/glossary/#vpn">VPN</a> into it, a custom domain, or <a href="/guide/glossary/#quickconnect">QuickConnect</a>. Any one of them is enough.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>You do not need an administrator account</b> just to look. Monitoring works for any DSM user. Control actions - restarting a container, running a backup, ejecting a drive - need whatever permission DSM itself requires for that action, and the app reports a refusal rather than pretending it worked.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Where your ID lives.</b> DSM, under <b>Control Panel &rsaquo; External Access &rsaquo; QuickConnect</b>. It has to be enabled there first.</li>
       <li><b>What it costs you.</b> The relay adds latency, so thumbnails and live view load more slowly than they do on your own network. Everything still works.</li>
-      <li><b>What it saves you.</b> No port forwarding, no dynamic-DNS to keep current, and nothing exposed to the internet on your side.</li>
+      <li><b>What it saves you.</b> No <a href="/guide/glossary/#port-forwarding">port forwarding</a>, no dynamic-DNS to keep current, and nothing exposed to the internet on your side.</li>
     </ul>
-    <div class="note"><b>You can have both.</b> Adding the same NAS twice - once by local IP, once by QuickConnect - gives you a fast entry for home and a reliable one for away. They are separate entries with separate layouts, so pick whichever you are nearer to.</div>
+    <div class="note"><b>You can have both.</b> Adding the same NAS twice - once by local IP, once by QuickConnect - gives you a fast entry for home and a reliable one for away. They are separate entries, so pick whichever you are nearer to.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Two-factor authentication</h2>
-      <p class="lead">If your DSM account is protected by an authenticator app, turn <b>Two-Factor Authentication (2FA)</b> on before saving. The app asks for your six-digit code straight after the password is accepted.</p>
+      <p class="lead">If your DSM account is protected by an authenticator app, turn <b>Two-Factor Authentication (2FA)</b> on before saving. A <b>TOTP Code</b> field then appears on the Add NAS form itself.</p>
     </div>
     <ol class="steps">
       <li><b>Enable the toggle</b> on the Add NAS form.</li>
-      <li><b>Save &amp; Connect.</b> The app signs in, and DSM asks for the second factor.</li>
-      <li><b>Enter the code</b> from your authenticator.</li>
-      <li><b>Choose whether to remember this device.</b> If you do, DSM issues a device token and this phone is not asked for a code again. The token is stored the same way the password is, in the platform keychain.</li>
+      <li><b>Type the current six-digit code</b> from your authenticator into the <b>TOTP Code</b> field, next to the password.</li>
+      <li><b>Save &amp; Connect.</b> The app signs in with both at once.</li>
+      <li><b>The device is remembered.</b> After the first login DSM issues a device token, and later logins skip the code. The token is stored the same way the password is, in the platform keychain.</li>
+      <li><b>If DSM asks again later</b>, a <b>Two-Factor Authentication</b> screen takes the code or one of your backup codes, with a <b>Remember this device</b> checkbox.</li>
     </ol>
     <div class="note warn"><b>If codes are rejected</b>, check the clock. Authenticator codes are derived from the current time, so a phone or a NAS whose clock has drifted will generate or expect the wrong number. The NAS's time source is shown on the <a href="/guide/home/">home screen</a> quick-stats row.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>What it says</th><th>What it means</th></tr></thead>
       <tbody>
-        <tr><td>Connection timeout</td><td>Nothing answered. The address, the port, or the network the phone is on - not the credentials, which were never tried.</td></tr>
-        <tr><td>Invalid credentials</td><td>The NAS answered and rejected the sign-in. The address and port are right; the username or password is not.</td></tr>
+        <tr><td>The connection timed out</td><td>Nothing answered. The address, the port, or the network the phone is on - not the credentials, which were never tried.</td></tr>
+        <tr><td>No such account or incorrect password</td><td>The NAS answered and rejected the sign-in. The address and port are right; the username or password is not.</td></tr>
         <tr><td>Certificate error</td><td>HTTPS is on and <b>Verify SSL Certificate</b> is also on against a self-signed certificate. Turn verification off.</td></tr>
         <tr><td>2FA required</td><td>The account uses two-factor authentication and the toggle is off. Turn it on and try again.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="The Syno Manager home screen after connecting" src="../../screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>The app asks what your NAS can do.</b> It queries DSM's API catalogue and keeps the list. That is why a NAS without Surveillance Station never shows a Cameras tab, and why installing a package makes its screen appear.</li>
+          <li><b>The app asks what your NAS can do.</b> It queries DSM's API catalogue and keeps the list. That is why a NAS without <a href="/guide/glossary/#surveillance-station">Surveillance Station</a> never shows a Cameras tab, and why installing a package makes its screen appear.</li>
           <li><b>Every supported card is switched on.</b> New cards arrive visible rather than hidden, so a feature your NAS supports is one you can see. <a href="/guide/customizing/">Customize</a> is where you turn things off, not where you go to find them.</li>
           <li><b>The NAS's MAC address is captured</b> so <a href="/guide/wake-on-lan/">Wake-on-LAN</a> can work later without you looking it up.</li>
           <li><b>A short welcome appears once.</b> It says what the app does and where to change things. There is a checkbox to stop it appearing again.</li>
@@ -477,7 +571,7 @@
       <li><b>Check DSM's firewall.</b> Control Panel &rsaquo; Security &rsaquo; Firewall. A rule that allows only certain addresses will block a phone that is not one of them.</li>
       <li><b>Check auto-block.</b> Control Panel &rsaquo; Security &rsaquo; Account. Repeated failed sign-ins can block your phone's address; it will be listed there and can be removed.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/help/">Full troubleshooting guide</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/guide/cannot-connect/">Every connection message, check by check</a> &nbsp; <a class="btn ghost" href="/help/">Full troubleshooting guide</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Common questions</div>
       <h2>Setup FAQ</h2>
     </div>
-    <details open><summary>What do I need to use Syno Manager?</summary><div class="body">A Synology NAS running DSM 7.0 or later, a DSM account on it, and a device running Android 7+, iOS 16+, macOS 11+ or Windows. Nothing has to be installed on the NAS - the app uses DSM's own APIs, which are already there.</div></details>
+    <details open><summary>What do I need to use Syno Manager?</summary><div class="body">A Synology NAS running DSM 7.0 or later, a DSM account on it, and a device running Android 7+, iOS 16+, macOS 12+ or Windows. Nothing has to be installed on the NAS - the app uses DSM's own APIs, which are already there.</div></details>
     <details><summary>What address and port do I enter?</summary><div class="body">On your own network, the NAS's local IP address and DSM's port - 5001 with HTTPS on, or 5000 with HTTPS off. You can also enter a hostname or a custom domain. If you would rather not deal with addresses at all, switch Connection Type to QuickConnect and enter your QuickConnect ID.</div></details>
     <details><summary>Why is Verify SSL Certificate off by default?</summary><div class="body">Because most DiskStations present a self-signed certificate, which is not signed by a public authority and therefore fails verification even though the connection is still encrypted. Leaving verification off accepts that certificate. If you have installed a real certificate - from Let's Encrypt, for example - turn verification on.</div></details>
     <details><summary>Do I need to open ports on my router?</summary><div class="body">No. On your own network nothing needs forwarding. From outside, QuickConnect relays the connection for you, and a VPN works too. Port forwarding is only needed if you specifically want a direct route from the internet, or if you want camera live view over RTSP from outside your network.</div></details>
-    <details><summary>It says connection timeout. What now?</summary><div class="body">That message means the app never got an answer, which is almost always the address, the port, or the network the phone is on. Check that HTTPS matches the port, that the phone is on the same network as the NAS if you are using a local IP, and that DSM's own web interface loads in the phone's browser at the same address and port.</div></details>
-    <details><summary>Can I add more than one NAS?</summary><div class="body">Yes, as many as you like. Each keeps its own credentials, dashboard layout and settings, and you switch between them from the device list. See <a href="/guide/multi-nas/">multiple NAS devices</a>.</div></details>
+    <details><summary>It says the connection timed out. What now?</summary><div class="body">That message means the app never got an answer, which is almost always the address, the port, or the network the phone is on. Check that HTTPS matches the port, that the phone is on the same network as the NAS if you are using a local IP, and that DSM's own web interface loads in the phone's browser at the same address and port.</div></details>
+    <details><summary>Can I add more than one NAS?</summary><div class="body">Yes, as many as you like. Each keeps its own credentials. The dashboard layout and settings are shared by all of them, and you switch between them from the device list. See <a href="/guide/multi-nas/">multiple NAS devices</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Set up in order">Set up in order, steps 1 and 2 of 5: What you need and add your NAS. <a href="/guide/home/">Set-up next: your first dashboard &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

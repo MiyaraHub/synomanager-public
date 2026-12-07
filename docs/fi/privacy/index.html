@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Tietosuoja - mitä Syno Manager lähettää" />
 <meta name="twitter:description" content="NAS-tietosi pysyvät sinun. Kaatumisraportit ovat oletuksena päällä, analytiikka vain suostumuksellasi." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Riippumaton sovellus Synology NAS -laitteen valvontaan ja hallintaan Androidilla, iOS:llä, macOS:llä ja Windowsilla. Reaaliaikaiset järjestelmä-, tallennustila- ja verkkolukemat, Dockerin ja Package Centerin hallinta, Surveillance Stationin live-kuva, Synology Photos ja Drive, Hyper Backup ja Active Backup, Download Station, Wake-on-LAN ja laitteella toimiva avustaja. Ei sidoksissa Synology Inc:iin, sen hyväksymä tai sponsoroima.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Lähettääkö Syno Manager NAS-tietojani minnekään?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ei. Puhelimesi yhdistää NAS-laitteeseesi suoraan, paikallisen verkon tai määrittämäsi etäreitin kautta. Reitillä ei ole MiyaraHubin palvelinta, joten tiedostosi, kuvasi, kameratallenteesi, lokisi, käyttölukemasi ja asetuksesi eivät koskaan tavoita meitä tai ketään muuta."
+        "text": "Ei. Puhelimesi yhdistää NAS-laitteeseesi suoraan. Reitillä ei ole MiyaraHubin palvelinta, joten tiedostosi, kuvasi, kameratallenteesi, lokisi, käyttölukemasi ja asetuksesi eivät koskaan tavoita meitä tai ketään muuta."
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "Poistuuko puhelimestani mitään lainkaan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NAS-tietosi eivät tee niin, mutta muutama asia tekee, ja jokainen on nimetty tällä sivulla. Androidilla ja iOS:llä kaatumisraportit lähetetään Firebase Crashlyticsiin: ne ovat oletuksena päällä, sovellusvirheiden verkko-osoitteet ja isäntänimet peitetään ensin, ja ne voi kytkeä pois kohdasta Asetukset > Tietoja > Lakiasiat. Käyttöanalytiikka lähetetään Firebase Analyticsiin vain, jos vastaat myöntävästi kertaluonteiseen kysymykseen, ja vastauksen voi vaihtaa samassa paikassa. QuickConnect-kirjautuminen pyytää Synologyn palvelimia löytämään NAS-laitteesi, ja DSM-päivitysten tarkistus lähettää Synologylle vain NAS-laitteesi mallin, ja sillä on oma kytkimensä Asetuksissa. macOS- ja Windows-sovellukset eivät koskaan käynnistä Firebasea."
+        "text": "NAS-datasi ei, mutta muutama asia kyllä. Androidilla ja iOS:llä kaatumisraportit menevät Firebase Crashlyticsiin: oletuksena päällä, sovellusvirheiden osoitteet ja isäntänimet peitettyinä, ja kytkin kohdassa Asetukset › Tietoja › Oikeudelliset tiedot. Käyttöanalytiikka menee Firebase Analyticsiin vain, jos otat sen käyttöön, ja voit muuttaa sen samassa paikassa. QuickConnect-kirjautuminen pyytää Synologyn palvelimia etsimään NAS-laitteesi, ja DSM-päivitystarkistus lähettää Synologylle vain NAS-mallisi. macOS- ja Windows-sovellukset eivät koskaan käynnistä Firebasea."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Missä NAS-tunnukseni säilytetään?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alustan suojatussa tallennustilassa - iOS:n Keychainissa ja Androidin Keystore-pohjaisessa tallennustilassa - ei koskaan selkotekstinä. Ne on myös nimenomaisesti jätetty Androidin pilvivarmuuskopioinnin ja laitesiirron ulkopuolelle, joten puhelimen palauttaminen varmuuskopiosta ei siirrä NAS-salasanojasi mukana."
+        "text": "Alustan suojatussa tallennustilassa - iOS:n Keychainissa, Androidin Keystore-pohjaisessa säilössä - ei koskaan selkotekstinä, ja nimenomaisesti jätettynä pois Androidin pilvivarmuuskopiosta ja laitesiirrosta. iPhonessa ja iPadissa salattu laitevarmuuskopio sisältää ne."
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "Lähettääkö avustaja kysymykseni palvelimelle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ei. Se ajaa mallia, joka on jo laitteellasi - Gemini Nano AICoren kautta Androidilla, Apple Intelligence iOS:llä. Se toimii verkko pois päältä, ja sovelluksen koonti epäonnistuu, jos pilvipalvelin, pilvi-SDK tai API-avain esiintyy missään avustajassa."
+        "text": "Ei. Se ajaa laitteellasi jo olevaa mallia ja toimii verkko pois päältä. Sovelluksen testisarja epäonnistuu, jos avustajan koodi viittaa Geminin, Vertex AI:n tai OpenAI:n pilvipäätepisteeseen tai kovakoodattuun API-avaimeen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Onko mainoksia tai seurantaa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sovelluksessa ei ole mainoksia, tilauksia eikä sovelluksen sisäisiä ostoksia. Käyttöanalytiikka on pois päältä, ellet suostu siihen, ja Android-sovellus poistaa mainostunnuksen käyttöoikeudet."
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/fi/">Etusivu</a> &rsaquo; Tietosuoja</div>
     <div class="eyebrow">Tietosuoja</div>
     <h1>Mikä poistuu puhelimesta, <span class="g">ja mikä ei</span></h1>
-    <p>Täsmällinen eikä pelkästään rauhoitteleva. Alla kerrotaan, mitä sovellus todella tekee, mukaan lukien jokainen asia, joka lähetetään, ja kytkin, joka sen pysäyttää.</p>
+    <p>Syno Manager puhuu NAS-laitteellesi suoraan, ilman MiyaraHubin palvelinta välissä. Alla on, mitä sovellus todella tekee, mukaan lukien kaikki, mikä lähetetään, ja kytkin, joka sen pysäyttää.</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>Tiedostosi, kuvasi ja kameravirtasi</td><td class="yes">Puhelimesta NAS-laitteelle suoraan, määrittämääsi reittiä pitkin.</td></tr>
         <tr><td>DSM-käyttäjätunnuksesi, salasanasi ja 2FA-laitetunniste</td><td class="yes">Laitteen avainnippu tai keystore. Ei koskaan lähetetä minnekään muualle kuin NAS-laitteellesi kirjautumista varten.</td></tr>
         <tr><td>Avustajalle esittämäsi kysymykset ja niiden vastaukset</td><td class="yes">Ei minnekään. Käsittelee laitteella toimiva malli.</td></tr>
-        <tr><td>Sovelluksen asetukset - teema, asettelu, päivitys, yksiköt</td><td class="yes">Laite, ellet vie niitä itse.</td></tr>
+        <tr><td>Sovelluksen asetukset - teema, asettelu, yksiköt</td><td class="yes">Laite, ellet vie niitä itse.</td></tr>
         <tr><td><b>Kaatumisraportit</b></td><td><b>Firebase Crashlytics</b>, Androidilla ja iOS:llä. Oletuksena päällä, kytkin kohdassa Asetukset &rsaquo; Tietoja &rsaquo; Lakiasiat. Katso alla.</td></tr>
         <tr><td><b>Käyttöanalytiikka</b></td><td><b>Firebase Analytics</b>, Androidilla ja iOS:llä, ja vain jos suostut siihen. Pois päältä, kunnes vastaat myöntävästi. Katso alla.</td></tr>
         <tr><td><b>NAS-laitteesi malli</b> DSM-päivitysten tarkistusta varten</td><td><b>Synology</b> (www.synology.com). Oletuksena päällä, kytkin Asetuksissa; kun se on pois päältä, mitään ei lähetetä.</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>Alustan suojattu tallennustila.</b> Keychain iOS:llä ja macOS:llä; Keystore-pohjainen salattu tallennustila Androidilla. Ei koskaan selkotekstinä eikä tavallisessa asetustiedostossa.</li>
-      <li><b>Jätetty laitevarmuuskopioiden ulkopuolelle.</b> Sovellus sulkee suojatun tallennustilansa tiedostot nimenomaisesti Androidin pilvivarmuuskopioinnin <em>ja</em> laitesiirron ulkopuolelle, joten puhelimen palauttaminen tai siirtäminen ei vie NAS-salasanojasi mukana. Syötät ne kerran uudelleen.</li>
+      <li><b>Jätetty pois Androidin laitevarmuuskopioista.</b> Sovellus jättää suojatun tallennustilansa tiedostot nimenomaisesti pois Androidin pilvivarmuuskopiosta <em>ja</em> laitesiirrosta, joten Android-puhelimen palauttaminen tai siirtäminen ei tuo NAS-salasanojasi mukanaan. Syötät ne uudelleen kerran. iPhonessa ja iPadissa avainnippu säilyttää ne salatussa laitevarmuuskopiossa, joten palautettu tai siirretty iPhone säilyttää ne.</li>
       <li><b>Jätetty sovelluksen oman asetusviennin ulkopuolelle.</b> <a href="/fi/guide/backup-restore/">Varmuuskopiointi &amp; palautus</a> -tiedosto ei tarkoituksella sisällä yhteyksiä, salasanoja tai istuntoja - siirrettävä tiedosto, jossa on NAS-salasanoja, on siirrettävä tiedosto, jossa on NAS-salasanoja.</li>
       <li><b>Tyhjennetään, kun lukukelvottomia.</b> Jos tallennettuja tunnuksia ei voi purkaa - mikä voi tapahtua uudelle laitteistolle palautettaessa - sovellus tyhjentää ne ja pyytää kirjautumaan, sen sijaan että yrittäisi uudelleen jollakin, mitä se ei voi lukea.</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Avustaja</div>
-      <h2>Koonti pakottaa, ei lupaus</h2>
+      <h2>Testin tarkistama, ei lupauksen</h2>
       <p class="lead"><a href="/fi/guide/assistant/">Laitteella toimiva avustaja</a> käyttää mallia, joka on jo puhelimessasi. Kysymyksesi, NAS-tietosi ja vastaus eivät koskaan poistu laitteesta, ja se toimii verkko pois päältä.</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">Osa, joka kannattaa sanoa suoraan: tämä ei ole käytäntö, jota kenenkään täytyy muistaa. Sovelluksen koonnin tarkistus <b>epäonnistuu</b>, jos pilvipalvelin, pilvi-SDK tai API-avain esiintyy missään avustajan koodissa. Takuu on rakenteellinen.</p>
+    <p style="color:var(--steel);max-width:74ch">Osa, joka kannattaa sanoa suoraan: tämä ei ole käytäntö, jota kenenkään täytyy muistaa. Sovelluksen testisarja <b>epäonnistuu</b>, jos avustajan koodi viittaa Geminin, Vertex AI:n tai OpenAI:n pilvipäätepisteeseen, pilvimalliluokkaan tai kovakoodattuun API-avaimeen.</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Lähettääkö Syno Manager NAS-tietojani minnekään?</summary><div class="body">Ei. Puhelimesi yhdistää NAS-laitteeseesi suoraan. Reitillä ei ole MiyaraHubin palvelinta, joten tiedostosi, kuvasi, kameratallenteesi, lokisi, käyttölukemasi ja asetuksesi eivät koskaan tavoita meitä tai ketään muuta.</div></details>
     <details><summary>Poistuuko puhelimestani mitään lainkaan?</summary><div class="body">NAS-tietosi eivät tee niin, mutta muutama asia tekee. Androidilla ja iOS:llä kaatumisraportit lähetetään Firebase Crashlyticsiin: ne ovat oletuksena päällä, sovellusvirheiden osoitteet ja isäntänimet peitetään, ja kytkin on kohdassa Asetukset &rsaquo; Tietoja &rsaquo; Lakiasiat. Käyttöanalytiikka lähetetään Firebase Analyticsiin vain, jos suostut siihen, ja voit muuttaa sen samassa paikassa. QuickConnect-kirjautuminen pyytää Synologyn palvelimia löytämään NAS-laitteesi, ja DSM-päivitysten tarkistus lähettää Synologylle vain NAS-laitteesi mallin. macOS- ja Windows-sovellukset eivät koskaan käynnistä Firebasea.</div></details>
-    <details><summary>Missä NAS-tunnukseni säilytetään?</summary><div class="body">Alustan suojatussa tallennustilassa - iOS:n Keychainissa, Androidin Keystore-pohjaisessa tallennustilassa - ei koskaan selkotekstinä, ja nimenomaisesti jätettynä Androidin pilvivarmuuskopioinnin ja laitesiirron ulkopuolelle.</div></details>
-    <details><summary>Lähettääkö avustaja kysymykseni palvelimelle?</summary><div class="body">Ei. Se ajaa mallia, joka on jo laitteellasi, ja toimii verkko pois päältä. Sovelluksen koonti epäonnistuu, jos pilvipalvelin, SDK tai API-avain esiintyy missään avustajassa.</div></details>
+    <details><summary>Missä NAS-tunnukseni säilytetään?</summary><div class="body">Alustan suojatussa tallennustilassa - iOS:n Keychainissa, Androidin Keystore-pohjaisessa säilössä - ei koskaan selkotekstinä, ja nimenomaisesti jätettynä pois Androidin pilvivarmuuskopiosta ja laitesiirrosta. iPhonessa ja iPadissa salattu laitevarmuuskopio sisältää ne.</div></details>
+    <details><summary>Lähettääkö avustaja kysymykseni palvelimelle?</summary><div class="body">Ei. Se ajaa laitteellasi jo olevaa mallia ja toimii verkko pois päältä. Sovelluksen testisarja epäonnistuu, jos avustajan koodi viittaa Geminin, Vertex AI:n tai OpenAI:n pilvipäätepisteeseen tai kovakoodattuun API-avaimeen.</div></details>
     <details><summary>Onko mainoksia tai seurantaa?</summary><div class="body">Sovelluksessa ei ole mainoksia, tilauksia eikä sovelluksen sisäisiä ostoksia. Käyttöanalytiikka on pois päältä, ellet suostu siihen, ja Android-sovellus poistaa mainostunnuksen käyttöoikeudet.</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFurylle</a> ohjaa VRRooM-, VERTEX2- ja DIVA-laitteita sekä muita HDFury HDMI -prosessoreita verkossasi: EDID, HDR, Dolby Vision, CEC ja eARC, iPhonella, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> valvoo verkkosi UPS-laitetta, merkiltään CyberPower, APC, Eaton tai Tripp Lite: akku, käyttöaika, kuorma ja jännite livenä SNMP:n tai NUT:n kautta, ja hälytys heti kun laite siirtyy akkukäytölle.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonille ja Marantzille</a> on AV-vastaanottimesi kaukosäädin: alueet, äänitilat, Audyssey ja HEOS, iPhonella, iPadilla, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circlelle</a> on ilmainen Android-sovellus Remote Two- ja Remote 3 -laitteille: aktiviteetit, entiteetit, nyt soi ja aloitusnäytön widgetit.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonille</a> ohjaa Epson-projektoriasi Wi-Fin kautta ESC/VP21:llä ja PJLinkillä: virta, kuva, HDR, linssimuisti ja keystone, Androidilla.</li></ul>
     </nav>
     <div class="flinks"><a href="/fi/">Etusivu</a><a href="/fi/guide/">Käyttöopas</a><a href="/fi/guide/getting-started/">Aloittaminen</a><a href="/fi/compatible-nas/">Yhteensopivuus</a><a href="/fi/best-synology-nas-app/">Miksi vaihtaa</a><a href="/fi/synology-app-for-iphone/">iPhone & iPad</a><a href="/fi/synology-app-for-android/">Android</a><a href="/fi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/fi/ds-finder-alternative/">vs DS finder</a><a href="/fi/help/">Ohjeet</a><a href="/fi/privacy/">Tietosuoja</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Ilmoita virheestä</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Uusin versio: Syno Manager <span class="release-version">3.9.1</span> alustoille <span class="release-os">Android, iOS, macOS ja Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager on itsenäinen sovellus, eikä Synology Inc. ole sen kumppani, suosittelija tai sponsori. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ja QuickConnect ovat Synology Inc:n tavaramerkkejä.</p>
   </div>
 </footer>

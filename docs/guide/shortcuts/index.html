@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-23" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Shortcuts, Siri & Deep Links - Syno Manager" />
 <meta name="twitter:description" content="The synomanager:// URL scheme opens the app on any screen, and on the Mac, Siri and Shortcuts see Syno Manager natively through App Intents." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/shortcuts/",
   "mainEntityOfPage": "https://synomanager.com/guide/shortcuts/",
   "inLanguage": "en",
-  "dateModified": "2026-09-23",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Does Syno Manager have a URL scheme?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. synomanager://<name> opens the app on a specific screen. Dashboard, storage, system, network, apps, backup, files and wake each have one, so Siri Shortcuts, Android launcher shortcuts and automation apps can jump straight to what you want."
+        "text": "Yes. synomanager://<name> opens the app on a specific screen. Dashboard, storage, system, network, apps, backup, files and wake each have one."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Can a shortcut restart my NAS in one tap?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, and deliberately. The reboot and shutdown links only open the app at the power controls, where the existing confirmation applies. A destructive action does not become one-tap because it was triggered from a launcher."
+        "text": "No, and deliberately. The reboot and shutdown links only open the app at the power controls, where the existing confirmation applies."
       }
     },
     {
@@ -264,8 +267,70 @@
       "name": "Does Syno Manager work with the Shortcuts app on a Mac?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, natively. Open a section, Restart NAS and Shut down NAS appear as Syno Manager actions in Apple's Shortcuts app on macOS, with no URL to type. Restart NAS and Shut down NAS ask Siri or Shortcuts to confirm before doing anything, then only open the app to the power controls - the same confirm-first rule as everywhere else."
+        "text": "Yes, natively. Open a section, Restart NAS and Shut down NAS appear as Syno Manager actions in Apple's Shortcuts app on macOS, with no URL to type. The two power actions ask Siri or Shortcuts to confirm before doing anything, then only open the app to the power controls."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/shortcuts/#howto-1",
+  "name": "iOS - Siri and Shortcuts",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Open Shortcuts and create a new shortcut."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Add the Open URLs action."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Enter the link, for example synomanager://storage."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Name it something you would say out loud - \"Check my NAS storage\"."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Add it to the home screen, or just ask Siri."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/shortcuts/#howto-2",
+  "name": "Android - launchers and automation",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Most launchers can place a shortcut that opens a URL."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Automation apps - Tasker, MacroDroid and the like - can open one from any trigger."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "An <a href=\"synomanager://system\"> link in a note or a page works too."
     }
   ]
 }
@@ -310,9 +375,9 @@
         <tr><td><code>synomanager://dashboard</code></td><td>The home screen.</td></tr>
         <tr><td><code>synomanager://storage</code></td><td><a href="/guide/storage/">Storage</a> - volumes, disk health, external.</td></tr>
         <tr><td><code>synomanager://system</code></td><td><a href="/guide/system/">System</a> - health, resources, logs.</td></tr>
-        <tr><td><code>synomanager://network</code></td><td><a href="/guide/network/">Network</a> - throughput, connections, services, VPN, DDNS.</td></tr>
+        <tr><td><code>synomanager://network</code></td><td><a href="/guide/network/">Network</a> - throughput, connections, services, <a href="/guide/glossary/#vpn">VPN</a>, <a href="/guide/glossary/#ddns">DDNS</a>.</td></tr>
         <tr><td><code>synomanager://apps</code></td><td><a href="/guide/apps/">Apps</a> - packages, Docker, projects, virtual machines.</td></tr>
-        <tr><td><code>synomanager://backup</code></td><td><a href="/guide/backup/">Backup</a> - Hyper Backup and Active Backup.</td></tr>
+        <tr><td><code>synomanager://backup</code></td><td><a href="/guide/backup/">Backup</a> - <a href="/guide/glossary/#hyper-backup">Hyper Backup</a> and Active Backup.</td></tr>
         <tr><td><code>synomanager://files</code></td><td><a href="/guide/files/">Files</a> - File Station and shares.</td></tr>
         <tr><td><code>synomanager://wake</code></td><td>The <a href="/guide/wake-on-lan/">Wake devices</a> screen.</td></tr>
         <tr><td><code>synomanager://reboot</code></td><td>The power controls. <b>Opens only</b> - see below.</td></tr>
@@ -406,6 +471,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -413,6 +480,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-shortcuts">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

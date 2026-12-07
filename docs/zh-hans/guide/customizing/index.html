@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="自定义卡片、标签和视图 - Syno Manager" />
 <meta name="twitter:description" content="重新排序或隐藏仪表盘卡片，选择底部栏中的标签，选择每个标签内显示哪些部分，并折叠你不看的内容。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "在 Syno Manager 中可以调整什么？",
+      "name": "可以重新排列什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "四件事：显示哪些仪表盘卡片及其顺序，底部栏中有哪些标签及其顺序，每个标签内显示哪些子视图及其顺序，以及每张卡片是展开还是折叠。这四项都会被记住。"
+        "text": "显示哪些仪表盘卡片及其顺序，底部栏中有哪些标签及其顺序，每个标签内显示哪些子视图及其顺序，以及每张卡片是展开还是折叠。这四项都会被记住。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "我隐藏了某项内容，现在有张卡片点了没反应。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "它是有反应的：它会告诉你该视图已被隐藏，并提供“自定义”按钮，直接带你前往对应设置。它不会悄悄打开别的界面，那样做以前出现过，看上去就像链接失效。"
+        "text": "它会告诉你该视图已被隐藏，并提供“自定义”按钮，带你前往对应设置。它不会悄悄打开别的界面。"
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "我的布局保存在 NAS 上还是手机上？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "保存在手机上。仪表盘布局、卡片顺序和折叠状态按 NAS 分别保存在该设备上。要迁移到新手机，请使用“备份与还原”。"
+        "text": "在手机上，所有 NAS 共用一种布局。要迁移到新手机，请使用 Backup and Restore。"
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 自定义</div>
       <div class="eyebrow">自定义</div>
       <h1>四个层级，<span class="g">全部都会记住</span></h1>
-      <p>卡片、标签、子视图和折叠状态。每一项都可以重新排序或关闭，每一项在两次启动之间都会被记住，每一项都可以重置。</p>
+      <p>Syno Manager 允许你重新排序、关闭和重置界面布局的四个层级，即卡片、标签页、子视图和折叠状态，并在每次启动之间记住它们。</p>
     </div>
     <div class="hero-shot"><img alt="带实时预览和拖动手柄的“自定义视图”" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>本页内容</b><ul>
+      <li><a href="#the-map">各自在哪里设置</a></li>
+      <li><a href="#inside-a-tab">自定义视图</a></li>
+      <li><a href="#a-design-rule">你隐藏的内容不会变成死胡同</a></li>
+      <li><a href="#starting-over">全部恢复原样</a></li>
+      <li><a href="#if-it-fails">如果无法正常使用</a></li>
+      <li><a href="#faq">自定义常见问题</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在应用中：</b><span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>、<span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>。在任意标签页内，&#8942; 菜单中有 Customize views。</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">对照图</div>
       <h2>各自在哪里设置</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>层级</th><th>位置</th><th>保存方式</th></tr></thead>
       <tbody>
-        <tr><td>仪表盘卡片</td><td>主屏幕上的铅笔图标，或<b>设置 &rsaquo; 仪表盘分类</b></td><td>按 NAS</td></tr>
+        <tr><td>仪表盘卡片</td><td>主屏幕上的铅笔图标，或<b>设置 &rsaquo; 仪表盘分类</b></td><td>全应用通用</td></tr>
         <tr><td>底部导航栏</td><td><b>设置 &rsaquo; 自定义导航</b></td><td>全应用通用</td></tr>
-        <tr><td>标签内的子视图</td><td>标签的 <b>&#8942; 菜单 &rsaquo; 自定义视图</b></td><td>按 NAS</td></tr>
-        <tr><td>折叠或展开</td><td>任意卡片上的箭头，默认值在<b>设置 &rsaquo; 默认卡片视图</b></td><td>按 NAS</td></tr>
+        <tr><td>标签内的子视图</td><td>标签的 <b>&#8942; 菜单 &rsaquo; 自定义视图</b></td><td>全应用通用</td></tr>
+        <tr><td>折叠或展开</td><td>任意卡片上的箭头，默认值在<b>设置 &rsaquo; 默认卡片视图</b></td><td>全应用通用</td></tr>
         <tr><td>帮助卡片</td><td>在卡片上关闭，到<b>设置 &rsaquo; 帮助</b>中恢复</td><td>全应用通用</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">标签内部</div>
       <h2>自定义视图</h2>
       <p class="lead">每个包含多个部分的标签，右上角都有 <b>&#8942;</b> 菜单，其中有<b>自定义视图</b>。</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">设计准则</div>
       <h2>你隐藏的内容不会变成死胡同</h2>
       <p class="lead">隐藏内容会带来一个陷阱：仪表盘上有一张卡片，它对应的界面却被你隐藏了。点按它，会去哪里？</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">重新开始</div>
       <h2>全部恢复原样</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">故障排除</div>
+      <h2>如果无法正常使用</h2>
+    </div>
+    <ul>
+      <li>你隐藏的内容又需要了：在 Customize Navigation、各标签页的 Customize views 或仪表板的编辑工具栏中点按 Reset，即可恢复默认设置。</li>
+      <li>某张卡片提示其视图已隐藏：点按卡片上的 Customize 即可重新打开该视图。</li>
+      <li>某个视图根本没有提供：说明你的 NAS 没有它所依赖的软件包。请参阅<a href="/zh-hans/help/#missing">帮助</a>。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常见问题</div>
       <h2>自定义常见问题</h2>
     </div>
     <details open><summary>可以重新排列什么？</summary><div class="body">显示哪些仪表盘卡片及其顺序，底部栏中有哪些标签及其顺序，每个标签内显示哪些子视图及其顺序，以及每张卡片是展开还是折叠。这四项都会被记住。</div></details>
     <details><summary>怎样隐藏标签内的某个部分？</summary><div class="body">打开该标签，点按右上角的三点菜单，选择“自定义视图”。取消勾选不想要的，再把其余的拖动排序。至少要保留一个可见视图。</div></details>
     <details><summary>我隐藏了某项内容，现在有张卡片点了没反应。</summary><div class="body">它会告诉你该视图已被隐藏，并提供“自定义”按钮，带你前往对应设置。它不会悄悄打开别的界面。</div></details>
-    <details><summary>我的布局保存在 NAS 上还是手机上？</summary><div class="body">保存在手机上，按 NAS 分别保存。要迁移到新手机，请使用“备份与还原”。</div></details>
+    <details><summary>我的布局保存在 NAS 上还是手机上？</summary><div class="body">在手机上，所有 NAS 共用一种布局。要迁移到新手机，请使用 Backup and Restore。</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

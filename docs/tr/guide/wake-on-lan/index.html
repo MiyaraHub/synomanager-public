@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS için Wake-on-LAN - Syno Manager" />
 <meta name="twitter:description" content="Uyuyan bir Synology cihazını ya da ağınızdaki herhangi bir makineyi onun üzerinden uyandırın - her yerden. Neyin VPN ya da yönlendirme gerektirdiği net yazılı." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Synology NAS'ı Android, iOS, macOS ve Windows'tan izlemek ve yönetmek için bağımsız bir uygulama. Canlı sistem, depolama ve ağ okumaları, Docker ve Paket Merkezi denetimi, Surveillance Station canlı görünümü, Synology Photos ve Drive, Hyper Backup ve Active Backup, Download Station, Wake-on-LAN ve cihaz üzerinde çalışan bir asistan. Synology Inc. ile bağlantılı değildir, onun tarafından onaylanmamış veya desteklenmemiştir.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "tr",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "NAS'ımı her yerden uyandırabilir miyim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yalnızca ağınıza, NAS'ın uyanık olmasına bağlı olmayan bir yol varsa - ağa bir VPN ya da Wake-on-LAN'ı yönlendirecek şekilde yapılandırılmış bir yönlendirici. Kapalı bir NAS kendi uyandırma paketini aktaramaz ve QuickConnect kapalı bir NAS'a ulaşamaz. Aynı ağda ise doğrudan çalışır."
+        "text": "Yalnızca ağınıza, NAS'ın uyanık olmasına bağlı olmayan bir yol varsa - bir VPN ya da Wake-on-LAN'ı yönlendirecek şekilde yapılandırılmış bir yönlendirici. Kapalı bir NAS kendi uyandırma paketini aktaramaz ve QuickConnect kapalı bir NAS'a ulaşamaz. Aynı ağda ise doğrudan çalışır."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "PC'mi NAS üzerinden uyandırabilir miyim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Evet, ve bu her yerden çalışır; yeter ki NAS'ın kendisi açık olsun. NAS'a normal bağlantınız üzerinden istekte bulunursunuz ve NAS sihirli paketi sizin için yerel ağda yayınlar. Synology'nin kendi DS Router uygulamasının kullandığı yolun aynısıdır."
+        "text": "Evet, ve bu NAS'ın kendisi açık olduğu sürece her yerden çalışır. NAS'a normal bağlantınız üzerinden istekte bulunursunuz ve o sihirli paketi sizin için yerel ağda yayınlar."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "Başka bir cihaz eklemek için neye ihtiyacım var?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tanıyacağınız bir ad ve MAC adresi. MAC'i genellikle yönlendiricinizin cihaz listesinde ya da makinenin kendisinde ağ ayarları altında bulabilirsiniz."
+        "text": "Tanıyacağınız bir ad ve MAC adresi; genellikle yönlendiricinizin cihaz listesinde bulunur."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Uyandırma gönderdim ve hiçbir şey olmadı.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wake-on-LAN'ın hedef makinede etkin olduğunu denetleyin - BIOS'unda, ağ bağdaştırıcısında ve Windows Hızlı Başlangıç kapalıyken. Ayrıca kablolu Ethernet'te olduğunu ve uyandırdığınız NAS ise NAS'ın Denetim Masası'nda Wake-on-LAN'ın etkin olduğunu denetleyin."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "DiskStation'ınızı uyandırma",
+  "inLanguage": "tr",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Yapılandırılacak bir şey yok. Uygulama NAS'ın MAC adresini ilk bağlandığınızda yakalar; böylece düğme ihtiyaç duymadan önce hazırdır."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Ayarlar › NAS Cihazlarını Yönet'i açın."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "NAS'ın yanındaki Uyandır'a dokunun."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Biraz bekleyin ve Bağlan'a dokunun. NAS'ın açılması biraz sürer ve uygulama yanıt vermeden önce açıkmış gibi davranmaz."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "Diğer cihazları NAS üzerinden uyandırma",
+  "inLanguage": "tr",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Cihaz ekle'ye dokunun."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Tanıyacağınız bir ad verin - \"Masaüstü\", \"Oyun PC'si\", \"Sunucu\"."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "MAC adresini girin. Bulması en kolay yer genellikle yönlendiricinizin cihaz listesidir."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Kaydedin. Kendi Uyandır düğmesiyle listede görünür."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/tr/">Ana Sayfa</a> &rsaquo; <a href="/tr/guide/">Kullanım Kılavuzu</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>Bir şeyleri <span class="g">koltuktan</span> açın</h1>
-      <p>Cihaz listesinde NAS'ın kendisi için Bağlan düğmesinin yanında bir <b>Uyandır</b> düğmesi ve ağınızdaki diğer her şey için bir <b>Cihazları uyandır</b> ekranı. Bunlardan biri her yerden çalışır; diğerinin dürüst bir uyarısı var.</p>
+      <p>Syno Manager uygulaması, uyuyan bir NAS'u cihaz listesinde Connect'in yanındaki <b>Wake</b> düğmesiyle, ağınızdaki diğer her şeyi ise <b>Wake devices</b> ekranından uyandırır. Bunlardan biri her yerden çalışır; diğerinin dürüst bir uyarısı vardır.</p>
     </div>
     <div class="hero-shot"><img alt="Cihazları uyandır ekranı" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>NAS</td><td>Aynı ağda</td><td class="yes">Evet</td><td>Telefonunuz paketi doğrudan yayınlar. Kurulacak bir şey yok.</td></tr>
         <tr><td>Başka bir cihaz</td><td>Aynı ağda</td><td class="yes">Evet</td><td>Aynısı - telefonunuz da NAS da gönderebilir.</td></tr>
         <tr><td>Başka bir cihaz, NAS açık</td><td>Her yerde</td><td class="yes">Evet</td><td><b>NAS bunu sizin için aktarır.</b> NAS'a normal bağlantınızla ulaşırsınız, o da yerel ağda yayın yapar. Bu, DS Router yoludur.</td></tr>
-        <tr><td>NAS'ın kendisi, kapalıyken</td><td>Ağınızın dışında</td><td class="no">Kurulum gerekir</td><td>Kapalı bir NAS kendi uyandırmasını aktaramaz ve QuickConnect kapalı bir NAS'a ulaşamaz. Ağa bir <b>VPN</b> ya da <b>UDP bağlantı noktası 9</b>'u yerel ağ yayın adresine yönlendiren bir yönlendirici gerekir.</td></tr>
+        <tr><td>NAS'ın kendisi, kapalıyken</td><td>Ağınızın dışında</td><td class="no">Kurulum gerekir</td><td>Kapalı bir NAS kendi uyandırmasını iletemez ve <a href="/tr/guide/glossary/#quickconnect">QuickConnect</a> kapalı bir NAS'a ulaşamaz. Ağa bir <b>VPN</b> veya <b>UDP bağlantı noktası 9</b>'u LAN yayın adresine ileten bir yönlendirici gerekir.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Ortadaki satır işe yarayan satırdır.</b> Evdeki bir masaüstünü trenden uyandırmak çalışır ve hiç yönlendirici ayarı gerektirmez - çünkü yayını her zaman açık olan NAS yapar.</div>
@@ -325,7 +398,7 @@
       <li>NAS'ın yanındaki <b>Uyandır'a dokunun</b>.</li>
       <li><b>Biraz bekleyin</b> ve Bağlan'a dokunun. NAS'ın açılması biraz sürer ve uygulama yanıt vermeden önce açıkmış gibi davranmaz.</li>
     </ol>
-    <div class="note warn"><b>Wake-on-LAN, NAS'ta da etkin olmalıdır.</b> DSM'de <b>Denetim Masası &rsaquo; Donanım &amp; Güç &rsaquo; Genel</b> altında. Kapalı olan bir NAS, kim gönderirse göndersin paketi yok sayar.</div>
+    <div class="note warn"><b>Wake-on-LAN NAS'ta da etkinleştirilmelidir.</b> <a href="/tr/guide/glossary/#dsm">DSM</a> içinde <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b> altında. Kapalı olan bir NAS, paketi kim gönderirse göndersin yok sayar.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Son güncelleme: <time datetime="2026-12-06">6 Aralık 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury için FuryPath</a>, VRRooM, VERTEX2, DIVA ve diğer HDFury HDMI işlemcilerini ağınız üzerinden kontrol eder: EDID, HDR, Dolby Vision, CEC ve eARC, iPhone, Android, Mac ve Windows üzerinde.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> ağınızdaki UPS'leri izler, CyberPower, APC, Eaton veya Tripp Lite: pil, çalışma süresi, yük ve voltaj SNMP veya NUT üzerinden canlı, pile geçtiği anda bir uyarıyla.</li><li><a href="https://miyarahub.com/avr-maestro/">Denon ve Marantz için AVR Maestro</a>, AV alıcınızın kumandasıdır: bölgeler, ses modları, Audyssey ve HEOS, iPhone, iPad, Android, Mac ve Windows üzerinde.</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle için UC Remote</a>, Remote Two ve Remote 3 için ücretsiz bir Android uygulamasıdır: etkinlikler, varlıklar, şu an çalan ve ana ekran widget'ları.</li><li><a href="https://miyarahub.com/projector-pilot/">Epson için Projector Pilot</a>, Epson projektörünüzü Wi-Fi üzerinden ESC/VP21 ve PJLink ile kontrol eder: güç, görüntü, HDR, lens belleği ve keystone, Android üzerinde.</li></ul>
     </nav>
     <div class="flinks"><a href="/tr/">Ana sayfa</a><a href="/tr/guide/">Kullanım Kılavuzu</a><a href="/tr/guide/getting-started/">Başlarken</a><a href="/tr/compatible-nas/">Uyumluluk</a><a href="/tr/best-synology-nas-app/">Neden geçmeli</a><a href="/tr/synology-app-for-iphone/">iPhone & iPad</a><a href="/tr/synology-app-for-android/">Android</a><a href="/tr/synology-app-for-mac-windows/">Mac & Windows</a><a href="/tr/ds-finder-alternative/">DS finder ile karşılaştırma</a><a href="/tr/help/">Yardım</a><a href="/tr/privacy/">Gizlilik</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hata bildir</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Son sürüm: Syno Manager <span class="release-version">3.9.1</span>, <span class="release-os">Android, iOS, macOS ve Windows</span> için, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager bağımsız bir uygulamadır; Synology Inc. ile bağlantılı değildir, onun tarafından onaylanmamış veya desteklenmemiştir. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ve QuickConnect, Synology Inc.'in ticari markalarıdır.</p>
   </div>
 </footer>

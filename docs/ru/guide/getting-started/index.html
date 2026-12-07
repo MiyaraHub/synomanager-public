@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Подключите свой Synology NAS - настройка Syno Manager" />
 <meta name="twitter:description" content="Добавьте Synology NAS меньше чем за минуту: адрес и порт, HTTPS и самоподписанные сертификаты, QuickConnect, 2FA и что делать, если подключиться не удаётся." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "ru",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Что нужно для использования Syno Manager?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Synology NAS на DSM 7.0 или новее, учётная запись DSM на нём и устройство с Android 7+, iOS 16+, macOS 11+ или Windows. Ничего устанавливать на NAS не нужно - приложение использует собственные API DSM, которые уже там есть."
+        "text": "NAS Synology под управлением DSM 7.0 или новее, учетная запись DSM на нем и устройство с Android 7+, iOS 16+, macOS 12+ или Windows. Ничего устанавливать на NAS не нужно - приложение использует собственные API DSM, которые уже есть."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Пишет «тайм-аут соединения». Что делать?",
+      "name": "Пишет, что время соединения истекло. Что делать?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Это сообщение значит, что приложение так и не получило ответа, и это почти всегда адрес, порт или сеть, в которой находится телефон. Проверьте, что HTTPS соответствует порту, что телефон в той же сети, что и NAS, если вы используете локальный IP, и что веб-интерфейс DSM открывается в браузере телефона по тому же адресу и порту."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли добавить больше одного NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, сколько угодно. У каждого свои учетные данные. Раскладка панели и настройки общие для всех, а переключаться между ними можно в списке устройств. См. несколько устройств NAS (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Двухфакторная аутентификация",
+  "inLanguage": "ru",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Включите переключатель в форме добавления NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Введите текущий шестизначный код из вашего аутентификатора в поле TOTP Code рядом с паролем."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect. Приложение выполняет вход сразу с обоими данными."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Устройство запоминается. После первого входа DSM выдает токен устройства, и последующие входы обходятся без кода. Токен хранится так же, как и пароль, - в связке ключей платформы."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Если позже DSM спросит снова, экран Two-Factor Authentication принимает код или один из ваших резервных кодов, с флажком Remember this device."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "Короткий чек-лист",
+  "inLanguage": "ru",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Откройте DSM в браузере телефона по тому же адресу и порту, что вы ввели. Если и браузер не может его открыть, проблема в сети или адресе, а не в приложении."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Проверьте, что HTTPS соответствует порту. Порт 5001 при выключенном HTTPS или 5000 при включённом даст тайм-аут. Это разные слушатели."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Выключите «Проверять SSL-сертификат», если NAS использует сертификат, с которым он поставлен."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Проверьте сеть телефона. Локальный IP недоступен по мобильным данным. Подключитесь к Wi-Fi или используйте QuickConnect, домен или VPN."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "На iOS разрешите доступ к локальной сети. Настройки › Приложения › Syno Manager › Локальная сеть. Без этого iOS молча блокирует соединения с адресами в вашей собственной сети."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Проверьте брандмауэр DSM. Панель управления › Безопасность › Брандмауэр. Правило, разрешающее только определённые адреса, заблокирует телефон, которого среди них нет."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Проверьте автоблокировку. Панель управления › Безопасность › Учётная запись. Повторные неудачные входы могут заблокировать адрес вашего телефона; он будет указан там, и его можно удалить."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство пользователя</a> &rsaquo; Начало работы</div>
       <div class="eyebrow">Начало работы</div>
       <h1>Подключение <span class="g">меньше чем за минуту</span></h1>
-      <p>На NAS ничего не устанавливается. Syno Manager общается с собственными API DSM, которые уже работают, - вы просто сообщаете, где ваш DiskStation и кто вы.</p>
+      <p>Syno Manager подключается к вашему NAS Synology, ничего на него не устанавливая. Он обращается к собственным API <a href="/ru/guide/glossary/#dsm">DSM</a>, которые уже работают, - вам нужно лишь указать, где находится ваш DiskStation и кто вы.</p>
     </div>
     <div class="hero-shot"><img alt="Форма добавления NAS в Syno Manager" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Synology NAS</td><td>Любая модель на <b>DSM 7.0 или новее</b>. На неё ничего не устанавливается - приложение использует те же API, что и веб-интерфейс DSM.</td></tr>
         <tr><td>Учётная запись DSM</td><td>Ваше обычное имя пользователя и пароль DSM. Администратор видит всё; не администратор видит то, что позволяет DSM, а приложение скрывает остальное, вместо того чтобы показывать элементы управления, которые будут отклонены.</td></tr>
-        <tr><td>Ваше устройство</td><td><b>Android 7.0</b> или новее, <b>iOS 16.0</b> или новее, <b>macOS 11.0</b> или новее или <b>Windows</b>. Одно и то же приложение на всех четырёх.</td></tr>
-        <tr><td>Маршрут до NAS</td><td>Та же локальная сеть, VPN в неё, собственный домен или QuickConnect. Достаточно любого одного.</td></tr>
+        <tr><td>Ваше устройство</td><td><b>Android 7.0</b> или новее, <b>iOS 16.0</b> или новее, <b>macOS 12.0</b> или новее, либо <b>Windows</b>. Одно и то же приложение на всех четырех.</td></tr>
+        <tr><td>Маршрут до NAS</td><td>Та же локальная сеть, <a href="/ru/guide/glossary/#vpn">VPN</a> в нее, собственный домен или <a href="/ru/guide/glossary/#quickconnect">QuickConnect</a>. Достаточно любого одного.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Учётная запись администратора не нужна</b>, чтобы просто смотреть. Мониторинг работает для любого пользователя DSM. Действия по управлению - перезапуск контейнера, запуск резервного копирования, извлечение диска - требуют того разрешения, которого требует сам DSM для этого действия, а приложение сообщает об отказе, а не делает вид, что всё получилось.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Где находится ваш идентификатор.</b> В DSM: <b>Панель управления &rsaquo; Внешний доступ &rsaquo; QuickConnect</b>. Сначала его нужно включить там.</li>
       <li><b>Чего это стоит.</b> Ретранслятор добавляет задержку, поэтому миниатюры и живой просмотр загружаются медленнее, чем в вашей собственной сети. Всё по-прежнему работает.</li>
-      <li><b>Что это экономит.</b> Никакого проброса портов, никакого динамического DNS, который нужно поддерживать, и ничего, выставленного в интернет с вашей стороны.</li>
+      <li><b>Что это вам дает.</b> Не нужны <a href="/ru/guide/glossary/#port-forwarding">проброс портов</a> и динамический DNS, который надо поддерживать в актуальном состоянии, и со своей стороны вы ничего не выставляете в интернет.</li>
     </ul>
-    <div class="note"><b>Можно иметь оба.</b> Если добавить один и тот же NAS дважды - по локальному IP и через QuickConnect, - получится быстрая запись для дома и надёжная для поездок. Это отдельные записи с отдельными раскладками, так что выбирайте ту, к которой вы ближе.</div>
+    <div class="note"><b>Можно иметь оба.</b> Если добавить один и тот же NAS дважды - по локальному IP и по QuickConnect, - вы получите быструю запись для дома и надежную для поездок. Это отдельные записи, так что выбирайте ту, что вам ближе.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Двухфакторная аутентификация</h2>
-      <p class="lead">Если ваша учётная запись DSM защищена приложением-аутентификатором, включите <b>двухфакторную аутентификацию (2FA)</b> перед сохранением. Приложение запросит шестизначный код сразу после принятия пароля.</p>
+      <p class="lead">Если ваша учетная запись DSM защищена приложением-аутентификатором, включите <b>Two-Factor Authentication (2FA)</b> перед сохранением. После этого в самой форме Add NAS появится поле <b>TOTP Code</b>.</p>
     </div>
     <ol class="steps">
       <li><b>Включите переключатель</b> в форме добавления NAS.</li>
-      <li><b>Сохранить &amp; подключиться.</b> Приложение входит, и DSM запрашивает второй фактор.</li>
-      <li><b>Введите код</b> из аутентификатора.</li>
-      <li><b>Решите, запоминать ли это устройство.</b> Если да, DSM выдаст токен устройства, и на этом телефоне код больше не запрашивается. Токен хранится так же, как и пароль, - в системном хранилище.</li>
+      <li><b>Введите текущий шестизначный код</b> из вашего аутентификатора в поле <b>TOTP Code</b> рядом с паролем.</li>
+      <li><b>Save &amp; Connect.</b> Приложение выполняет вход сразу с обоими данными.</li>
+      <li><b>Устройство запоминается.</b> После первого входа DSM выдает токен устройства, и последующие входы обходятся без кода. Токен хранится так же, как и пароль, - в связке ключей платформы.</li>
+      <li><b>Если позже DSM спросит снова</b>, экран <b>Two-Factor Authentication</b> принимает код или один из ваших резервных кодов, с флажком <b>Remember this device</b>.</li>
     </ol>
     <div class="note warn"><b>Если коды отклоняются</b>, проверьте часы. Коды аутентификатора вычисляются из текущего времени, поэтому телефон или NAS с уходящими часами сгенерирует или будет ожидать неверное число. Источник времени NAS показан в строке быстрой статистики <a href="/ru/guide/home/">главного экрана</a>.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Что она сообщает</th><th>Что это значит</th></tr></thead>
       <tbody>
-        <tr><td>Тайм-аут соединения</td><td>Никто не ответил. Дело в адресе, порте или сети, в которой находится телефон, а не в учётных данных, которые даже не пробовались.</td></tr>
-        <tr><td>Неверные учётные данные</td><td>NAS ответил и отклонил вход. Адрес и порт верны; имя пользователя или пароль - нет.</td></tr>
+        <tr><td>Время соединения истекло</td><td>Никто не ответил. Дело в адресе, порте или сети, в которой находится телефон, а не в учётных данных, которые даже не пробовались.</td></tr>
+        <tr><td>Нет такой учетной записи или неверный пароль</td><td>NAS ответил и отклонил вход. Адрес и порт верны; имя пользователя или пароль - нет.</td></tr>
         <tr><td>Ошибка сертификата</td><td>HTTPS включён, и <b>Проверять SSL-сертификат</b> тоже включено, а сертификат самоподписанный. Выключите проверку.</td></tr>
         <tr><td>Требуется 2FA</td><td>Учётная запись использует двухфакторную аутентификацию, а переключатель выключен. Включите его и попробуйте снова.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="Главный экран Syno Manager после подключения" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Приложение спрашивает, что умеет ваш NAS.</b> Оно запрашивает каталог API DSM и запоминает список. Поэтому у NAS без Surveillance Station никогда нет вкладки «Камеры», а установка пакета заставляет появиться его экран.</li>
+          <li><b>Приложение спрашивает, что умеет ваш NAS.</b> Оно запрашивает каталог API DSM и сохраняет список. Поэтому NAS без <a href="/ru/guide/glossary/#surveillance-station">Surveillance Station</a> никогда не показывает вкладку Cameras, а установка пакета заставляет появиться его экран.</li>
           <li><b>Все поддерживаемые карточки включены.</b> Новые карточки приходят видимыми, а не скрытыми, поэтому функция, которую поддерживает ваш NAS, - это функция, которую вы видите. <a href="/ru/guide/customizing/">Настроить</a> - место, где вы что-то отключаете, а не где вы это находите.</li>
           <li><b>MAC-адрес NAS запоминается</b>, чтобы <a href="/ru/guide/wake-on-lan/">Wake-on-LAN</a> позже работал без необходимости его искать.</li>
           <li><b>Короткое приветствие появляется один раз.</b> Оно говорит, что делает приложение и где что менять. Есть флажок, чтобы оно больше не появлялось.</li>
@@ -477,7 +571,7 @@
       <li><b>Проверьте брандмауэр DSM.</b> Панель управления &rsaquo; Безопасность &rsaquo; Брандмауэр. Правило, разрешающее только определённые адреса, заблокирует телефон, которого среди них нет.</li>
       <li><b>Проверьте автоблокировку.</b> Панель управления &rsaquo; Безопасность &rsaquo; Учётная запись. Повторные неудачные входы могут заблокировать адрес вашего телефона; он будет указан там, и его можно удалить.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/ru/help/">Полное руководство по устранению неполадок</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/ru/guide/cannot-connect/">Каждое сообщение о подключении, проверка за проверкой</a> &nbsp; <a class="btn ghost" href="/ru/help/">Полное руководство по устранению неполадок</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Частые вопросы</div>
       <h2>Вопросы о настройке</h2>
     </div>
-    <details open><summary>Что нужно для использования Syno Manager?</summary><div class="body">Synology NAS на DSM 7.0 или новее, учётная запись DSM на нём и устройство с Android 7+, iOS 16+, macOS 11+ или Windows. Ничего устанавливать на NAS не нужно - приложение использует собственные API DSM, которые уже там есть.</div></details>
+    <details open><summary>Что нужно для использования Syno Manager?</summary><div class="body">NAS Synology под управлением DSM 7.0 или новее, учетная запись DSM на нем и устройство с Android 7+, iOS 16+, macOS 12+ или Windows. Ничего устанавливать на NAS не нужно - приложение использует собственные API DSM, которые уже есть.</div></details>
     <details><summary>Какой адрес и порт вводить?</summary><div class="body">В своей сети - локальный IP-адрес NAS и порт DSM: 5001 при включённом HTTPS или 5000 при выключенном. Можно также ввести имя хоста или собственный домен. Если вы вообще не хотите возиться с адресами, переключите «Тип подключения» на QuickConnect и введите свой идентификатор QuickConnect.</div></details>
     <details><summary>Почему «Проверять SSL-сертификат» по умолчанию выключено?</summary><div class="body">Потому что большинство DiskStation предъявляют самоподписанный сертификат, который не подписан публичным центром и поэтому не проходит проверку, хотя соединение остаётся зашифрованным. Если проверку оставить выключенной, этот сертификат принимается. Если вы установили настоящий сертификат, например от Let's Encrypt, включите проверку.</div></details>
     <details><summary>Нужно ли открывать порты на роутере?</summary><div class="body">Нет. В вашей собственной сети ничего пробрасывать не нужно. Снаружи соединение для вас ретранслирует QuickConnect, подойдёт и VPN. Проброс портов нужен, только если вы специально хотите прямой маршрут из интернета или живой просмотр камер по RTSP из-за пределов вашей сети.</div></details>
-    <details><summary>Пишет «тайм-аут соединения». Что делать?</summary><div class="body">Это сообщение значит, что приложение так и не получило ответа, и это почти всегда адрес, порт или сеть, в которой находится телефон. Проверьте, что HTTPS соответствует порту, что телефон в той же сети, что и NAS, если вы используете локальный IP, и что веб-интерфейс DSM открывается в браузере телефона по тому же адресу и порту.</div></details>
-    <details><summary>Можно ли добавить больше одного NAS?</summary><div class="body">Да, сколько угодно. У каждого свои учётные данные, раскладка панели и настройки, а переключаться между ними можно из списка устройств. См. <a href="/ru/guide/multi-nas/">несколько устройств NAS</a>.</div></details>
+    <details><summary>Пишет, что время соединения истекло. Что делать?</summary><div class="body">Это сообщение значит, что приложение так и не получило ответа, и это почти всегда адрес, порт или сеть, в которой находится телефон. Проверьте, что HTTPS соответствует порту, что телефон в той же сети, что и NAS, если вы используете локальный IP, и что веб-интерфейс DSM открывается в браузере телефона по тому же адресу и порту.</div></details>
+    <details><summary>Можно ли добавить больше одного NAS?</summary><div class="body">Да, сколько угодно. У каждого свои учетные данные. Раскладка панели и настройки общие для всех, а переключаться между ними можно в списке устройств. См. <a href="/ru/guide/multi-nas/">несколько устройств NAS</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Настройка по порядку">Настройка по порядку, шаги 1 и 2 из 5: что вам нужно и добавление вашего NAS. <a href="/ru/guide/home/">Далее по настройке: ваша первая панель &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

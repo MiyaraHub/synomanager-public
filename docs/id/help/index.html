@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Bantuan &amp; Pemecahan Masalah NAS Synology - Syno Manager" />
 <meta name="twitter:description" content="Batas waktu koneksi, kesalahan sertifikat, 2FA, tab yang hilang, kotak foto kosong, kamera gagal saat di luar rumah, dan widget basi - arti masing-masing." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Aplikasi independen untuk memantau dan mengelola NAS Synology dari Android, iOS, macOS, dan Windows. Pembacaan sistem, penyimpanan, dan jaringan secara langsung, kontrol Docker dan Package Center, tampilan langsung Surveillance Station, Synology Photos dan Drive, Hyper Backup dan Active Backup, Download Station, Wake-on-LAN, dan asisten di perangkat. Tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager menampilkan connection timeout. Apa artinya?",
+      "name": "Katanya koneksi habis waktu. Apa artinya?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Artinya tidak ada yang menjawab di alamat dan port yang Anda berikan. Kredensial belum pernah dicoba. Periksa apakah HTTPS cocok dengan port - 5001 dengan HTTPS aktif, 5000 jika nonaktif - apakah ponsel berada di jaringan yang bisa menjangkau NAS, dan apakah antarmuka web DSM sendiri terbuka di browser ponsel pada alamat yang sama."
+        "text": "Artinya tidak ada yang menjawab di alamat dan port yang Anda berikan - kredensial belum pernah dicoba. Periksa apakah HTTPS cocok dengan port, apakah ponsel berada di jaringan yang bisa menjangkau NAS, dan apakah antarmuka web DSM sendiri terbuka di browser ponsel pada alamat yang sama."
       }
     },
     {
       "@type": "Question",
-      "name": "Mengapa aplikasi menyatakan kredensial tidak valid padahal kata sandi saya benar?",
+      "name": "Mengapa muncul akun tidak ada atau kata sandi salah padahal kata sandi saya benar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Karena NAS menjawab dan menolak proses masuk. Periksa kesalahan ketik, periksa apakah akun memakai autentikasi dua faktor - sakelar 2FA harus aktif - dan periksa daftar blokir otomatis DSM di Control Panel, Security, Account, siapa tahu percobaan berulang telah memblokir alamat ponsel Anda."
+        "text": "Karena NAS menjawab dan menolak proses masuk. Periksa kesalahan ketik, periksa apakah akun memakai 2FA, dan periksa daftar blokir otomatis DSM siapa tahu percobaan berulang telah memblokir alamat ponsel Anda."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Mengapa saya tidak melihat tab yang saya harapkan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mungkin paket di baliknya tidak terpasang di NAS itu, atau sub-tampilannya disembunyikan. Aplikasi membaca kemampuan NAS Anda saat terhubung, jadi paket yang dipasang setelah itu memerlukan penyegaran - tarik ke bawah, atau buka ulang aplikasi."
+        "text": "Mungkin paket di baliknya tidak terpasang, atau sub-tampilannya disembunyikan. Paket yang dipasang setelah Anda terhubung memerlukan penyegaran - tarik ke bawah, atau buka ulang aplikasi."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "Kamera saya berfungsi di rumah tetapi tidak saat di luar.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aktifkan Tunnel camera live view through DSM port pada konfigurasi NAS. Jika dinonaktifkan, tampilan langsung terhubung langsung ke RTSP di port 554, yang biasanya tidak dapat dijangkau dari luar jaringan Anda."
+        "text": "Aktifkan Tunnel camera live view through DSM port. Jika dinonaktifkan, tampilan langsung membutuhkan RTSP di port 554, yang biasanya tidak dapat dijangkau dari luar."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "Foto saya tampil sebagai kotak kosong.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pada DSM 7.2.2 dan yang lebih baru, NAS tidak lagi membuat pratinjau untuk file HEIC, dan Syno Manager mendekodenya di perangkat. Jika foto lama non-HEIC juga kosong, thumbnail di NAS memang hilang - gunakan re-index di layar Foto dan biarkan NAS membangunnya kembali."
+        "text": "Foto HEIC didekode di perangkat karena DSM 7.2.2+ tidak lagi membuat pratinjau untuknya. Jika foto lama juga kosong, gunakan re-index di layar Foto."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Mengapa widget saya menampilkan angka lama?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Karena Android dan iOS yang memutuskan kapan widget boleh disegarkan, dan keduanya membatasinya demi menghemat baterai. Setiap widget menampilkan kapan datanya diambil justru karena alasan ini. Membuka aplikasi adalah cara paling pasti untuk menyegarkannya."
+        "text": "Karena sistem operasi yang memutuskan kapan widget boleh disegarkan. Setiap widget menampilkan kapan datanya diambil justru karena alasan itu; membuka aplikasi adalah penyegaran paling pasti."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; Bantuan</div>
     <div class="eyebrow">Bantuan</div>
     <h1>Saat sesuatu <span class="g">tidak beres</span></h1>
-    <p>Sebagian besar masalah masuk ke beberapa pola. Masing-masing di bawah ini menjelaskan arti gejalanya yang sebenarnya, yang biasanya jalan tercepat menuju solusi.</p>
+    <p>Sebagian besar masalah Syno Manager masuk ke salah satu dari beberapa pola. Masing-masing di bawah menjelaskan arti gejalanya yang sebenarnya, yang biasanya jalan tercepat menuju solusi.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Koneksi</div>
-      <h2>“Connection timeout”</h2>
+      <h2>"Koneksi habis waktu"</h2>
       <p class="lead">Ini berarti <b>tidak ada yang menjawab</b>. Kredensial Anda belum pernah dicoba, jadi masalahnya ada pada alamat, port, atau jaringan - bukan kata sandi.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Periksa firewall DSM.</b> Control Panel &rsaquo; Security &rsaquo; Firewall - aturan yang hanya mengizinkan alamat tertentu akan memblokir ponsel yang bukan salah satunya.</li>
       <li><b>Periksa apakah NAS sedang menyala.</b> NAS yang tidur tidak menjawab. <a href="/id/guide/wake-on-lan/">Bangunkan</a> terlebih dahulu.</li>
     </ol>
+    <p style="margin-top:18px">Setiap pesan yang ditampilkan aplikasi saat koneksi gagal, dengan pemeriksaan yang memperbaikinya: <a href="/id/guide/cannot-connect/">Aplikasi tidak bisa terhubung ke NAS Anda</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Proses masuk</div>
-      <h2>“Invalid credentials” atau kesalahan sertifikat</h2>
+      <h2>"Akun tidak ada atau kata sandi salah" atau galat sertifikat</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Pesan</th><th>Artinya</th><th>Solusi</th></tr></thead>
       <tbody>
-        <tr><td>Kredensial tidak valid</td><td>NAS menjawab dan menolak proses masuk. Alamat dan port sudah benar.</td><td>Periksa nama pengguna dan kata sandi. Periksa apakah akun memakai 2FA - sakelarnya harus aktif. Periksa daftar blokir otomatis DSM di <b>Control Panel &rsaquo; Security &rsaquo; Account</b> siapa tahu percobaan yang gagal telah memblokir alamat Anda.</td></tr>
+        <tr><td>Akun tidak ada atau kata sandi salah</td><td>NAS menjawab dan menolak proses masuk. Alamat dan port sudah benar.</td><td>Periksa nama pengguna dan kata sandi. Periksa apakah akun memakai 2FA - sakelarnya harus aktif. Periksa daftar blokir otomatis DSM di <b>Control Panel &rsaquo; Security &rsaquo; Account</b> siapa tahu percobaan yang gagal telah memblokir alamat Anda.</td></tr>
         <tr><td>Kesalahan sertifikat</td><td>HTTPS aktif dan verifikasi sertifikat juga aktif, terhadap sertifikat yang ditandatangani sendiri.</td><td>Matikan <b>Verify SSL Certificate</b>. Sebagian besar DiskStation menyajikan sertifikat yang ditandatangani sendiri; koneksi tetap terenkripsi dalam kedua kasus.</td></tr>
         <tr><td>2FA diperlukan</td><td>Akun memakai autentikasi dua faktor dan sakelarnya nonaktif.</td><td>Aktifkan <b>Two-Factor Authentication (2FA)</b> pada konfigurasi NAS lalu hubungkan kembali.</td></tr>
         <tr><td>Kode 2FA ditolak</td><td>Biasanya masalah jam, bukan kode.</td><td>Kode dihitung dari waktu saat ini. Periksa jam ponsel dan jam NAS - sumber waktu NAS ada di baris statistik cepat layar beranda.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Pertanyaan umum</div>
       <h2>FAQ Pemecahan Masalah</h2>
     </div>
-    <details open><summary>Muncul connection timeout. Apa artinya?</summary><div class="body">Artinya tidak ada yang menjawab di alamat dan port yang Anda berikan - kredensial belum pernah dicoba. Periksa apakah HTTPS cocok dengan port, apakah ponsel berada di jaringan yang bisa menjangkau NAS, dan apakah antarmuka web DSM sendiri terbuka di browser ponsel pada alamat yang sama.</div></details>
-    <details><summary>Mengapa muncul kredensial tidak valid padahal kata sandi saya benar?</summary><div class="body">Karena NAS menjawab dan menolak proses masuk. Periksa kesalahan ketik, periksa apakah akun memakai 2FA, dan periksa daftar blokir otomatis DSM siapa tahu percobaan berulang telah memblokir alamat ponsel Anda.</div></details>
+    <details open><summary>Katanya koneksi habis waktu. Apa artinya?</summary><div class="body">Artinya tidak ada yang menjawab di alamat dan port yang Anda berikan - kredensial belum pernah dicoba. Periksa apakah HTTPS cocok dengan port, apakah ponsel berada di jaringan yang bisa menjangkau NAS, dan apakah antarmuka web DSM sendiri terbuka di browser ponsel pada alamat yang sama.</div></details>
+    <details><summary>Mengapa muncul akun tidak ada atau kata sandi salah padahal kata sandi saya benar?</summary><div class="body">Karena NAS menjawab dan menolak proses masuk. Periksa kesalahan ketik, periksa apakah akun memakai 2FA, dan periksa daftar blokir otomatis DSM siapa tahu percobaan berulang telah memblokir alamat ponsel Anda.</div></details>
     <details><summary>Mengapa saya tidak melihat tab yang saya harapkan?</summary><div class="body">Mungkin paket di baliknya tidak terpasang, atau sub-tampilannya disembunyikan. Paket yang dipasang setelah Anda terhubung memerlukan penyegaran - tarik ke bawah, atau buka ulang aplikasi.</div></details>
     <details><summary>Kamera saya berfungsi di rumah tetapi tidak saat di luar.</summary><div class="body">Aktifkan Tunnel camera live view through DSM port. Jika dinonaktifkan, tampilan langsung membutuhkan RTSP di port 554, yang biasanya tidak dapat dijangkau dari luar.</div></details>
     <details><summary>Foto saya tampil sebagai kotak kosong.</summary><div class="body">Foto HEIC didekode di perangkat karena DSM 7.2.2+ tidak lagi membuat pratinjau untuknya. Jika foto lama juga kosong, gunakan re-index di layar Foto.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath untuk HDFury</a> mengendalikan VRRooM, VERTEX2, DIVA, dan prosesor HDMI HDFury lainnya melalui jaringan Anda: EDID, HDR, Dolby Vision, CEC, dan eARC, di iPhone, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> memantau UPS di jaringan Anda, dari CyberPower, APC, Eaton, atau Tripp Lite: baterai, perkiraan waktu operasi, beban, dan tegangan secara langsung lewat SNMP atau NUT, dengan peringatan begitu perangkat beralih ke baterai.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro untuk Denon dan Marantz</a> adalah remote untuk receiver AV Anda: zona, mode suara, Audyssey, dan HEOS, di iPhone, iPad, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote untuk Unfolded Circle</a> adalah aplikasi Android gratis untuk Remote Two dan Remote 3: aktivitas, entitas, sedang diputar, dan widget layar utama.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot untuk Epson</a> mengendalikan proyektor Epson Anda lewat Wi-Fi dengan ESC/VP21 dan PJLink: daya, gambar, HDR, memori lensa, dan keystone, di Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/id/">Beranda</a><a href="/id/guide/">Panduan Pengguna</a><a href="/id/guide/getting-started/">Memulai</a><a href="/id/compatible-nas/">Kompatibilitas</a><a href="/id/best-synology-nas-app/">Mengapa beralih</a><a href="/id/synology-app-for-iphone/">iPhone & iPad</a><a href="/id/synology-app-for-android/">Android</a><a href="/id/synology-app-for-mac-windows/">Mac & Windows</a><a href="/id/ds-finder-alternative/">vs DS finder</a><a href="/id/help/">Bantuan</a><a href="/id/privacy/">Privasi</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Laporkan bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Rilis terbaru: Syno Manager <span class="release-version">3.9.1</span> untuk <span class="release-os">Android, iOS, macOS dan Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager adalah aplikasi independen dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, dan QuickConnect adalah merek dagang Synology Inc.</p>
   </div>
 </footer>

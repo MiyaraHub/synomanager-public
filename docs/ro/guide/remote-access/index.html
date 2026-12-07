@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Accesează-ți NAS-ul Synology de la distanță - Syno Manager" />
 <meta name="twitter:description" content="Ajungi la Synology de oriunde prin QuickConnect, un domeniu propriu sau VPN. Ce funcții merg pe ce traseu, inclusiv pozele și vizualizarea live a camerelor." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "O aplicație independentă pentru monitorizarea și gestionarea unui NAS Synology de pe Android, iOS, macOS și Windows. Valori live de sistem, stocare și rețea, control Docker și Package Center, vizualizare live Surveillance Station, Synology Photos și Drive, Hyper Backup și Active Backup, Download Station, Wake-on-LAN și un asistent pe dispozitiv. Nu este afiliată, susținută sau sponsorizată de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "ro",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Trebuie să redirecționez porturi ca să-mi folosesc NAS-ul de la distanță?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nu. QuickConnect retransmite conexiunea prin serviciul Synology fără nicio configurare a routerului, iar un VPN în rețeaua ta funcționează și el. Redirecționarea porturilor e necesară doar dacă vrei special o rută directă din internet."
+        "text": "Nu. QuickConnect retransmite conexiunea fără nicio configurare a routerului, iar un VPN funcționează și el. Redirecționarea porturilor e necesară doar dacă vrei special o rută directă din internet."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Funcționează fotografiile și vizualizarea live a camerelor prin QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da. Miniaturile, imaginile complete, vizualizarea live a camerelor și descărcările din File Station și Drive merg toate pe traseul activ, inclusiv releul QuickConnect. Releul e mai lent decât rețeaua ta, dar funcționează."
+        "text": "Da. Miniaturile, imaginile complete, vizualizarea live a camerelor și descărcările din File Station și Drive merg toate pe traseul activ, inclusiv releul. Vizualizarea live a camerelor cere comutatorul tunelului prin portul DSM activat."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Ar trebui să adaug NAS-ul de două ori?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Este un model bun. O intrare cu IP local pentru când ești acasă - rapidă, directă - și una prin QuickConnect pentru când ești plecat. Sunt intrări separate, cu aspecte separate, iar comutarea durează o atingere."
+        "text": "Este un tipar bun - o intrare prin IP local pentru acasă și una prin QuickConnect pentru deplasări, cu comutare dintr-o atingere."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Este QuickConnect sigur?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Conexiunea este criptată integral când folosești HTTPS, iar releul Synology doar transmite traficul, nu îți stochează datele. Datele tale de autentificare DSM se aplică în continuare, iar autentificarea în doi factori funcționează la fel."
+        "text": "Conexiunea este criptată integral când folosești HTTPS, iar releul doar transmite traficul, nu îți stochează datele. Datele tale de autentificare DSM și autentificarea în doi factori se aplică în continuare."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "De ce nu funcționează intrarea cu IP local pe date mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pentru că o adresă privată de tipul 192.168.x.x există doar în rețeaua ta. Folosește intrarea QuickConnect, un domeniu sau conectează-te mai întâi la VPN."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Configurare",
+  "inLanguage": "ro",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "În DSM: Control Panel › External Access › QuickConnect. Activează-l și notează ID-ul QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "În aplicație: adaugă un NAS și schimbă Connection Type pe QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Introdu ID-ul - nu o gazdă și un port."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Datele tale de autentificare DSM și 2FA, dacă contul îl folosește."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Save & Connect."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Traseu</th><th>Configurare</th><th>Viteză</th><th>Expune ceva?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Activează-l în DSM și introdu ID-ul. Nimic pe router.</td><td>Mai lent - traficul trece prin releul Synology.</td><td class="yes">Nimic. Niciun port deschis la tine.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Activați-l în <a href="/ro/guide/glossary/#dsm">DSM</a> și introduceți ID-ul. Nimic pe router.</td><td>Mai lent - traficul trece prin releul Synology.</td><td class="yes">Nimic. Niciun port deschis la tine.</td></tr>
         <tr><td><b>Domeniu propriu / DDNS</b></td><td>Un nume de gazdă care trimite la adresa ta, plus o redirecționare de port pe router.</td><td>Direct, deci cât de rapid permite încărcarea ta.</td><td class="no">Da - portul DSM este accesibil din internet.</td></tr>
-        <tr><td><b>VPN</b></td><td>Un server VPN pe router sau pe NAS și un client pe telefon.</td><td>Direct, după conectare.</td><td class="yes">Doar portul VPN. Restul rămâne privat.</td></tr>
+        <tr><td><b>VPN</b></td><td>Un server <a href="/ro/guide/glossary/#vpn">VPN</a> pe router sau pe NAS și un client pe telefon.</td><td>Direct, după conectare.</td><td class="yes">Doar portul VPN. Restul rămâne privat.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Dacă nu ești sigur, folosește QuickConnect.</b> Este opțiunea care nu cere cunoștințe despre router și nu deschide nimic, iar fiecare funcție din aplicație merge prin ea.</div>
@@ -328,7 +375,7 @@
         <tr><td>Backupuri - stare și Run Now</td><td class="yes">Funcționează pe orice traseu.</td></tr>
         <tr><td>Trezirea altui dispozitiv prin NAS</td><td class="yes">Funcționează, atât timp cât NAS-ul însuși este pornit.</td></tr>
         <tr><td><b>Vizualizare live a camerelor</b></td><td>Activează <b>Tunelează vizualizarea live a camerelor prin portul DSM</b>. Fără el, vizualizarea live cere RTSP pe portul 554, care de obicei nu este accesibil din exterior. Vezi <a href="/ro/guide/media/#streaming">cum se conectează vizualizarea live</a>.</td></tr>
-        <tr><td><b>Trezirea NAS-ului însuși cât timp este oprit</b></td><td>Necesită un VPN sau o redirecționare Wake-on-LAN pe router. QuickConnect nu poate ajunge la un NAS oprit. Vezi <a href="/ro/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Trezirea NAS-ului însuși cât timp este oprit</b></td><td>Are nevoie de un VPN sau de o redirecționare <a href="/ro/guide/glossary/#wake-on-lan">Wake-on-LAN</a> pe router. <a href="/ro/guide/glossary/#quickconnect">QuickConnect</a> nu poate ajunge la un NAS oprit. Consultați <a href="/ro/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Acasă</b>, folosește-o pe cea directă: fără releu, viteză maximă, miniaturi instantanee.</li>
       <li><b>În deplasare</b>, treci pe cea QuickConnect.</li>
-      <li><b>Își păstrează aspecte separate</b>, așa că poți reduce intrarea pentru deplasare la cele câteva carduri pe care le verifici cu adevărat pe date mobile.</li>
       <li><b>Comutarea durează o atingere</b> din lista de dispozitive.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Setează <a href="/ro/guide/settings/#launch">Launch Behavior</a> pe <b>Last NAS I used</b> și aplicația o va păstra pe cea la care erai.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Trebuie să redirecționez porturi ca să-mi folosesc NAS-ul de la distanță?</summary><div class="body">Nu. QuickConnect retransmite conexiunea fără nicio configurare a routerului, iar un VPN funcționează și el. Redirecționarea porturilor e necesară doar dacă vrei special o rută directă din internet.</div></details>
     <details><summary>Funcționează fotografiile și vizualizarea live a camerelor prin QuickConnect?</summary><div class="body">Da. Miniaturile, imaginile complete, vizualizarea live a camerelor și descărcările din File Station și Drive merg toate pe traseul activ, inclusiv releul. Vizualizarea live a camerelor cere comutatorul tunelului prin portul DSM activat.</div></details>
-    <details><summary>Ar trebui să adaug NAS-ul de două ori?</summary><div class="body">Este un model bun - o intrare cu IP local pentru acasă și una prin QuickConnect pentru deplasare, cu aspecte separate și comutare dintr-o atingere.</div></details>
+    <details><summary>Ar trebui să adaug NAS-ul de două ori?</summary><div class="body">Este un tipar bun - o intrare prin IP local pentru acasă și una prin QuickConnect pentru deplasări, cu comutare dintr-o atingere.</div></details>
     <details><summary>Este QuickConnect sigur?</summary><div class="body">Conexiunea este criptată integral când folosești HTTPS, iar releul doar transmite traficul, nu îți stochează datele. Datele tale de autentificare DSM și autentificarea în doi factori se aplică în continuare.</div></details>
     <details><summary>De ce nu funcționează intrarea cu IP local pe date mobile?</summary><div class="body">Pentru că o adresă privată de tipul 192.168.x.x există doar în rețeaua ta. Folosește intrarea QuickConnect, un domeniu sau conectează-te mai întâi la VPN.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Configurare pas cu pas">Configurare în ordine, pasul 4 din 5: Departe de casă. <a href="/ro/guide/home/">&larr; Anterior: primul tablou de bord</a> &nbsp; <a href="/ro/guide/widgets/">Configurarea continuă: widget-uri pe ecranul principal &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ultima actualizare: <time datetime="2026-12-06">6 decembrie 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pentru HDFury</a> controlează VRRooM, VERTEX2, DIVA și alte procesoare HDMI HDFury prin rețeaua ta: EDID, HDR, Dolby Vision, CEC și eARC, pe iPhone, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitorizează UPS-urile din rețeaua ta, de la CyberPower, APC, Eaton sau Tripp Lite: baterie, autonomie, sarcină și tensiune în timp real prin SNMP sau NUT, cu o alertă în clipa în care trece pe baterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pentru Denon și Marantz</a> este telecomanda receiverului tău AV: zone, moduri de sunet, Audyssey și HEOS, pe iPhone, iPad, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pentru Unfolded Circle</a> este o aplicație Android gratuită pentru Remote Two și Remote 3: activități, entități, redare curentă și widgeturi pentru ecranul de pornire.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pentru Epson</a> controlează proiectorul tău Epson prin Wi-Fi cu ESC/VP21 și PJLink: alimentare, imagine, HDR, memorie lentilă și keystone, pe Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ro/">Acasă</a><a href="/ro/guide/">Ghid de utilizare</a><a href="/ro/guide/getting-started/">Primii pași</a><a href="/ro/compatible-nas/">Compatibilitate</a><a href="/ro/best-synology-nas-app/">De ce să treci la noi</a><a href="/ro/synology-app-for-iphone/">iPhone & iPad</a><a href="/ro/synology-app-for-android/">Android</a><a href="/ro/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ro/ds-finder-alternative/">vs DS finder</a><a href="/ro/help/">Ajutor</a><a href="/ro/privacy/">Confidențialitate</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Raportează o eroare</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versiune: Syno Manager <span class="release-version">3.9.1</span> pentru <span class="release-os">Android, iOS, macOS și Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager este o aplicație independentă și nu este afiliată, susținută sau sponsorizată de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station și QuickConnect sunt mărci comerciale ale Synology Inc.</p>
   </div>
 </footer>

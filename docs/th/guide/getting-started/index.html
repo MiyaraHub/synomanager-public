@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="เชื่อมต่อ Synology NAS ของคุณ - การตั้งค่า Syno Manager" />
 <meta name="twitter:description" content="เพิ่ม Synology NAS ของคุณในไม่ถึงหนึ่งนาที ทั้งที่อยู่และพอร์ต HTTPS และใบรับรองที่ลงนามด้วยตนเอง QuickConnect 2FA และวิธีแก้เมื่อเชื่อมต่อไม่ได้" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "แอปอิสระสำหรับตรวจสอบและจัดการ Synology NAS จาก Android, iOS, macOS และ Windows ค่าระบบ พื้นที่จัดเก็บ และเครือข่ายแบบสด การควบคุม Docker และ Package Center ภาพสด Surveillance Station Synology Photos และ Drive Hyper Backup และ Active Backup Download Station Wake-on-LAN และผู้ช่วยบนอุปกรณ์ ไม่มีส่วนเกี่ยวข้อง ไม่ได้รับการรับรอง หรือสนับสนุนโดย Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "th",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "ฉันต้องมีอะไรเพื่อใช้ Syno Manager",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Synology NAS ที่ใช้ DSM 7.0 ขึ้นไป บัญชี DSM บน NAS นั้น และอุปกรณ์ที่ใช้ Android 7+, iOS 16+, macOS 11+ หรือ Windows ไม่ต้องติดตั้งอะไรบน NAS แอปใช้ API ของ DSM เองที่มีอยู่แล้ว"
+        "text": "Synology NAS ที่ใช้ DSM 7.0 ขึ้นไป บัญชี DSM บน NAS นั้น และอุปกรณ์ที่ใช้ Android 7+, iOS 16+, macOS 12+ หรือ Windows ไม่ต้องติดตั้งอะไรบน NAS - แอปใช้ API ของ DSM เอง ซึ่งมีอยู่แล้ว"
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "ขึ้นว่า connection timeout ทำอย่างไรดี",
+      "name": "แจ้งว่าการเชื่อมต่อหมดเวลา ต้องทำอย่างไร",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "ข้อความนั้นหมายความว่าแอปไม่ได้รับคำตอบเลย ซึ่งเกือบทุกครั้งเกิดจากที่อยู่ พอร์ต หรือเครือข่ายที่มือถืออยู่ ตรวจสอบว่า HTTPS ตรงกับพอร์ต มือถืออยู่ในเครือข่ายเดียวกับ NAS หากใช้ IP ภายใน และเว็บอินเทอร์เฟซของ DSM โหลดได้ในเบราว์เซอร์ของมือถือที่ที่อยู่และพอร์ตเดียวกัน"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "เพิ่ม NAS ได้มากกว่าหนึ่งเครื่องไหม",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ได้ กี่เครื่องก็ได้ แต่ละเครื่องเก็บข้อมูลรับรองของตัวเอง เลย์เอาต์แดชบอร์ดและการตั้งค่าใช้ร่วมกันทั้งหมด และคุณสลับระหว่างเครื่องได้จากรายการอุปกรณ์ ดู NAS หลายเครื่อง (https://synomanager.com/guide/multi-nas/)"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "การยืนยันตัวตนสองขั้นตอน",
+  "inLanguage": "th",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "เปิดสวิตช์ในฟอร์ม Add NAS"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "พิมพ์รหัสหกหลักปัจจุบันจากแอปยืนยันตัวตนลงในช่อง TOTP Code ข้างรหัสผ่าน"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect แอปจะลงชื่อเข้าใช้ด้วยทั้งสองอย่างพร้อมกัน"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "อุปกรณ์ถูกจดจำไว้ หลังการลงชื่อเข้าใช้ครั้งแรก DSM จะออกโทเค็นอุปกรณ์ และการลงชื่อเข้าใช้ครั้งต่อไปจะข้ามรหัส โทเค็นถูกเก็บในแบบเดียวกับรหัสผ่าน คือใน keychain ของแพลตฟอร์ม"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "หาก DSM ถามอีกในภายหลัง หน้าจอ Two-Factor Authentication จะรับรหัสหรือรหัสสำรองรหัสใดรหัสหนึ่งของคุณ พร้อมช่องทำเครื่องหมาย Remember this device"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "เช็กลิสต์สั้น ๆ",
+  "inLanguage": "th",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "เปิด DSM ในเบราว์เซอร์ของมือถือที่ที่อยู่และพอร์ตตรงกับที่คุณพิมพ์ หากเบราว์เซอร์ก็เข้าไม่ได้เช่นกัน ปัญหาคือเครือข่ายหรือที่อยู่ ไม่ใช่แอป"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "ตรวจสอบว่า HTTPS ตรงกับพอร์ต พอร์ต 5001 เมื่อปิด HTTPS หรือ 5000 เมื่อเปิด จะหมดเวลา เพราะเป็นตัวรับฟังคนละตัว"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "ปิด Verify SSL Certificate หาก NAS ใช้ใบรับรองที่มากับเครื่อง"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "ตรวจสอบเครือข่ายของมือถือ IP ภายในเข้าถึงไม่ได้ผ่านข้อมูลมือถือ ให้เชื่อมต่อ Wi-Fi หรือใช้ QuickConnect โดเมน หรือ VPN"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "บน iOS ให้อนุญาตการเข้าถึงเครือข่ายภายใน การตั้งค่า › แอป › Syno Manager › เครือข่ายภายใน หากไม่เปิด iOS จะบล็อกการเชื่อมต่อไปยังที่อยู่ในเครือข่ายของคุณแบบเงียบ ๆ"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "ตรวจสอบไฟร์วอลล์ของ DSM Control Panel › Security › Firewall กฎที่อนุญาตเฉพาะบางที่อยู่จะบล็อกมือถือที่ไม่ใช่หนึ่งในนั้น"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "ตรวจสอบ auto-block Control Panel › Security › Account การเข้าสู่ระบบล้มเหลวซ้ำ ๆ อาจทำให้ที่อยู่ของมือถือถูกบล็อก จะแสดงอยู่ที่นั่นและลบออกได้"
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/th/">หน้าแรก</a> &rsaquo; <a href="/th/guide/">คู่มือผู้ใช้</a> &rsaquo; เริ่มต้นใช้งาน</div>
       <div class="eyebrow">เริ่มต้นใช้งาน</div>
       <h1>เชื่อมต่อได้ <span class="g">ในไม่ถึงหนึ่งนาที</span></h1>
-      <p>ไม่มีอะไรถูกติดตั้งบน NAS Syno Manager คุยกับ API ของ DSM เองที่ทำงานอยู่แล้ว คุณเพียงบอกว่า DiskStation อยู่ที่ไหนและคุณคือใคร</p>
+      <p>Syno Manager เชื่อมต่อกับ Synology NAS ของคุณโดยไม่ต้องติดตั้งอะไรบนนั้น แอปคุยกับ API ของ <a href="/th/guide/glossary/#dsm">DSM</a> เอง ซึ่งทำงานอยู่แล้ว - คุณเพียงบอกว่า DiskStation อยู่ที่ไหนและคุณคือใคร</p>
     </div>
     <div class="hero-shot"><img alt="ฟอร์ม Add NAS ใน Syno Manager" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Synology NAS</td><td>รุ่นใดก็ได้ที่ใช้ <b>DSM 7.0 ขึ้นไป</b> ไม่ต้องติดตั้งอะไรบนมัน แอปใช้ API เดียวกับที่เว็บอินเทอร์เฟซของ DSM ใช้</td></tr>
         <tr><td>บัญชี DSM</td><td>ชื่อผู้ใช้และรหัสผ่าน DSM ปกติของคุณ บัญชีผู้ดูแลระบบเห็นทุกอย่าง ส่วนบัญชีที่ไม่ใช่ผู้ดูแลระบบเห็นสิ่งที่ DSM ให้เห็น และแอปจะซ่อนที่เหลือแทนที่จะแสดงปุ่มควบคุมที่จะถูกปฏิเสธ</td></tr>
-        <tr><td>อุปกรณ์ของคุณ</td><td><b>Android 7.0</b> ขึ้นไป, <b>iOS 16.0</b> ขึ้นไป, <b>macOS 11.0</b> ขึ้นไป หรือ <b>Windows</b> แอปเดียวกันบนทั้งสี่</td></tr>
-        <tr><td>เส้นทางไปยัง NAS</td><td>เครือข่ายภายในเดียวกัน VPN เข้าไปยังเครือข่ายนั้น โดเมนที่กำหนดเอง หรือ QuickConnect อย่างใดอย่างหนึ่งก็เพียงพอ</td></tr>
+        <tr><td>อุปกรณ์ของคุณ</td><td><b>Android 7.0</b> ขึ้นไป, <b>iOS 16.0</b> ขึ้นไป, <b>macOS 12.0</b> ขึ้นไป หรือ <b>Windows</b> แอปเดียวกันบนทั้งสี่</td></tr>
+        <tr><td>เส้นทางไปยัง NAS</td><td>เครือข่ายภายในเดียวกัน <a href="/th/guide/glossary/#vpn">VPN</a> เข้าไปในเครือข่ายนั้น โดเมนที่กำหนดเอง หรือ <a href="/th/guide/glossary/#quickconnect">QuickConnect</a> อย่างใดอย่างหนึ่งก็เพียงพอ</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>ไม่จำเป็นต้องใช้บัญชีผู้ดูแลระบบ</b>เพียงเพื่อดู การตรวจสอบใช้ได้กับผู้ใช้ DSM ทุกคน ส่วนการสั่งการ เช่น รีสตาร์ตคอนเทนเนอร์ สั่งสำรองข้อมูล ถอดไดรฟ์ ต้องใช้สิทธิ์ที่ DSM เองกำหนดสำหรับการกระทำนั้น และแอปจะรายงานเมื่อถูกปฏิเสธ แทนที่จะแสร้งว่าสำเร็จ</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>ID ของคุณอยู่ที่ไหน</b> ใน DSM ภายใต้ <b>Control Panel &rsaquo; External Access &rsaquo; QuickConnect</b> ต้องเปิดใช้งานที่นั่นก่อน</li>
       <li><b>ราคาที่ต้องจ่าย</b> รีเลย์เพิ่มความหน่วง ภาพขนาดย่อและภาพสดจึงโหลดช้ากว่าในเครือข่ายของคุณเอง แต่ทุกอย่างยังใช้งานได้</li>
-      <li><b>สิ่งที่ประหยัดให้</b> ไม่ต้องส่งต่อพอร์ต ไม่ต้องคอยอัปเดต dynamic-DNS และไม่มีอะไรเปิดสู่อินเทอร์เน็ตฝั่งคุณ</li>
+      <li><b>สิ่งที่ช่วยคุณประหยัด</b> ไม่ต้อง<a href="/th/guide/glossary/#port-forwarding">ส่งต่อพอร์ต</a> ไม่ต้องคอยอัปเดต dynamic-DNS และไม่มีอะไรเปิดเผยสู่อินเทอร์เน็ตทางฝั่งคุณ</li>
     </ul>
-    <div class="note"><b>มีได้ทั้งสองแบบ</b> เพิ่ม NAS เครื่องเดียวกันสองครั้ง ครั้งหนึ่งด้วย IP ภายใน อีกครั้งด้วย QuickConnect จะได้ทางเข้าที่เร็วสำหรับที่บ้านและทางเข้าที่เชื่อถือได้สำหรับนอกบ้าน ทั้งสองเป็นรายการแยกกันที่มีเลย์เอาต์แยกกัน เลือกอันที่ใกล้กว่า</div>
+    <div class="note"><b>คุณมีได้ทั้งสองอย่าง</b> การเพิ่ม NAS เครื่องเดิมสองครั้ง - ครั้งหนึ่งด้วย IP ภายใน อีกครั้งด้วย QuickConnect - ให้รายการที่เร็วสำหรับที่บ้านและรายการที่เชื่อถือได้สำหรับนอกบ้าน เป็นรายการแยกกัน เลือกอันที่อยู่ใกล้กว่า</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>การยืนยันตัวตนสองขั้นตอน</h2>
-      <p class="lead">หากบัญชี DSM ของคุณป้องกันด้วยแอปยืนยันตัวตน ให้เปิด <b>Two-Factor Authentication (2FA)</b> ก่อนบันทึก แอปจะขอรหัสหกหลักทันทีหลังรหัสผ่านถูกยอมรับ</p>
+      <p class="lead">หากบัญชี DSM ของคุณป้องกันด้วยแอปยืนยันตัวตน ให้เปิด <b>Two-Factor Authentication (2FA)</b> ก่อนบันทึก ช่อง <b>TOTP Code</b> จะปรากฏบนแบบฟอร์ม Add NAS เอง</p>
     </div>
     <ol class="steps">
       <li><b>เปิดสวิตช์</b>ในฟอร์ม Add NAS</li>
-      <li><b>Save &amp; Connect</b> แอปเข้าสู่ระบบ แล้ว DSM จะขอปัจจัยที่สอง</li>
-      <li><b>กรอกรหัส</b>จากแอปยืนยันตัวตนของคุณ</li>
-      <li><b>เลือกว่าจะจดจำอุปกรณ์นี้หรือไม่</b> หากเลือก DSM จะออกโทเค็นอุปกรณ์ และมือถือเครื่องนี้จะไม่ถูกขอรหัสอีก โทเค็นถูกเก็บแบบเดียวกับรหัสผ่าน คือใน keychain ของแพลตฟอร์ม</li>
+      <li><b>พิมพ์รหัสหกหลักปัจจุบัน</b>จากแอปยืนยันตัวตนลงในช่อง <b>TOTP Code</b> ข้างรหัสผ่าน</li>
+      <li><b>Save &amp; Connect</b> แอปจะลงชื่อเข้าใช้ด้วยทั้งสองอย่างพร้อมกัน</li>
+      <li><b>อุปกรณ์ถูกจดจำไว้</b> หลังการลงชื่อเข้าใช้ครั้งแรก DSM จะออกโทเค็นอุปกรณ์ และการลงชื่อเข้าใช้ครั้งต่อไปจะข้ามรหัส โทเค็นถูกเก็บในแบบเดียวกับรหัสผ่าน คือใน keychain ของแพลตฟอร์ม</li>
+      <li><b>หาก DSM ถามอีกในภายหลัง</b> หน้าจอ <b>Two-Factor Authentication</b> จะรับรหัสหรือรหัสสำรองรหัสใดรหัสหนึ่งของคุณ พร้อมช่องทำเครื่องหมาย <b>Remember this device</b></li>
     </ol>
     <div class="note warn"><b>หากรหัสถูกปฏิเสธ</b> ให้ตรวจสอบนาฬิกา รหัสจากแอปยืนยันตัวตนคำนวณจากเวลาปัจจุบัน มือถือหรือ NAS ที่นาฬิกาเพี้ยนจึงสร้างหรือคาดหวังตัวเลขผิด แหล่งเวลาของ NAS แสดงอยู่ในแถวสถิติด่วนบน<a href="/th/guide/home/">หน้าจอหลัก</a></div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>ข้อความที่ขึ้น</th><th>ความหมาย</th></tr></thead>
       <tbody>
-        <tr><td>Connection timeout</td><td>ไม่มีอะไรตอบกลับ อาจเป็นที่อยู่ พอร์ต หรือเครือข่ายที่มือถืออยู่ ไม่ใช่ข้อมูลรับรอง ซึ่งยังไม่เคยถูกลอง</td></tr>
-        <tr><td>Invalid credentials</td><td>NAS ตอบกลับและปฏิเสธการเข้าสู่ระบบ ที่อยู่และพอร์ตถูกต้อง แต่ชื่อผู้ใช้หรือรหัสผ่านไม่ถูก</td></tr>
+        <tr><td>The connection timed out</td><td>ไม่มีอะไรตอบกลับ อาจเป็นที่อยู่ พอร์ต หรือเครือข่ายที่มือถืออยู่ ไม่ใช่ข้อมูลรับรอง ซึ่งยังไม่เคยถูกลอง</td></tr>
+        <tr><td>No such account or incorrect password</td><td>NAS ตอบกลับและปฏิเสธการเข้าสู่ระบบ ที่อยู่และพอร์ตถูกต้อง แต่ชื่อผู้ใช้หรือรหัสผ่านไม่ถูก</td></tr>
         <tr><td>Certificate error</td><td>เปิด HTTPS และเปิด <b>Verify SSL Certificate</b> ไว้กับใบรับรองที่ลงนามด้วยตนเองด้วย ให้ปิดการตรวจสอบ</td></tr>
         <tr><td>2FA required</td><td>บัญชีใช้การยืนยันตัวตนสองขั้นตอนแต่สวิตช์ปิดอยู่ เปิดแล้วลองอีกครั้ง</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="หน้าจอหลักของ Syno Manager หลังเชื่อมต่อ" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>แอปถามว่า NAS ของคุณทำอะไรได้บ้าง</b> โดยสอบถามแคตตาล็อก API ของ DSM และเก็บรายการไว้ นั่นเป็นเหตุผลที่ NAS ที่ไม่มี Surveillance Station ไม่เคยแสดงแท็บกล้อง และเหตุผลที่การติดตั้งแพ็กเกจทำให้หน้าจอของมันปรากฏ</li>
+          <li><b>แอปถามว่า NAS ของคุณทำอะไรได้บ้าง</b> แอปสอบถามแคตตาล็อก API ของ DSM และเก็บรายการไว้ เพราะเหตุนี้ NAS ที่ไม่มี <a href="/th/guide/glossary/#surveillance-station">Surveillance Station</a> จึงไม่แสดงแท็บ Cameras และการติดตั้งแพ็กเกจจึงทำให้หน้าจอของมันปรากฏ</li>
           <li><b>ทุกการ์ดที่รองรับถูกเปิดไว้</b> การ์ดใหม่มาแบบมองเห็นได้ ไม่ซ่อน ฟีเจอร์ที่ NAS ของคุณรองรับจึงเป็นสิ่งที่คุณเห็น <a href="/th/guide/customizing/">Customize</a> คือที่ที่คุณปิดสิ่งต่าง ๆ ไม่ใช่ที่ที่ต้องไปหาว่ามีอะไร</li>
           <li><b>ระบบเก็บ MAC address ของ NAS ไว้</b> เพื่อให้ <a href="/th/guide/wake-on-lan/">Wake-on-LAN</a> ใช้ได้ภายหลังโดยไม่ต้องไปค้นหาเอง</li>
           <li><b>ข้อความต้อนรับสั้น ๆ ปรากฏครั้งเดียว</b> บอกว่าแอปทำอะไรและไปเปลี่ยนค่าได้ที่ไหน มีช่องทำเครื่องหมายเพื่อไม่ให้ปรากฏอีก</li>
@@ -477,7 +571,7 @@
       <li><b>ตรวจสอบไฟร์วอลล์ของ DSM</b> Control Panel &rsaquo; Security &rsaquo; Firewall กฎที่อนุญาตเฉพาะบางที่อยู่จะบล็อกมือถือที่ไม่ใช่หนึ่งในนั้น</li>
       <li><b>ตรวจสอบ auto-block</b> Control Panel &rsaquo; Security &rsaquo; Account การเข้าสู่ระบบล้มเหลวซ้ำ ๆ อาจทำให้ที่อยู่ของมือถือถูกบล็อก จะแสดงอยู่ที่นั่นและลบออกได้</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/th/help/">คู่มือแก้ปัญหาฉบับเต็ม</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/th/guide/cannot-connect/">ข้อความการเชื่อมต่อทุกข้อ ตรวจทีละข้อ</a> &nbsp; <a class="btn ghost" href="/th/help/">คู่มือแก้ปัญหาฉบับเต็ม</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">คำถามที่พบบ่อย</div>
       <h2>คำถามที่พบบ่อยเรื่องการตั้งค่า</h2>
     </div>
-    <details open><summary>ฉันต้องมีอะไรเพื่อใช้ Syno Manager</summary><div class="body">Synology NAS ที่ใช้ DSM 7.0 ขึ้นไป บัญชี DSM บน NAS นั้น และอุปกรณ์ที่ใช้ Android 7+, iOS 16+, macOS 11+ หรือ Windows ไม่ต้องติดตั้งอะไรบน NAS แอปใช้ API ของ DSM เองที่มีอยู่แล้ว</div></details>
+    <details open><summary>ฉันต้องมีอะไรเพื่อใช้ Syno Manager</summary><div class="body">Synology NAS ที่ใช้ DSM 7.0 ขึ้นไป บัญชี DSM บน NAS นั้น และอุปกรณ์ที่ใช้ Android 7+, iOS 16+, macOS 12+ หรือ Windows ไม่ต้องติดตั้งอะไรบน NAS - แอปใช้ API ของ DSM เอง ซึ่งมีอยู่แล้ว</div></details>
     <details><summary>ต้องกรอกที่อยู่และพอร์ตอะไร</summary><div class="body">ในเครือข่ายของคุณเอง ให้ใช้ IP แอดเดรสภายในของ NAS และพอร์ตของ DSM คือ 5001 เมื่อเปิด HTTPS หรือ 5000 เมื่อปิด HTTPS หรือจะกรอกชื่อโฮสต์หรือโดเมนที่กำหนดเองก็ได้ หากไม่อยากยุ่งกับที่อยู่เลย ให้เปลี่ยน Connection Type เป็น QuickConnect แล้วกรอก QuickConnect ID</div></details>
     <details><summary>ทำไม Verify SSL Certificate จึงปิดเป็นค่าเริ่มต้น</summary><div class="body">เพราะ DiskStation ส่วนใหญ่ใช้ใบรับรองที่ลงนามด้วยตนเอง ซึ่งไม่ได้ลงนามโดยหน่วยงานสาธารณะ จึงไม่ผ่านการตรวจสอบแม้การเชื่อมต่อยังเข้ารหัสอยู่ การปิดการตรวจสอบจะยอมรับใบรับรองนั้น หากคุณติดตั้งใบรับรองจริง เช่นจาก Let's Encrypt ให้เปิดการตรวจสอบ</div></details>
     <details><summary>ต้องเปิดพอร์ตบนเราเตอร์ไหม</summary><div class="body">ไม่ต้อง ในเครือข่ายของคุณเองไม่ต้องส่งต่อพอร์ตใด ๆ จากภายนอก QuickConnect จะรีเลย์การเชื่อมต่อให้ และ VPN ก็ใช้ได้เช่นกัน การส่งต่อพอร์ตจำเป็นเฉพาะเมื่อคุณต้องการเส้นทางตรงจากอินเทอร์เน็ต หรือต้องการดูภาพสดจากกล้องผ่าน RTSP จากนอกเครือข่าย</div></details>
-    <details><summary>ขึ้นว่า connection timeout ทำอย่างไรดี</summary><div class="body">ข้อความนั้นหมายความว่าแอปไม่ได้รับคำตอบเลย ซึ่งเกือบทุกครั้งเกิดจากที่อยู่ พอร์ต หรือเครือข่ายที่มือถืออยู่ ตรวจสอบว่า HTTPS ตรงกับพอร์ต มือถืออยู่ในเครือข่ายเดียวกับ NAS หากใช้ IP ภายใน และเว็บอินเทอร์เฟซของ DSM โหลดได้ในเบราว์เซอร์ของมือถือที่ที่อยู่และพอร์ตเดียวกัน</div></details>
-    <details><summary>เพิ่ม NAS ได้มากกว่าหนึ่งเครื่องไหม</summary><div class="body">ได้ กี่เครื่องก็ได้ แต่ละเครื่องเก็บข้อมูลรับรอง เลย์เอาต์แดชบอร์ด และการตั้งค่าของตัวเอง และสลับระหว่างกันได้จากรายการอุปกรณ์ ดู<a href="/th/guide/multi-nas/">การใช้ NAS หลายเครื่อง</a></div></details>
+    <details><summary>แจ้งว่าการเชื่อมต่อหมดเวลา ต้องทำอย่างไร</summary><div class="body">ข้อความนั้นหมายความว่าแอปไม่ได้รับคำตอบเลย ซึ่งเกือบทุกครั้งเกิดจากที่อยู่ พอร์ต หรือเครือข่ายที่มือถืออยู่ ตรวจสอบว่า HTTPS ตรงกับพอร์ต มือถืออยู่ในเครือข่ายเดียวกับ NAS หากใช้ IP ภายใน และเว็บอินเทอร์เฟซของ DSM โหลดได้ในเบราว์เซอร์ของมือถือที่ที่อยู่และพอร์ตเดียวกัน</div></details>
+    <details><summary>เพิ่ม NAS ได้มากกว่าหนึ่งเครื่องไหม</summary><div class="body">ได้ กี่เครื่องก็ได้ แต่ละเครื่องเก็บข้อมูลรับรองของตัวเอง เลย์เอาต์แดชบอร์ดและการตั้งค่าใช้ร่วมกันทั้งหมด และคุณสลับระหว่างเครื่องได้จากรายการอุปกรณ์ ดู<a href="/th/guide/multi-nas/">NAS หลายเครื่อง</a></div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="ตั้งค่าตามลำดับ">ตั้งค่าตามลำดับ ขั้นตอนที่ 1 และ 2 จาก 5: สิ่งที่คุณต้องมีและการเพิ่ม NAS ของคุณ <a href="/th/guide/home/">ตั้งค่าถัดไป: แดชบอร์ดแรกของคุณ &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">อัปเดตล่าสุดเมื่อ <time datetime="2026-12-06">6 ธันวาคม 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath สำหรับ HDFury</a> ควบคุม VRRooM, VERTEX2, DIVA และโปรเซสเซอร์ HDMI อื่นของ HDFury ผ่านเครือข่ายของคุณ: EDID, HDR, Dolby Vision, CEC และ eARC บน iPhone, Android, Mac และ Windows</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> ตรวจสอบ UPS ในเครือข่ายของคุณ จาก CyberPower, APC, Eaton หรือ Tripp Lite: แบตเตอรี่ เวลาสำรองไฟ โหลด และแรงดันไฟแบบสดผ่าน SNMP หรือ NUT พร้อมแจ้งเตือนทันทีที่สลับไปใช้แบตเตอรี่</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro สำหรับ Denon และ Marantz</a> คือรีโมตสำหรับเครื่องรับ AV ของคุณ: โซน โหมดเสียง Audyssey และ HEOS บน iPhone, iPad, Android, Mac และ Windows</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote สำหรับ Unfolded Circle</a> เป็นแอป Android ฟรีสำหรับ Remote Two และ Remote 3: กิจกรรม เอนทิตี สิ่งที่กำลังเล่น และวิดเจ็ตหน้าจอหลัก</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot สำหรับ Epson</a> ควบคุมโปรเจกเตอร์ Epson ของคุณผ่าน Wi-Fi ด้วย ESC/VP21 และ PJLink: เปิดปิด ภาพ HDR หน่วยความจำเลนส์ และคีย์สโตน บน Android</li></ul>
     </nav>
     <div class="flinks"><a href="/th/">หน้าแรก</a><a href="/th/guide/">คู่มือผู้ใช้</a><a href="/th/guide/getting-started/">เริ่มต้นใช้งาน</a><a href="/th/compatible-nas/">ความเข้ากันได้</a><a href="/th/best-synology-nas-app/">ทำไมต้องเปลี่ยน</a><a href="/th/synology-app-for-iphone/">iPhone & iPad</a><a href="/th/synology-app-for-android/">Android</a><a href="/th/synology-app-for-mac-windows/">Mac & Windows</a><a href="/th/ds-finder-alternative/">เทียบกับ DS finder</a><a href="/th/help/">ช่วยเหลือ</a><a href="/th/privacy/">ความเป็นส่วนตัว</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">แจ้งข้อบกพร่อง</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">รุ่นล่าสุด: Syno Manager <span class="release-version">3.9.1</span> สำหรับ <span class="release-os">Android, iOS, macOS และ Windows</span> ราคา <span class="release-price">$9.99</span></p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager เป็นแอปอิสระ ไม่มีส่วนเกี่ยวข้อง ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจาก Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station และ QuickConnect เป็นเครื่องหมายการค้าของ Synology Inc.</p>
   </div>
 </footer>

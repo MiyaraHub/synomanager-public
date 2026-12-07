@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Photos, Drive și camere pe mobil - Syno Manager" />
 <meta name="twitter:description" content="Răsfoiește Synology Photos pe dosare, glisează între poze pe tot ecranul, decodare HEIC pe dispozitiv, navighează în Synology Drive, vezi Surveillance Station." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "O aplicație independentă pentru monitorizarea și gestionarea unui NAS Synology de pe Android, iOS, macOS și Windows. Valori live de sistem, stocare și rețea, control Docker și Package Center, vizualizare live Surveillance Station, Synology Photos și Drive, Hyper Backup și Active Backup, Download Station, Wake-on-LAN și un asistent pe dispozitiv. Nu este afiliată, susținută sau sponsorizată de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "ro",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Pot glisa între fotografii pe ecran complet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da. Deschide orice fotografie și glisează la stânga sau la dreapta pentru a trece la următoarea sau la precedenta, fără să te întorci mai întâi la grilă - modul obișnuit în care se comportă un vizualizator de fotografii pe ecran complet, și acum și acesta."
+        "text": "Da. Deschide orice fotografie și glisează la stânga sau la dreapta pentru a trece la următoarea sau la cea anterioară, fără a te întoarce mai întâi la grilă."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "De ce unele fotografii de pe iPhone apar ca casete goale în alte aplicații?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pe DSM 7.2.2 și mai nou, NAS-ul nu mai generează imagini de previzualizare pentru fișierele HEIC. Syno Manager decodează acele fotografii pe dispozitivul tău, la fel ca aplicația proprie Synology, deci pozele recente de pe iPhone apar ca imagini, nu ca casete stricate."
+        "text": "Pe DSM 7.2.2 și versiunile ulterioare, NAS-ul nu mai creează imagini de previzualizare pentru fișierele HEIC. Syno Manager decodifică aceste fotografii pe dispozitivul tău, așa că pozele recente de pe iPhone apar ca imagini, nu ca dale goale."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Îmi pot vedea camerele când nu sunt acasă?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da. Activează Tunelează vizualizarea live a camerelor prin portul DSM când adaugi NAS-ul, iar vizualizarea live este purtată prin portul HTTPS al DSM pe care îl folosești deja, deci portul RTSP 554 nu trebuie expus. Cu comutatorul dezactivat, vizualizarea live se conectează direct la RTSP - mai rapid în rețeaua ta, dar acel port trebuie să fie accesibil."
+        "text": "Da. Activează Tunelează vizualizarea live a camerelor prin portul DSM când adaugi NAS-ul, iar vizualizarea live este transportată prin portul HTTPS DSM pe care îl folosești deja, deci portul RTSP 554 nu trebuie expus."
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "De ce unele camere spun atinge pentru a vedea, în loc să arate o imagine?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pentru că sunt H.265. DSM produce imagini instantanee live doar pentru camerele H.264, deci o cameră H.265 nu are nicio imagine statică de arătat până nu deschizi fluxul. Cardul spune asta, în loc să arate o casetă goală."
+        "text": "Pentru că sunt H.265. DSM generează imagini statice live doar pentru camerele H.264, așa că o cameră H.265 nu are nicio imagine de afișat până când îi deschizi fluxul."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pot reda o înregistrare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aplicația oferă vizualizare live. Revizuirea și exportul înregistrărilor se fac în Surveillance Station, unde se află cronologia și instrumentele de export."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/ro/">Acasă</a> &rsaquo; <a href="/ro/guide/">Ghid de utilizare</a> &rsaquo; Media</div>
       <div class="eyebrow">Media</div>
       <h1>Imagini, fișiere și <span class="g">ușa de la intrare</span></h1>
-      <p>Trei sub-vizualizări: <b>Photos</b> pentru biblioteca ta Synology Photos, <b>Drive</b> pentru Synology Drive și dosarele de echipă, și <b>Camere</b> pentru vizualizarea live Surveillance Station. Toate trei funcționează prin QuickConnect, nu doar în propria rețea.</p>
+      <p>În Syno Manager, fila Media deschide trei aplicații Synology: <b>Photos</b> pentru biblioteca Synology Photos, <b>Drive</b> pentru Synology Drive și dosarele de echipă și <b>Cameras</b> pentru vizualizarea în direct <a href="/ro/guide/glossary/#surveillance-station">Surveillance Station</a>. Toate trei funcționează prin <a href="/ro/guide/glossary/#quickconnect">QuickConnect</a>, nu doar în propria rețea.</p>
     </div>
     <div class="hero-shot"><img alt="Biblioteca Synology Photos cu previzualizări în miniatură" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">Cum se conectează vizualizarea live</a></li>
+      <li><a href="#if-it-fails">Dacă nu funcționează</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>În aplicație:</b> <span class="path">More &rsaquo; Media &rsaquo; Photos</span>, <span class="path">More &rsaquo; Media &rsaquo; Drive</span>, <span class="path">More &rsaquo; Media &rsaquo; Cameras</span>. Filele care nu sunt în bara de jos se află sub More.</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>Albume, ale tale și partajate.</b> Propriile albume plus albumele partajate cu tine de alții, deschise cu cheia lor de acces.</li>
       <li><b>Ecran complet cu zoom prin ciupire.</b> Atinge orice fotografie.</li>
       <li><b>Descarcă sau partajează</b> orice fotografie direct de pe telefon.</li>
-      <li><b>Reindexează biblioteca.</b> Cere NAS-ului să-și reconstruiască miniaturile când apar casete goale - aceeași operațiune ca reindexarea din DSM, pornită de aici.</li>
-      <li><b>Funcționează și departe de casă.</b> Miniaturile și imaginile complete se încarcă prin QuickConnect, un VPN sau date mobile, nu doar în LAN.</li>
+      <li><b>Reindexați biblioteca.</b> Cereți NAS-ului să-și reconstruiască miniaturile când dalele apar goale - aceeași operațiune ca reindexarea proprie a <a href="/ro/guide/glossary/#dsm">DSM</a>, pornită de aici.</li>
+      <li><b>Funcționează și departe de casă.</b> Miniaturile și imaginile complete se încarcă prin QuickConnect, un <a href="/ro/guide/glossary/#vpn">VPN</a> sau datele mobile, nu doar în LAN.</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">Ecran complet</div>
       <h2>Glisează de la o fotografie la următoarea</h2>
       <p class="lead">Deschide o fotografie și <b>glisează la stânga sau la dreapta</b> pentru a trece la următoarea sau la precedenta, fără să te întorci la grilă între ele. Zoom-ul prin ciupire funcționează în continuare pe fotografia de pe ecran.</p>
@@ -380,12 +394,12 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">Camere</div>
-      <h2>Vizualizare live Surveillance Station</h2>
+      <h2>Pot urmări de pe telefon vizualizarea în direct Surveillance Station?</h2>
     </div>
     <div class="with-shot left">
       <img alt="Grila de camere Surveillance Station" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
-        <p class="lead">Fiecare cameră cunoscută de Surveillance Station, cu un număr sus și un comutator grilă-sau-listă în dreapta. Alegerea ta de aspect este reținută.</p>
+        <p class="lead">Fiecare cameră cunoscută de Surveillance Station, cu un număr sus și un comutator grilă-sau-listă în dreapta. Alegerea ta de Aspect este reținută.</p>
         <ul class="plain" style="margin-top:16px">
           <li><b>Două puncte pentru fiecare cameră.</b> Cel din stânga arată dacă camera este online; cel din dreapta arată dacă înregistrează.</li>
           <li><b>Camerele H.264 arată un instantaneu live</b> pe tile-ul lor, deci grila este un zid de imagini actuale.</li>
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Depanare</div>
+      <h2>Dacă nu funcționează</h2>
+    </div>
+    <ul>
+      <li>Dalele foto sunt goale: consultați <a href="/ro/help/#photos">Dale goale în biblioteca foto</a>.</li>
+      <li>Vizualizarea în direct merge acasă, dar nu și departe: activați tunelul de vizualizare în direct din configurația NAS-ului. Consultați <a href="/ro/help/#cameras">Camere departe de casă</a>.</li>
+      <li>O vizualizare lipsește: pachetul ei nu este instalat, a fost instalat după ce v-ați conectat (trageți în jos pentru reîmprospătare) sau este ascunsă din meniul &#8942; al filei &rsaquo; Customize views. Consultați <a href="/ro/help/#missing">Help</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Întrebări frecvente</div>
       <h2>Întrebări frecvente despre media</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ultima actualizare: <time datetime="2026-12-06">6 decembrie 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pentru HDFury</a> controlează VRRooM, VERTEX2, DIVA și alte procesoare HDMI HDFury prin rețeaua ta: EDID, HDR, Dolby Vision, CEC și eARC, pe iPhone, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitorizează UPS-urile din rețeaua ta, de la CyberPower, APC, Eaton sau Tripp Lite: baterie, autonomie, sarcină și tensiune în timp real prin SNMP sau NUT, cu o alertă în clipa în care trece pe baterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pentru Denon și Marantz</a> este telecomanda receiverului tău AV: zone, moduri de sunet, Audyssey și HEOS, pe iPhone, iPad, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pentru Unfolded Circle</a> este o aplicație Android gratuită pentru Remote Two și Remote 3: activități, entități, redare curentă și widgeturi pentru ecranul de pornire.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pentru Epson</a> controlează proiectorul tău Epson prin Wi-Fi cu ESC/VP21 și PJLink: alimentare, imagine, HDR, memorie lentilă și keystone, pe Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ro/">Acasă</a><a href="/ro/guide/">Ghid de utilizare</a><a href="/ro/guide/getting-started/">Primii pași</a><a href="/ro/compatible-nas/">Compatibilitate</a><a href="/ro/best-synology-nas-app/">De ce să treci la noi</a><a href="/ro/synology-app-for-iphone/">iPhone & iPad</a><a href="/ro/synology-app-for-android/">Android</a><a href="/ro/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ro/ds-finder-alternative/">vs DS finder</a><a href="/ro/help/">Ajutor</a><a href="/ro/privacy/">Confidențialitate</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Raportează o eroare</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versiune: Syno Manager <span class="release-version">3.9.1</span> pentru <span class="release-os">Android, iOS, macOS și Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager este o aplicație independentă și nu este afiliată, susținută sau sponsorizată de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station și QuickConnect sunt mărci comerciale ale Synology Inc.</p>
   </div>
 </footer>

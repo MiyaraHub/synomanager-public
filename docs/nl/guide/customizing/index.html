@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Kaarten, tabbladen &amp; weergaven aanpassen - Syno Manager" />
 <meta name="twitter:description" content="Herschik of verberg dashboardkaarten, kies de tabbladen in de onderbalk, bepaal welke onderdelen in elk tabblad verschijnen en vouw in wat je niet leest." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "nl",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Wat kan ik in Syno Manager herschikken?",
+      "name": "Wat kan ik herschikken?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vier dingen: welke dashboardkaarten verschijnen en in welke volgorde, welke tabbladen in de onderbalk staan en in welke volgorde, welke subweergaven in elk tabblad verschijnen en in welke volgorde, en of elke kaart is uitgeklapt of ingeklapt. Alle vier worden onthouden."
+        "text": "Welke dashboardkaarten verschijnen en in welke volgorde, welke tabbladen in de onderbalk staan en in welke volgorde, welke subweergaven in elk tabblad verschijnen en in welke volgorde, en of elke kaart is uitgeklapt of ingeklapt. Alle vier worden onthouden."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Ik heb iets verborgen en nu doet een kaart niets.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hij doet wel iets - hij meldt dat de weergave verborgen is en biedt een knop Aanpassen die je rechtstreeks naar de instelling brengt. Hij opent niet stilletjes een ander scherm, wat vroeger wel gebeurde en overkomt als een kapotte link."
+        "text": "Hij meldt dat de weergave verborgen is en biedt een knop Aanpassen die je naar de instelling brengt. Hij opent niet stilletjes een ander scherm."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Wordt mijn indeling op de NAS of op de telefoon opgeslagen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Op de telefoon. Dashboardindeling, kaartvolgorde en inklapstatus worden per NAS op dat apparaat bewaard. Gebruik Back-up en herstel om ze naar een nieuwe telefoon te verplaatsen."
+        "text": "Op de telefoon één indeling voor elke NAS. Gebruik Backup and Restore om hem naar een nieuwe telefoon te verplaatsen."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Gebruikershandleiding</a> &rsaquo; Aanpassen</div>
       <div class="eyebrow">Aanpassen</div>
       <h1>Vier lagen, <span class="g">allemaal onthouden</span></h1>
-      <p>Kaarten, tabbladen, subweergaven en inklapstatus. Elk daarvan kan worden herschikt of uitgeschakeld, wordt onthouden tussen starts en kan worden teruggezet.</p>
+      <p>Met Syno Manager kun je vier lagen van de indeling herschikken, uitschakelen en terugzetten - kaarten, tabbladen, subweergaven en inklapstatus - en elk ervan wordt tussen sessies onthouden.</p>
     </div>
     <div class="hero-shot"><img alt="Weergaven aanpassen met een live voorbeeld en sleephandvatten" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>Op deze pagina</b><ul>
+      <li><a href="#the-map">Waar je elk vindt</a></li>
+      <li><a href="#inside-a-tab">Weergaven aanpassen</a></li>
+      <li><a href="#a-design-rule">Niets wat je verbergt wordt een doodlopende weg</a></li>
+      <li><a href="#starting-over">Alles terugzetten</a></li>
+      <li><a href="#if-it-fails">Als het niet werkt</a></li>
+      <li><a href="#faq">Veelgestelde vragen over aanpassen</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In de app:</b> <span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>, <span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>. In elk tabblad bevat het menu &#8942; de optie Customize views.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">De kaart</div>
       <h2>Waar je elk vindt</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Laag</th><th>Waar</th><th>Opgeslagen</th></tr></thead>
       <tbody>
-        <tr><td>Dashboardkaarten</td><td>Het potlood op het startscherm, of <b>Instellingen &rsaquo; Dashboardcategorieën</b></td><td>Per NAS</td></tr>
+        <tr><td>Dashboardkaarten</td><td>Het potlood op het startscherm, of <b>Instellingen &rsaquo; Dashboardcategorieën</b></td><td>Voor de hele app</td></tr>
         <tr><td>Navigatiebalk onderaan</td><td><b>Instellingen &rsaquo; Navigatie aanpassen</b></td><td>Voor de hele app</td></tr>
-        <tr><td>Subweergaven in een tabblad</td><td>Het <b>&#8942;-menu &rsaquo; Weergaven aanpassen</b> van het tabblad</td><td>Per NAS</td></tr>
-        <tr><td>Ingeklapt of uitgeklapt</td><td>De pijl op elke kaart, met de standaard in <b>Instellingen &rsaquo; Standaard kaartweergave</b></td><td>Per NAS</td></tr>
+        <tr><td>Subweergaven in een tabblad</td><td>Het <b>&#8942;-menu &rsaquo; Weergaven aanpassen</b> van het tabblad</td><td>Voor de hele app</td></tr>
+        <tr><td>Ingeklapt of uitgeklapt</td><td>De pijl op elke kaart, met de standaard in <b>Instellingen &rsaquo; Standaard kaartweergave</b></td><td>Voor de hele app</td></tr>
         <tr><td>Hulpkaarten</td><td>Sluiten op de kaart; terugzetten in <b>Instellingen &rsaquo; Help</b></td><td>Voor de hele app</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">In een tabblad</div>
       <h2>Weergaven aanpassen</h2>
       <p class="lead">Elk tabblad met meer dan één onderdeel heeft rechtsboven een <b>&#8942;</b>-menu, en daarin <b>Weergaven aanpassen</b>.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">Een ontwerpregel</div>
       <h2>Niets wat je verbergt wordt een doodlopende weg</h2>
       <p class="lead">Dingen verbergen schept een valkuil: een dashboardkaart waarvan je het scherm hebt verborgen. Tik erop, waar gaat het dan heen?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Opnieuw beginnen</div>
       <h2>Alles terugzetten</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Problemen oplossen</div>
+      <h2>Als het niet werkt</h2>
+    </div>
+    <ul>
+      <li>Iets wat je hebt verborgen is weer nodig: Reset in Customize Navigation, in Customize views van elk tabblad of in de bewerkingsbalk van het dashboard zet de standaardwaarden terug.</li>
+      <li>Een kaart meldt dat zijn weergave verborgen is: tik erop op Customize om de weergave weer in te schakelen.</li>
+      <li>Een weergave wordt helemaal niet aangeboden: je NAS heeft het bijbehorende pakket niet. Zie <a href="/nl/help/#missing">Help</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Veelgestelde vragen</div>
       <h2>Veelgestelde vragen over aanpassen</h2>
     </div>
     <details open><summary>Wat kan ik herschikken?</summary><div class="body">Welke dashboardkaarten verschijnen en in welke volgorde, welke tabbladen in de onderbalk staan en in welke volgorde, welke subweergaven in elk tabblad verschijnen en in welke volgorde, en of elke kaart is uitgeklapt of ingeklapt. Alle vier worden onthouden.</div></details>
     <details><summary>Hoe verberg ik een onderdeel in een tabblad?</summary><div class="body">Open het tabblad, tik rechtsboven op het menu met drie puntjes en kies Weergaven aanpassen. Haal het vinkje weg bij wat je niet wilt en sleep de rest in volgorde. Minstens één weergave moet zichtbaar blijven.</div></details>
     <details><summary>Ik heb iets verborgen en nu doet een kaart niets.</summary><div class="body">Hij meldt dat de weergave verborgen is en biedt een knop Aanpassen die je naar de instelling brengt. Hij opent niet stilletjes een ander scherm.</div></details>
-    <details><summary>Wordt mijn indeling op de NAS of op de telefoon opgeslagen?</summary><div class="body">Op de telefoon, per NAS. Gebruik Back-up en herstel om ze naar een nieuwe telefoon te verplaatsen.</div></details>
+    <details><summary>Wordt mijn indeling op de NAS of op de telefoon opgeslagen?</summary><div class="body">Op de telefoon één indeling voor elke NAS. Gebruik Backup and Restore om hem naar een nieuwe telefoon te verplaatsen.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

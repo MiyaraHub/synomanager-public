@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Панель Synology NAS на вашем телефоне - Syno Manager" />
 <meta name="twitter:description" content="Главный экран Syno Manager: индикатор состояния с названием причины, быстрая статистика и все карточки панели - меняйте порядок, сворачивайте или скрывайте." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "ru",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "Что на самом деле означает индикатор состояния?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Это сводка всего, что приложение может прочитать: состояние SMART дисков, заполнение томов, температура системы, заряд ИБП, состояние вентиляторов и средняя нагрузка. Коснитесь его, и он скажет, что именно из этого виновато, а не просто «Предупреждение». Индикатор, который что-то не смог прочитать, так и говорит, вместо того чтобы показывать зелёную галочку поверх неудавшегося чтения."
+        "text": "Он объединяет четыре вещи: собственный статус работоспособности системы DSM, статус каждого диска и результат SMART, статус каждого тома и предупреждение DSM о температуре системы. Нажмите на него, и он скажет, что именно из этого является причиной, а не просто напишет Warning. Если приложение не может связаться с NAS, заголовок сообщает об этом вместо вердикта."
       }
     },
     {
       "@type": "Question",
-      "name": "Можно ли выбрать, какие карточки показывать на главном экране?",
+      "name": "Можно ли выбрать, какие карточки показывать?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Коснитесь карандаша вверху слева, чтобы войти в «Правка панели», затем перетаскивайте для смены порядка, касайтесь красного минуса, чтобы убрать карточку, «Добавить», чтобы вернуть её, «Сбросить» для значений по умолчанию и «Готово» для завершения. Карточки служб, которые ваш NAS не запускает, никогда не предлагаются."
+        "text": "Да - коснитесь карандаша, чтобы войти в «Правка панели», затем перетаскивайте для смены порядка, касайтесь красного минуса для удаления, «Добавить», чтобы вернуть, «Сбросить» для значений по умолчанию, «Готово» для завершения. Карточки служб, которые ваш NAS не запускает, никогда не предлагаются."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Остаются ли свёрнутые карточки свёрнутыми?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Состояние сворачивания запоминается для каждого вида и сохраняется после закрытия приложения. Свёрнутая строка по-прежнему несёт значок состояния собственной формы - галочку, треугольник, крестик, тире для неизвестного, песочные часы при загрузке, - поэтому её правильно прочтёт и тот, кто не отличает красный от зелёного."
+        "text": "Да, для каждого вида, и это сохраняется после закрытия приложения. Свёрнутая строка по-прежнему несёт значок состояния собственной формы, поэтому её правильно прочтут и без опоры на цвет."
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "Может ли главный экран отличаться для каждого NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Раскладка, порядок и состояние сворачивания хранятся один раз на этом устройстве и применяются к каждому добавленному NAS."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Что будет, если нажать «назад» на главном экране?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Приложение спросит «Выйти из Syno Manager?» с вариантами «Остаться» и «Выйти из приложения», а не закроется само. На всех остальных экранах есть стрелка «назад», а жест или кнопка «назад» там просто возвращает на страницу назад."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "Порядок, удаление, сброс",
+  "inLanguage": "ru",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Перетащите карточку за маркер, чтобы переместить её."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Коснитесь красного минуса, чтобы убрать карточку с панели. Она не удаляется, а только скрывается."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Добавить открывает список убранных карточек, чтобы вернуть одну из них."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Сбросить возвращает набор и порядок по умолчанию."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Готово выходит из режима правки. Раскладка сохраняется по ходу дела."
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство</a> &rsaquo; Главный экран</div>
       <div class="eyebrow">Главный экран</div>
       <h1>Весь NAS, <span class="g">на одном экране</span></h1>
-      <p>Заголовок состояния, называющий, что не так, строка из пяти чисел, которые вы проверяете чаще всего, и сетка карточек, порядок которых можно менять, которые можно сворачивать или отключать. Открывается так, как вы его оставили.</p>
+      <p>Главный экран Syno Manager показывает весь NAS сразу: заголовок состояния, который называет, что не так, ряд из пяти чисел, которые вы проверяете чаще всего, и сетку карточек, которые можно переставлять, сворачивать или отключать. Он открывается в том виде, в каком вы его оставили.</p>
     </div>
     <div class="hero-shot"><img alt="Главный экран Syno Manager" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>Что он учитывает</h3>
         <ul class="plain">
-          <li><b>Состояние дисков</b> - состояние SMART каждого диска.</li>
-          <li><b>Заполнение томов</b> - жёлтый при заполнении больше 80%, красный больше 90%.</li>
-          <li><b>Температура системы</b> - жёлтый выше 50&deg;C, красный выше 60&deg;C.</li>
-          <li><b>Температура дисков</b> - жёлтый выше 45&deg;C, красный выше 55&deg;C.</li>
-          <li><b>Заряд ИБП</b>, когда ИБП подключён.</li>
-          <li><b>Состояние вентиляторов</b> и <b>средняя нагрузка</b> относительно числа ядер.</li>
+          <li><b>Собственный статус работоспособности DSM</b> - статус critical, crashed или failed окрашивает его в красный; любой статус, кроме normal, - в желтый.</li>
+          <li><b>Состояние дисков</b> - диск, который <a href="/ru/guide/glossary/#dsm">DSM</a> помечает как critical, или сбойный результат <a href="/ru/guide/glossary/#smart">SMART</a> окрашивает его в красный; диск в состоянии warning - в желтый.</li>
+          <li><b>Состояние тома</b> - том со статусом crashed или тот, который DSM называет находящимся в опасности, окрашивает его в красный; том со статусом degraded - в желтый.</li>
+          <li><b>Температура системы</b> - желтый, когда DSM выдает собственное предупреждение о температуре.</li>
         </ul>
       </div>
       <div>
         <h3>Чего он не делает</h3>
-        <p style="color:var(--steel)">Он не показывает зелёную галочку поверх показания, которое не удалось получить. Если приложение не может связаться с NAS или значение пришло пустым, заголовок говорит именно <b>это</b> - загрузка или недоступен, - а не молча считает отсутствующее число хорошим.</p>
+        <p style="color:var(--steel)">Заполнение тома, температура дисков, заряд <a href="/ru/guide/glossary/#ups">UPS</a>, вентиляторы и нагрузка в вердикт не входят; они окрашивают свои собственные карточки. Если приложение еще загружается или не может связаться с NAS, заголовок сообщает <b>об этом</b> вместо вердикта.</p>
         <div class="note"><b>Он тоже сворачивается.</b> Заголовок - самый высокий элемент экрана, и он сворачивается, как и всё остальное. Свёрнутый, он всё равно сообщает то состояние, в котором находится на самом деле: прочитанное состояние, что он ещё загружается или что NAS недоступен.</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>Показание</th><th>Что оно сообщает</th></tr></thead>
       <tbody>
         <tr><td>Темп.</td><td>Температура системы в &deg;C или &deg;F в зависимости от вашей <a href="/ru/guide/settings/#preferences">настройки</a>. Цвет меняется на жёлтый, затем красный по мере роста.</td></tr>
-        <tr><td>Охлаждение</td><td>Режим скорости вентилятора, в котором на самом деле находится NAS, - Full Speed, Cool или Quiet. Меняется из <a href="/ru/guide/system/#cooling">Системы</a>.</td></tr>
+        <tr><td>Охлаждение</td><td>Режим скорости вентиляторов, в котором NAS находится на самом деле - Full, Cool или Quiet. Меняется из раздела <a href="/ru/guide/system/#cooling">System</a>.</td></tr>
         <tr><td>Сеансы</td><td>Сколько соединений сейчас держит DSM. Перейдите в <a href="/ru/guide/network/#connections">Активные подключения</a>, чтобы увидеть, чьи они.</td></tr>
         <tr><td>Время работы</td><td>Сколько времени прошло с последней загрузки NAS.</td></tr>
         <tr><td>Время</td><td>Собственные часы NAS и источник времени, с которым они синхронизируются. NAS с уходящими часами ломает двухфакторные коды и искажает метки времени в журналах.</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>Карточка</th><th>Что показывает</th><th>Открывает</th></tr></thead>
       <tbody>
         <tr><td>Система</td><td>Индикаторы ЦП и ОЗУ с выделенной долей пользователей.</td><td><a href="/ru/guide/system/">Состояние системы</a></td></tr>
-        <tr><td>Хранилище</td><td>Каждый том с типом RAID, полосой заполнения, занятым и свободным местом.</td><td><a href="/ru/guide/storage/">Тома &amp; пулы</a></td></tr>
+        <tr><td>Хранилище</td><td>Каждый том с типом <a href="/ru/guide/glossary/#raid">RAID</a>, полосой заполнения, занятым и свободным местом.</td><td><a href="/ru/guide/storage/">Тома &amp; пулы</a></td></tr>
         <tr><td>Сеть</td><td>Живая загрузка и отдача на основном интерфейсе со спарклайном.</td><td><a href="/ru/guide/network/">Сеть</a></td></tr>
         <tr><td>Монитор ресурсов</td><td>Скользящие графики ЦП, памяти и дискового ввода-вывода.</td><td><a href="/ru/guide/system/#resources">Ресурсы</a></td></tr>
         <tr><td>Состояние дисков</td><td>Состояние SMART и температура каждого диска.</td><td><a href="/ru/guide/storage/#disk-health">Состояние дисков</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>Видеонаблюдение</td><td>Сколько камер в сети из общего числа.</td><td><a href="/ru/guide/media/#cameras">Камеры</a></td></tr>
         <tr><td>Photos</td><td>Размер библиотеки и число альбомов.</td><td><a href="/ru/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive и командные папки.</td><td><a href="/ru/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>Резервное копирование</td><td>Задачи Hyper Backup с размером и следующим запуском.</td><td><a href="/ru/guide/backup/">Резервное копирование</a></td></tr>
+        <tr><td>Резервное копирование</td><td>Задачи <a href="/ru/guide/glossary/#hyper-backup">Hyper Backup</a> с размером и временем следующего запуска.</td><td><a href="/ru/guide/backup/">Резервное копирование</a></td></tr>
         <tr><td>Active Backup</td><td>Устройства и задачи в Active Backup for Business.</td><td><a href="/ru/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>Активные загрузки со скоростью и прогрессом.</td><td><a href="/ru/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/ru/guide/glossary/#download-station">Download Station</a></td><td>Активные загрузки со скоростью и прогрессом.</td><td><a href="/ru/guide/downloads/">Download Station</a></td></tr>
         <tr><td>Планировщик задач</td><td>Включённые и отключённые задачи и несколько ближайших к запуску.</td><td><a href="/ru/guide/control-panel/#tasks">Задачи</a></td></tr>
         <tr><td>Состояние ИБП</td><td>Модель, заряд, расчётное время работы и в сети ли он.</td><td><a href="/ru/guide/control-panel/#ups">Питание</a></td></tr>
-        <tr><td>DDNS &amp; внешний IP</td><td>Ваш публичный адрес и имя хоста, которое публикует NAS, с обновлением.</td><td><a href="/ru/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>Центр журналов</td><td>Самые свежие записи системного журнала, читаются один раз, с кнопкой обновления.</td><td><a href="/ru/guide/system/#logs">Журналы</a></td></tr>
+        <tr><td><a href="/ru/guide/glossary/#ddns">DDNS</a> &amp; внешний IP</td><td>Ваш публичный адрес и имя хоста, которое публикует NAS, с обновлением.</td><td><a href="/ru/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/ru/guide/glossary/#log-center">Центр журналов</a></td><td>Самые свежие записи системного журнала, читаются один раз, с кнопкой обновления.</td><td><a href="/ru/guide/system/#logs">Журналы</a></td></tr>
         <tr><td>Общие папки</td><td>Имена общих папок, их том и наличие ACL.</td><td><a href="/ru/guide/files/#shares">Общие папки</a></td></tr>
         <tr><td>Активные подключения</td><td>Кто вошёл, откуда и по какому протоколу.</td><td><a href="/ru/guide/network/#connections">Подключения</a></td></tr>
         <tr><td>Службы</td><td>Запущенные и остановленные службы DSM.</td><td><a href="/ru/guide/network/#services">Службы</a></td></tr>
         <tr><td>Пользователи</td><td>Учётные записи DSM и их состояние.</td><td><a href="/ru/guide/control-panel/#users">Пользователи</a></td></tr>
         <tr><td>Обозреватель файлов</td><td>Вход в File Station.</td><td><a href="/ru/guide/files/">File Station</a></td></tr>
         <tr><td>Устройства USB / внешнее хранилище</td><td>Подключённые устройства USB и eSATA с безопасным извлечением.</td><td><a href="/ru/guide/storage/#external">Внешнее</a></td></tr>
-        <tr><td>VPN</td><td>Профили клиента VPN, настроенные на NAS.</td><td><a href="/ru/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/ru/guide/glossary/#vpn">VPN</a></td><td>Профили клиента VPN, настроенные на NAS.</td><td><a href="/ru/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>Уведомления</td><td>Как DSM настроен уведомлять вас - push, электронная почта, SMS.</td><td>Настройки уведомлений</td></tr>
         <tr><td>Note Station / Office / Contacts</td><td>Блокноты, документы и адресные книги.</td><td><a href="/ru/guide/files/">Файлы</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>Готово</b> выходит из режима правки. Раскладка сохраняется по ходу дела.</li>
         </ol>
         <div class="note"><b>Карточки продолжают работать во время правки.</b> В режиме правки они показывают живые данные, а не превращаются в серые блоки, так что видно, что вы перемещаете. Карточка, которая ещё загружается при входе в режим правки, может на мгновение выглядеть пустой - это загрузка, а не сама карточка.</div>
-        <div class="note" style="margin-top:14px"><b>Для каждого NAS, а не для приложения.</b> Каждый добавленный NAS хранит свою раскладку, поэтому медиасервер и хранилище резервных копий не обязаны выглядеть одинаково.</div>
+        <div class="note" style="margin-top:14px"><b>Одна раскладка для каждого NAS.</b> Панель, которую вы расставили, хранится на этом устройстве, и каждый добавленный вами NAS открывается с ней.</div>
       </div>
       <img alt="Режим «Правка панели» с панелью инструментов, маркерами перетаскивания и кнопками удаления" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">Актуальность</div>
       <h2>Как часто обновляется</h2>
-      <p class="lead">Живые показания опрашиваются по таймеру, который вы задаёте в <a href="/ru/guide/settings/#preferences">Настройки &rsaquo; Интервал опроса</a>: системные значения с коротким интервалом, хранилище с более длинным, потому что заполнение томов не меняется каждые пять секунд, а запрос расходует батарею.</p>
+      <p class="lead">Показания в реальном времени обновляются по фиксированным таймерам: ЦП, память и сеть каждые пять секунд, состояние системы и хранилище каждые тридцать, потому что заполнение тома не меняется каждые пять секунд, а запрос расходует заряд батареи.</p>
     </div>
     <ul class="plain">
-      <li><b>Потяните вниз для обновления</b> всего сразу, каким бы ни был заданный интервал.</li>
+      <li><b>Потяните вниз для обновления</b> всего сразу, не дожидаясь таймера.</li>
       <li><b>Журналы не опрашиваются.</b> Карточка «Центр журналов» читает один раз и имеет кнопку обновления, а не перечитывает по таймеру, смотрите вы на неё или нет.</li>
-      <li><b>В фоне опрос прекращается.</b> Приложение не разряжает батарею, когда его нет на экране.</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>Где угодно за пределами главного экрана</b> «назад» возвращает на страницу выше - туда же, куда ведёт стрелка «назад» в панели приложения.</li>
       <li><b>На самом главном экране</b> жест или кнопка «назад» спрашивает <b>Выйти из Syno Manager?</b> с вариантами <b>Остаться</b> и <b>Выйти из приложения</b>, а не просто закрывается.</li>
+      <li><b>Чтобы сразу перейти к настройке или виду</b>, нажмите на поле <b>Search settings and pages</b> вверху Home или на значок поиска в верхней панели любой вкладки. <a href="/ru/guide/search/">Поиск</a> описывает, что он находит и как читает опечатки.</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">Частые вопросы</div>
       <h2>Вопросы о главном экране</h2>
     </div>
-    <details open><summary>Что на самом деле означает индикатор состояния?</summary><div class="body">Это сводка всего, что приложение может прочитать: состояние SMART дисков, заполнение томов, температура системы, заряд ИБП, состояние вентиляторов и средняя нагрузка. Коснитесь его, и он скажет, что именно из этого виновато, а не просто «Предупреждение». Индикатор, который что-то не смог прочитать, так и говорит, вместо того чтобы показывать зелёную галочку поверх неудавшегося чтения.</div></details>
+    <details open><summary>Что на самом деле означает индикатор состояния?</summary><div class="body">Он объединяет четыре вещи: собственный статус работоспособности системы DSM, статус каждого диска и результат SMART, статус каждого тома и предупреждение DSM о температуре системы. Нажмите на него, и он скажет, что именно из этого является причиной, а не просто напишет Warning. Если приложение не может связаться с NAS, заголовок сообщает об этом вместо вердикта.</div></details>
     <details><summary>Можно ли выбрать, какие карточки показывать?</summary><div class="body">Да - коснитесь карандаша, чтобы войти в «Правка панели», затем перетаскивайте для смены порядка, касайтесь красного минуса для удаления, «Добавить», чтобы вернуть, «Сбросить» для значений по умолчанию, «Готово» для завершения. Карточки служб, которые ваш NAS не запускает, никогда не предлагаются.</div></details>
     <details><summary>Остаются ли свёрнутые карточки свёрнутыми?</summary><div class="body">Да, для каждого вида, и это сохраняется после закрытия приложения. Свёрнутая строка по-прежнему несёт значок состояния собственной формы, поэтому её правильно прочтут и без опоры на цвет.</div></details>
     <details><summary>Почему нет нужной мне карточки?</summary><div class="body">Либо она выключена в «Правка панели», либо ваш NAS не запускает службу, которая за ней стоит. Каждая карточка, которую поддерживает NAS, по умолчанию включена, так что отсутствие карточки, которую вы не трогали, значит, что пакет не установлен.</div></details>
-    <details><summary>Может ли главный экран отличаться для каждого NAS?</summary><div class="body">Да. Раскладка, порядок и состояние сворачивания хранятся для каждого NAS, поэтому каждое устройство открывается так, как вы его расставили.</div></details>
+    <details><summary>Может ли главный экран отличаться для каждого NAS?</summary><div class="body">Нет. Раскладка, порядок и состояние сворачивания хранятся один раз на этом устройстве и применяются к каждому добавленному NAS.</div></details>
     <details><summary>Что будет, если нажать «назад» на главном экране?</summary><div class="body">Приложение спросит «Выйти из Syno Manager?» с вариантами «Остаться» и «Выйти из приложения», а не закроется само. На всех остальных экранах есть стрелка «назад», а жест или кнопка «назад» там просто возвращает на страницу назад.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Настройка по порядку">Настройка по порядку, шаг 3 из 5: ваша первая панель. <a href="/ru/guide/getting-started/#form">&larr; Назад: добавление вашего NAS</a> &nbsp; <a href="/ru/guide/remote-access/">Далее по настройке: вне дома &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

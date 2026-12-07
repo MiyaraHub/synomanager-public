@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology 網路、VPN 與 DDNS 監控 - Syno Manager" />
 <meta name="twitter:description" content="每個網路介面的即時傳輸量、使用中的連線與遭封鎖的 IP、可切換的 DSM 服務、VPN 用戶端設定檔，以及顯示公開位址的 DDNS。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款獨立的 App，可在 Android、iOS、macOS 與 Windows 上監控並管理 Synology NAS。提供即時的系統、儲存空間與網路讀數，Docker 與套件中心控制、Surveillance Station 即時檢視、Synology Photos 與 Drive、Hyper Backup 與 Active Backup、Download Station、Wake-on-LAN，以及裝置端助理。與 Synology Inc. 無關聯，亦未獲其認可或贊助。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "zh-Hant",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "App 能顯示哪些 IP 位址被封鎖嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。「連線」子檢視會顯示自動封鎖原則 - 在多長時間內失敗幾次 - 以及目前遭封鎖的位址清單，並收合在一個數字之後，避免上百筆項目淹沒畫面的其餘內容。"
+        "text": "可以。「連線」子檢視會顯示自動封鎖原則與目前遭封鎖的位址清單，並收合在一個數字之後，避免上百筆項目淹沒畫面的其餘內容。"
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "我能知道 VPN 是否已連線嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "App 會列出你的 NAS 擁有的 VPN 用戶端設定檔，並讓你要求它連線或中斷其中一個。它不會斷言哪一個正在連線，因為它讀取的 DSM 記錄中沒有狀態欄位。若硬說有，就等於捏造一個讀數。"
+        "text": "App 會列出你的 NAS 擁有的 VPN 用戶端設定檔，並讓你要求它連線或中斷其中一個。它不會斷言哪一個正在連線，因為它讀取的 DSM 記錄中沒有狀態欄位。最清楚狀況的是 DSM 的網路頁面。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼我的公開 IP 和網站告訴我的不一樣？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因為這裡顯示的是你的 NAS 連線所擁有的位址，透過 DSM 讀取。如果你的手機使用行動數據，它的位址就會不同。這是兩個不同的網路，兩個讀數都是正確的。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/zh-hant/">首頁</a> &rsaquo; <a href="/zh-hant/guide/">使用指南</a> &rsaquo; 網路</div>
       <div class="eyebrow">網路</div>
       <h1>掌握<span class="g">進與出</span>的一切</h1>
-      <p>五個子檢視：即時的<b>網路</b>傳輸量、附自動封鎖的<b>連線</b>、可切換的<b>服務</b>、<b>VPN</b> 設定檔，以及顯示公開位址的 <b>DDNS</b>。</p>
+      <p>在 Syno Manager 中，Network 分頁顯示進出您 NAS 的流量，分為五個子檢視：即時<b>網路</b>吞吐量、含<a href="/zh-hant/guide/glossary/#auto-block">自動封鎖</a>的 <b>Connections</b>、可切換的 <b>Services</b>、<b>VPN</b> 設定檔，以及顯示您公用位址的 <b>DDNS</b>。</p>
     </div>
     <div class="hero-shot"><img alt="每個介面的即時網路傳輸量" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">服務</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; 外部 IP</a></li>
+      <li><a href="#if-it-fails">如果無法運作</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在應用程式中：</b><span class="path">More &rsaquo; Network &rsaquo; Network</span>、<span class="path">More &rsaquo; Network &rsaquo; Connections</span>、<span class="path">More &rsaquo; Network &rsaquo; Services</span>、<span class="path">More &rsaquo; Network &rsaquo; VPN</span>、<span class="path">More &rsaquo; Network &rsaquo; DDNS</span>。不在底部列的分頁會收在 More 之下。</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">網路</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>顯示內容</th><th>說明</th></tr></thead>
       <tbody>
-        <tr><td>介面名稱與速度</td><td>DSM 使用的名稱及其協商後的速度 - 例如雙埠聚合會顯示 <code>bond0 (20 Gbps)</code>。</td></tr>
+        <tr><td>介面名稱與速度</td><td><a href="/zh-hant/guide/glossary/#dsm">DSM</a> 使用的名稱及其協商速度 - 例如雙埠聚合會顯示 <code>bond0 (20 Gbps)</code>。</td></tr>
         <tr><td>位址</td><td>該介面目前持有的 IP。</td></tr>
         <tr><td>LIVE 指示燈</td><td>數據更新期間會亮綠燈。</td></tr>
         <tr><td>下載 / 上傳</td><td>目前的傳輸量，下方各附一張滾動圖表，讓你能分辨瞬間爆量與持續流量。</td></tr>
@@ -404,7 +418,7 @@
           <li><b>重新整理</b>會重新讀取 DSM 目前記錄的內容。</li>
           <li><b>立即更新</b>會要求 NAS 再次發布它的位址 - 與 DSM 本身的按鈕做的是同一件事。</li>
         </ul>
-        <div class="note"><b>兩個部分各自獨立失敗。</b>DDNS 供應商停擺，不會拖累公開 IP 的讀取；讀不到 IP 也不會讓主機名稱的狀態變成空白。兩項讀數，兩個判定。</div>
+        <div class="note"><b>兩部分各自獨立失敗。</b><a href="/zh-hant/guide/glossary/#ddns">DDNS</a> 供應商停擺不會連帶使公用 IP 讀數失效，讀不到 IP 也不會清空主機名稱狀態。兩項讀數，兩個判定。</div>
         <div class="note" style="margin-top:14px"><b>它回報的是 DSM 儲存的內容，而不是即時測試。</b>App 不會自行解析你的主機名稱來確認它是否指向你。供應商有回應請求，並不代表你的記錄是正確的，所以 App 轉述的是 DSM 本身的判定，而不是另創一個。</div>
       </div>
       <img alt="DDNS 與外部 IP，公開位址與主機名稱已遮蔽" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">疑難排解</div>
+      <h2>如果無法運作</h2>
+    </div>
+    <ul>
+      <li>您預期的介面沒有卡片：應用程式只顯示 DSM 回報的介面，因此請確認它已在 DSM 的 Control Panel &rsaquo; Network 下啟用。</li>
+      <li>缺少某個檢視：它的套件尚未安裝、是在您連線之後才安裝的（請下拉重新整理），或是在分頁的 &#8942; 選單 &rsaquo; Customize views 中被隱藏。請參閱<a href="/zh-hant/help/#missing">說明</a>。</li>
+      <li>完全無法載入：應用程式無法連上 NAS。請依<a href="/zh-hant/guide/cannot-connect/">應用程式無法連線到您的 NAS</a>逐項檢查。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常見問題</div>
       <h2>網路常見問題</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最後更新：<time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">適用於 HDFury 的 FuryPath</a> 透過你的網路控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 處理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支援 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 監控網路上 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：透過 SNMP 或 NUT 即時查看電池、續航時間、負載與電壓，一旦切換到電池供電就立即通知。</li><li><a href="https://miyarahub.com/avr-maestro/">適用於 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收機的遙控器：分區、音效模式、Audyssey 和 HEOS，支援 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">適用於 Unfolded Circle 的 UC Remote</a> 是一款適用於 Remote Two 和 Remote 3 的免費 Android 應用程式：活動、實體、正在播放和主畫面小工具。</li><li><a href="https://miyarahub.com/projector-pilot/">適用於 Epson 的 Projector Pilot</a> 透過 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影機：電源、畫面、HDR、鏡頭記憶和梯形校正，支援 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hant/">首頁</a><a href="/zh-hant/guide/">使用指南</a><a href="/zh-hant/guide/getting-started/">快速上手</a><a href="/zh-hant/compatible-nas/">相容性</a><a href="/zh-hant/best-synology-nas-app/">為何改用</a><a href="/zh-hant/synology-app-for-iphone/">iPhone 與 iPad</a><a href="/zh-hant/synology-app-for-android/">Android</a><a href="/zh-hant/synology-app-for-mac-windows/">Mac 與 Windows</a><a href="/zh-hant/ds-finder-alternative/">與 DS finder 比較</a><a href="/zh-hant/help/">說明</a><a href="/zh-hant/privacy/">隱私權</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">回報問題</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，支援 <span class="release-os">Android、iOS、macOS 與 Windows</span>，售價 <span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 為獨立 App，與 Synology Inc. 無任何隸屬、背書或贊助關係。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 與 QuickConnect 為 Synology Inc. 的商標。</p>
   </div>
 </footer>

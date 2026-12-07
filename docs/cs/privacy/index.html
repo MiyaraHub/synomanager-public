@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Soukromí - co Syno Manager odesílá" />
 <meta name="twitter:description" content="Data z vašeho NAS zůstávají vaše. Hlášení o pádech je ve výchozím stavu zapnuté, analytika jen se souhlasem." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Nezávislá aplikace pro sledování a správu NAS Synology z Androidu, iOS, macOS a Windows. Živé údaje o systému, úložišti a síti, ovládání Dockeru a Centra balíčků, živý náhled Surveillance Station, Synology Photos a Drive, Hyper Backup a Active Backup, Download Station, Wake-on-LAN a asistent v zařízení. Nijak nesouvisí se společností Synology Inc., není jí schválena ani sponzorována.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Posílá Syno Manager data z mého NAS někam?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ne. Váš telefon se k NAS připojuje přímo, přes místní síť nebo jakoukoli vzdálenou cestu, kterou jste nastavili. V této cestě není žádný server MiyaraHub, takže vaše soubory, fotky, záběry z kamer, protokoly, údaje o využití ani konfigurace se nikdy nedostanou k nám ani k nikomu jinému."
+        "text": "Ne. Váš telefon se k NAS připojuje přímo. V této cestě není žádný server MiyaraHub, takže vaše soubory, fotky, záběry z kamer, protokoly, údaje o využití ani konfigurace se nikdy nedostanou k nám ani k nikomu jinému."
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "Opouští můj telefon vůbec něco?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Data z vašeho NAS ne, ale několik věcí ano, a každá je na této stránce pojmenovaná. V systémech Android a iOS se zprávy o pádech odesílají do Firebase Crashlytics: jsou ve výchozím stavu zapnuté, síťové adresy a názvy hostitelů v chybách aplikace se nejdřív zamaskují a můžete je vypnout v Nastavení > O aplikaci > Právní informace. Analytika používání se odesílá do Firebase Analytics, jen pokud na jednorázovou otázku odpovíte ano, a svou odpověď můžete změnit na stejném místě. Přihlášení přes QuickConnect žádá servery Synology, aby našly váš NAS, a kontrola aktualizací DSM posílá společnosti Synology jen model vašeho NAS, s vlastním přepínačem v Nastavení. Aplikace pro macOS a Windows Firebase nikdy nespouštějí."
+        "text": "Data vašeho NAS ne, ale několik věcí ano. V Androidu a iOS jdou hlášení o pádech do Firebase Crashlytics: ve výchozím stavu zapnutá, s maskovanými adresami a názvy hostitelů v chybách aplikace a přepínačem v Nastavení › O aplikaci › Právní informace. Analytika používání jde do Firebase Analytics, jen pokud ji zapnete, a změnit to můžete na stejném místě. Přihlášení přes QuickConnect žádá servery Synology o nalezení vašeho NAS a kontrola aktualizací DSM posílá Synology jen model vašeho NAS. Aplikace pro macOS a Windows Firebase nikdy nespouštějí."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Kde jsou uloženy přihlašovací údaje k mému NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "V zabezpečeném úložišti platformy - v Klíčence v iOS a v úložišti opřeném o Keystore v Androidu - nikdy ve formě prostého textu. Jsou také výslovně vyloučeny z cloudové zálohy Androidu a přenosu zařízení, takže obnovení telefonu ze zálohy vaše hesla k NAS nepřenese."
+        "text": "V zabezpečeném úložišti platformy - Keychain v iOS, úložišti opřeném o Keystore v Androidu - nikdy jako prostý text a výslovně vyloučené ze zálohování do cloudu a přenosu zařízení v Androidu. V iPhonu a iPadu je šifrovaná záloha zařízení obsahuje."
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "Posílá asistent moje otázky na server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ne. Spouští model, který už je ve vašem zařízení - Gemini Nano přes AICore v Androidu, Apple Intelligence v iOS. Funguje i s vypnutou sítí a sestavení aplikace selže, pokud se kdekoli v asistentovi objeví cloudový hostitel, cloudové SDK nebo klíč API."
+        "text": "Ne. Spouští model, který už je ve vašem zařízení, a funguje s vypnutou sítí. Test v sadě testů aplikace selže, pokud kód asistenta uvádí cloudový koncový bod Gemini, Vertex AI nebo OpenAI či pevně zapsaný klíč API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jsou tam reklamy nebo sledovače?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "V aplikaci nejsou žádné reklamy, žádná předplatná ani nákupy v aplikaci. Analytika používání je vypnutá, dokud ji nepovolíte, a aplikace pro Android odebírá oprávnění k reklamnímu ID."
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/cs/">Domů</a> &rsaquo; Soukromí</div>
     <div class="eyebrow">Soukromí</div>
     <h1>Co telefon opouští, <span class="g">a co ne</span></h1>
-    <p>Konkrétně, ne uklidňujícími frázemi. Níže je vše, co aplikace skutečně dělá, včetně všeho, co se skutečně odesílá, a přepínače, který to zastaví.</p>
+    <p>Syno Manager komunikuje s vaším NAS přímo, bez serveru MiyaraHub mezi nimi. Níže je to, co aplikace skutečně dělá, včetně všeho, co se přenáší, a přepínače, který to zastaví.</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>Vaše soubory, fotky a streamy kamer</td><td class="yes">Z telefonu přímo do NAS, po jakékoli cestě, kterou jste nastavili.</td></tr>
         <tr><td>Vaše uživatelské jméno a heslo k DSM a token zařízení pro 2FA</td><td class="yes">Klíčenka nebo úložiště klíčů zařízení. Nikdy se nepřenáší nikam jinam než do vašeho NAS, k přihlášení.</td></tr>
         <tr><td>Vaše otázky asistentovi a jeho odpovědi</td><td class="yes">Nikam. Zpracovává je model v zařízení.</td></tr>
-        <tr><td>Nastavení aplikace - motiv, rozložení, dotazování, jednotky</td><td class="yes">Zařízení, pokud je sami neexportujete.</td></tr>
+        <tr><td>Nastavení aplikace - motiv, rozvržení, jednotky</td><td class="yes">Zařízení, pokud je sami neexportujete.</td></tr>
         <tr><td><b>Zprávy o pádech</b></td><td><b>Firebase Crashlytics</b> v systémech Android a iOS. Ve výchozím stavu zapnuto, s přepínačem v Nastavení &rsaquo; O aplikaci &rsaquo; Právní informace. Viz níže.</td></tr>
         <tr><td><b>Analytika používání</b></td><td><b>Firebase Analytics</b> v systémech Android a iOS, a jen pokud ji povolíte. Vypnuto, dokud neodpovíte ano. Viz níže.</td></tr>
         <tr><td><b>Model vašeho NAS</b> pro kontrolu aktualizací DSM</td><td><b>Synology</b> (www.synology.com). Ve výchozím stavu zapnuto, s přepínačem v Nastavení; po vypnutí se nic neodesílá.</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>Zabezpečené úložiště platformy.</b> Klíčenka v iOS a macOS; šifrované úložiště opřené o Keystore v Androidu. Nikdy ve formě prostého textu a nikdy v běžném souboru předvoleb.</li>
-      <li><b>Vyloučeno ze záloh zařízení.</b> Aplikace výslovně vylučuje své soubory zabezpečeného úložiště z cloudové zálohy Androidu <em>i</em> z přenosu zařízení, takže obnovení nebo migrace telefonu hesla k vašemu NAS nepřenese. Zadáte je jednou znovu.</li>
+      <li><b>Vyloučeno ze záloh zařízení Android.</b> Aplikace výslovně vylučuje soubory svého zabezpečeného úložiště ze zálohování Androidu do cloudu <em>i</em> z přenosu zařízení, takže obnova nebo migrace telefonu s Androidem hesla k NAS nepřenese. Zadáte je znovu jednou. V iPhonu a iPadu je klíčenka drží v šifrované záloze zařízení, takže obnovený nebo přenesený iPhone je zachová.</li>
       <li><b>Vyloučeno z exportu nastavení aplikace.</b> Soubor <a href="/cs/guide/backup-restore/">Zálohování &amp; obnovení</a> záměrně neobsahuje žádná připojení, hesla ani relace - přenosný soubor s hesly k NAS je přenosný soubor s hesly k NAS.</li>
       <li><b>Smazáno, když je nečitelné.</b> Pokud uložené přihlašovací údaje nelze dešifrovat - což se může stát po obnovení na nový hardware - aplikace je smaže a požádá o přihlášení, místo aby to zkoušela znovu s něčím, co nepřečte.</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Asistent</div>
-      <h2>Vynuceno sestavením, ne slibem</h2>
+      <h2>Ověřeno testem, ne slibem</h2>
       <p class="lead"><a href="/cs/guide/assistant/">Asistent v zařízení</a> používá model, který už je ve vašem telefonu. Vaše otázka, data vašeho NAS i odpověď zařízení nikdy neopustí a funguje i s vypnutou sítí.</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">Co stojí za jasné řečení: není to zásada, kterou si musí někdo pamatovat. Kontrola v sestavení aplikace <b>selže</b>, pokud se kdekoli v kódu asistenta objeví cloudový hostitel, cloudové SDK nebo klíč API. Záruka je strukturální.</p>
+    <p style="color:var(--steel);max-width:74ch">Část, kterou stojí za to říct jasně: není to zásada, kterou si má někdo pamatovat. Test v sadě testů aplikace <b>selže</b>, pokud kód asistenta uvádí cloudový koncový bod Gemini, Vertex AI nebo OpenAI, třídu cloudového modelu nebo pevně zapsaný klíč API.</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Posílá Syno Manager data z mého NAS někam?</summary><div class="body">Ne. Váš telefon se k NAS připojuje přímo. V této cestě není žádný server MiyaraHub, takže vaše soubory, fotky, záběry z kamer, protokoly, údaje o využití ani konfigurace se nikdy nedostanou k nám ani k nikomu jinému.</div></details>
     <details><summary>Opouští můj telefon vůbec něco?</summary><div class="body">Data z vašeho NAS ne, ale několik věcí ano. V systémech Android a iOS se zprávy o pádech odesílají do Firebase Crashlytics: jsou ve výchozím stavu zapnuté, adresy a názvy hostitelů v chybách aplikace jsou zamaskované a přepínač je v Nastavení &rsaquo; O aplikaci &rsaquo; Právní informace. Analytika používání se odesílá do Firebase Analytics, jen pokud ji povolíte, a můžete to změnit na stejném místě. Přihlášení přes QuickConnect žádá servery Synology, aby našly váš NAS, a kontrola aktualizací DSM posílá společnosti Synology jen model vašeho NAS. Aplikace pro macOS a Windows Firebase nikdy nespouštějí.</div></details>
-    <details><summary>Kde jsou uloženy přihlašovací údaje k mému NAS?</summary><div class="body">V zabezpečeném úložišti platformy - v Klíčence v iOS, v úložišti opřeném o Keystore v Androidu - nikdy ve formě prostého textu a výslovně vyloučeno z cloudové zálohy Androidu a přenosu zařízení.</div></details>
-    <details><summary>Posílá asistent moje otázky na server?</summary><div class="body">Ne. Spouští model, který už je ve vašem zařízení, a funguje i s vypnutou sítí. Sestavení aplikace selže, pokud se kdekoli v asistentovi objeví cloudový hostitel, SDK nebo klíč API.</div></details>
+    <details><summary>Kde jsou uloženy přihlašovací údaje k mému NAS?</summary><div class="body">V zabezpečeném úložišti platformy - Keychain v iOS, úložišti opřeném o Keystore v Androidu - nikdy jako prostý text a výslovně vyloučené ze zálohování do cloudu a přenosu zařízení v Androidu. V iPhonu a iPadu je šifrovaná záloha zařízení obsahuje.</div></details>
+    <details><summary>Posílá asistent moje otázky na server?</summary><div class="body">Ne. Spouští model, který už je ve vašem zařízení, a funguje s vypnutou sítí. Test v sadě testů aplikace selže, pokud kód asistenta uvádí cloudový koncový bod Gemini, Vertex AI nebo OpenAI či pevně zapsaný klíč API.</div></details>
     <details><summary>Jsou tam reklamy nebo sledovače?</summary><div class="body">V aplikaci nejsou žádné reklamy, žádná předplatná ani nákupy v aplikaci. Analytika používání je vypnutá, dokud ji nepovolíte, a aplikace pro Android odebírá oprávnění k reklamnímu ID.</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pro HDFury</a> ovládá VRRooM, VERTEX2, DIVA a další HDMI procesory HDFury přes vaši síť: EDID, HDR, Dolby Vision, CEC a eARC, na iPhonu, Androidu, Macu a Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> sleduje UPS ve vaší síti od CyberPower, APC, Eaton nebo Tripp Lite: baterii, dobu provozu, zátěž a napětí živě přes SNMP nebo NUT, s upozorněním v okamžiku přechodu na baterii.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pro Denon a Marantz</a> je dálkový ovladač vašeho AV receiveru: zóny, zvukové režimy, Audyssey a HEOS, na iPhonu, iPadu, Androidu, Macu a Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pro Unfolded Circle</a> je bezplatná aplikace pro Android určená pro Remote Two a Remote 3: aktivity, entity, právě hraje a widgety na domovské obrazovce.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pro Epson</a> ovládá váš projektor Epson přes Wi-Fi pomocí ESC/VP21 a PJLink: napájení, obraz, HDR, paměť objektivu a lichoběžníková korekce, na Androidu.</li></ul>
     </nav>
     <div class="flinks"><a href="/cs/">Domů</a><a href="/cs/guide/">Uživatelská příručka</a><a href="/cs/guide/getting-started/">Začínáme</a><a href="/cs/compatible-nas/">Kompatibilita</a><a href="/cs/best-synology-nas-app/">Proč přejít</a><a href="/cs/synology-app-for-iphone/">iPhone a iPad</a><a href="/cs/synology-app-for-android/">Android</a><a href="/cs/synology-app-for-mac-windows/">Mac a Windows</a><a href="/cs/ds-finder-alternative/">vs DS finder</a><a href="/cs/help/">Nápověda</a><a href="/cs/privacy/">Soukromí</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Nahlásit chybu</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nejnovější verze: Syno Manager <span class="release-version">3.9.1</span> pro <span class="release-os">Android, iOS, macOS a Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager je nezávislá aplikace a není spojena se společností Synology Inc., nijak ji nepodporuje ani nesponzoruje. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station a QuickConnect jsou ochranné známky společnosti Synology Inc.</p>
   </div>
 </footer>

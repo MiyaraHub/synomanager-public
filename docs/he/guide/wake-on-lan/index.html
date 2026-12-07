@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake-on-LAN עבור Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="הער Synology במצב שינה, או כל מכונה ברשת שלך דרכו - מה שעובד מכל מקום. מה שדורש VPN או העברה בנתב, בפשטות." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "אפליקציה עצמאית לניטור וניהול של Synology NAS מ-Android, iOS, macOS ו-Windows. קריאות מערכת, אחסון ורשת חיות, שליטה ב-Docker ובמרכז החבילות, צפייה חיה ב-Surveillance Station, Synology Photos ו-Drive, Hyper Backup ו-Active Backup, Download Station, Wake-on-LAN ועוזר שרץ במכשיר. אין שום זיקה ל-Synology Inc., והיא אינה מאושרת או ממומנת על ידה.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "he",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "האם אפשר להעיר את ה-NAS מכל מקום?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "רק אם יש נתיב לרשת שלך שאינו תלוי בכך שה-NAS ער - VPN לרשת, או נתב שמוגדר להעביר Wake-on-LAN. NAS כבוי לא יכול להעביר את חבילת ההערה של עצמו, ו-QuickConnect לא יכול להגיע ל-NAS כבוי. באותה רשת זה פשוט עובד."
+        "text": "רק אם יש נתיב לרשת שלך שאינו תלוי בכך שה-NAS ער - VPN, או נתב שמוגדר להעביר Wake-on-LAN. NAS כבוי לא יכול להעביר את חבילת ההערה של עצמו, ו-QuickConnect לא יכול להגיע ל-NAS כבוי. באותה רשת זה פשוט עובד."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "האם אפשר להעיר את ה-PC שלי דרך ה-NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "כן, וזה כן עובד מכל מקום, כל עוד ה-NAS עצמו דולק. אתה מבקש מה-NAS בחיבור הרגיל שלך וה-NAS משדר בשבילך את ה-magic packet ב-LAN. זה אותו נתיב שבו משתמשת אפליקציית DS Router של Synology עצמה."
+        "text": "כן, וזה כן עובד מכל מקום כל עוד ה-NAS עצמו דולק. אתה מבקש מה-NAS בחיבור הרגיל שלך והוא משדר בשבילך את ה-magic packet ב-LAN."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "מה אני צריך כדי להוסיף התקן נוסף?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "שם שתזהה וכתובת ה-MAC שלו. לרוב אפשר למצוא את ה-MAC ברשימת ההתקנים של הנתב, או במכונה עצמה תחת הגדרות הרשת שלה."
+        "text": "שם שתזהה וכתובת ה-MAC שלו, שבדרך כלל נמצאת ברשימת ההתקנים של הנתב."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "שלחתי הערה ושום דבר לא קרה.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "בדוק ש-Wake-on-LAN מופעל במכונת היעד - ב-BIOS שלה, בכרטיס הרשת שלה, ועם הפעלה מהירה של Windows כבויה. בדוק גם שהיא על Ethernet חוטי, ושב-NAS מופעל Wake-on-LAN בלוח הבקרה אם זה ה-NAS שאתה מעיר."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "הערת ה-DiskStation שלך",
+  "inLanguage": "he",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "אין מה להגדיר. האפליקציה לוכדת את כתובת ה-MAC של ה-NAS בפעם הראשונה שאתה מתחבר, כך שהכפתור מוכן לפני שאתה צריך אותו."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "פתח הגדרות › ניהול התקני NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "הקש על הערה ליד ה-NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "תן לו רגע והקש על התחבר. ל-NAS לוקח זמן לאתחל, והאפליקציה לא תעמיד פנים שהוא פעיל לפני שהוא עונה."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "הערת התקנים אחרים דרך ה-NAS",
+  "inLanguage": "he",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "הקש על הוסף התקן."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "תן לו שם שתזהה - ״PC שולחני״, ״PC גיימינג״, ״שרת״."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "הזן את כתובת ה-MAC שלו. רשימת ההתקנים של הנתב היא בדרך כלל המקום הקל ביותר למצוא אותה."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "שמור. הוא מופיע ברשימה עם כפתור הערה משלו."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/he/">בית</a> &rsaquo; <a href="/he/guide/">מדריך למשתמש</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>הפעל דברים <span class="g">מהספה</span></h1>
-      <p>כפתור <b>הערה</b> ליד התחברות ברשימת ההתקנים עבור ה-NAS עצמו, ומסך <b>התקני הערה</b> לכל השאר ברשת שלך. אחד מהם עובד מכל מקום; לשני יש הסתייגות כנה.</p>
+      <p>Syno Manager מעירה NAS ישן בכפתור <b>Wake</b> ליד התחברות ברשימת המכשירים, ואת כל דבר אחר ברשת שלך ממסך <b>Wake devices</b>. אחד מהם עובד מכל מקום; לשני יש הסתייגות כנה.</p>
     </div>
     <div class="hero-shot"><img alt="מסך התקני ההערה" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>ה-NAS</td><td>באותה רשת</td><td class="yes">כן</td><td>הטלפון שלך משדר את החבילה ישירות. אין מה להגדיר.</td></tr>
         <tr><td>התקן אחר</td><td>באותה רשת</td><td class="yes">כן</td><td>אותו דבר - הטלפון שלך או ה-NAS יכולים לשלוח אותה.</td></tr>
         <tr><td>התקן אחר, ה-NAS דולק</td><td>בכל מקום</td><td class="yes">כן</td><td><b>ה-NAS מעביר אותה בשבילך.</b> אתה ניגש ל-NAS בחיבור הרגיל שלך והוא משדר ב-LAN. זה נתיב DS Router.</td></tr>
-        <tr><td>ה-NAS עצמו, כשהוא כבוי</td><td>מחוץ לרשת שלך</td><td class="no">דורש הגדרה</td><td>NAS כבוי לא יכול להעביר את ההערה של עצמו, ו-QuickConnect לא יכול להגיע ל-NAS כבוי. אתה צריך <b>VPN</b> לרשת, או נתב שמעביר <b>יציאת UDP 9</b> לכתובת השידור של ה-LAN.</td></tr>
+        <tr><td>ה-NAS עצמו, כשהוא כבוי</td><td>מחוץ לרשת שלך</td><td class="no">דורש הגדרה</td><td>NAS כבוי אינו יכול להעביר את ה-Wake של עצמו, ו-<a href="/he/guide/glossary/#quickconnect">QuickConnect</a> אינו מגיע ל-NAS כבוי. אתה צריך <b>VPN</b> לרשת, או נתב שמעביר את <b>פורט UDP 9</b> לכתובת השידור של הרשת המקומית.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>השורה האמצעית היא השימושית.</b> להעיר מחשב שולחני בבית מתוך רכבת עובד, ולא דורש שום הגדרה בנתב - כי ה-NAS הדולק תמיד הוא שמשדר.</div>
@@ -325,7 +398,7 @@
       <li><b>הקש על הערה</b> ליד ה-NAS.</li>
       <li><b>תן לו רגע</b> והקש על התחבר. ל-NAS לוקח זמן לאתחל, והאפליקציה לא תעמיד פנים שהוא פעיל לפני שהוא עונה.</li>
     </ol>
-    <div class="note warn"><b>צריך להפעיל Wake-on-LAN גם ב-NAS.</b> ב-DSM, תחת <b>לוח בקרה &rsaquo; חומרה &amp; חשמל &rsaquo; כללי</b>. NAS שהאפשרות כבויה בו תתעלם מהחבילה לא משנה מי שולח אותה.</div>
+    <div class="note warn"><b>צריך להפעיל Wake-on-LAN גם ב-NAS.</b> <a href="/he/guide/glossary/#dsm">DSM</a>, תחת <b>לוח בקרה &rsaquo; Hardware &amp; Power &rsaquo; General</b>. NAS שההפעלה בו כבויה יתעלם מהחבילה, לא משנה מי שולח אותה.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">עודכן לאחרונה <time datetime="2026-12-06">6 בדצמבר 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath עבור HDFury</a> שולט ב-VRRooM, ב-VERTEX2, ב-DIVA ובמעבדי HDMI נוספים של HDFury דרך הרשת שלך: EDID, HDR, Dolby Vision, CEC ו-eARC, ב-iPhone, ב-Android, ב-Mac וב-Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> מנטר את ה-UPS ברשת שלך, של CyberPower, APC, Eaton או Tripp Lite: סוללה, זמן פעולה, עומס ומתח בזמן אמת דרך SNMP או NUT, עם התראה ברגע שהוא עובר לסוללה.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro עבור Denon ו-Marantz</a> הוא השלט של מקלט ה-AV שלך: אזורים, מצבי סאונד, Audyssey ו-HEOS, ב-iPhone, ב-iPad, ב-Android, ב-Mac וב-Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote עבור Unfolded Circle</a> היא אפליקציית Android חינמית עבור Remote Two ו-Remote 3: פעילויות, ישויות, מה שמתנגן כעת וווידג'טים של מסך הבית.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot עבור Epson</a> שולט במקרן Epson שלך דרך Wi-Fi באמצעות ESC/VP21 ו-PJLink: הפעלה, תמונה, HDR, זיכרון עדשה ותיקון טרפז, ב-Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/he/">בית</a><a href="/he/guide/">מדריך למשתמש</a><a href="/he/guide/getting-started/">תחילת העבודה</a><a href="/he/compatible-nas/">תאימות</a><a href="/he/best-synology-nas-app/">למה לעבור</a><a href="/he/synology-app-for-iphone/">iPhone ו-iPad</a><a href="/he/synology-app-for-android/">Android</a><a href="/he/synology-app-for-mac-windows/">Mac ו-Windows</a><a href="/he/ds-finder-alternative/">לעומת DS finder</a><a href="/he/help/">עזרה</a><a href="/he/privacy/">פרטיות</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">דווחו על באג</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">הגרסה האחרונה: Syno Manager <span class="release-version">3.9.1</span> עבור <span class="release-os">Android, iOS, macOS וגם Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager היא אפליקציה עצמאית ואינה קשורה ל-Synology Inc., אינה מאושרת על ידה ואינה בחסותה. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ו-QuickConnect הם סימנים מסחריים של Synology Inc.</p>
   </div>
 </footer>

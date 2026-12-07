@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Монитор Synology Hyper Backup в телефоне - Syno Manager" />
 <meta name="twitter:description" content="Каждая задача Hyper Backup с местом, которое она занимает в хранилище, а также устройства Active Backup for Business и размер после дедупликации." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup/",
   "inLanguage": "ru",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "В чём разница между размером копии и размером источника?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Размер источника - это объём данных, которые копирует задача. Размер копии - это место, которое она реально занимает в хранилище назначения после дедупликации и сжатия. Видеть оба значения вместе - значит понимать, сколько экономят эти механизмы и не заполняется ли хранилище назначения быстрее, чем растёт источник."
+        "text": "Размер источника - это объём данных, которые копирует задача. Размер копии - это место, которое она реально занимает в хранилище назначения после дедупликации и сжатия. Оба значения вместе показывают, сколько они экономят и не заполняется ли хранилище назначения быстрее, чем растёт источник."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Показывает ли он Active Backup for Business?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Карточка и её подробный вид показывают общий размер репозитория резервных копий после дедупликации с разбивкой по типам нагрузки - ПК, серверы, виртуальные машины и устройства DSM - у каждого с числом устройств, а также каждое защищённое устройство со временем последней копии и кнопкой «Копировать сейчас»."
+        "text": "Да - размер репозитория после дедупликации с разбивкой по типам нагрузки, у каждого с числом устройств, а также каждое защищённое устройство со временем последней копии и кнопкой «Копировать сейчас»."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Сообщит ли он, если резервное копирование не удалось?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Состояние показывается для каждой задачи, а неудавшаяся задача ещё и меняет индикатор состояния на главном экране, так что вы узнаете об этом, не отправляясь на поиски."
+        "text": "Да. Состояние показывается для каждой задачи, а неудачная задача отображается красным значком ошибки на карточке Backup на главном экране."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли восстановить из копии в приложении?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Восстановление выполняется в Hyper Backup или Active Backup, где находятся выбор версии и выбор цели. Приложение отслеживает и запускает резервное копирование; возвращать данные оно не умеет."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство</a> &rsaquo; Резервное копирование</div>
       <div class="eyebrow">Резервное копирование</div>
       <h1>Резервное копирование <span class="g">действительно выполнилось?</span></h1>
-      <p>Вопрос, который владелец NAS задаёт чаще всего, - с ответом на одном экране. <b>Резервное копирование</b> охватывает Hyper Backup; <b>Active Backup</b> - Active Backup for Business.</p>
+      <p>Syno Manager показывает, действительно ли ваши резервные копии Synology выполнились, на одном экране: <b>Backup</b> охватывает <a href="/ru/guide/glossary/#hyper-backup">Hyper Backup</a>, а <b>Active Backup</b> охватывает Active Backup for Business.</p>
     </div>
     <div class="hero-shot"><img alt="Задачи Hyper Backup с размером копии, размером источника и следующим запуском" src="/screenshots/backup-hyper.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -304,7 +315,7 @@
 
     <div class="section-head" id="hyper">
       <div class="eyebrow">Hyper Backup</div>
-      <h2>Каждая задача и что она делает</h2>
+      <h2>Выполнились ли мои задачи Hyper Backup?</h2>
       <p class="lead">Сводка вверху - сколько задач, сколько исправных, сколько с проблемами - а затем карточка на каждую задачу.</p>
     </div>
     <div class="tscroll"><table class="t">
@@ -342,7 +353,7 @@
   <div class="wrap">
     <div class="section-head" id="active">
       <div class="eyebrow">Active Backup</div>
-      <h2>Active Backup for Business</h2>
+      <h2>Можно ли проверить Active Backup for Business с телефона?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -350,7 +361,7 @@
         <h3 style="margin-top:20px">Размер копии</h3>
         <ul class="plain">
           <li><b>Общий размер после дедупликации</b> репозитория, по каждому тому.</li>
-          <li><b>С разбивкой по типам нагрузки</b> - ПК, серверы, виртуальные машины и устройства DSM - у каждого своё число устройств и размер.</li>
+          <li><b>Разбивка по типам нагрузки</b> - ПК, серверы, виртуальные машины и устройства <a href="/ru/guide/glossary/#dsm">DSM</a> - у каждого свое число устройств и свой размер.</li>
           <li><b>Подписано как есть:</b> размер после дедупликации в хранилище назначения, как его сообщает Active Backup. Не сумма размеров источников, выдаваемая за него.</li>
         </ul>
         <h3 style="margin-top:22px">Устройства</h3>
@@ -394,7 +405,7 @@
     </div>
     <ul class="plain">
       <li><b>Об этом говорит сама задача</b> на своей карточке, с состоянием, которое сообщил NAS.</li>
-      <li><b>Индикатор состояния на главном экране</b> это отражает, поэтому неудавшаяся копия всплывает на первом же экране, а не в трёх касаниях от него.</li>
+      <li><b>Карточка Backup на главном экране</b> помечает ее красным значком ошибки, так что сбой резервного копирования виден на первом же экране, а не после трех нажатий.</li>
       <li><b>Устройство, которое никогда не копировалось</b>, показано как <b>Никогда</b>, а не пустым местом или нулём - они выглядели бы как «всё хорошо».</li>
     </ul>
     <div class="note"><b>Чего приложение не делает:</b> не создаёт и не редактирует задачи резервного копирования, не меняет политику хранения и не восстанавливает из копии. Это работа самого Hyper Backup, а восстановление в особенности - не то, что стоит запускать на телефоне случайно.</div>
@@ -410,7 +421,7 @@
     <details open><summary>Можно ли запустить резервное копирование с телефона?</summary><div class="body">Да. У каждой задачи Hyper Backup есть кнопка «Запустить сейчас», а у выполняющейся задачи - живая полоса прогресса, которую можно отменить.</div></details>
     <details><summary>В чём разница между размером копии и размером источника?</summary><div class="body">Размер источника - это объём данных, которые копирует задача. Размер копии - это место, которое она реально занимает в хранилище назначения после дедупликации и сжатия. Оба значения вместе показывают, сколько они экономят и не заполняется ли хранилище назначения быстрее, чем растёт источник.</div></details>
     <details><summary>Показывает ли он Active Backup for Business?</summary><div class="body">Да - размер репозитория после дедупликации с разбивкой по типам нагрузки, у каждого с числом устройств, а также каждое защищённое устройство со временем последней копии и кнопкой «Копировать сейчас».</div></details>
-    <details><summary>Сообщит ли он, если резервное копирование не удалось?</summary><div class="body">Да. Состояние показывается для каждой задачи, а неудавшаяся задача ещё и меняет индикатор состояния на главном экране.</div></details>
+    <details><summary>Сообщит ли он, если резервное копирование не удалось?</summary><div class="body">Да. Состояние показывается для каждой задачи, а неудачная задача отображается красным значком ошибки на карточке Backup на главном экране.</div></details>
     <details><summary>Можно ли восстановить из копии в приложении?</summary><div class="body">Нет. Восстановление выполняется в Hyper Backup или Active Backup, где находятся выбор версии и выбор цели. Приложение отслеживает и запускает резервное копирование; возвращать данные оно не умеет.</div></details>
   </div>
 </section>
@@ -423,6 +434,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -430,6 +443,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

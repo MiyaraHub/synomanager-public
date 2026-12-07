@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology-käyttäjät, tehtävät ja UPS - Syno Manager" />
 <meta name="twitter:description" content="Hallitse Synology-käyttäjätilejä järjestelmätilit suojattuina, aja ja kytke ajastettuja tehtäviä ja lue UPS:n varaus ja arvioitu käyttöaika puhelimestasi." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Riippumaton sovellus Synology NAS -laitteen valvontaan ja hallintaan Androidilla, iOS:llä, macOS:llä ja Windowsilla. Reaaliaikaiset järjestelmä-, tallennustila- ja verkkolukemat, Dockerin ja Package Centerin hallinta, Surveillance Stationin live-kuva, Synology Photos ja Drive, Hyper Backup ja Active Backup, Download Station, Wake-on-LAN ja laitteella toimiva avustaja. Ei sidoksissa Synology Inc:iin, sen hyväksymä tai sponsoroima.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "fi",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Voinko lisätä tai muokata DSM-käyttäjiä sovelluksesta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kyllä. Lisää käyttäjä, muokkaa tietoja, vaihda salasana tai poista tili. Järjestelmätilit - admin, guest ja DSM:n luomat palvelutilit - tunnistetaan ja suojataan poistamiselta, koska yhden poistaminen rikkoo NAS:in tavoilla, joita on työläs korjata."
+        "text": "Kyllä. Lisää käyttäjä, muokkaa tietoja, vaihda salasana tai poista tili. Järjestelmätilit - admin, guest ja DSM:n luomat palvelutilit - tunnistetaan ja suojataan poistamiselta."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Voinko ajaa ajastetun tehtävän käsin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kyllä, tehtäville, jotka DSM sallii käynnistää - jokaisella on Aja nyt. Voit myös ottaa minkä tahansa tehtävän käyttöön tai pois käytöstä avaamatta DSM:ää."
+        "text": "Kyllä, tehtäville, jotka DSM sallii käynnistää. Voit myös ottaa minkä tahansa tehtävän käyttöön tai pois käytöstä avaamatta DSM:ää."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "Voinko muuttaa, kuinka kauan NAS odottaa ennen sammumista akulla?",
+      "name": "Voinko muuttaa akulla sammuttamisen käytäntöä?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ei. Sovellus ilmoittaa UPS:n tilan; sammutuskäytäntö asetetaan DSM:ssä kohdassa Laitteisto ja virta, jossa asetuksen seuraukset selitetään."
+        "text": "Ei. Sovellus ilmoittaa UPS:n tilan; käytäntö asetetaan DSM:ssä kohdassa Laitteisto ja virta, jossa seuraukset selitetään."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miksi Virta-alinäkymä puuttuu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Koska UPS:ää ei ole kytketty tai UPS-tuki on pois päältä DSM:ssä. Sovellus piilottaa näkymät laitteistolle, jota ei ole."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/fi/">Etusivu</a> &rsaquo; <a href="/fi/guide/">Käyttöopas</a> &rsaquo; Ohjauspaneeli</div>
       <div class="eyebrow">Ohjauspaneeli</div>
       <h1>Tilit, aikataulut <span class="g">ja virta</span></h1>
-      <p>Neljä alinäkymää: <b>Käyttäjät</b>, <b>Tehtävät</b>, <b>Virta</b> UPS:lle ja <b>Asetukset</b> - sovelluksen omat asetukset, joihin pääsee poistumatta nykyiseltä välilehdeltä.</p>
+      <p>Syno Managerissa Ohjauspaneeli-välilehti kattaa tilit, aikataulut ja virran neljässä näkymässä: <b>Käyttäjät</b>, <b>Tehtävät</b>, <b>Virta</b> <a href="/fi/guide/glossary/#ups">UPS</a>:lle ja <b>Asetukset</b> - sovelluksen omat asetukset, jotka ovat käytettävissä poistumatta nykyiseltä välilehdeltä.</p>
     </div>
     <div class="hero-shot"><img alt="Tehtäväajastin, jossa ajastetut tehtävät, kytkimet ja Aja nyt" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Tehtäväajastin</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">Asetukset</a></li>
+      <li><a href="#if-it-fails">Jos se ei toimi</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Sovelluksessa:</b> <span class="path">Lisää &rsaquo; Ohjauspaneeli &rsaquo; Käyttäjät</span>, <span class="path">Lisää &rsaquo; Ohjauspaneeli &rsaquo; Tehtävät</span>, <span class="path">Lisää &rsaquo; Ohjauspaneeli &rsaquo; Virta</span>, <span class="path">Lisää &rsaquo; Ohjauspaneeli &rsaquo; Asetukset</span>. Välilehdet, jotka eivät ole alapalkissasi, ovat kohdassa Lisää.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Käyttäjät</div>
@@ -311,7 +325,7 @@
         <p class="lead">Jokainen NAS:in tili näyttönimineen, kuvauksineen ja sähköpostiosoitteineen, kun sellainen on asetettu. <b>Vanhentunut</b>-merkki osoittaa tilit, jotka DSM on poistanut käytöstä.</p>
         <h3 style="margin-top:20px">Mitä voit tehdä</h3>
         <ul class="plain">
-          <li><b>Lisää käyttäjä</b> DSM:n pyytämillä tiedoilla.</li>
+          <li><b>Lisää käyttäjä</b> tiedoilla, joita <a href="/fi/guide/glossary/#dsm">DSM</a> pyytää.</li>
           <li><b>Muokkaa</b> olemassa olevaa tiliä.</li>
           <li><b>Vaihda salasana.</b></li>
           <li><b>Poista</b> luomasi tili.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Suodatin ylhäällä</b> - <b>Kaikki</b>, <b>Aktiiviset</b> tai <b>Ei-aktiiviset</b>. Valitse Ei-aktiiviset nähdäksesi vain käsin ajamasi tehtävät tai Aktiiviset piilottaaksesi ne.</li>
-      <li><b>Tehtävän nimi ja tyyppi</b> - Hyper Backup -tehtävä, käyttäjän määrittämä skripti, roskakorin siivous - kukin merkittynä sen mukaan, millainen se on.</li>
+      <li><b>Tehtävän nimi ja tyyppi</b> - <a href="/fi/guide/glossary/#hyper-backup">Hyper Backup</a> -tehtävä, käyttäjän määrittämä skripti, roskakorin siivous - kukin merkitty sillä, mistä on kyse.</li>
       <li><b>Mitä se todella tekee.</b> Skriptitehtävä näyttää ajamansa komennon; varmuuskopiotehtävä näyttää kuvauksensa.</li>
       <li><b>Seuraava ajo</b> päivämääränä ja kellonaikana.</li>
       <li><b>Kytkin per tehtävä</b> sen ottamiseksi käyttöön tai pois käytöstä avaamatta DSM:ää.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Virta</div>
-      <h2>UPS</h2>
+      <h2>Voinko valvoa Synology UPS:ääni puhelimelta?</h2>
     </div>
     <div class="with-shot left">
       <img alt="UPS:n tila, malli, varaus, liitäntätapa ja arvioitu käyttöaika" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Käytössä</td><td>Onko UPS-tuki kytketty päälle DSM:ssä lainkaan.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>Varaus syöttää kuntomerkkiä.</b> Purkautuva UPS näkyy <a href="/fi/guide/home/#header">aloitusnäytöllä</a> ilman että avaat tätä välilehteä - mikä on pointti, koska siihen mennessä, kun ajattelet tarkistaa, aikaa ei välttämättä ole paljon.</div>
+        <div class="note"><b>Lataus näkyy myös kotinäkymässä.</b> <a href="/fi/guide/home/">Kotinäkymän</a> UPS-kortti näyttää purkautuvan UPS:n ilman, että avaat tätä välilehteä - mikä on koko pointti, koska siihen mennessä, kun muistat tarkistaa, aikaa ei ehkä ole paljon.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Asetukset</div>
       <h2>Sovelluksen omat asetukset</h2>
-      <p class="lead">Neljäs alinäkymä on Asetukset, upotettuna tähän, jotta voit muuttaa kyselyväliä tai korostusväriä poistumatta välilehdeltä. Se on sama näyttö, jonka rataskuvake avaa.</p>
+      <p class="lead">Neljäs näkymä on Asetukset, upotettuna tähän, jotta voit vaihtaa teeman tai korostusvärin poistumatta välilehdeltä. Se on sama näyttö, jonka hammasratas-kuvake avaa.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/fi/guide/settings/">Jokainen asetus selitettynä</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Vianmääritys</div>
+      <h2>Jos se ei toimi</h2>
+    </div>
+    <ul>
+      <li>Tiliä ei voi poistaa: admin, guest ja palvelutilit, jotka DSM luo paketeilleen, on suojattu tarkoituksella.</li>
+      <li>Virta puuttuu: se näkyy vain, kun UPS on liitetty NAS-laitteeseen.</li>
+      <li>Mikään ei lataudu: sovellus ei tavoita NAS-laitetta. Käy läpi <a href="/fi/guide/cannot-connect/">Sovellus ei yhdistä NAS-laitteeseesi</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Usein kysyttyä</div>
       <h2>Ohjauspaneelin UKK</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Päivitetty viimeksi <time datetime="2026-12-06">6. joulukuuta 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFurylle</a> ohjaa VRRooM-, VERTEX2- ja DIVA-laitteita sekä muita HDFury HDMI -prosessoreita verkossasi: EDID, HDR, Dolby Vision, CEC ja eARC, iPhonella, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> valvoo verkkosi UPS-laitetta, merkiltään CyberPower, APC, Eaton tai Tripp Lite: akku, käyttöaika, kuorma ja jännite livenä SNMP:n tai NUT:n kautta, ja hälytys heti kun laite siirtyy akkukäytölle.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonille ja Marantzille</a> on AV-vastaanottimesi kaukosäädin: alueet, äänitilat, Audyssey ja HEOS, iPhonella, iPadilla, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circlelle</a> on ilmainen Android-sovellus Remote Two- ja Remote 3 -laitteille: aktiviteetit, entiteetit, nyt soi ja aloitusnäytön widgetit.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonille</a> ohjaa Epson-projektoriasi Wi-Fin kautta ESC/VP21:llä ja PJLinkillä: virta, kuva, HDR, linssimuisti ja keystone, Androidilla.</li></ul>
     </nav>
     <div class="flinks"><a href="/fi/">Etusivu</a><a href="/fi/guide/">Käyttöopas</a><a href="/fi/guide/getting-started/">Aloittaminen</a><a href="/fi/compatible-nas/">Yhteensopivuus</a><a href="/fi/best-synology-nas-app/">Miksi vaihtaa</a><a href="/fi/synology-app-for-iphone/">iPhone & iPad</a><a href="/fi/synology-app-for-android/">Android</a><a href="/fi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/fi/ds-finder-alternative/">vs DS finder</a><a href="/fi/help/">Ohjeet</a><a href="/fi/privacy/">Tietosuoja</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Ilmoita virheestä</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Uusin versio: Syno Manager <span class="release-version">3.9.1</span> alustoille <span class="release-os">Android, iOS, macOS ja Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager on itsenäinen sovellus, eikä Synology Inc. ole sen kumppani, suosittelija tai sponsori. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ja QuickConnect ovat Synology Inc:n tavaramerkkejä.</p>
   </div>
 </footer>

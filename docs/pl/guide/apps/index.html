@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Docker, pakiety i VM na Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Instaluj pakiety DSM z Package Center, uruchamiaj i zatrzymuj kontenery Docker, czytaj logi, uruchamiaj stosy Compose i steruj maszynami wirtualnymi." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Niezależna aplikacja do monitorowania i zarządzania Synology NAS z Androida, iOS, macOS i Windows. Odczyty systemu, pamięci masowej i sieci na żywo, obsługa Docker i Centrum pakietów, podgląd na żywo Surveillance Station, Synology Photos i Drive, Hyper Backup i Active Backup, Download Station, Wake-on-LAN oraz asystent na urządzeniu. Bez powiązań z Synology Inc., bez jej poparcia i sponsoringu.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/apps/",
   "mainEntityOfPage": "https://synomanager.com/guide/apps/",
   "inLanguage": "pl",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Czy mogę zainstalować pakiet DSM z telefonu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tak. Package Center w aplikacji ma ten sam katalog co DSM - Zainstalowane, Wszystkie pakiety, Beta i Społeczność - oraz pole wyszukiwania. Wybierz pakiet, wskaż wolumin i zainstaluj. Aktualizacja i odinstalowanie działają tak samo, a każda czynność jest potwierdzana ponownym odczytaniem listy pakietów, a nie tym, że żądanie wróciło z wynikiem OK."
+        "text": "Tak. Package Center w aplikacji ma ten sam katalog co DSM - Zainstalowane, Wszystkie pakiety, Beta i Społeczność - oraz pole wyszukiwania. Wybierz pakiet, wskaż wolumin i zainstaluj. Aktualizacja i odinstalowanie działają tak samo, a każda czynność jest potwierdzana ponownym odczytaniem listy pakietów."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Czy mogę sterować stosami Docker Compose?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tak. Podwidok Projekty wyświetla Twoje projekty Compose i uruchamia lub zatrzymuje cały stos, zamiast zmuszać Cię do szukania każdego kontenera. Logi stosu otwierają się tak samo jak logi kontenerów."
+        "text": "Tak. Podwidok Projects wyświetla Twoje projekty Compose i uruchamia lub zatrzymuje cały stos. Logi stosu otwierają się z projektu jako tekst tylko do odczytu."
       }
     },
     {
@@ -256,8 +259,47 @@
       "name": "Czy mogę uruchamiać i zatrzymywać maszyny wirtualne?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tak, jeśli zainstalowany jest Virtual Machine Manager. Uruchamiaj, zamykaj lub wymuszaj wyłączenie dowolnej maszyny. Wymuszone wyłączenie wymaga przytrzymania, aby potwierdzić, bo to odpowiednik wyciągnięcia wtyczki z gniazdka. Maszyna w stanie, którego NAS nie nazywa uruchomionym ani wyłączonym, jest pokazana dokładnie tak, a zamiast niemożliwego do wykonania Startu dostaje kontrolkę odzyskiwania."
+        "text": "Tak, jeśli zainstalowany jest Virtual Machine Manager. Uruchamiaj, zamykaj lub wymuszaj wyłączenie dowolnej maszyny. Wymuszone wyłączenie wymaga przytrzymania, aby potwierdzić, bo to odpowiednik wyciągnięcia wtyczki z gniazdka."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mogę utworzyć nowy kontener z poziomu aplikacji?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Utworzenie kontenera oznacza wybór obrazu, mapowanie portów, montowanie woluminów i zmienne środowiskowe - to formularz, który powinien być na ekranie, gdzie widać wszystko naraz. Aplikacja uruchamia i monitoruje to, co utworzysz w DSM lub Portainerze."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/apps/#howto-1",
+  "name": "Co się dzieje po dotknięciu Zainstaluj",
+  "inLanguage": "pl",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Wyszukaj lub przefiltruj, aż znajdziesz pakiet, którego chcesz."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Zainstaluj. Okno dialogowe podaje nazwę pakietu, wymienia zależności i pyta, na którym woluminie zainstalować - pokazując wolne miejsce na każdym, więc nie wybierasz po omacku."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Potwierdź. NAS instaluje pakiet wraz z zależnościami."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Lista odczytuje się na nowo. Przycisk zmienia się na Odinstaluj, bo lista pakietów mówi teraz, że pakiet jest zainstalowany - a nie dlatego, że żądanie zwróciło OK."
     }
   ]
 }
@@ -287,7 +329,7 @@
       <div class="crumb"><a href="/pl/">Start</a> &rsaquo; <a href="/pl/guide/">Przewodnik</a> &rsaquo; Aplikacje</div>
       <div class="eyebrow">Aplikacje</div>
       <h1>Wszystko, <span class="g">co uruchamia Twój NAS</span></h1>
-      <p>Cztery podwidoki: <b>Package Center</b> dla pakietów DSM, <b>Docker</b> dla kontenerów, <b>Projekty</b> dla stosów Compose oraz <b>Maszyny wirtualne</b>, gdy zainstalowany jest VMM.</p>
+      <p>W Syno Manager karta Apps zarządza tym, co działa na Twoim NAS-ie, w czterech podwidokach: <b>Package Center</b> dla pakietów <a href="/pl/guide/glossary/#dsm">DSM</a>, <b>Docker</b> dla kontenerów, <b>Projects</b> dla stosów Compose i <b>Virtual Machines</b>, gdy zainstalowany jest VMM.</p>
     </div>
     <div class="hero-shot"><img alt="Kontenery Docker ze stanem i przyciskami sterowania" src="/screenshots/docker.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -349,7 +391,7 @@
         <div class="shots one"><img alt="Okno instalacji z nazwą pakietu, jego zależnością i woluminem docelowym" src="/screenshots/packages-install.webp" width="1324" height="2644" decoding="async" loading="lazy" /></div>
       </div>
     </div>
-    <div class="note warn" style="margin-top:24px"><b>Zainstalowanie pakietu dodaje ekrany do aplikacji.</b> Lista kart jest budowana na podstawie tego, co Twój NAS zgłasza przy połączeniu, więc po zainstalowaniu na przykład Download Station pociągnij, aby odświeżyć, lub otwórz aplikację ponownie, a pojawi się jej podwidok.</div>
+    <div class="note warn" style="margin-top:24px"><b>Instalacja pakietu dodaje ekrany do aplikacji.</b> Lista kart jest budowana na podstawie tego, co NAS zgłasza przy połączeniu, więc po zainstalowaniu na przykład <a href="/pl/guide/glossary/#download-station">Download Station</a> pociągnij, aby odświeżyć, lub otwórz aplikację ponownie, a jej podwidok się pojawi.</div>
   </div>
 </section>
 
@@ -357,7 +399,7 @@
   <div class="wrap">
     <div class="section-head" id="docker">
       <div class="eyebrow">Docker</div>
-      <h2>Każdy kontener, z przyciskami, które mają znaczenie</h2>
+      <h2>Czy mogę zarządzać kontenerami Docker z telefonu?</h2>
       <p class="lead">Nagłówek stanu - <b>uruchomione z ogółu</b> - a pod nim wszystkie kontenery Twojego NAS-a na jednej liście.</p>
     </div>
     <ul class="plain">
@@ -376,14 +418,14 @@
   <div class="wrap">
     <div class="section-head" id="logs">
       <div class="eyebrow">Logi</div>
-      <h2>Czytaj raz, śledź świadomie</h2>
-      <p class="lead">Logi kontenerów i stosów zachowują się tak samo jak <a href="/pl/guide/system/#logs">log systemowy</a> i z tego samego powodu.</p>
+      <h2>Odczyt raz, odświeżenie na Twoje życzenie</h2>
+      <p class="lead">Logi kontenerów i stosów są prostsze niż <a href="/pl/guide/system/#logs">log systemowy</a>: nie mają śledzenia na żywo ani wyszukiwania.</p>
     </div>
     <ul class="plain">
       <li><b>Ładują się raz i stoją w miejscu</b>, więc linia nie ucieka sprzed oczu, gdy ją czytasz.</li>
-      <li><b>Naciśnij odtwarzanie, aby śledzić na żywo</b>, naciśnij ponownie, aby wstrzymać.</li>
-      <li><b>Śledzenie kończy się samo</b>, gdy opuścisz ekran lub wyślesz aplikację w tło - żadnej zapomnianej karty odpytującej serwer w Twojej kieszeni.</li>
-      <li><b>Wyszukaj</b> jedną linię w długim logu.</li>
+      <li><b>Refresh</b> odczytuje log ponownie, przyciskiem lub przez pociągnięcie w dół.</li>
+      <li><b>Przejdź na dół</b> logu kontenera przyciskiem ze strzałką; pokazuje ostatnie 500 wierszy.</li>
+      <li><b>Tekst można zaznaczać</b>, więc możesz skopiować wiersz.</li>
     </ul>
   </div>
 </section>
@@ -401,7 +443,7 @@
         <ul class="plain" style="margin-top:16px">
           <li><b>Każdy projekt</b> pokazuje swoją nazwę i liczbę działających kontenerów.</li>
           <li><b>Uruchom lub zatrzymaj projekt</b> jako całość.</li>
-          <li><b>Logi stosu</b> otwierają się jak logi kontenerów.</li>
+          <li><b>Logi stosów</b> otwierają się jako tekst tylko do odczytu z przyciskiem odświeżania.</li>
           <li><b>Brak projektów mówi o tym wprost</b> - „Tutaj pojawią się projekty Docker Compose” - zamiast pustego ekranu.</li>
         </ul>
       </div>
@@ -436,7 +478,7 @@
     </div>
     <details open><summary>Czy mogę zainstalować pakiet DSM z telefonu?</summary><div class="body">Tak. Package Center w aplikacji ma ten sam katalog co DSM - Zainstalowane, Wszystkie pakiety, Beta i Społeczność - oraz pole wyszukiwania. Wybierz pakiet, wskaż wolumin i zainstaluj. Aktualizacja i odinstalowanie działają tak samo, a każda czynność jest potwierdzana ponownym odczytaniem listy pakietów.</div></details>
     <details><summary>Czy mogę zrestartować kontener Docker z poziomu aplikacji?</summary><div class="body">Tak. Każdy kontener ma przyciski start, stop i restart oraz przycisk otwierający jego logi. Kontener, który się zakończył, pokazuje przycisk startu, a nie stopu, którego nie dałoby się wykonać.</div></details>
-    <details><summary>Czy mogę sterować stosami Docker Compose?</summary><div class="body">Tak. Podwidok Projekty wyświetla Twoje projekty Compose i uruchamia lub zatrzymuje cały stos. Logi stosu otwierają się tak samo jak logi kontenerów.</div></details>
+    <details><summary>Czy mogę sterować stosami Docker Compose?</summary><div class="body">Tak. Podwidok Projects wyświetla Twoje projekty Compose i uruchamia lub zatrzymuje cały stos. Logi stosu otwierają się z projektu jako tekst tylko do odczytu.</div></details>
     <details><summary>Czy mogę uruchamiać i zatrzymywać maszyny wirtualne?</summary><div class="body">Tak, jeśli zainstalowany jest Virtual Machine Manager. Uruchamiaj, zamykaj lub wymuszaj wyłączenie dowolnej maszyny. Wymuszone wyłączenie wymaga przytrzymania, aby potwierdzić, bo to odpowiednik wyciągnięcia wtyczki z gniazdka.</div></details>
     <details><summary>Czy mogę utworzyć nowy kontener z poziomu aplikacji?</summary><div class="body">Nie. Utworzenie kontenera oznacza wybór obrazu, mapowanie portów, montowanie woluminów i zmienne środowiskowe - to formularz, który powinien być na ekranie, gdzie widać wszystko naraz. Aplikacja uruchamia i monitoruje to, co utworzysz w DSM lub Portainerze.</div></details>
   </div>
@@ -450,6 +492,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ostatnia aktualizacja: <time datetime="2026-12-06">6 grudnia 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -457,6 +501,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath dla HDFury</a> steruje procesorami HDMI VRRooM, VERTEX2, DIVA i innymi z rodziny HDFury przez Twoją sieć: EDID, HDR, Dolby Vision, CEC i eARC, na iPhonie, Androidzie, Macu i Windowsie.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitoruje zasilacz UPS w Twojej sieci, firm CyberPower, APC, Eaton lub Tripp Lite: akumulator, czas pracy, obciążenie i napięcie na żywo przez SNMP lub NUT, z alertem w chwili przejścia na zasilanie bateryjne.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro dla Denon i Marantz</a> to pilot do Twojego amplitunera AV: strefy, tryby dźwięku, Audyssey i HEOS, na iPhonie, iPadzie, Androidzie, Macu i Windowsie.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote dla Unfolded Circle</a> to bezpłatna aplikacja na Androida do Remote Two i Remote 3: aktywności, encje, aktualnie odtwarzane i widżety ekranu głównego.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot dla Epson</a> steruje Twoim projektorem Epson przez Wi-Fi z użyciem ESC/VP21 i PJLink: zasilanie, obraz, HDR, pamięć obiektywu i korekcja trapezowa, na Androidzie.</li></ul>
     </nav>
     <div class="flinks"><a href="/pl/">Start</a><a href="/pl/guide/">Przewodnik</a><a href="/pl/guide/getting-started/">Pierwsze kroki</a><a href="/pl/compatible-nas/">Zgodność</a><a href="/pl/best-synology-nas-app/">Dlaczego warto</a><a href="/pl/synology-app-for-iphone/">iPhone & iPad</a><a href="/pl/synology-app-for-android/">Android</a><a href="/pl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pl/ds-finder-alternative/">vs DS finder</a><a href="/pl/help/">Pomoc</a><a href="/pl/privacy/">Prywatność</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-apps">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Zgłoś błąd</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Najnowsza wersja: Syno Manager <span class="release-version">3.9.1</span> na <span class="release-os">Android, iOS, macOS i Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager jest niezależną aplikacją i nie jest powiązany z firmą Synology Inc., przez nią zatwierdzony ani sponsorowany. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station i QuickConnect są znakami towarowymi firmy Synology Inc.</p>
   </div>
 </footer>

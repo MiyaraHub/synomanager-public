@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="在行動裝置上使用 Synology File Station、複製與移動 - Syno Manager" />
 <meta name="twitter:description" content="瀏覽 File Station、在 NAS 上直接複製或移動檔案與資料夾（包括複製到 USB 隨身碟）、管理共用資料夾，並閱讀 Note Station、Office 與聯絡人。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款獨立的 App，可在 Android、iOS、macOS 與 Windows 上監控並管理 Synology NAS。提供即時的系統、儲存空間與網路讀數，Docker 與套件中心控制、Surveillance Station 即時檢視、Synology Photos 與 Drive、Hyper Backup 與 Active Backup、Download Station、Wake-on-LAN，以及裝置端助理。與 Synology Inc. 無關聯，亦未獲其認可或贊助。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/files/",
   "mainEntityOfPage": "https://synomanager.com/guide/files/",
   "inLanguage": "zh-Hant",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,23 @@
       "name": "可以把 NAS 上的檔案下載到手機嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。開啟 File Station、找到檔案並下載。在行動裝置上會交由分享選單處理，你可以儲存、用其他 App 開啟或轉傳。在 Windows 與 macOS 上則會出現原生的另存新檔對話框。下載也能透過 QuickConnect 進行，所以離開家也不受影響。"
+        "text": "可以。開啟 File Station、找到檔案並下載。在行動裝置上會交由分享選單處理；在 Windows 與 macOS 上則會出現原生的另存新檔對話框。下載也能透過 QuickConnect 進行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以把檔案複製或移動到插在 NAS 上的 USB 隨身碟嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。外接硬碟會像共用資料夾一樣出現在目的地清單中，因為 NAS 是把它當作共用資料夾掛載的。選擇「複製到」或「移動到」，開啟該硬碟並確認 - NAS 會直接寫入。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "複製或移動時，資料會經過我的手機嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。NAS 會自行完成工作。你的手機只負責送出請求並觀看進度，所以數百 GB 的傳輸不會動用你的行動數據，而且關閉 App 後仍會繼續執行。"
       }
     },
     {
@@ -256,23 +275,15 @@
       "name": "為什麼 Synology Office 只顯示狀態？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "因為 Office 文件是儲存在 Synology Drive 中，並透過 Synology Drive 開啟。App 會回報 Office 是否已安裝，以及它支援哪些文件類型；在手機上編輯試算表，應該交給 Synology 自家的 Drive App。"
+        "text": "因為 Office 文件是儲存在 Synology Drive 中，並透過 Synology Drive 開啟。App 會回報 Office 是否已安裝，以及它支援哪些文件類型；編輯文件應該交給 Synology 的 Drive App。"
       }
     },
     {
       "@type": "Question",
-      "name": "可以把檔案複製或移動到插在 NAS 上的 USB 隨身碟嗎？",
+      "name": "為什麼看不到我明明知道存在的資料夾？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。外接硬碟會像共用資料夾一樣出現在目的地清單中，因為 NAS 是把它當作共用資料夾掛載的。選擇「複製到」或「移動到」，開啟該硬碟並確認 - NAS 會直接寫入，資料完全不會經過你的手機。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "複製或移動時，資料會經過我的手機嗎？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "不會。NAS 會透過 SYNO.FileStation.CopyMove 自行完成工作。你的手機只負責送出請求，然後觀看進度，所以數百 GB 的傳輸既不會動用你的行動數據，也不會佔用手機儲存空間，而且關閉 App 後仍會繼續執行。"
+        "text": "這裡的 File Station 完全遵守你 DSM 帳號的權限。你的帳號無法讀取的資料夾不會出現，與網頁介面相同。請改用看得到它的帳號登入。"
       }
     }
   ]
@@ -303,7 +314,7 @@
       <div class="crumb"><a href="/zh-hant/">首頁</a> &rsaquo; <a href="/zh-hant/guide/">使用指南</a> &rsaquo; 檔案</div>
       <div class="eyebrow">檔案</div>
       <h1>你的共用資料夾，<span class="g">隨時隨地</span></h1>
-      <p>File Station 與共用資料夾、在 NAS 上直接複製與移動，再加上三個真正以內容為主的 DSM 應用：Note Station、Synology Office 與聯絡人。若已安裝 Download Station，它也在這裡 - 它有<a href="/zh-hant/guide/downloads/">自己的專頁</a>。</p>
+      <p>在 Syno Manager 中，Files 分頁包含 File Station 與 Shared Folders、在 NAS 本身上複製與移動，以及三個真正與內容相關的 <a href="/zh-hant/guide/glossary/#dsm">DSM</a> 應用程式：Note Station、Synology Office 與 Contacts。若已安裝 <a href="/zh-hant/guide/glossary/#download-station">Download Station</a>，它也在這裡 - 它有<a href="/zh-hant/guide/downloads/">專屬頁面</a>。</p>
     </div>
     <div class="hero-shot"><img alt="File Station 瀏覽共用資料夾" src="/screenshots/files-station.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -318,7 +329,10 @@
       <li><a href="#notes">Note Station</a></li>
       <li><a href="#office">Synology Office</a></li>
       <li><a href="#contacts">聯絡人</a></li>
+      <li><a href="#if-it-fails">如果無法運作</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在應用程式中：</b><span class="path">Files &rsaquo; File Station</span>、<span class="path">Files &rsaquo; Shared Folders</span>、<span class="path">Files &rsaquo; Notes</span>、<span class="path">Files &rsaquo; Office</span>、<span class="path">Files &rsaquo; Contacts</span>。</div>
 
     <div class="section-head" id="file-station">
       <div class="eyebrow">File Station</div>
@@ -328,8 +342,7 @@
     <ul class="plain">
       <li><b>資料夾與檔案</b>，各附 DSM 掌握的詳細資料：大小、建立與修改日期、擁有者與權限。</li>
       <li>可以<b>下載</b>任何檔案。在 Android 與 iOS 上會開啟分享選單，你可以儲存、用其他 App 開啟或轉傳。在 Windows 與 macOS 上則會出現原生的<b>另存新檔</b>對話框。</li>
-      <li><b>離開家也能用。</b>下載會走 NAS 目前可連到的任何路徑，包括 QuickConnect 中繼。</li>
-      <li>從你的裝置選取檔案，<b>上傳到 NAS</b>。</li>
+      <li><b>離家在外也能使用。</b>下載會經由 NAS 可連到的任何路徑進行，包括 <a href="/zh-hant/guide/glossary/#quickconnect">QuickConnect</a> 中繼。</li>
     </ul>
     <div class="note"><b>你看得到的，就是 DSM 允許你看的。</b>這裡的 File Station 完全遵守你 DSM 帳號的權限 - 你的帳號無法讀取的資料夾不會出現，與網頁介面相同。</div>
   </div>
@@ -337,7 +350,7 @@
 
 <section id="copy-move">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="file-station-2">
       <div class="eyebrow">File Station</div>
       <h2>在 NAS 上直接複製與移動</h2>
       <p class="lead">選取檔案或資料夾，選擇<b>複製到</b>或<b>移動到</b>，傳輸由 NAS 執行 - 不是你的手機。即使是數百 GB，也完全不會經過你手上的裝置。</p>
@@ -381,7 +394,7 @@
         <ul class="plain" style="margin-top:16px">
           <li>用右下角的按鈕<b>建立共用資料夾</b>。</li>
           <li><b>每一列的更多選單</b>收納了你可以對該共用資料夾執行的操作。</li>
-          <li><b>加密的共用資料夾</b>會被標示出來，讓你一眼看出重新開機後哪些需要解鎖。</li>
+          <li>加密的共用資料夾會帶有 <b>Encrypted</b> 標記，讓您一眼就能分辨哪些在重新開機後需要解鎖。</li>
         </ul>
         <div class="note"><b>共用資料夾放在哪裡很重要。</b>每一列都會顯示磁碟區，當你在<a href="/zh-hant/guide/storage/">儲存空間</a>畫面看到某個磁碟區快滿時，這是回答「哪個磁碟區快滿了」最快的方式。</div>
       </div>
@@ -453,7 +466,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">疑難排解</div>
+      <h2>如果無法運作</h2>
+    </div>
+    <ul>
+      <li>資料夾是空的或被拒絕：應用程式顯示的是您的 DSM 帳號可以看到的內容，因此請在 DSM 中檢查該帳號對該共用資料夾的權限。</li>
+      <li>缺少某個檢視：它的套件尚未安裝、是在您連線之後才安裝的（請下拉重新整理），或是在分頁的 &#8942; 選單 &rsaquo; Customize views 中被隱藏。請參閱<a href="/zh-hant/help/#missing">說明</a>。</li>
+      <li>完全無法載入：應用程式無法連上 NAS。請依<a href="/zh-hant/guide/cannot-connect/">應用程式無法連線到您的 NAS</a>逐項檢查。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常見問題</div>
       <h2>檔案常見問題</h2>
     </div>
@@ -475,6 +502,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最後更新：<time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -482,6 +511,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">適用於 HDFury 的 FuryPath</a> 透過你的網路控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 處理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支援 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 監控網路上 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：透過 SNMP 或 NUT 即時查看電池、續航時間、負載與電壓，一旦切換到電池供電就立即通知。</li><li><a href="https://miyarahub.com/avr-maestro/">適用於 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收機的遙控器：分區、音效模式、Audyssey 和 HEOS，支援 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">適用於 Unfolded Circle 的 UC Remote</a> 是一款適用於 Remote Two 和 Remote 3 的免費 Android 應用程式：活動、實體、正在播放和主畫面小工具。</li><li><a href="https://miyarahub.com/projector-pilot/">適用於 Epson 的 Projector Pilot</a> 透過 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影機：電源、畫面、HDR、鏡頭記憶和梯形校正，支援 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hant/">首頁</a><a href="/zh-hant/guide/">使用指南</a><a href="/zh-hant/guide/getting-started/">快速上手</a><a href="/zh-hant/compatible-nas/">相容性</a><a href="/zh-hant/best-synology-nas-app/">為何改用</a><a href="/zh-hant/synology-app-for-iphone/">iPhone 與 iPad</a><a href="/zh-hant/synology-app-for-android/">Android</a><a href="/zh-hant/synology-app-for-mac-windows/">Mac 與 Windows</a><a href="/zh-hant/ds-finder-alternative/">與 DS finder 比較</a><a href="/zh-hant/help/">說明</a><a href="/zh-hant/privacy/">隱私權</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-files">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">回報問題</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，支援 <span class="release-os">Android、iOS、macOS 與 Windows</span>，售價 <span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 為獨立 App，與 Synology Inc. 無任何隸屬、背書或贊助關係。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 與 QuickConnect 為 Synology Inc. 的商標。</p>
   </div>
 </footer>

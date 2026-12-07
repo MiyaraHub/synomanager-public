@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake-on-LAN لـ Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="أيقظ Synology نائماً، أو أي جهاز على شبكتك من خلاله - وهو يعمل من أي مكان. ما يحتاج إلى VPN أو تمرير في الراوتر، موضحاً بصراحة." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "تطبيق مستقل لمراقبة Synology NAS وإدارته من Android وiOS وmacOS وWindows. قراءات مباشرة للنظام والتخزين والشبكة، والتحكم في Docker وPackage Center، والعرض المباشر في Surveillance Station، وSynology Photos وDrive، وHyper Backup وActive Backup، وDownload Station، وWake-on-LAN، ومساعد على الجهاز. غير تابع لشركة Synology Inc. ولا معتمد منها ولا مدعوم من قبلها.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "ar",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "هل يمكنني إيقاظ الـ NAS من أي مكان؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "فقط إذا وُجد مسار إلى شبكتك لا يعتمد على كون الـ NAS مستيقظاً - VPN إلى الشبكة، أو راوتر مضبوط على تمرير Wake-on-LAN. لا يستطيع NAS مطفأ أن يرحّل حزمة إيقاظه بنفسه، ولا يستطيع QuickConnect الوصول إلى NAS مطفأ. وعلى الشبكة نفسها يعمل ببساطة."
+        "text": "فقط إذا وُجد مسار إلى شبكتك لا يعتمد على كون الـ NAS مستيقظاً - VPN، أو راوتر مضبوط على تمرير Wake-on-LAN. لا يستطيع NAS مطفأ أن يرحّل حزمة إيقاظه بنفسه، ولا يستطيع QuickConnect الوصول إلى NAS مطفأ. وعلى الشبكة نفسها يعمل ببساطة."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "هل يمكنني إيقاظ حاسوبي (PC) عبر الـ NAS؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "نعم، وهذا يعمل من أي مكان، ما دام الـ NAS نفسه قيد التشغيل. تسأل الـ NAS عبر اتصالك المعتاد فيبث الـ NAS الحزمة السحرية على الشبكة المحلية (LAN) نيابة عنك. إنه المسار نفسه الذي يستخدمه تطبيق DS Router من Synology."
+        "text": "نعم، وهذا يعمل من أي مكان ما دام الـ NAS نفسه قيد التشغيل. تسأل الـ NAS عبر اتصالك المعتاد فيبث الحزمة السحرية على الشبكة المحلية (LAN) نيابة عنك."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "ماذا أحتاج لإضافة جهاز آخر؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "اسم تتعرف عليه وعنوان MAC الخاص به. يمكنك عادة إيجاد MAC في قائمة أجهزة الراوتر، أو على الجهاز نفسه ضمن إعدادات الشبكة."
+        "text": "اسم تتعرف عليه وعنوان MAC الخاص به، وهو عادة في قائمة أجهزة الراوتر."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "أرسلت إيقاظاً ولم يحدث شيء.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تحقق من تفعيل Wake-on-LAN على الجهاز المستهدف - في BIOS، وعلى كرت الشبكة، مع إيقاف Fast Startup في Windows. وتحقق أيضاً من أنه على Ethernet السلكي، ومن أن Wake-on-LAN مفعّل على الـ NAS في لوحة التحكم إن كان هو ما توقظه."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "إيقاظ DiskStation",
+  "inLanguage": "ar",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "لا شيء يلزم ضبطه. يلتقط التطبيق عنوان MAC الخاص بالـ NAS أول مرة تتصل فيها، فيكون الزر جاهزاً قبل أن تحتاج إليه."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "افتح الإعدادات › إدارة أجهزة NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "اضغط إيقاظ بجانب الـ NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "امنحه لحظة ثم اضغط اتصال. يستغرق الـ NAS وقتاً ليقلع، ولن يتظاهر التطبيق بأنه يعمل قبل أن يرد."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "إيقاظ أجهزة أخرى عبر الـ NAS",
+  "inLanguage": "ar",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "اضغط إضافة جهاز."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "أعطه اسماً تتعرف عليه - «المكتبي» أو «حاسوب الألعاب PC» أو «الخادم»."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "أدخل عنوان MAC الخاص به. قائمة أجهزة الراوتر عادة هي أسهل مكان لإيجاده."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "احفظ. يظهر في القائمة مع زر الإيقاظ الخاص به."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/ar/">الرئيسية</a> &rsaquo; <a href="/ar/guide/">دليل المستخدم</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>شغّل الأشياء <span class="g">من الأريكة</span></h1>
-      <p>زر <b>إيقاظ</b> بجانب «اتصال» في قائمة الأجهزة للـ NAS نفسه، وشاشة <b>إيقاظ الأجهزة</b> لكل ما عداه على شبكتك. أحدهما يعمل من أي مكان؛ والآخر له تحفظ صريح.</p>
+      <p>يوقظ Syno Manager جهاز NAS النائم بزر <b>Wake</b> بجوار Connect في قائمة الأجهزة، وأي شيء آخر على شبكتك من شاشة <b>Wake devices</b>. أحدهما يعمل من أي مكان؛ والآخر له تحفظ صريح.</p>
     </div>
     <div class="hero-shot"><img alt="شاشة إيقاظ الأجهزة" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>الـ NAS</td><td>على الشبكة نفسها</td><td class="yes">نعم</td><td>يبث هاتفك الحزمة مباشرة. لا شيء يلزم إعداده.</td></tr>
         <tr><td>جهاز آخر</td><td>على الشبكة نفسها</td><td class="yes">نعم</td><td>الأمر نفسه - يستطيع هاتفك أو الـ NAS إرسالها.</td></tr>
         <tr><td>جهاز آخر، والـ NAS قيد التشغيل</td><td>في أي مكان</td><td class="yes">نعم</td><td><b>يرحّلها الـ NAS نيابة عنك.</b> تصل إلى الـ NAS عبر اتصالك المعتاد فيبث على الشبكة المحلية (LAN). وهذا هو مسار DS Router.</td></tr>
-        <tr><td>الـ NAS نفسه وهو مطفأ</td><td>خارج شبكتك</td><td class="no">يحتاج إعداداً</td><td>لا يستطيع NAS مطفأ أن يرحّل إيقاظه بنفسه، ولا يستطيع QuickConnect الوصول إلى NAS مطفأ. تحتاج إلى <b>VPN</b> إلى الشبكة، أو راوتر يمرّر <b>منفذ UDP 9</b> إلى عنوان البث في الشبكة المحلية (LAN).</td></tr>
+        <tr><td>الـ NAS نفسه وهو مطفأ</td><td>خارج شبكتك</td><td class="no">يحتاج إعداداً</td><td>جهاز NAS المطفأ لا يستطيع ترحيل إيقاظه، و<a href="/ar/guide/glossary/#quickconnect">QuickConnect</a> لا يصل إلى جهاز NAS مطفأ. تحتاج إلى <b>VPN</b> إلى الشبكة، أو جهاز توجيه يعيد توجيه <b>منفذ UDP 9</b> إلى عنوان البث للشبكة المحلية.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>الصف الأوسط هو المفيد.</b> إيقاظ حاسوب مكتبي في المنزل وأنت في القطار يعمل، ولا يحتاج إلى أي إعداد في الراوتر - لأن الـ NAS الذي يعمل دائماً هو من يتولى البث.</div>
@@ -325,7 +398,7 @@
       <li><b>اضغط إيقاظ</b> بجانب الـ NAS.</li>
       <li><b>امنحه لحظة</b> ثم اضغط اتصال. يستغرق الـ NAS وقتاً ليقلع، ولن يتظاهر التطبيق بأنه يعمل قبل أن يرد.</li>
     </ol>
-    <div class="note warn"><b>يجب تفعيل Wake-on-LAN على الـ NAS أيضاً.</b> في DSM، تحت <b>لوحة التحكم &rsaquo; الأجهزة والطاقة &rsaquo; عام</b>. الـ NAS المعطّل فيه هذا الخيار سيتجاهل الحزمة أياً كان مرسلها.</div>
+    <div class="note warn"><b>يجب تفعيل Wake-on-LAN على جهاز NAS أيضًا.</b> في <a href="/ar/guide/glossary/#dsm">DSM</a> ضمن <b>لوحة التحكم &rsaquo; Hardware &amp; Power &rsaquo; General</b>. جهاز NAS الذي عُطّل فيه سيتجاهل الحزمة أيًّا كان مرسلها.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">آخر تحديث <time datetime="2026-12-06">6 ديسمبر 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath لأجهزة HDFury</a> يتحكم في VRRooM وVERTEX2 وDIVA وغيرها من معالجات HDMI من HDFury عبر شبكتك: EDID وHDR وDolby Vision وCEC وeARC، على iPhone وAndroid وMac وWindows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> يراقب أجهزة UPS على شبكتك من CyberPower وAPC وEaton وTripp Lite: البطارية ومدة التشغيل والحمل والجهد مباشرة عبر SNMP أو NUT، مع تنبيه فور التحول إلى البطارية.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro لأجهزة Denon وMarantz</a> هو جهاز التحكم عن بُعد لمستقبل AV الخاص بك: المناطق وأوضاع الصوت وAudyssey وHEOS، على iPhone وiPad وAndroid وMac وWindows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote لأجهزة Unfolded Circle</a> تطبيق Android مجاني لجهازي Remote Two وRemote 3: الأنشطة والكيانات والتشغيل الحالي وأدوات الشاشة الرئيسية.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot لأجهزة Epson</a> يتحكم في جهاز العرض Epson عبر Wi-Fi باستخدام ESC/VP21 وPJLink: التشغيل والصورة وHDR وذاكرة العدسة وتصحيح الانحراف شبه المنحرف، على Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ar/">الرئيسية</a><a href="/ar/guide/">دليل المستخدم</a><a href="/ar/guide/getting-started/">البدء</a><a href="/ar/compatible-nas/">التوافق</a><a href="/ar/best-synology-nas-app/">لماذا التحويل</a><a href="/ar/synology-app-for-iphone/">iPhone وiPad</a><a href="/ar/synology-app-for-android/">Android</a><a href="/ar/synology-app-for-mac-windows/">Mac وWindows</a><a href="/ar/ds-finder-alternative/">مقابل DS finder</a><a href="/ar/help/">المساعدة</a><a href="/ar/privacy/">الخصوصية</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">أبلغ عن خلل</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">أحدث إصدار: Syno Manager <span class="release-version">3.9.1</span> لأنظمة <span class="release-os">Android وiOS وmacOS وWindows</span>، بسعر <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. تطبيق Syno Manager تطبيق مستقل وليس تابعاً لشركة Synology Inc. ولا معتمداً منها ولا برعايتها. Synology وDSM وDiskStation وRackStation وHyper Backup وActive Backup وSurveillance Station وQuickConnect علامات تجارية مملوكة لشركة Synology Inc.</p>
   </div>
 </footer>

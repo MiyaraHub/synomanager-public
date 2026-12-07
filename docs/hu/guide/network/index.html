@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology hálózat, VPN és DDNS monitor - Syno Manager" />
 <meta name="twitter:description" content="Élő adatátvitel interfészenként, aktív kapcsolatok és letiltott IP-címek, kapcsolható DSM-szolgáltatások, VPN-kliensprofilok, valamint DDNS a nyilvános címével." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "hu",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Megmutatja az alkalmazás, mely IP-címek vannak letiltva?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Igen. A Kapcsolatok almenü megjeleníti az automatikus letiltás szabályát - hány sikertelen kísérlet mennyi időn belül - és a jelenleg letiltott címek listáját, számláló mögé összecsukva, hogy száz bejegyzés ne temesse el a képernyő többi részét."
+        "text": "Igen. A Kapcsolatok almenü megjeleníti az automatikus letiltás szabályát és a jelenleg letiltott címek listáját, számláló mögé összecsukva, hogy száz bejegyzés ne temesse el a képernyő többi részét."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Megállapíthatom, hogy csatlakozik-e a VPN-em?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Az alkalmazás felsorolja a NAS VPN-kliensprofiljait, és lehetővé teszi, hogy kérje valamelyik csatlakoztatását vagy leválasztását. Nem állítja, hogy melyik aktív, mert az általa olvasott DSM-rekord nem tartalmaz állapotmezőt. Más állítás kitalált adat lenne."
+        "text": "Az alkalmazás felsorolja a NAS VPN-kliensprofiljait, és lehetővé teszi, hogy kérje valamelyik csatlakoztatását vagy leválasztását. Nem állítja, hogy melyik aktív, mert az általa olvasott DSM-rekord nem tartalmaz állapotmezőt. A DSM Hálózat oldala tudja a választ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miért különbözik a nyilvános IP-címem attól, amit egy weboldal mutat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mert ez az a cím, amellyel a NAS kapcsolata rendelkezik, a DSM-en keresztül leolvasva. Ha a telefonja mobiladatot használ, annak más címe van. Ez két különböző hálózat, és mindkét leolvasás helyes."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/hu/">Főoldal</a> &rsaquo; <a href="/hu/guide/">Felhasználói útmutató</a> &rsaquo; Hálózat</div>
       <div class="eyebrow">Hálózat</div>
       <h1>Mi megy <span class="g">be és ki</span></h1>
-      <p>Öt almenü: élő <b>Hálózat</b> adatforgalom, <b>Kapcsolatok</b> automatikus letiltással, kapcsolható <b>Szolgáltatások</b>, <b>VPN</b> profilok, és <b>DDNS</b> a nyilvános címével.</p>
+      <p>A Syno Managerben a Hálózat lap azt mutatja, mi megy be és ki a NAS-ból, öt nézetben: élő <b>Hálózat</b> áteresztőképesség, <b>Kapcsolatok</b> az <a href="/hu/guide/glossary/#auto-block">automatikus tiltással</a>, kapcsolgatható <b>Szolgáltatások</b>, <b>VPN</b>-profilok, és <b>DDNS</b> a nyilvános címmel.</p>
     </div>
     <div class="hero-shot"><img alt="Élő hálózati adatforgalom interfészenként" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Szolgáltatások</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; külső IP-cím</a></li>
+      <li><a href="#if-it-fails">Ha nem működik</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Az alkalmazásban:</b> <span class="path">Egyéb &rsaquo; Hálózat &rsaquo; Hálózat</span>, <span class="path">Egyéb &rsaquo; Hálózat &rsaquo; Kapcsolatok</span>, <span class="path">Egyéb &rsaquo; Hálózat &rsaquo; Szolgáltatások</span>, <span class="path">Egyéb &rsaquo; Hálózat &rsaquo; VPN</span>, <span class="path">Egyéb &rsaquo; Hálózat &rsaquo; DDNS</span>. Az alsó sávban nem szereplő lapok az Egyéb menüben vannak.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Hálózat</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Megjelenik</th><th>Jelentés</th></tr></thead>
       <tbody>
-        <tr><td>Az interfész neve és sebessége</td><td>A DSM által használt név és a kialkudott sebesség - például <code>bond0 (20 Gbps)</code> egy kétportos összevonásnál.</td></tr>
+        <tr><td>Az interfész neve és sebessége</td><td>A <a href="/hu/guide/glossary/#dsm">DSM</a> által használt név és a megegyezett sebesség - például <code>bond0 (20 Gbps)</code> egy kétportos aggregátumnál.</td></tr>
         <tr><td>Cím</td><td>Az az IP-cím, amellyel az interfész jelenleg rendelkezik.</td></tr>
         <tr><td>LIVE jelzés</td><td>Zöld, amíg az adatok frissülnek.</td></tr>
         <tr><td>Letöltés / Feltöltés</td><td>Az aktuális adatforgalom, mindegyik alatt gördülő grafikonnal, hogy egy hirtelen csúcs megkülönböztethető legyen a tartós forgalomtól.</td></tr>
@@ -404,7 +418,7 @@
           <li>A <b>Frissítés</b> újraolvassa, amit a DSM jelenleg tárol.</li>
           <li>A <b>Frissítés most</b> megkéri a NAS-t, hogy tegye közzé újra a címét - ugyanazt teszi, mint a DSM saját gombja.</li>
         </ul>
-        <div class="note"><b>Mindkét fél külön hibázhat.</b> Ha egy DDNS-szolgáltató nem működik, az nem viszi magával a nyilvános IP-cím leolvasását, és egy nem olvasható IP-cím sem üresíti ki az állomásnév állapotát. Két leolvasás, két ítélet.</div>
+        <div class="note"><b>Mindkét fele külön hibázik.</b> Egy leállt <a href="/hu/guide/glossary/#ddns">DDNS</a>-szolgáltató nem viszi magával a nyilvános IP leolvasását, és egy olvashatatlan IP nem üríti ki az állomásnév állapotát. Két leolvasás, két ítélet.</div>
         <div class="note" style="margin-top:14px"><b>Azt jelenti, amit a DSM tárol, nem élő teszt.</b> Az alkalmazás nem oldja fel maga az állomásnevét, hogy ellenőrizze, rámutat-e Önre. Az, hogy egy szolgáltató válaszol egy kérésre, semmit sem mond arról, hogy a rekord helyes-e, ezért az alkalmazás a DSM saját ítéletét közvetíti, nem talál ki egy másodikat.</div>
       </div>
       <img alt="DDNS és külső IP-cím, a nyilvános cím és az állomásnév elhomályosítva" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Hibaelhárítás</div>
+      <h2>Ha nem működik</h2>
+    </div>
+    <ul>
+      <li>Egy várt interfésznek nincs kártyája: az alkalmazás a DSM által jelentett interfészeket mutatja, ezért ellenőrizze, hogy engedélyezve van-e a DSM-ben a Vezérlőpult &rsaquo; Hálózat alatt.</li>
+      <li>Hiányzik egy nézet: a csomagja nincs telepítve, a csatlakozás után lett telepítve (a frissítéshez húzza le), vagy el van rejtve a lap &#8942; menüjében &rsaquo; Nézetek testreszabása. Lásd a <a href="/hu/help/#missing">Súgót</a>.</li>
+      <li>Semmi sem töltődik be: az alkalmazás nem éri el a NAS-t. Végezze el az <a href="/hu/guide/cannot-connect/">Az alkalmazás nem tud csatlakozni a NAS-hoz</a> lépéseit.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Gyakori kérdések</div>
       <h2>Hálózat - gyakori kérdések (FAQ)</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Utolsó frissítés: <time datetime="2026-12-06">2026. december 6.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

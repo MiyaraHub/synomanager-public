@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Kártyák, fülek és nézetek testreszabása - Syno Manager" />
 <meta name="twitter:description" content="Rendezze át vagy rejtse el az irányítópult-kártyákat, válassza ki az alsó sáv füleit és az egyes fülek szakaszait, és csukja össze, amit nem olvas." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "hu",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Mit rendezhetek át a Syno Managerben?",
+      "name": "Mit rendezhetek át?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Négy dolgot: mely irányítópult-kártyák jelenjenek meg és milyen sorrendben, mely fülek legyenek az alsó sávban és milyen sorrendben, mely részlapok jelenjenek meg az egyes fülekben és milyen sorrendben, és hogy az egyes kártyák kinyitva vagy összecsukva legyenek-e. Mind a négyet megjegyzi."
+        "text": "Mely irányítópult-kártyák jelenjenek meg és milyen sorrendben, mely fülek legyenek az alsó sávban és milyen sorrendben, mely részlapok jelenjenek meg az egyes fülekben és milyen sorrendben, és hogy az egyes kártyák kinyitva vagy összecsukva legyenek-e. Mind a négyet megjegyzi."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Elrejtettem valamit, és most egy kártya nem csinál semmit.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Csinál valamit - közli, hogy a nézet el van rejtve, és felkínál egy Testreszabás gombot, amely egyenesen a beállításhoz visz. Nem nyit meg csendben egy másik képernyőt, ahogy korábban tette, és ami hibás hivatkozásnak tűnik."
+        "text": "Közli, hogy a nézet el van rejtve, és felkínál egy Testreszabás gombot, amely a beállításhoz visz. Nem nyit meg csendben egy másik képernyőt."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Az elrendezésem a NAS-on van tárolva, vagy a telefonon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A telefonon. Az irányítópult-elrendezést, a kártyák sorrendjét és az összecsukási állapotot NAS-onként, az adott eszközön őrzi. Új telefonra költöztetéshez használja a Mentés és visszaállítás funkciót."
+        "text": "A telefonon minden NAS-hoz ugyanaz az elrendezés tartozik. Új telefonra költöztetéséhez használja a Mentést és visszaállítást."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/hu/">Kezdőlap</a> &rsaquo; <a href="/hu/guide/">Felhasználói útmutató</a> &rsaquo; Testreszabás</div>
       <div class="eyebrow">Testreszabás</div>
       <h1>Négy réteg, <span class="g">mind megjegyezve</span></h1>
-      <p>Kártyák, fülek, részlapok és összecsukási állapot. Mindegyik átrendezhető vagy kikapcsolható, mindegyiket megjegyzi az indítások között, és mindegyik visszaállítható.</p>
+      <p>A Syno Manager lehetővé teszi elrendezése négy rétegének átrendezését, kikapcsolását és visszaállítását - kártyák, lapok, nézetek és az összecsukott állapot - és mindegyiket megjegyzi az indítások között.</p>
     </div>
     <div class="hero-shot"><img alt="Nézetek testreszabása élő előnézettel és húzófogantyúkkal" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>Ezen az oldalon</b><ul>
+      <li><a href="#the-map">Melyik hol található</a></li>
+      <li><a href="#inside-a-tab">Nézetek testreszabása</a></li>
+      <li><a href="#a-design-rule">Semmi, amit elrejt, nem válik zsákutcává</a></li>
+      <li><a href="#starting-over">Mindent vissza</a></li>
+      <li><a href="#if-it-fails">Ha nem működik</a></li>
+      <li><a href="#faq">Testreszabás GYIK</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Az alkalmazásban:</b> <span class="path">Kezdőlap &rsaquo; Beállítások &rsaquo; Navigáció testreszabása</span>, <span class="path">Kezdőlap &rsaquo; Beállítások &rsaquo; Irányítópult-kategóriák</span>. Bármelyik lapon a &#8942; menü tartalmazza a Nézetek testreszabása lehetőséget.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">A térkép</div>
       <h2>Melyik hol található</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Réteg</th><th>Hol</th><th>Tárolás</th></tr></thead>
       <tbody>
-        <tr><td>Irányítópult-kártyák</td><td>A ceruza a kezdőképernyőn, vagy a <b>Beállítások &rsaquo; Irányítópult-kategóriák</b></td><td>NAS-onként</td></tr>
+        <tr><td>Irányítópult-kártyák</td><td>A ceruza a kezdőképernyőn, vagy a <b>Beállítások &rsaquo; Irányítópult-kategóriák</b></td><td>Alkalmazásszintű</td></tr>
         <tr><td>Alsó navigációs sáv</td><td><b>Beállítások &rsaquo; Navigáció testreszabása</b></td><td>Alkalmazásszintű</td></tr>
-        <tr><td>Részlapok egy fülön belül</td><td>A fül <b>&#8942; menüje &rsaquo; Nézetek testreszabása</b></td><td>NAS-onként</td></tr>
-        <tr><td>Összecsukva vagy kinyitva</td><td>A nyíl bármelyik kártyán, az alapértelmezéssel a <b>Beállítások &rsaquo; Alapértelmezett kártyanézet</b> alatt</td><td>NAS-onként</td></tr>
+        <tr><td>Részlapok egy fülön belül</td><td>A fül <b>&#8942; menüje &rsaquo; Nézetek testreszabása</b></td><td>Alkalmazásszintű</td></tr>
+        <tr><td>Összecsukva vagy kinyitva</td><td>A nyíl bármelyik kártyán, az alapértelmezéssel a <b>Beállítások &rsaquo; Alapértelmezett kártyanézet</b> alatt</td><td>Alkalmazásszintű</td></tr>
         <tr><td>Súgókártyák</td><td>Elvetés a kártyán; visszaállítás a <b>Beállítások &rsaquo; Súgó</b> alatt</td><td>Alkalmazásszintű</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">Egy fülön belül</div>
       <h2>Nézetek testreszabása</h2>
       <p class="lead">Minden fülnek, amelyen egynél több szakasz van, a jobb felső sarokban van egy <b>&#8942;</b> menüje, benne a <b>Nézetek testreszabása</b> lehetőséggel.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">Tervezési szabály</div>
       <h2>Semmi, amit elrejt, nem válik zsákutcává</h2>
       <p class="lead">Az elrejtés csapdát teremt: olyan irányítópult-kártyát, amelynek a képernyőjét elrejtette. Koppint rá, és hová kerül?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Újrakezdés</div>
       <h2>Mindent vissza</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Hibaelhárítás</div>
+      <h2>Ha nem működik</h2>
+    </div>
+    <ul>
+      <li>Újra szükség van valamire, amit elrejtett: a Visszaállítás a Navigáció testreszabásában, az egyes lapok Nézetek testreszabása menüjében vagy az irányítópult szerkesztő eszköztárában visszaállítja az alapértelmezéseket.</li>
+      <li>Egy kártya azt írja, hogy a nézete el van rejtve: koppintson rajta a Testreszabás gombra a nézet visszakapcsolásához.</li>
+      <li>Egy nézet egyáltalán nem érhető el: a NAS-on nincs meg a mögötte álló csomag. Lásd a <a href="/hu/help/#missing">Súgót</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Gyakori kérdések</div>
       <h2>Testreszabás GYIK</h2>
     </div>
     <details open><summary>Mit rendezhetek át?</summary><div class="body">Mely irányítópult-kártyák jelenjenek meg és milyen sorrendben, mely fülek legyenek az alsó sávban és milyen sorrendben, mely részlapok jelenjenek meg az egyes fülekben és milyen sorrendben, és hogy az egyes kártyák kinyitva vagy összecsukva legyenek-e. Mind a négyet megjegyzi.</div></details>
     <details><summary>Hogyan rejthetek el egy szakaszt egy fülön belül?</summary><div class="body">Nyissa meg a fület, koppintson a jobb felső sarokban lévő hárompontos menüre, és válassza a Nézetek testreszabása lehetőséget. Törölje a jelölést, ami nem kell, a többit pedig húzással rendezze sorba. Legalább egy nézetnek láthatónak kell maradnia.</div></details>
     <details><summary>Elrejtettem valamit, és most egy kártya nem csinál semmit.</summary><div class="body">Közli, hogy a nézet el van rejtve, és felkínál egy Testreszabás gombot, amely a beállításhoz visz. Nem nyit meg csendben egy másik képernyőt.</div></details>
-    <details><summary>Az elrendezésem a NAS-on van tárolva, vagy a telefonon?</summary><div class="body">A telefonon, NAS-onként. Új telefonra költöztetéshez használja a Mentés és visszaállítás funkciót.</div></details>
+    <details><summary>Az elrendezésem a NAS-on van tárolva, vagy a telefonon?</summary><div class="body">A telefonon minden NAS-hoz ugyanaz az elrendezés tartozik. Új telefonra költöztetéséhez használja a Mentést és visszaállítást.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Utolsó frissítés: <time datetime="2026-12-06">2026. december 6.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

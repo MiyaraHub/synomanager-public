@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS용 Wake-on-LAN - Syno Manager" />
 <meta name="twitter:description" content="절전 중인 Synology나 NAS를 통해 네트워크의 다른 기기를 깨우세요. 어디서든 가능한 것과 VPN이나 공유기 포워딩이 필요한 것을 솔직하게 알려 드립니다." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android, iOS, macOS, Windows에서 Synology NAS를 모니터링하고 관리하는 독립 앱입니다. 실시간 시스템, 스토리지, 네트워크 수치, Docker와 패키지 센터 제어, Surveillance Station 실시간 보기, Synology Photos와 Drive, Hyper Backup과 Active Backup, Download Station, Wake-on-LAN, 온디바이스 어시스턴트를 제공합니다. Synology Inc.와 제휴, 보증 또는 후원 관계가 없습니다.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "ko",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "어디서든 NAS를 깨울 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NAS가 켜져 있는지와 상관없이 내 네트워크에 도달할 수 있는 경로가 있을 때만 가능합니다. 네트워크로 들어가는 VPN이나 Wake-on-LAN을 포워딩하도록 설정한 공유기가 그런 경로입니다. 전원이 꺼진 NAS는 스스로 깨우기 패킷을 중계할 수 없고, QuickConnect로는 꺼져 있는 NAS에 접근할 수 없습니다. 같은 네트워크 안에서는 그냥 됩니다."
+        "text": "NAS가 켜져 있는지와 상관없이 내 네트워크에 도달할 수 있는 경로가 있을 때만 가능합니다. VPN이나 Wake-on-LAN을 포워딩하도록 설정한 공유기가 그런 경로입니다. 전원이 꺼진 NAS는 스스로 깨우기 패킷을 중계할 수 없고, QuickConnect로는 꺼져 있는 NAS에 접근할 수 없습니다. 같은 네트워크 안에서는 그냥 됩니다."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "NAS를 통해 PC를 깨울 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네, 이 방법은 NAS 자체가 켜져 있기만 하면 어디서든 됩니다. 평소처럼 연결해서 NAS에 요청하면 NAS가 LAN에 매직 패킷을 대신 브로드캐스트합니다. Synology의 DS Router 앱이 쓰는 방식과 같습니다."
+        "text": "네, 이 방법은 NAS 자체가 켜져 있기만 하면 어디서든 됩니다. 평소처럼 연결해서 NAS에 요청하면 NAS가 LAN에 매직 패킷을 대신 브로드캐스트합니다."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "다른 기기를 추가하려면 무엇이 필요한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "알아보기 쉬운 이름과 MAC 주소가 필요합니다. MAC 주소는 보통 공유기의 기기 목록이나 해당 컴퓨터의 네트워크 설정에서 찾을 수 있습니다."
+        "text": "알아보기 쉬운 이름과 MAC 주소가 필요하며, MAC 주소는 보통 공유기의 기기 목록에 있습니다."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "깨우기를 보냈는데 아무 일도 일어나지 않아요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대상 컴퓨터에서 Wake-on-LAN이 켜져 있는지 확인하세요. BIOS, 네트워크 어댑터, 그리고 Windows 빠른 시작이 꺼져 있는지 살펴보세요. 또한 유선 이더넷으로 연결되어 있는지, 그리고 NAS를 깨우는 경우라면 제어판에서 NAS의 Wake-on-LAN이 켜져 있는지도 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "DiskStation 깨우기",
+  "inLanguage": "ko",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "따로 설정할 것은 없습니다. 처음 연결할 때 앱이 NAS의 MAC 주소를 자동으로 가져오므로, 필요할 때 버튼이 이미 준비되어 있습니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "설정 › NAS 기기 관리를 엽니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "NAS 옆의 깨우기를 탭합니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "잠시 기다린 뒤 연결을 탭하세요. NAS는 부팅하는 데 시간이 걸리며, 앱은 NAS가 응답하기 전에 켜진 것처럼 행동하지 않습니다."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "NAS를 통해 다른 기기 깨우기",
+  "inLanguage": "ko",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "기기 추가를 탭합니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "알아보기 쉬운 이름을 붙이세요. 예: “데스크톱”, “게임용 PC”, “서버”."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "MAC 주소를 입력하세요. 공유기의 기기 목록에서 찾는 것이 보통 가장 쉽습니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "저장합니다. 목록에 나타나며 기기마다 깨우기 버튼이 있습니다."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/ko/">홈</a> &rsaquo; <a href="/ko/guide/">사용자 가이드</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1><span class="g">소파에서</span> 기기 켜기</h1>
-      <p>기기 목록의 연결 옆에는 NAS 자체를 깨우는 <b>깨우기</b> 버튼이, 네트워크의 나머지 기기를 위해서는 <b>기기 깨우기</b> 화면이 있습니다. 둘 중 하나는 어디서든 동작하고, 다른 하나에는 솔직하게 말씀드릴 조건이 있습니다.</p>
+      <p>Syno Manager 앱은 기기 목록에서 Connect 옆의 <b>Wake</b> 버튼으로 잠든 NAS를 깨우고, 네트워크의 다른 모든 기기는 <b>Wake devices</b> 화면에서 깨웁니다. 둘 중 하나는 어디서든 작동하며, 다른 하나에는 솔직하게 밝혀 둘 제약이 있습니다.</p>
     </div>
     <div class="hero-shot"><img alt="기기 깨우기 화면" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>NAS</td><td>같은 네트워크</td><td class="yes">예</td><td>휴대폰이 패킷을 직접 브로드캐스트합니다. 따로 설정할 것이 없습니다.</td></tr>
         <tr><td>다른 기기</td><td>같은 네트워크</td><td class="yes">예</td><td>동일합니다. 휴대폰이나 NAS 중 어느 쪽이든 보낼 수 있습니다.</td></tr>
         <tr><td>다른 기기, NAS가 켜져 있을 때</td><td>어디서나</td><td class="yes">예</td><td><b>NAS가 대신 중계해 줍니다.</b> 평소 연결로 NAS에 접속하면 NAS가 LAN에 브로드캐스트합니다. DS Router와 같은 방식입니다.</td></tr>
-        <tr><td>꺼져 있는 NAS 자체</td><td>네트워크 밖</td><td class="no">설정 필요</td><td>전원이 꺼진 NAS는 스스로 깨우기 패킷을 중계할 수 없고, QuickConnect로는 꺼져 있는 NAS에 접근할 수 없습니다. 네트워크로 들어가는 <b>VPN</b>이나, <b>UDP 포트 9</b>를 LAN 브로드캐스트 주소로 포워딩하는 공유기가 필요합니다.</td></tr>
+        <tr><td>꺼져 있는 NAS 자체</td><td>네트워크 밖</td><td class="no">설정 필요</td><td>전원이 꺼진 NAS는 자신의 깨우기 신호를 중계할 수 없으며 <a href="/ko/guide/glossary/#quickconnect">QuickConnect</a>도 꺼진 NAS에 닿을 수 없습니다. 네트워크로 들어가는 <b>VPN</b>이나 <b>UDP 포트 9</b>를 LAN 브로드캐스트 주소로 전달하는 공유기가 필요합니다.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>가운데 줄이 가장 유용합니다.</b> 기차 안에서 집에 있는 데스크톱을 깨우는 것이 되며, 공유기 설정이 전혀 필요 없습니다. 항상 켜져 있는 NAS가 브로드캐스트를 대신 해 주기 때문입니다.</div>
@@ -325,7 +398,7 @@
       <li>NAS 옆의 <b>깨우기를 탭</b>합니다.</li>
       <li><b>잠시 기다린 뒤</b> 연결을 탭하세요. NAS는 부팅하는 데 시간이 걸리며, 앱은 NAS가 응답하기 전에 켜진 것처럼 행동하지 않습니다.</li>
     </ol>
-    <div class="note warn"><b>NAS에서도 Wake-on-LAN이 켜져 있어야 합니다.</b> DSM의 <b>제어판 &rsaquo; 하드웨어 &amp; 전원 &rsaquo; 일반</b>에서 설정합니다. 꺼져 있는 NAS는 누가 보내든 패킷을 무시합니다.</div>
+    <div class="note warn"><b>Wake-on-LAN은 NAS에서도 활성화되어 있어야 합니다.</b> <a href="/ko/guide/glossary/#dsm">DSM</a>의 <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b>에서 설정합니다. 꺼져 있는 NAS는 누가 보내든 패킷을 무시합니다.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">최종 업데이트: <time datetime="2026-12-06">2026년 12월 6일</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury용 FuryPath</a>는 네트워크를 통해 VRRooM, VERTEX2, DIVA 및 기타 HDFury HDMI 프로세서를 제어합니다. EDID, HDR, Dolby Vision, CEC, eARC를 지원하며 iPhone, Android, Mac, Windows에서 사용할 수 있습니다.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a>는 네트워크의 UPS(CyberPower, APC, Eaton, Tripp Lite)를 모니터링합니다. 배터리, 예상 가동 시간, 부하, 전압을 SNMP 또는 NUT로 실시간 확인하고, 배터리 전환 즉시 알려 드립니다.</li><li><a href="https://miyarahub.com/avr-maestro/">Denon 및 Marantz용 AVR Maestro</a>는 AV 리시버를 위한 리모컨입니다. 존, 사운드 모드, Audyssey, HEOS를 지원하며 iPhone, iPad, Android, Mac, Windows에서 사용할 수 있습니다.</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle용 UC Remote</a>는 Remote Two와 Remote 3를 위한 무료 Android 앱입니다. 액티비티, 엔티티, 지금 재생 중, 홈 화면 위젯을 지원합니다.</li><li><a href="https://miyarahub.com/projector-pilot/">Epson용 Projector Pilot</a>은 Wi-Fi로 ESC/VP21과 PJLink를 사용해 Epson 프로젝터를 제어합니다. 전원, 화질, HDR, 렌즈 메모리, 키스톤을 지원하며 Android에서 사용할 수 있습니다.</li></ul>
     </nav>
     <div class="flinks"><a href="/ko/">홈</a><a href="/ko/guide/">사용 가이드</a><a href="/ko/guide/getting-started/">시작하기</a><a href="/ko/compatible-nas/">호환성</a><a href="/ko/best-synology-nas-app/">왜 갈아탈까요</a><a href="/ko/synology-app-for-iphone/">iPhone & iPad</a><a href="/ko/synology-app-for-android/">Android</a><a href="/ko/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ko/ds-finder-alternative/">vs DS finder</a><a href="/ko/help/">도움말</a><a href="/ko/privacy/">개인정보 처리방침</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">버그 신고</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">최신 버전: <span class="release-os">Android, iOS, macOS, Windows</span>용 Syno Manager <span class="release-version">3.9.1</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager는 독립 앱이며 Synology Inc.와 제휴, 보증, 후원 관계가 없습니다. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, QuickConnect는 Synology Inc.의 상표입니다.</p>
   </div>
 </footer>

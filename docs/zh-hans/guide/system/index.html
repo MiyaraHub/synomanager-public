@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology CPU、内存、温度与风扇 - Syno Manager" />
 <meta name="twitter:description" content="监控 CPU、内存、负载、磁盘 I/O 和温度，切换风扇速度模式，检查 DSM 更新，还能直接用手机重启或关闭你的 Synology。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/system/",
   "mainEntityOfPage": "https://synomanager.com/guide/system/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "可以在应用中调节风扇转速吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。“系统健康”中有一张散热卡片，提供全速、凉爽和静音三种模式。应用会读取 NAS 当前所处的模式，写入你的选择，然后再读回确认。如果 NAS 报告的模式不在这三种之内，则保持只读显示，而不是错误地呈现。"
+        "text": "可以。System Health 中有一张 Cooling 卡片，提供 Full、Cool 和 Quiet。应用读取 NAS 当前所处的模式，写入你的选择，并回读以确认。如果 NAS 上报的模式不在这三种之内，则保持只读显示，而不是错误呈现。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "可以用手机重启或关闭我的 NAS 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，在“系统健康”底部的“电源控制”卡片中操作。两者在执行前都会要求确认，因为它们会影响所有已连接的用户。远程关机需要三思 - 关机后的 NAS 无法通过互联网唤醒，除非有 VPN，或路由器已配置Wake-on-LAN。"
+        "text": "可以，在“系统健康”底部的“电源控制”中操作。两者在执行前都会要求确认。远程关机需要三思 - 关机后的 NAS 无法通过互联网唤醒，除非有 VPN，或路由器已配置Wake-on-LAN。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "“识别 NAS”有什么用？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "它会让 NAS 的状态灯闪烁，方便你在机架或柜子里分辨眼前是哪一台。“静音蜂鸣”会停止警报蜂鸣器，但不会消除触发警报的情况 - 同时也要解决原因。"
+        "text": "它会让 NAS 的状态灯闪烁，方便你在机架或柜子里分辨眼前是哪一台。“静音蜂鸣”会停止警报蜂鸣器，但不会消除触发警报的情况。"
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "日志会自动刷新吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不会，而且是有意为之。以前日志会按定时器重新读取，不管你是否在看，白白消耗电量和网络。现在它只加载一次并保持不动。点按播放键可实时跟随，再点一次暂停，离开界面时它会自行停止跟随。"
+        "text": "不会，而且是有意为之。日志只加载一次并保持不动，方便你阅读。点按播放键可实时跟随，再点一次暂停，离开界面或把应用切到后台时它会自行停止跟随。"
       }
     },
     {
@@ -265,6 +268,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "可以。长按任意一行会出现系统的复制 / 全选 / 分享栏，也可以使用“系统”标签页中实时开关旁边的导出按钮，或“连接”标签页中列表上方的导出按钮。它会打开一个面板，提供保存到文件、分享或发送邮件、复制到剪贴板三种方式，导出的内容正是经过级别筛选和搜索后屏幕上显示的条目 - 每条一行，时间、级别、用户和描述以制表符分隔。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么 CPU 看起来正常，平均负载却很高？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "平均负载统计的是等待中的进程，而它们往往是在等磁盘而不是 CPU。请查看同一界面上的磁盘 I/O 使用率 - 使用率百分比很高而 CPU 很低，通常就是原因所在。"
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 系统</div>
       <div class="eyebrow">系统</div>
       <h1>这台设备<span class="g">究竟在做什么</span></h1>
-      <p>三个子视图：<b>系统健康</b>查看机器状态，<b>资源</b>查看实时图表，<b>日志</b>查看 DSM 的记录。另有会改变设置的控制项 - 风扇模式、识别灯、DSM 更新、重启和关机。</p>
+      <p>在 Syno Manager 中，System 标签页显示你的 NAS 实际在做什么，分为三个子视图：<b>System Health</b> 显示机器的状态，<b>Resources</b> 显示实时图表，<b>Logs</b> 显示 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 记录的内容。此外还有会改变某些状态的控制项：风扇模式、识别灯、DSM 更新、重启和关机。</p>
     </div>
     <div class="hero-shot"><img alt="包含 CPU 和RAM仪表、平均负载、磁盘 I/O 和温度历史的“系统健康”" src="/screenshots/system-health.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -311,7 +322,10 @@
       <li><a href="#power">电源控制</a></li>
       <li><a href="#resources">资源</a></li>
       <li><a href="#logs">日志</a></li>
+      <li><a href="#if-it-fails">如果无法正常使用</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在应用中：</b><span class="path">System &rsaquo; System Health</span>、<span class="path">System &rsaquo; Resources</span>、<span class="path">System &rsaquo; Logs</span>。</div>
 
     <div class="section-head" id="health">
       <div class="eyebrow">系统健康</div>
@@ -341,14 +355,14 @@
       <div>
         <p class="lead">散热卡片显示风扇状态和 NAS 所处的模式，以三选一的控件呈现：</p>
         <ul class="plain">
-          <li><b>全速</b> - 最大风量，最大噪音。适合机架或柜子。</li>
+          <li><b>Full</b>：气流最大，噪音也最大。适合机架或柜子里。</li>
           <li><b>凉爽</b> - 均衡的默认模式。</li>
           <li><b>静音</b> - 转速较低，温度较高。适合放在客厅里的 NAS，前提是硬盘承受得住。</li>
         </ul>
         <div class="note"><b>经过确认，而非想当然。</b>应用从 NAS 读取当前模式，写入你的选择，然后<b>读回确认</b>。NAS 悄悄拒绝的模式会被报告为已拒绝，而不是停留在屏幕上假装已生效。</div>
         <div class="note" style="margin-top:14px"><b>无法识别的模式保持只读。</b>如果你的 NAS 报告的散热模式不在这三种之内，卡片会显示它报告的内容，而不提供更改选项 - 而不是错误地把它标成已知的三种之一。</div>
       </div>
-      <img alt="包含全速、凉爽和静音，以及识别和电源控制的散热卡片" src="/screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
+      <img alt="带有 Full、Cool 和 Quiet 的 Cooling 卡片，以及 Identify 和 Power Controls" src="/screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
   </div>
 </section>
@@ -381,14 +395,14 @@
   <div class="wrap">
     <div class="section-head" id="power">
       <div class="eyebrow">电源控制</div>
-      <h2>重启与关机</h2>
+      <h2>我能用手机重启或关闭我的 Synology 吗？</h2>
       <p class="lead">位于“系统健康”底部，以红色标注，因为它们会影响所有已连接的用户 - 包括正在复制文件的人。</p>
     </div>
     <ul class="plain">
       <li><b>重启 NAS</b> - 正常重启。执行前会要求确认。</li>
       <li><b>关闭 NAS</b> - 正常关机。执行前会要求确认。</li>
     </ul>
-    <div class="note stop"><b>远程关机前请三思。</b>关机后的 NAS 无法自己转发唤醒数据包。要在你的网络之外让它重新开机，需要通过 VPN 接入，或使用已设置转发Wake-on-LAN的路由器。请参阅<a href="/zh-hans/guide/wake-on-lan/">Wake-on-LAN</a>，了解在何处可行。</div>
+    <div class="note stop"><b>远程关机前请三思。</b>已关机的 NAS 无法中继它自己的唤醒数据包。要从你的网络外部将它唤醒，需要接入它的 <a href="/zh-hans/guide/glossary/#vpn">VPN</a>，或设置好转发 <a href="/zh-hans/guide/glossary/#wake-on-lan">Wake-on-LAN</a> 的路由器。参见 <a href="/zh-hans/guide/wake-on-lan/">Wake-on-LAN</a>，了解各种情况下哪种方式可用。</div>
     <div class="note" style="margin-top:14px"><b>快捷方式不会跳过确认。</b><code>synomanager://reboot</code> 和 <code>synomanager://shutdown</code> <a href="/zh-hans/guide/shortcuts/">链接</a>有意只会<em>打开应用</em>到这个界面。破坏性操作不会因为是从启动器触发的就变成一键完成。</div>
   </div>
 </section>
@@ -409,7 +423,7 @@
           <li><b>磁盘读取</b>和<b>磁盘写入</b>，各有自己的图表，另有整体磁盘使用率。</li>
           <li><b>平均负载</b>，涵盖一分钟、五分钟和十五分钟。</li>
         </ul>
-        <div class="note">图表按<a href="/zh-hans/guide/settings/#preferences">轮询间隔</a>填充。间隔越短，细节越精细，也越耗电；间隔越长则越省电，但更粗略。</div>
+        <div class="note">屏幕打开期间，图表每五秒读取一次新数据。</div>
       </div>
     </div>
   </div>
@@ -426,22 +440,36 @@
       <li><b>只加载一次并保持不动。</b>你想看某一行时日志却按定时器重新读取，那就毫无用处，还白白消耗电量和网络。</li>
       <li><b>点按播放键可实时跟随。</b>再点一次暂停。离开界面或把应用切到后台时，跟随会自动停止，所以被遗忘的日志标签页不会在你口袋里悄悄轮询。</li>
       <li><b>有搜索框</b>，可在冗长的日志中找到某一行。</li>
-      <li><b>容器和堆栈日志的工作方式相同</b> - 请参阅 <a href="/zh-hans/guide/apps/#docker">Docker</a>。</li>
+      <li><b>容器日志和堆栈日志更简单</b>：没有实时跟随，也没有搜索，参见 <a href="/zh-hans/guide/apps/#logs">Docker 日志</a>。</li>
       <li><b>文字可以选择。</b>长按某一行会出现系统的复制 / 全选 / 分享栏，与屏幕上其他任何文字的操作一样。</li>
       <li><b>导出你正在看的内容。</b>“系统”标签页中实时开关旁边，以及“连接”标签页中列表上方，各有一个导出按钮。它会打开一个面板，提供三种方式：<b>保存到文件</b>、通过<b>分享</b>发送或发邮件，或<b>复制到剪贴板</b>。</li>
     </ul>
     <div class="note"><b>导出的是屏幕上的内容，而不是整份日志。</b>级别筛选标签和搜索框筛选出的结果就是导出的内容 - 你已经筛掉的条目不会重新出现在导出中。文件为纯文本，每条一行，时间、级别、用户和描述以制表符分隔。</div>
-    <div class="note warn"><b>如果日志无法加载</b>并提示连接超时，而应用的其他部分正常，那么没有响应的是 NAS 上的日志中心服务，而不是你的连接。请在 DSM 的套件中心检查日志中心是否已安装并正在运行 - 系统日志 API 属于它。</div>
+    <div class="note warn"><b>如果日志无法加载</b>并报告连接超时，而应用的其余部分正常，那么没有响应的是 NAS 上的 <a href="/zh-hans/guide/glossary/#log-center">Log Center</a> 服务，而不是你的连接。请在 DSM 的 <a href="/zh-hans/guide/glossary/#package-center">Package Center</a> 中检查 Log Center 是否已安装并正在运行，系统日志 API 就属于它。</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">故障排除</div>
+      <h2>如果无法正常使用</h2>
+    </div>
+    <ul>
+      <li>系统日志无法加载而其他一切正常：NAS 上的 Log Center 没有响应，或账户缺少权限。请参阅<a href="/zh-hans/help/#logs">帮助</a>。</li>
+      <li>重启或关机每次都会要求确认：这是刻意设计的，快捷指令也不例外。</li>
+      <li>什么都加载不出来：说明应用无法连接到 NAS。请按<a href="/zh-hans/guide/cannot-connect/">应用无法连接到你的 NAS</a>逐项排查。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常见问题</div>
       <h2>系统 FAQ</h2>
     </div>
-    <details open><summary>可以在应用中调节风扇转速吗？</summary><div class="body">可以。“系统健康”中有一张散热卡片，提供全速、凉爽和静音三种模式。应用会读取 NAS 当前所处的模式，写入你的选择，然后再读回确认。如果 NAS 报告的模式不在这三种之内，则保持只读显示，而不是错误地呈现。</div></details>
+    <details open><summary>可以在应用中调节风扇转速吗？</summary><div class="body">可以。System Health 中有一张 Cooling 卡片，提供 Full、Cool 和 Quiet。应用读取 NAS 当前所处的模式，写入你的选择，并回读以确认。如果 NAS 上报的模式不在这三种之内，则保持只读显示，而不是错误呈现。</div></details>
     <details><summary>可以用手机重启或关闭我的 NAS 吗？</summary><div class="body">可以，在“系统健康”底部的“电源控制”中操作。两者在执行前都会要求确认。远程关机需要三思 - 关机后的 NAS 无法通过互联网唤醒，除非有 VPN，或路由器已配置Wake-on-LAN。</div></details>
     <details><summary>“识别 NAS”有什么用？</summary><div class="body">它会让 NAS 的状态灯闪烁，方便你在机架或柜子里分辨眼前是哪一台。“静音蜂鸣”会停止警报蜂鸣器，但不会消除触发警报的情况。</div></details>
     <details><summary>日志会自动刷新吗？</summary><div class="body">不会，而且是有意为之。日志只加载一次并保持不动，方便你阅读。点按播放键可实时跟随，再点一次暂停，离开界面或把应用切到后台时它会自行停止跟随。</div></details>
@@ -458,6 +486,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -465,6 +495,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-system">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

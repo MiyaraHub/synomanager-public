@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Anpassa kort, flikar och vyer - Syno Manager" />
 <meta name="twitter:description" content="Ordna om eller dölj kort på instrumentpanelen, välj flikarna i det nedre fältet, välj vilka avsnitt som visas i varje flik och fäll ihop det du inte läser." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En oberoende app för att övervaka och hantera en Synology NAS från Android, iOS, macOS och Windows. System-, lagrings- och nätverksavläsningar i realtid, styrning av Docker och Paketcenter, livevy från Surveillance Station, Synology Photos och Drive, Hyper Backup och Active Backup, Download Station, Wake-on-LAN och en assistent på enheten. Inte ansluten till, godkänd av eller sponsrad av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "sv",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Vad kan jag ordna om i Syno Manager?",
+      "name": "Vad kan jag ordna om?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fyra saker: vilka kort som visas på instrumentpanelen och i vilken ordning, vilka flikar som finns i det nedre fältet och i vilken ordning, vilka underavsnitt som visas i varje flik och i vilken ordning, och om varje kort är expanderat eller hopfällt. Alla fyra kommer ihåg."
+        "text": "Vilka kort som visas på instrumentpanelen och i vilken ordning, vilka flikar som finns i det nedre fältet och i vilken ordning, vilka underavsnitt som visas i varje flik och i vilken ordning, och om varje kort är expanderat eller hopfällt. Alla fyra kommer ihåg."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Jag dolde något och nu gör ett kort ingenting.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det gör något - det berättar att vyn är dold och erbjuder en knapp Anpassa som tar dig direkt till inställningen. Den öppnar inte tyst en annan skärm, vilket den förut gjorde och vilket ser ut som en trasig länk."
+        "text": "Det berättar att vyn är dold och erbjuder en knapp Anpassa som tar dig till inställningen. Den öppnar inte tyst en annan skärm."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Lagras min layout på NAS-enheten eller på telefonen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "På telefonen. Layout för instrumentpanelen, kortens ordning och hopfällningstillstånd sparas per NAS på den enheten. Använd Säkerhetskopiering och återställning för att flytta dem till en ny telefon."
+        "text": "På telefonen, en layout för alla NAS-enheter. Om du vill flytta den till en ny telefon använder du Backup and Restore."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; Anpassa</div>
       <div class="eyebrow">Anpassa</div>
       <h1>Fyra lager, <span class="g">alla med minne</span></h1>
-      <p>Kort, flikar, underavsnitt och hopfällningstillstånd. Alla kan ordnas om eller stängas av, alla kommer ihåg mellan starter och alla kan återställas.</p>
+      <p>Syno Manager låter dig ordna om, stänga av och återställa fyra lager av sin layout - kort, flikar, undervyer och hopfällningsläge - och kommer ihåg alla mellan starterna.</p>
     </div>
     <div class="hero-shot"><img alt="Anpassa vyer med liveförhandsvisning och dragreglage" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>På den här sidan</b><ul>
+      <li><a href="#the-map">Var var och en finns</a></li>
+      <li><a href="#inside-a-tab">Anpassa vyer</a></li>
+      <li><a href="#a-design-rule">Inget du döljer blir en återvändsgränd</a></li>
+      <li><a href="#starting-over">Lägga tillbaka allt</a></li>
+      <li><a href="#if-it-fails">Om det inte fungerar</a></li>
+      <li><a href="#faq">FAQ om att anpassa</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>I appen:</b> <span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>, <span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>. I varje flik finns Customize views i menyn &#8942;.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">Kartan</div>
       <h2>Var var och en finns</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Lager</th><th>Var</th><th>Lagras</th></tr></thead>
       <tbody>
-        <tr><td>Kort på instrumentpanelen</td><td>Pennan på startskärmen, eller <b>Inställningar &rsaquo; Kategorier för instrumentpanelen</b></td><td>Per NAS</td></tr>
+        <tr><td>Kort på instrumentpanelen</td><td>Pennan på startskärmen, eller <b>Inställningar &rsaquo; Kategorier för instrumentpanelen</b></td><td>Hela appen</td></tr>
         <tr><td>Nedre navigeringsfält</td><td><b>Inställningar &rsaquo; Anpassa navigeringen</b></td><td>Hela appen</td></tr>
-        <tr><td>Underavsnitt i en flik</td><td>Flikens <b>&#8942;-meny &rsaquo; Anpassa vyer</b></td><td>Per NAS</td></tr>
-        <tr><td>Hopfälld eller expanderad</td><td>Pilen på vilket kort som helst, med standardvärdet i <b>Inställningar &rsaquo; Standardvy för kort</b></td><td>Per NAS</td></tr>
+        <tr><td>Underavsnitt i en flik</td><td>Flikens <b>&#8942;-meny &rsaquo; Anpassa vyer</b></td><td>Hela appen</td></tr>
+        <tr><td>Hopfälld eller expanderad</td><td>Pilen på vilket kort som helst, med standardvärdet i <b>Inställningar &rsaquo; Standardvy för kort</b></td><td>Hela appen</td></tr>
         <tr><td>Hjälpkort</td><td>Stäng på kortet; återställ i <b>Inställningar &rsaquo; Hjälp</b></td><td>Hela appen</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">I en flik</div>
       <h2>Anpassa vyer</h2>
       <p class="lead">Varje flik med mer än ett avsnitt har en <b>&#8942;</b>-meny uppe till höger, och <b>Anpassa vyer</b> finns i den.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">En designregel</div>
       <h2>Inget du döljer blir en återvändsgränd</h2>
       <p class="lead">Att dölja saker skapar en fälla: ett kort på instrumentpanelen vars skärm du har dolt. Tryck på det, vart tar det dig?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Börja om</div>
       <h2>Lägga tillbaka allt</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Felsökning</div>
+      <h2>Om det inte fungerar</h2>
+    </div>
+    <ul>
+      <li>Något du dolt behövs igen: Reset i Customize Navigation, i varje flikens Customize views eller i instrumentpanelens redigeringsverktygsfält återställer standardvärdena.</li>
+      <li>Ett kort säger att dess vy är dold: tryck på Customize på det för att slå på vyn igen.</li>
+      <li>En vy erbjuds inte alls: din NAS har inte paketet bakom den. Se <a href="/sv/help/#missing">Hjälp</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Vanliga frågor</div>
       <h2>FAQ om att anpassa</h2>
     </div>
     <details open><summary>Vad kan jag ordna om?</summary><div class="body">Vilka kort som visas på instrumentpanelen och i vilken ordning, vilka flikar som finns i det nedre fältet och i vilken ordning, vilka underavsnitt som visas i varje flik och i vilken ordning, och om varje kort är expanderat eller hopfällt. Alla fyra kommer ihåg.</div></details>
     <details><summary>Hur döljer jag ett avsnitt i en flik?</summary><div class="body">Öppna fliken, tryck på trepunktsmenyn uppe till höger och välj Anpassa vyer. Avmarkera det du inte vill ha och dra resten i ordning. Minst en vy måste förbli synlig.</div></details>
     <details><summary>Jag dolde något och nu gör ett kort ingenting.</summary><div class="body">Det berättar att vyn är dold och erbjuder en knapp Anpassa som tar dig till inställningen. Den öppnar inte tyst en annan skärm.</div></details>
-    <details><summary>Lagras min layout på NAS-enheten eller på telefonen?</summary><div class="body">På telefonen, per NAS. Använd Säkerhetskopiering och återställning för att flytta den till en ny telefon.</div></details>
+    <details><summary>Lagras min layout på NAS-enheten eller på telefonen?</summary><div class="body">På telefonen, en layout för alla NAS-enheter. Om du vill flytta den till en ny telefon använder du Backup and Restore.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Senast uppdaterad <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath för HDFury</a> styr VRRooM, VERTEX2, DIVA och andra HDMI-processorer från HDFury över ditt nätverk: EDID, HDR, Dolby Vision, CEC och eARC, på iPhone, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> övervakar UPS:er på ditt nätverk, från CyberPower, APC, Eaton eller Tripp Lite: batteri, drifttid, belastning och spänning live via SNMP eller NUT, med ett larm i samma stund som den växlar till batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro för Denon och Marantz</a> är fjärrkontrollen till din AV-receiver: zoner, ljudlägen, Audyssey och HEOS, på iPhone, iPad, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote för Unfolded Circle</a> är en gratis Android-app för Remote Two och Remote 3: aktiviteter, entiteter, nu spelas och widgets för startskärmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot för Epson</a> styr din Epson-projektor över Wi-Fi med ESC/VP21 och PJLink: ström, bild, HDR, linsminne och keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/sv/">Hem</a><a href="/sv/guide/">Användarguide</a><a href="/sv/guide/getting-started/">Kom igång</a><a href="/sv/compatible-nas/">Kompatibilitet</a><a href="/sv/best-synology-nas-app/">Varför byta</a><a href="/sv/synology-app-for-iphone/">iPhone & iPad</a><a href="/sv/synology-app-for-android/">Android</a><a href="/sv/synology-app-for-mac-windows/">Mac & Windows</a><a href="/sv/ds-finder-alternative/">mot DS finder</a><a href="/sv/help/">Hjälp</a><a href="/sv/privacy/">Integritet</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportera en bugg</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Senaste version: Syno Manager <span class="release-version">3.9.1</span> för <span class="release-os">Android, iOS, macOS och Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager är en oberoende app och är inte knuten till, godkänd av eller sponsrad av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station och QuickConnect är varumärken som tillhör Synology Inc.</p>
   </div>
 </footer>

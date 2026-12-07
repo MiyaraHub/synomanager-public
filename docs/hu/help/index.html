@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Súgó és hibaelhárítás Synology NAS-hoz - Syno Manager" />
 <meta name="twitter:description" content="Kapcsolat-időtúllépések, tanúsítványhibák, 2FA, hiányzó lapok, üres fotócsempék, otthonon kívül nem működő kamerák és elavult widgetek - mit jelent mindegyik." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "A Syno Manager kapcsolat-időtúllépést jelez. Ez mit jelent?",
+      "name": "Azt írja, hogy a kapcsolat időtúllépést szenvedett. Mit jelent ez?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Azt, hogy semmi sem válaszolt a megadott címen és porton. A hitelesítő adatokat meg sem próbálták. Ellenőrizze, hogy a HTTPS egyezik-e a porttal - 5001 bekapcsolt HTTPS-sel, 5000 kikapcsolttal -, hogy a telefon olyan hálózaton van-e, amely eléri a NAS-t, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen."
+        "text": "Azt, hogy semmi sem válaszolt a megadott címen és porton - a hitelesítő adatokat meg sem próbálták. Ellenőrizze, hogy a HTTPS egyezik-e a porttal, hogy a telefon olyan hálózaton van-e, amely eléri a NAS-t, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen."
       }
     },
     {
       "@type": "Question",
-      "name": "Miért írja az alkalmazás, hogy érvénytelen hitelesítő adatok, ha a jelszavam helyes?",
+      "name": "Miért írja, hogy nincs ilyen fiók vagy hibás a jelszó, amikor a jelszavam helyes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mert a NAS válaszolt, és elutasította a bejelentkezést. Ellenőrizze, nincs-e elírás, használ-e a fiók kétlépcsős azonosítást - a 2FA kapcsolónak bekapcsolva kell lennie -, és nézze meg a DSM automatikus letiltási listáját a Vezérlőpult, Biztonság, Fiók alatt, hátha az ismételt próbálkozások letiltották a telefonja címét."
+        "text": "Mert a NAS válaszolt, és elutasította a bejelentkezést. Ellenőrizze, nincs-e elírás, használ-e a fiók 2FA-t, és nézze meg a DSM automatikus letiltási listáját, hátha az ismételt próbálkozások letiltották a telefonja címét."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Miért nem látok egy lapot, amelyet várnék?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vagy a mögötte lévő csomag nincs telepítve az adott NAS-on, vagy az almenü el van rejtve. Az alkalmazás csatlakozáskor olvassa ki, mit tud a NAS, így az azóta telepített csomag frissítést igényel - húzza le, vagy nyissa meg újra az alkalmazást."
+        "text": "Vagy a mögötte lévő csomag nincs telepítve, vagy az almenü el van rejtve. A csatlakozás óta telepített csomag frissítést igényel - húzza le, vagy nyissa meg újra az alkalmazást."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "A kameráim otthon működnek, de távol nem.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kapcsolja be a Kamera élő nézetének átvezetése a DSM-porton opciót a NAS konfigurációjában. Kikapcsolva az élő nézet közvetlenül az RTSP 554-es portjára kapcsolódik, amely a hálózatán kívülről általában nem érhető el."
+        "text": "Kapcsolja be a Kamera élő nézetének átvezetése a DSM-porton opciót. Kikapcsolva az élő nézethez RTSP kell a 554-es porton, amely kívülről általában nem érhető el."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "A fotóim üres csempékként jelennek meg.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A DSM 7.2.2-től kezdve a NAS nem készít előnézeteket a HEIC fájlokhoz, és a Syno Manager ezeket az eszközön dekódolja. Ha a régebbi, nem HEIC fotók is üresek, a NAS miniatűrei valóban hiányoznak - használja az újraindexelést a Fotók képernyőn, és hagyja, hogy a NAS újraépítse őket."
+        "text": "A HEIC fotókat az eszköz dekódolja, mert a DSM 7.2.2+ már nem készít hozzájuk előnézetet. Ha a régebbi fotók is üresek, használja az újraindexelést a Fotók képernyőn."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Miért mutat a widgetem régi számokat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mert az Android és az iOS dönti el, mikor frissülhet egy widget, és mindkettő korlátozza az akkumulátor kímélésére. Minden widget pontosan ezért mutatja, mikor rögzítették az adatait. Az alkalmazás megnyitása a legbiztosabb módja a frissítésnek."
+        "text": "Mert az operációs rendszer dönti el, mikor frissülhet egy widget. Minden widget pontosan ezért mutatja, mikor rögzítették az adatait; az alkalmazás megnyitása a legbiztosabb frissítés."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/hu/">Főoldal</a> &rsaquo; Súgó</div>
     <div class="eyebrow">Súgó</div>
     <h1>Amikor valami <span class="g">nincs rendben</span></h1>
-    <p>A legtöbb probléma néhány jellegzetes formába sorolható. Az alábbiak mindegyike elmondja, mit jelent valójában a tünet, ami általában a leggyorsabb út a megoldáshoz.</p>
+    <p>A Syno Manager legtöbb problémája néhány jellegzetes alakba esik. Az alábbiak mindegyike megmondja, mit jelent valójában a tünet, ami általában a leggyorsabb út a megoldáshoz.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Kapcsolat</div>
-      <h2>„Kapcsolat-időtúllépés”</h2>
+      <h2>„A kapcsolat időtúllépést szenvedett”</h2>
       <p class="lead">Ez azt jelenti, hogy <b>semmi sem válaszolt</b>. A hitelesítő adatokat meg sem próbálták, tehát a hiba a címben, a portban vagy a hálózatban van - soha nem a jelszóban.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Ellenőrizze a DSM tűzfalát.</b> Vezérlőpult &rsaquo; Biztonság &rsaquo; Tűzfal - az a szabály, amely csak bizonyos címeket enged, blokkolja azt a telefont, amely nem tartozik közéjük.</li>
       <li><b>Ellenőrizze, hogy a NAS ébren van-e.</b> Az alvó NAS nem válaszol. <a href="/hu/guide/wake-on-lan/">Ébressze fel</a> előbb.</li>
     </ol>
+    <p style="margin-top:18px">Minden üzenet, amelyet az alkalmazás sikertelen kapcsolatnál mutat, az ellenőrzéssel, amely megoldja: <a href="/hu/guide/cannot-connect/">Az alkalmazás nem tud csatlakozni a NAS-hoz</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Bejelentkezés</div>
-      <h2>„Érvénytelen hitelesítő adatok” vagy tanúsítványhiba</h2>
+      <h2>„Nincs ilyen fiók vagy hibás a jelszó” vagy tanúsítványhiba</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Üzenet</th><th>Mit jelent</th><th>Megoldás</th></tr></thead>
       <tbody>
-        <tr><td>Érvénytelen hitelesítő adatok</td><td>A NAS válaszolt, és elutasította a bejelentkezést. A cím és a port helyes.</td><td>Ellenőrizze a felhasználónevet és a jelszót. Ellenőrizze, használ-e a fiók 2FA-t - a kapcsolónak bekapcsolva kell lennie. Nézze meg a DSM automatikus letiltási listáját a <b>Vezérlőpult &rsaquo; Biztonság &rsaquo; Fiók</b> alatt, hátha a sikertelen próbálkozások letiltották a címét.</td></tr>
+        <tr><td>Nincs ilyen fiók vagy hibás a jelszó</td><td>A NAS válaszolt, és elutasította a bejelentkezést. A cím és a port helyes.</td><td>Ellenőrizze a felhasználónevet és a jelszót. Ellenőrizze, használ-e a fiók 2FA-t - a kapcsolónak bekapcsolva kell lennie. Nézze meg a DSM automatikus letiltási listáját a <b>Vezérlőpult &rsaquo; Biztonság &rsaquo; Fiók</b> alatt, hátha a sikertelen próbálkozások letiltották a címét.</td></tr>
         <tr><td>Tanúsítványhiba</td><td>A HTTPS be van kapcsolva, és a tanúsítvány-ellenőrzés is be van kapcsolva egy önaláírt tanúsítvánnyal szemben.</td><td>Kapcsolja ki az <b>SSL-tanúsítvány ellenőrzése</b> opciót. A legtöbb DiskStation önaláírt tanúsítványt mutat; a kapcsolat mindkét esetben titkosított marad.</td></tr>
         <tr><td>2FA szükséges</td><td>A fiók kétlépcsős azonosítást használ, és a kapcsoló ki van kapcsolva.</td><td>Kapcsolja be a <b>Kétlépcsős azonosítás (2FA)</b> opciót a NAS konfigurációjában, és csatlakozzon újra.</td></tr>
         <tr><td>A 2FA-kódokat elutasítják</td><td>Általában az óra a hibás, nem a kód.</td><td>A kódok az aktuális időből származnak. Ellenőrizze a telefon és a NAS óráját - a NAS időforrása a kezdőképernyő gyorsstatisztikai sorában látható.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Gyakori kérdések</div>
       <h2>Hibaelhárítás - gyakori kérdések (FAQ)</h2>
     </div>
-    <details open><summary>Azt írja, kapcsolat-időtúllépés. Ez mit jelent?</summary><div class="body">Azt, hogy semmi sem válaszolt a megadott címen és porton - a hitelesítő adatokat meg sem próbálták. Ellenőrizze, hogy a HTTPS egyezik-e a porttal, hogy a telefon olyan hálózaton van-e, amely eléri a NAS-t, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen.</div></details>
-    <details><summary>Miért írja, hogy érvénytelen hitelesítő adatok, ha a jelszavam helyes?</summary><div class="body">Mert a NAS válaszolt, és elutasította a bejelentkezést. Ellenőrizze, nincs-e elírás, használ-e a fiók 2FA-t, és nézze meg a DSM automatikus letiltási listáját, hátha az ismételt próbálkozások letiltották a telefonja címét.</div></details>
+    <details open><summary>Azt írja, hogy a kapcsolat időtúllépést szenvedett. Mit jelent ez?</summary><div class="body">Azt, hogy semmi sem válaszolt a megadott címen és porton - a hitelesítő adatokat meg sem próbálták. Ellenőrizze, hogy a HTTPS egyezik-e a porttal, hogy a telefon olyan hálózaton van-e, amely eléri a NAS-t, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen.</div></details>
+    <details><summary>Miért írja, hogy nincs ilyen fiók vagy hibás a jelszó, amikor a jelszavam helyes?</summary><div class="body">Mert a NAS válaszolt, és elutasította a bejelentkezést. Ellenőrizze, nincs-e elírás, használ-e a fiók 2FA-t, és nézze meg a DSM automatikus letiltási listáját, hátha az ismételt próbálkozások letiltották a telefonja címét.</div></details>
     <details><summary>Miért nem látok egy lapot, amelyet várnék?</summary><div class="body">Vagy a mögötte lévő csomag nincs telepítve, vagy az almenü el van rejtve. A csatlakozás óta telepített csomag frissítést igényel - húzza le, vagy nyissa meg újra az alkalmazást.</div></details>
     <details><summary>A kameráim otthon működnek, de távol nem.</summary><div class="body">Kapcsolja be a Kamera élő nézetének átvezetése a DSM-porton opciót. Kikapcsolva az élő nézethez RTSP kell a 554-es porton, amely kívülről általában nem érhető el.</div></details>
     <details><summary>A fotóim üres csempékként jelennek meg.</summary><div class="body">A HEIC fotókat az eszköz dekódolja, mert a DSM 7.2.2+ már nem készít hozzájuk előnézetet. Ha a régebbi fotók is üresek, használja az újraindexelést a Fotók képernyőn.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

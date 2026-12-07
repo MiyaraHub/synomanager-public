@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology-netwerk, VPN en DDNS bewaken - Syno Manager" />
 <meta name="twitter:description" content="Live doorvoer per interface, actieve verbindingen en geblokkeerde IP's, DSM-services die je kunt schakelen, VPN-clientprofielen en DDNS met je openbare adres." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "nl",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Toont de app welke IP-adressen geblokkeerd zijn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. De subweergave Verbindingen toont het automatische blokkeerbeleid, hoeveel mislukte pogingen binnen welke tijd, en de lijst met momenteel geblokkeerde adressen, ingeklapt achter een aantal zodat honderd items de rest van het scherm niet bedelven."
+        "text": "Ja. De subweergave Verbindingen toont het automatische blokkeerbeleid en de lijst met momenteel geblokkeerde adressen, ingeklapt achter een aantal zodat honderd items de rest van het scherm niet bedelven."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Kan ik zien of mijn VPN verbonden is?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De app toont de VPN-clientprofielen van je NAS en laat je er een laten verbinden of verbreken. Hij beweert niet welke actief is, omdat het DSM-record dat hij leest geen statusveld bevat. Anders doen zou een meting verzinnen."
+        "text": "De app toont de VPN-clientprofielen van je NAS en laat je er een laten verbinden of verbreken. Hij beweert niet welke actief is, omdat het DSM-record dat hij leest geen statusveld bevat. De Netwerkpagina van DSM is de plek die het weet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Waarom wijkt mijn openbare IP af van wat een website mij toont?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Omdat dit het adres is dat de verbinding van je NAS heeft, uitgelezen via DSM. Zit je telefoon op mobiele data, dan heeft die een ander adres. Het zijn twee verschillende netwerken en beide metingen kloppen."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Handleiding</a> &rsaquo; Netwerk</div>
       <div class="eyebrow">Netwerk</div>
       <h1>Wat er <span class="g">in en uit</span> gaat</h1>
-      <p>Vijf subweergaven: live <b>Netwerk</b>-doorvoer, <b>Verbindingen</b> met automatisch blokkeren, <b>Services</b> die je kunt schakelen, <b>VPN</b>-profielen en <b>DDNS</b> met je openbare adres.</p>
+      <p>In Syno Manager toont het tabblad Network wat er in en uit je NAS gaat, in vijf subweergaven: live doorvoer in <b>Network</b>, <b>Connections</b> met <a href="/nl/guide/glossary/#auto-block">auto-block</a>, <b>Services</b> die je kunt in- en uitschakelen, <b>VPN</b>-profielen en <b>DDNS</b> met je publieke adres.</p>
     </div>
     <div class="hero-shot"><img alt="Live netwerkdoorvoer per interface" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; extern IP</a></li>
+      <li><a href="#if-it-fails">Als het niet werkt</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In de app:</b> <span class="path">More &rsaquo; Network &rsaquo; Network</span>, <span class="path">More &rsaquo; Network &rsaquo; Connections</span>, <span class="path">More &rsaquo; Network &rsaquo; Services</span>, <span class="path">More &rsaquo; Network &rsaquo; VPN</span>, <span class="path">More &rsaquo; Network &rsaquo; DDNS</span>. Tabbladen die niet in je onderste balk staan, vind je onder More.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Netwerk</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Getoond</th><th>Betekenis</th></tr></thead>
       <tbody>
-        <tr><td>Interfacenaam en snelheid</td><td>De naam die DSM gebruikt en de onderhandelde snelheid, bijvoorbeeld <code>bond0 (20 Gbps)</code> voor een bundel van twee poorten.</td></tr>
+        <tr><td>Interfacenaam en snelheid</td><td>De naam die <a href="/nl/guide/glossary/#dsm">DSM</a> gebruikt en de onderhandelde snelheid - <code>bond0 (20 Gbps)</code> voor een aggregaat van twee poorten, bijvoorbeeld.</td></tr>
         <tr><td>Adres</td><td>Het IP dat de interface op dit moment heeft.</td></tr>
         <tr><td>LIVE-indicator</td><td>Groen zolang de cijfers worden bijgewerkt.</td></tr>
         <tr><td>Download / Upload</td><td>De huidige doorvoer, elk met een doorlopende grafiek eronder zodat een piek te onderscheiden is van aanhoudend verkeer.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Vernieuwen</b> leest opnieuw uit wat DSM nu heeft.</li>
           <li><b>Nu bijwerken</b> vraagt de NAS zijn adres opnieuw te publiceren - hetzelfde als de eigen knop van DSM.</li>
         </ul>
-        <div class="note"><b>Elke helft faalt los van de andere.</b> Een DDNS-provider die uitvalt neemt de meting van het openbare IP niet mee, en een onleesbaar IP wist de status van de hostnaam niet. Twee metingen, twee oordelen.</div>
+        <div class="note"><b>Elke helft faalt op zichzelf.</b> Een <a href="/nl/guide/glossary/#ddns">DDNS</a>-provider die uitvalt neemt de uitlezing van het publieke IP niet mee, en een onleesbaar IP maakt de hostnaamstatus niet leeg. Twee uitlezingen, twee oordelen.</div>
         <div class="note" style="margin-top:14px"><b>Het meldt wat DSM opslaat, geen live test.</b> De app zoekt je hostnaam zelf niet op om te controleren of die naar jou wijst. Een provider die op een verzoek antwoordt zegt niets over of je record klopt, dus de app geeft het oordeel van DSM door in plaats van een tweede te verzinnen.</div>
       </div>
       <img alt="DDNS en extern IP, met het openbare adres en de hostnaam onleesbaar gemaakt" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Problemen oplossen</div>
+      <h2>Als het niet werkt</h2>
+    </div>
+    <ul>
+      <li>Een interface die je verwacht heeft geen kaart: de app toont de interfaces die DSM meldt, dus controleer of hij in DSM is ingeschakeld onder Control Panel &rsaquo; Network.</li>
+      <li>Een weergave ontbreekt: het pakket is niet geïnstalleerd, het is geïnstalleerd nadat je verbond (trek omlaag om te verversen) of het is verborgen in het menu &#8942; van het tabblad &rsaquo; Customize views. Zie <a href="/nl/help/#missing">Help</a>.</li>
+      <li>Er laadt helemaal niets: de app kan de NAS niet bereiken. Loop <a href="/nl/guide/cannot-connect/">De app kan geen verbinding maken met je NAS</a> door.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Veelgestelde vragen</div>
       <h2>Netwerk-FAQ</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

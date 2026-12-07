@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Panou Synology NAS pe telefon - Syno Manager" />
 <meta name="twitter:description" content="Ecranul principal Syno Manager: un indicator de stare care numește cauza, statistici rapide și fiecare card - reordonează, restrânge sau ascunde oricare." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "O aplicație independentă pentru monitorizarea și gestionarea unui NAS Synology de pe Android, iOS, macOS și Windows. Valori live de sistem, stocare și rețea, control Docker și Package Center, vizualizare live Surveillance Station, Synology Photos și Drive, Hyper Backup și Active Backup, Download Station, Wake-on-LAN și un asistent pe dispozitiv. Nu este afiliată, susținută sau sponsorizată de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "ro",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "Ce înseamnă de fapt indicatorul de stare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Este un rezumat al tot ce poate citi aplicația: starea SMART a discurilor, utilizarea volumelor, temperatura sistemului, încărcarea UPS, starea ventilatoarelor și load average. Atinge-l și îți spune care dintre ele este responsabilă, nu doar „Avertisment”. Un indicator care nu poate citi ceva spune asta, în loc să arate o bifă de stare bună peste o citire eșuată."
+        "text": "Combină patru lucruri: starea de sănătate a sistemului raportată de DSM, starea și rezultatul SMART ale fiecărei unități, starea fiecărui volum și avertismentul DSM privind temperatura sistemului. Atingeți-l și vă spune care dintre acestea este responsabilă, în loc să spună doar Warning. Dacă aplicația nu poate ajunge la NAS, antetul spune asta în loc să arate un verdict."
       }
     },
     {
       "@type": "Question",
-      "name": "Pot alege ce carduri apar pe ecranul principal?",
+      "name": "Pot alege ce carduri apar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da. Atinge creionul din stânga sus pentru a intra în Editare panou, apoi trage pentru reordonare, atinge minusul roșu pentru a elimina un card, Adaugă pentru a readuce unul, Resetează pentru valorile implicite și Gata pentru a termina. Cardurile pentru servicii pe care NAS-ul tău nu le rulează nu sunt oferite niciodată."
+        "text": "Da - atinge creionul pentru a intra în Editare panou, apoi trage pentru reordonare, atinge minusul roșu pentru eliminare, Adaugă pentru a readuce unul, Resetează pentru valori implicite, Gata pentru a termina. Cardurile pentru servicii pe care NAS-ul tău nu le rulează nu sunt oferite niciodată."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Rămân cardurile restrânse restrânse?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da. Starea restrânsă este reținută pentru fiecare vizualizare și supraviețuiește închiderii aplicației. Un rând restrâns poartă în continuare un simbol de stare cu forma lui proprie - o bifă, un triunghi, o cruce, o liniuță pentru necunoscut, o clepsidră cât se încarcă - așa că se citește corect pentru oricine nu poate distinge roșul de verde."
+        "text": "Da, pentru fiecare vizualizare, și supraviețuiește închiderii aplicației. Un rând restrâns poartă în continuare un simbol de stare cu forma lui proprie, deci se citește corect fără a depinde de culoare."
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "Poate ecranul principal să difere pe fiecare NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nu. Aspectul, ordinea și starea restrângerii sunt păstrate o singură dată pe acest dispozitiv și se aplică fiecărui NAS pe care îl adăugați."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Ce se întâmplă dacă apas înapoi pe ecranul principal?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Aplicația întreabă Ieși din Syno Manager? cu Rămâi și Ieși din aplicație, în loc să se închidă pe nepusă masă. Fiecare alt ecran are o săgeată înapoi, iar un gest sau butonul înapoi de acolo te întoarce doar o pagină."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "Reordonează, elimină, resetează",
+  "inLanguage": "ro",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Trage un card de mâner pentru a-l muta."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Atinge minusul roșu pentru a scoate un card din panou. Nu este șters, doar ascuns."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Adaugă deschide lista cardurilor eliminate, ca să readuci unul."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Resetează restaurează setul și ordinea implicite."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Gata părăsește modul de editare. Aspectul este salvat pe parcurs."
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/ro/">Acasă</a> &rsaquo; <a href="/ro/guide/">Ghid de utilizare</a> &rsaquo; Ecranul principal</div>
       <div class="eyebrow">Ecranul principal</div>
       <h1>Tot NAS-ul, <span class="g">pe un singur ecran</span></h1>
-      <p>Un antet de stare care numește ce nu e în regulă, un rând cu cele cinci numere pe care le verifici cel mai des și o grilă de carduri pe care le poți reordona, restrânge sau dezactiva. Se deschide exact cum l-ai lăsat.</p>
+      <p>Ecranul principal Syno Manager arată întregul NAS dintr-o dată: un antet de stare care numește ce este în neregulă, un rând cu cele cinci numere pe care le verificați cel mai des și o grilă de carduri pe care le puteți reordona, restrânge sau dezactiva. Se deschide așa cum l-ați lăsat.</p>
     </div>
     <div class="hero-shot"><img alt="Ecranul principal Syno Manager" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>Ce cântărește</h3>
         <ul class="plain">
-          <li><b>Starea discurilor</b> - starea SMART pe fiecare disc.</li>
-          <li><b>Utilizarea volumelor</b> - chihlimbar peste 80% plin, roșu peste 90%.</li>
-          <li><b>Temperatura sistemului</b> - chihlimbar peste 50&deg;C, roșu peste 60&deg;C.</li>
-          <li><b>Temperatura discurilor</b> - chihlimbar peste 45&deg;C, roșu peste 55&deg;C.</li>
-          <li><b>Încărcarea UPS</b>, când un UPS este conectat.</li>
-          <li><b>Starea ventilatoarelor</b> și <b>load average</b> raportat la numărul de nuclee.</li>
+          <li><b>Starea de sănătate raportată de DSM</b> - o stare critical, crashed sau failed îl face roșu; orice altceva decât normal îl face galben.</li>
+          <li><b>Sănătatea unităților</b> - o unitate pe care <a href="/ro/guide/glossary/#dsm">DSM</a> o marchează critical sau un rezultat <a href="/ro/guide/glossary/#smart">SMART</a> în eșec îl face roșu; o unitate în warning îl face galben.</li>
+          <li><b>Starea volumelor</b> - un volum crashed sau unul pe care DSM îl consideră în pericol îl face roșu; un volum degraded îl face galben.</li>
+          <li><b>Temperatura sistemului</b> - galben când DSM ridică propriul avertisment de temperatură.</li>
         </ul>
       </div>
       <div>
         <h3>Ce nu va face</h3>
-        <p style="color:var(--steel)">Nu va afișa o bifă de stare bună peste o citire pe care n-a putut-o face. Dacă aplicația nu poate ajunge la NAS sau o valoare a venit lipsă, antetul spune <b>asta</b> - se încarcă sau nu poate fi contactat - în loc să trateze pe tăcute un număr absent ca fiind unul bun.</p>
+        <p style="color:var(--steel)">Utilizarea volumelor, temperatura unităților, încărcarea <a href="/ro/guide/glossary/#ups">UPS</a>, ventilatoarele și sarcina nu fac parte din verdict; ele colorează propriile carduri. Dacă aplicația încă se încarcă sau nu poate ajunge la NAS, antetul spune <b>asta</b> în loc să arate un verdict.</p>
         <div class="note"><b>Și el se restrânge.</b> Antetul este cel mai înalt element de pe ecran și se restrânge ca orice altceva. Restrâns, raportează în continuare starea în care se află de fapt: starea citită, faptul că încă se încarcă sau că nu poate ajunge la NAS.</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>Citire</th><th>Ce îți spune</th></tr></thead>
       <tbody>
         <tr><td>Temp</td><td>Temperatura sistemului, în &deg;C sau &deg;F în funcție de <a href="/ro/guide/settings/#preferences">preferința</a> ta. Culorile trec în chihlimbar, apoi roșu, pe măsură ce urcă.</td></tr>
-        <tr><td>Răcire</td><td>Modul de viteză al ventilatorului în care se află de fapt NAS-ul - Full Speed, Cool sau Quiet. Îl schimbi din <a href="/ro/guide/system/#cooling">Sistem</a>.</td></tr>
+        <tr><td>Răcire</td><td>Modul de viteză al ventilatorului în care se află de fapt NAS-ul - Full, Cool sau Quiet. Schimbați-l din <a href="/ro/guide/system/#cooling">System</a>.</td></tr>
         <tr><td>Sesiuni</td><td>Câte conexiuni ține DSM în acest moment. Atinge pentru a ajunge la <a href="/ro/guide/network/#connections">Conexiuni active</a> și a vedea cine sunt.</td></tr>
         <tr><td>Timp de funcționare</td><td>Cât a trecut de la ultima pornire a NAS-ului.</td></tr>
         <tr><td>Oră</td><td>Ceasul propriu al NAS-ului și sursa de timp cu care se sincronizează. Un NAS cu ceasul decalat strică codurile în doi pași și face ca marcajele de timp din jurnale să mintă.</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>Card</th><th>Ce arată</th><th>Deschide</th></tr></thead>
       <tbody>
         <tr><td>Sistem</td><td>Indicatoare CPU și RAM, cu partea utilizatorilor detaliată.</td><td><a href="/ro/guide/system/">Starea sistemului</a></td></tr>
-        <tr><td>Stocare</td><td>Fiecare volum cu tipul RAID, o bară de utilizare, spațiu folosit și liber.</td><td><a href="/ro/guide/storage/">Volume &amp; Pool-uri</a></td></tr>
+        <tr><td>Stocare</td><td>Fiecare volum cu tipul <a href="/ro/guide/glossary/#raid">RAID</a>, o bară de utilizare, spațiu folosit și liber.</td><td><a href="/ro/guide/storage/">Volume &amp; Pool-uri</a></td></tr>
         <tr><td>Rețea</td><td>Descărcare și încărcare live pe interfața principală, cu o diagramă sparkline.</td><td><a href="/ro/guide/network/">Rețea</a></td></tr>
         <tr><td>Monitor de resurse</td><td>Diagrame continue de CPU, memorie și I/O de disc.</td><td><a href="/ro/guide/system/#resources">Resurse</a></td></tr>
         <tr><td>Starea discurilor</td><td>Starea SMART și temperatura pentru fiecare disc.</td><td><a href="/ro/guide/storage/#disk-health">Starea discurilor</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>Supraveghere</td><td>Câte camere sunt online din total.</td><td><a href="/ro/guide/media/#cameras">Camere</a></td></tr>
         <tr><td>Photos</td><td>Dimensiunea bibliotecii și numărul de albume.</td><td><a href="/ro/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive și dosare de echipă.</td><td><a href="/ro/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>Copie de rezervă</td><td>Sarcini Hyper Backup cu dimensiune și următoarea rulare.</td><td><a href="/ro/guide/backup/">Copie de rezervă</a></td></tr>
+        <tr><td>Copie de rezervă</td><td>Sarcini <a href="/ro/guide/glossary/#hyper-backup">Hyper Backup</a> cu dimensiune și următoarea rulare.</td><td><a href="/ro/guide/backup/">Copie de rezervă</a></td></tr>
         <tr><td>Active Backup</td><td>Dispozitive și sarcini din Active Backup for Business.</td><td><a href="/ro/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>Descărcări active cu viteză și progres.</td><td><a href="/ro/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/ro/guide/glossary/#download-station">Download Station</a></td><td>Descărcări active cu viteză și progres.</td><td><a href="/ro/guide/downloads/">Download Station</a></td></tr>
         <tr><td>Task Scheduler</td><td>Sarcini activate față de dezactivate și următoarele care vor rula.</td><td><a href="/ro/guide/control-panel/#tasks">Sarcini</a></td></tr>
         <tr><td>Stare UPS</td><td>Model, încărcare, autonomie estimată și dacă este online.</td><td><a href="/ro/guide/control-panel/#ups">Alimentare</a></td></tr>
-        <tr><td>DDNS &amp; IP extern</td><td>Adresa ta publică și numele de gazdă publicat de NAS, cu reîmprospătare.</td><td><a href="/ro/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>Centru de jurnale</td><td>Cele mai recente intrări din jurnalul de sistem, citite o dată, cu buton de reîmprospătare.</td><td><a href="/ro/guide/system/#logs">Jurnale</a></td></tr>
+        <tr><td><a href="/ro/guide/glossary/#ddns">DDNS</a> &amp; External IP</td><td>Adresa ta publică și numele de gazdă publicat de NAS, cu reîmprospătare.</td><td><a href="/ro/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/ro/guide/glossary/#log-center">Centru de jurnale</a></td><td>Cele mai recente intrări din jurnalul de sistem, citite o dată, cu buton de reîmprospătare.</td><td><a href="/ro/guide/system/#logs">Jurnale</a></td></tr>
         <tr><td>Dosare partajate</td><td>Numele partajărilor, volumul lor și dacă au ACL-uri.</td><td><a href="/ro/guide/files/#shares">Dosare partajate</a></td></tr>
         <tr><td>Conexiuni active</td><td>Cine este conectat, de unde, pe ce protocol.</td><td><a href="/ro/guide/network/#connections">Conexiuni</a></td></tr>
         <tr><td>Servicii</td><td>Servicii DSM care rulează față de cele oprite.</td><td><a href="/ro/guide/network/#services">Servicii</a></td></tr>
         <tr><td>Utilizatori</td><td>Conturile DSM și starea lor.</td><td><a href="/ro/guide/control-panel/#users">Utilizatori</a></td></tr>
         <tr><td>Explorator de fișiere</td><td>O cale spre File Station.</td><td><a href="/ro/guide/files/">File Station</a></td></tr>
         <tr><td>Dispozitive USB / Stocare externă</td><td>Dispozitive USB și eSATA conectate, cu ejectare în siguranță.</td><td><a href="/ro/guide/storage/#external">Extern</a></td></tr>
-        <tr><td>VPN</td><td>Profiluri de client VPN configurate pe NAS.</td><td><a href="/ro/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/ro/guide/glossary/#vpn">VPN</a></td><td>Profiluri de client VPN configurate pe NAS.</td><td><a href="/ro/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>Notificări</td><td>Cum este setat DSM să te notifice - push, email, SMS.</td><td>Setări de notificare</td></tr>
         <tr><td>Note Station / Office / Contacts</td><td>Caiete, documente și agende de contacte.</td><td><a href="/ro/guide/files/">Fișiere</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>Gata</b> părăsește modul de editare. Aspectul este salvat pe parcurs.</li>
         </ol>
         <div class="note"><b>Cardurile continuă să funcționeze cât editezi.</b> Afișează date live în modul de editare, nu devin casete gri, așa că vezi ce muți. Un card care încă își aduce datele când intri în modul de editare poate părea gol o clipă - asta e încărcarea, nu cardul.</div>
-        <div class="note" style="margin-top:14px"><b>Pe fiecare NAS, nu pe aplicație.</b> Fiecare NAS adăugat își păstrează propriul aspect, deci un server media și o țintă de backup nu trebuie să arate la fel.</div>
+        <div class="note" style="margin-top:14px"><b>Un singur aspect pentru fiecare NAS.</b> Tabloul de bord aranjat de dumneavoastră este păstrat pe acest dispozitiv, iar fiecare NAS pe care îl adăugați se deschide cu el.</div>
       </div>
       <img alt="Modul Editare panou cu bara de instrumente, mânerele de tragere și butoanele de eliminare" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">Rămânem la zi</div>
       <h2>Cât de des se reîmprospătează</h2>
-      <p class="lead">Citirile live se actualizează pe un cronometru setat în <a href="/ro/guide/settings/#preferences">Setări &rsaquo; Interval de interogare</a>: valorile sistemului pe intervalul scurt, stocarea pe unul mai lung, pentru că utilizarea volumelor nu se schimbă la fiecare cinci secunde, iar întrebatul costă baterie.</p>
+      <p class="lead">Citirile în direct se reîmprospătează la intervale fixe: CPU, memoria și rețeaua la fiecare cinci secunde, starea sistemului și stocarea la fiecare treizeci, pentru că utilizarea volumelor nu se schimbă la fiecare cinci secunde, iar interogarea consumă bateria.</p>
     </div>
     <ul class="plain">
-      <li><b>Trage în jos pentru a reîmprospăta</b> totul odată, indiferent de intervalul setat.</li>
+      <li><b>Trageți în jos pentru reîmprospătare</b> a tuturor deodată, fără a aștepta un temporizator.</li>
       <li><b>Jurnalele nu se actualizează automat.</b> Cardul Centru de jurnale citește o dată și are un buton de reîmprospătare, în loc să recitească pe un cronometru indiferent dacă te uiți sau nu.</li>
-      <li><b>Interogarea se oprește în fundal.</b> Aplicația nu îți consumă bateria cât nu este pe ecran.</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>Oriunde după ecranul principal</b>, înapoi te duce o pagină mai sus - același loc ca săgeata înapoi din bara aplicației.</li>
       <li><b>Pe ecranul principal însuși</b>, un gest sau butonul înapoi întreabă <b>Ieși din Syno Manager?</b> cu <b>Rămâi</b> și <b>Ieși din aplicație</b>, în loc să se închidă pur și simplu.</li>
+      <li><b>Pentru a merge direct la o setare sau la o vizualizare</b>, atingeți caseta <b>Search settings and pages</b> din partea de sus a ecranului Home sau pictograma de căutare din bara de sus a oricărei file. <a href="/ro/guide/search/">Search</a> acoperă ce găsește și cum citește o greșeală de scriere.</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">Întrebări frecvente</div>
       <h2>Întrebări frecvente despre ecranul principal</h2>
     </div>
-    <details open><summary>Ce înseamnă de fapt indicatorul de stare?</summary><div class="body">Este un rezumat al tot ce poate citi aplicația: starea SMART a discurilor, utilizarea volumelor, temperatura sistemului, încărcarea UPS, starea ventilatoarelor și load average. Atinge-l și îți spune care dintre ele este responsabilă, nu doar „Avertisment”. Un indicator care nu poate citi ceva spune asta, în loc să arate o bifă de stare bună peste o citire eșuată.</div></details>
+    <details open><summary>Ce înseamnă de fapt indicatorul de stare?</summary><div class="body">Combină patru lucruri: starea de sănătate a sistemului raportată de DSM, starea și rezultatul SMART ale fiecărei unități, starea fiecărui volum și avertismentul DSM privind temperatura sistemului. Atingeți-l și vă spune care dintre acestea este responsabilă, în loc să spună doar Warning. Dacă aplicația nu poate ajunge la NAS, antetul spune asta în loc să arate un verdict.</div></details>
     <details><summary>Pot alege ce carduri apar?</summary><div class="body">Da - atinge creionul pentru a intra în Editare panou, apoi trage pentru reordonare, atinge minusul roșu pentru eliminare, Adaugă pentru a readuce unul, Resetează pentru valori implicite, Gata pentru a termina. Cardurile pentru servicii pe care NAS-ul tău nu le rulează nu sunt oferite niciodată.</div></details>
     <details><summary>Rămân cardurile restrânse restrânse?</summary><div class="body">Da, pentru fiecare vizualizare, și supraviețuiește închiderii aplicației. Un rând restrâns poartă în continuare un simbol de stare cu forma lui proprie, deci se citește corect fără a depinde de culoare.</div></details>
     <details><summary>De ce lipsește un card pe care îl vreau?</summary><div class="body">Fie este dezactivat în Editare panou, fie NAS-ul tău nu rulează serviciul din spatele lui. Fiecare card suportat de NAS este activ implicit, deci unul lipsă pe care nu l-ai atins înseamnă că pachetul nu este instalat.</div></details>
-    <details><summary>Poate ecranul principal să difere pe fiecare NAS?</summary><div class="body">Da. Aspectul, ordinea și starea restrânsă sunt stocate pentru fiecare NAS, deci fiecare dispozitiv se deschide cum l-ai aranjat.</div></details>
+    <details><summary>Poate ecranul principal să difere pe fiecare NAS?</summary><div class="body">Nu. Aspectul, ordinea și starea restrângerii sunt păstrate o singură dată pe acest dispozitiv și se aplică fiecărui NAS pe care îl adăugați.</div></details>
     <details><summary>Ce se întâmplă dacă apas înapoi pe ecranul principal?</summary><div class="body">Aplicația întreabă Ieși din Syno Manager? cu Rămâi și Ieși din aplicație, în loc să se închidă pe nepusă masă. Fiecare alt ecran are o săgeată înapoi, iar un gest sau butonul înapoi de acolo te întoarce doar o pagină.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Configurare pas cu pas">Configurare în ordine, pasul 3 din 5: Primul tablou de bord. <a href="/ro/guide/getting-started/#form">&larr; Anterior: adăugați NAS-ul</a> &nbsp; <a href="/ro/guide/remote-access/">Configurarea continuă: departe de casă &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ultima actualizare: <time datetime="2026-12-06">6 decembrie 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pentru HDFury</a> controlează VRRooM, VERTEX2, DIVA și alte procesoare HDMI HDFury prin rețeaua ta: EDID, HDR, Dolby Vision, CEC și eARC, pe iPhone, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitorizează UPS-urile din rețeaua ta, de la CyberPower, APC, Eaton sau Tripp Lite: baterie, autonomie, sarcină și tensiune în timp real prin SNMP sau NUT, cu o alertă în clipa în care trece pe baterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pentru Denon și Marantz</a> este telecomanda receiverului tău AV: zone, moduri de sunet, Audyssey și HEOS, pe iPhone, iPad, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pentru Unfolded Circle</a> este o aplicație Android gratuită pentru Remote Two și Remote 3: activități, entități, redare curentă și widgeturi pentru ecranul de pornire.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pentru Epson</a> controlează proiectorul tău Epson prin Wi-Fi cu ESC/VP21 și PJLink: alimentare, imagine, HDR, memorie lentilă și keystone, pe Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ro/">Acasă</a><a href="/ro/guide/">Ghid de utilizare</a><a href="/ro/guide/getting-started/">Primii pași</a><a href="/ro/compatible-nas/">Compatibilitate</a><a href="/ro/best-synology-nas-app/">De ce să treci la noi</a><a href="/ro/synology-app-for-iphone/">iPhone & iPad</a><a href="/ro/synology-app-for-android/">Android</a><a href="/ro/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ro/ds-finder-alternative/">vs DS finder</a><a href="/ro/help/">Ajutor</a><a href="/ro/privacy/">Confidențialitate</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Raportează o eroare</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versiune: Syno Manager <span class="release-version">3.9.1</span> pentru <span class="release-os">Android, iOS, macOS și Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager este o aplicație independentă și nu este afiliată, susținută sau sponsorizată de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station și QuickConnect sunt mărci comerciale ale Synology Inc.</p>
   </div>
 </footer>

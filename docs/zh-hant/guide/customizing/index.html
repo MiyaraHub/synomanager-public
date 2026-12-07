@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="自訂卡片、分頁與檢視 - Syno Manager" />
 <meta name="twitter:description" content="重新排列或隱藏儀表板卡片、選擇底部列的分頁、挑選每個分頁內要顯示的區段，並收合你不看的內容。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款獨立的 App，可在 Android、iOS、macOS 與 Windows 上監控並管理 Synology NAS。提供即時的系統、儲存空間與網路讀數，Docker 與套件中心控制、Surveillance Station 即時檢視、Synology Photos 與 Drive、Hyper Backup 與 Active Backup、Download Station、Wake-on-LAN，以及裝置端助理。與 Synology Inc. 無關聯，亦未獲其認可或贊助。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "zh-Hant",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "在 Syno Manager 中可以重新安排哪些內容？",
+      "name": "可以重新安排哪些內容？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "四件事：哪些儀表板卡片要顯示及其順序、哪些分頁放在底部列及其順序、每個分頁內要顯示哪些子檢視及其順序，以及每張卡片要展開還是收合。四者都會被記住。"
+        "text": "哪些儀表板卡片要顯示及其順序、哪些分頁放在底部列及其順序、每個分頁內要顯示哪些子檢視及其順序，以及每張卡片要展開還是收合。四者都會被記住。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "我隱藏了某個東西，現在有張卡片點了沒反應。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "它是有反應的 - 它會告訴你該檢視已隱藏，並提供「自訂」按鈕，直接帶你前往設定。它不會默默開啟另一個畫面，那正是以前的做法，也會讓人覺得連結壞掉了。"
+        "text": "它會告訴你該檢視已隱藏，並提供「自訂」按鈕帶你前往設定。它不會默默開啟另一個畫面。"
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "我的版面是存在 NAS 上還是手機上？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "存在手機上。儀表板版面、卡片順序與收合狀態，會依 NAS 分別儲存在該裝置上。若要移到新手機，請使用備份與還原。"
+        "text": "在手機上，所有 NAS 共用同一個版面。若要移到新手機，請使用 Backup and Restore。"
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/zh-hant/">首頁</a> &rsaquo; <a href="/zh-hant/guide/">使用指南</a> &rsaquo; 自訂</div>
       <div class="eyebrow">自訂</div>
       <h1>四個層級，<span class="g">全都會被記住</span></h1>
-      <p>卡片、分頁、子檢視與收合狀態。每一項都能重新排序或關閉，每一項都會在重新啟動後保留，每一項也都能重設。</p>
+      <p>Syno Manager 讓您重新排序、關閉及重設版面的四個層級 - 卡片、分頁、子檢視與收合狀態 - 並在每次啟動之間都記住它們。</p>
     </div>
     <div class="hero-shot"><img alt="自訂檢視，附即時預覽與拖曳把手" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>本頁內容</b><ul>
+      <li><a href="#the-map">各項設定在哪裡</a></li>
+      <li><a href="#inside-a-tab">自訂檢視</a></li>
+      <li><a href="#a-design-rule">你隱藏的東西不會變成死路</a></li>
+      <li><a href="#starting-over">全部還原</a></li>
+      <li><a href="#if-it-fails">如果無法運作</a></li>
+      <li><a href="#faq">自訂常見問題</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在應用程式中：</b><span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>、<span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>。在任一分頁內，&#8942; 選單中有 Customize views。</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">對照圖</div>
       <h2>各項設定在哪裡</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>層級</th><th>位置</th><th>儲存方式</th></tr></thead>
       <tbody>
-        <tr><td>儀表板卡片</td><td>主畫面上的鉛筆圖示，或<b>設定 &rsaquo; 儀表板分類</b></td><td>依 NAS 分別儲存</td></tr>
+        <tr><td>儀表板卡片</td><td>主畫面上的鉛筆圖示，或<b>設定 &rsaquo; 儀表板分類</b></td><td>整個 App 共用</td></tr>
         <tr><td>底部導覽列</td><td><b>設定 &rsaquo; 自訂導覽</b></td><td>整個 App 共用</td></tr>
-        <tr><td>分頁內的子檢視</td><td>分頁的 <b>&#8942; 選單 &rsaquo; 自訂檢視</b></td><td>依 NAS 分別儲存</td></tr>
-        <tr><td>收合或展開</td><td>任一卡片上的箭頭，預設值在<b>設定 &rsaquo; 預設卡片檢視</b></td><td>依 NAS 分別儲存</td></tr>
+        <tr><td>分頁內的子檢視</td><td>分頁的 <b>&#8942; 選單 &rsaquo; 自訂檢視</b></td><td>整個 App 共用</td></tr>
+        <tr><td>收合或展開</td><td>任一卡片上的箭頭，預設值在<b>設定 &rsaquo; 預設卡片檢視</b></td><td>整個 App 共用</td></tr>
         <tr><td>說明卡片</td><td>在卡片上關閉；在<b>設定 &rsaquo; 說明</b>中還原</td><td>整個 App 共用</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">分頁內</div>
       <h2>自訂檢視</h2>
       <p class="lead">每個有多個區段的分頁，右上角都有 <b>&#8942;</b> 選單，其中有<b>自訂檢視</b>。</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">設計原則</div>
       <h2>你隱藏的東西不會變成死路</h2>
       <p class="lead">隱藏項目會產生一個陷阱：儀表板上有張卡片，但它對應的畫面被你隱藏了。點下去，會去哪裡？</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">重新開始</div>
       <h2>全部還原</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">疑難排解</div>
+      <h2>如果無法運作</h2>
+    </div>
+    <ul>
+      <li>您隱藏的項目又需要了：在 Customize Navigation、各分頁的 Customize views 或儀表板的編輯工具列中按 Reset，即可還原預設值。</li>
+      <li>卡片顯示其檢視已隱藏：點選卡片上的 Customize，即可重新開啟該檢視。</li>
+      <li>完全沒有提供某個檢視：您的 NAS 沒有支援它的套件。請參閱<a href="/zh-hant/help/#missing">說明</a>。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常見問題</div>
       <h2>自訂常見問題</h2>
     </div>
     <details open><summary>可以重新安排哪些內容？</summary><div class="body">哪些儀表板卡片要顯示及其順序、哪些分頁放在底部列及其順序、每個分頁內要顯示哪些子檢視及其順序，以及每張卡片要展開還是收合。四者都會被記住。</div></details>
     <details><summary>要怎麼隱藏分頁內的某個區段？</summary><div class="body">開啟該分頁，點選右上角的三點選單，然後選擇「自訂檢視」。取消勾選不想要的項目，並將其餘項目拖曳排序。至少要保留一個檢視可見。</div></details>
     <details><summary>我隱藏了某個東西，現在有張卡片點了沒反應。</summary><div class="body">它會告訴你該檢視已隱藏，並提供「自訂」按鈕帶你前往設定。它不會默默開啟另一個畫面。</div></details>
-    <details><summary>我的版面是存在 NAS 上還是手機上？</summary><div class="body">存在手機上，依 NAS 分別儲存。若要移到新手機，請使用備份與還原。</div></details>
+    <details><summary>我的版面是存在 NAS 上還是手機上？</summary><div class="body">在手機上，所有 NAS 共用同一個版面。若要移到新手機，請使用 Backup and Restore。</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最後更新：<time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">適用於 HDFury 的 FuryPath</a> 透過你的網路控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 處理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支援 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 監控網路上 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：透過 SNMP 或 NUT 即時查看電池、續航時間、負載與電壓，一旦切換到電池供電就立即通知。</li><li><a href="https://miyarahub.com/avr-maestro/">適用於 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收機的遙控器：分區、音效模式、Audyssey 和 HEOS，支援 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">適用於 Unfolded Circle 的 UC Remote</a> 是一款適用於 Remote Two 和 Remote 3 的免費 Android 應用程式：活動、實體、正在播放和主畫面小工具。</li><li><a href="https://miyarahub.com/projector-pilot/">適用於 Epson 的 Projector Pilot</a> 透過 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影機：電源、畫面、HDR、鏡頭記憶和梯形校正，支援 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hant/">首頁</a><a href="/zh-hant/guide/">使用指南</a><a href="/zh-hant/guide/getting-started/">快速上手</a><a href="/zh-hant/compatible-nas/">相容性</a><a href="/zh-hant/best-synology-nas-app/">為何改用</a><a href="/zh-hant/synology-app-for-iphone/">iPhone 與 iPad</a><a href="/zh-hant/synology-app-for-android/">Android</a><a href="/zh-hant/synology-app-for-mac-windows/">Mac 與 Windows</a><a href="/zh-hant/ds-finder-alternative/">與 DS finder 比較</a><a href="/zh-hant/help/">說明</a><a href="/zh-hant/privacy/">隱私權</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">回報問題</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，支援 <span class="release-os">Android、iOS、macOS 與 Windows</span>，售價 <span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 為獨立 App，與 Synology Inc. 無任何隸屬、背書或贊助關係。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 與 QuickConnect 為 Synology Inc. 的商標。</p>
   </div>
 </footer>

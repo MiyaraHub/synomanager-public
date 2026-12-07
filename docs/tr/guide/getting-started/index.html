@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS'unuzu Bağlayın - Syno Manager Kurulumu" />
 <meta name="twitter:description" content="Synology NAS'unuzu bir dakikada ekleyin: adres ve bağlantı noktası, HTTPS ve otomatik imzalı sertifikalar, QuickConnect, 2FA ve bağlanmadığında yapılacaklar." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Synology NAS'ı Android, iOS, macOS ve Windows'tan izlemek ve yönetmek için bağımsız bir uygulama. Canlı sistem, depolama ve ağ okumaları, Docker ve Paket Merkezi denetimi, Surveillance Station canlı görünümü, Synology Photos ve Drive, Hyper Backup ve Active Backup, Download Station, Wake-on-LAN ve cihaz üzerinde çalışan bir asistan. Synology Inc. ile bağlantılı değildir, onun tarafından onaylanmamış veya desteklenmemiştir.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "tr",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Syno Manager'ı kullanmak için neye ihtiyacım var?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DSM 7.0 veya üzerini çalıştıran bir Synology NAS, üzerinde bir DSM hesabı ve Android 7+, iOS 16+, macOS 11+ veya Windows çalıştıran bir cihaz. NAS'a hiçbir şey kurmanız gerekmez - uygulama zaten orada olan DSM'in kendi API'lerini kullanır."
+        "text": "DSM 7.0 veya üstünü çalıştıran bir Synology NAS, üzerinde bir DSM hesabı ve Android 7+, iOS 16+, macOS 12+ veya Windows çalıştıran bir cihaz. NAS'a hiçbir şeyin kurulması gerekmez - uygulama zaten orada olan DSM'nin kendi API'lerini kullanır."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Bağlantı zaman aşımı diyor. Şimdi ne yapmalı?",
+      "name": "Bağlantının zaman aşımına uğradığını söylüyor. Şimdi ne yapmalı?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Bu mesaj, uygulamanın hiç yanıt alamadığı anlamına gelir; bu da neredeyse her zaman adres, bağlantı noktası ya da telefonun bulunduğu ağdır. HTTPS'nin bağlantı noktasıyla eşleştiğini, yerel IP kullanıyorsanız telefonun NAS ile aynı ağda olduğunu ve DSM'in kendi web arayüzünün telefonun tarayıcısında aynı adres ve bağlantı noktasıyla yüklendiğini kontrol edin."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Birden fazla NAS ekleyebilir miyim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet, istediğiniz kadar. Her biri kendi kimlik bilgilerini tutar. Pano düzeni ve ayarlar hepsi tarafından paylaşılır ve aralarında cihaz listesinden geçiş yaparsınız. Bkz. birden çok NAS cihazı (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "İki faktörlü kimlik doğrulama",
+  "inLanguage": "tr",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "NAS Ekle formunda anahtarı etkinleştirin."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Kimlik doğrulayıcınızdaki geçerli altı haneli kodu, parolanın yanındaki TOTP Code alanına yazın."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect. Uygulama ikisiyle birden oturum açar."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Cihaz hatırlanır. İlk oturum açmadan sonra DSM bir cihaz belirteci verir ve sonraki oturum açmalar kodu atlar. Belirteç, parolayla aynı şekilde, platformun anahtar zincirinde saklanır."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "DSM daha sonra yeniden sorarsa, bir Two-Factor Authentication ekranı kodu veya yedek kodlarınızdan birini kabul eder; ayrıca bir Remember this device onay kutusu vardır."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "Kısa kontrol listesi",
+  "inLanguage": "tr",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "DSM'i telefonun tarayıcısında yazdığınız adres ve bağlantı noktasıyla tam olarak açın. Tarayıcı da ona ulaşamıyorsa sorun uygulama değil, ağ veya adrestir."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "HTTPS'nin bağlantı noktasıyla eşleştiğini kontrol edin. HTTPS kapalıyken 5001 numaralı ya da açıkken 5000 numaralı bağlantı noktası zaman aşımına uğrar. Bunlar farklı dinleyicilerdir."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "NAS, sevkiyatla gelen sertifikayı kullanıyorsa SSL Sertifikasını Doğrula'yı kapatın."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Telefonun ağını kontrol edin. Yerel bir IP, mobil veriyle erişilemez. Ya Wi-Fi'ye katılın ya da QuickConnect, bir alan adı veya VPN kullanın."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "iOS'ta yerel ağ erişimine izin verin. Ayarlar › Uygulamalar › Syno Manager › Yerel Ağ. Bu olmadan iOS, kendi ağınızdaki adreslere bağlantıları sessizce engeller."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "DSM'in güvenlik duvarını kontrol edin. Denetim Masası › Güvenlik › Güvenlik Duvarı. Yalnızca belirli adreslere izin veren bir kural, o adreslerden biri olmayan bir telefonu engeller."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Otomatik engellemeyi kontrol edin. Denetim Masası › Güvenlik › Hesap. Tekrarlanan başarısız oturum açma denemeleri telefonunuzun adresini engelleyebilir; orada listelenir ve kaldırılabilir."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/tr/">Ana Sayfa</a> &rsaquo; <a href="/tr/guide/">Kullanım Kılavuzu</a> &rsaquo; Başlarken</div>
       <div class="eyebrow">Başlarken</div>
       <h1><span class="g">Bir dakikadan kısa sürede</span> bağlanın</h1>
-      <p>NAS'a hiçbir şey kurulmaz. Syno Manager, zaten çalışan DSM'in kendi API'leriyle konuşur - yalnızca DiskStation'ınızın nerede olduğunu ve kim olduğunuzu söylersiniz.</p>
+      <p>Syno Manager, Synology NAS'unuza üzerine hiçbir şey kurmadan bağlanır. Zaten çalışan <a href="/tr/guide/glossary/#dsm">DSM</a>'in kendi API'leriyle konuşur - yalnızca DiskStation'ınızın nerede olduğunu ve kim olduğunuzu söylersiniz.</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager'da NAS Ekle formu" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Bir Synology NAS</td><td><b>DSM 7.0 veya üzerini</b> çalıştıran herhangi bir model. Üzerine hiçbir şey kurulmaz - uygulama, DSM'in web arayüzünün kullandığı aynı API'leri kullanır.</td></tr>
         <tr><td>Bir DSM hesabı</td><td>Normal DSM kullanıcı adınız ve parolanız. Yönetici hesabı her şeyi görür; yönetici olmayan hesap DSM'in izin verdiğini görür ve uygulama reddedilecek kontrolleri göstermek yerine geri kalanını gizler.</td></tr>
-        <tr><td>Cihazınız</td><td><b>Android 7.0</b> veya üzeri, <b>iOS 16.0</b> veya üzeri, <b>macOS 11.0</b> veya üzeri ya da <b>Windows</b>. Dördünde de aynı uygulama.</td></tr>
-        <tr><td>NAS'a giden bir yol</td><td>Aynı yerel ağ, içine bir VPN, özel bir alan adı veya QuickConnect. Herhangi biri yeterlidir.</td></tr>
+        <tr><td>Cihazınız</td><td><b>Android 7.0</b> veya üstü, <b>iOS 16.0</b> veya üstü, <b>macOS 12.0</b> veya üstü ya da <b>Windows</b>. Dördünde de aynı uygulama.</td></tr>
+        <tr><td>NAS'a giden bir yol</td><td>Aynı yerel ağ, ona bir <a href="/tr/guide/glossary/#vpn">VPN</a>, özel bir alan adı veya <a href="/tr/guide/glossary/#quickconnect">QuickConnect</a>. Bunlardan biri yeterlidir.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Sadece bakmak için yönetici hesabına ihtiyacınız yok.</b> İzleme her DSM kullanıcısı için çalışır. Kontrol eylemleri - kapsayıcıyı yeniden başlatmak, yedekleme çalıştırmak, sürücüyü çıkarmak - DSM'in o eylem için gerektirdiği izni gerektirir ve uygulama çalışmış gibi davranmak yerine reddi bildirir.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>ID'nizin bulunduğu yer.</b> DSM'de <b>Denetim Masası &rsaquo; Harici Erişim &rsaquo; QuickConnect</b> altında. Önce orada etkinleştirilmesi gerekir.</li>
       <li><b>Size maliyeti.</b> Aktarıcı gecikme ekler; bu yüzden küçük resimler ve canlı görüntü kendi ağınızdakinden daha yavaş yüklenir. Her şey yine de çalışır.</li>
-      <li><b>Size kazandırdığı.</b> Bağlantı noktası yönlendirme yok, güncel tutulacak dinamik DNS yok ve sizin tarafınızda internete açılan hiçbir şey yok.</li>
+      <li><b>Size ne kazandırır.</b> <a href="/tr/guide/glossary/#port-forwarding">Bağlantı noktası yönlendirme</a> yok, güncel tutulacak dinamik DNS yok ve sizin tarafınızda internete açılan hiçbir şey yok.</li>
     </ul>
-    <div class="note"><b>İkisine de sahip olabilirsiniz.</b> Aynı NAS'u iki kez eklemek - bir kez yerel IP, bir kez QuickConnect ile - size evde hızlı, dışarıda güvenilir bir giriş verir. Bunlar ayrı düzenlere sahip ayrı kayıtlardır, hangisine daha yakınsanız onu seçin.</div>
+    <div class="note"><b>İkisine de sahip olabilirsiniz.</b> Aynı NAS'u iki kez eklemek - bir kez yerel IP ile, bir kez QuickConnect ile - size ev için hızlı, uzakta için güvenilir bir giriş verir. Bunlar ayrı girişlerdir; hangisine daha yakınsanız onu seçin.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>İki faktörlü kimlik doğrulama</h2>
-      <p class="lead">DSM hesabınız bir kimlik doğrulayıcı uygulamasıyla korunuyorsa kaydetmeden önce <b>İki Faktörlü Kimlik Doğrulama (2FA)</b>'yı açın. Uygulama, parola kabul edilir edilmez altı haneli kodunuzu ister.</p>
+      <p class="lead">DSM hesabınız bir kimlik doğrulayıcı uygulamayla korunuyorsa kaydetmeden önce <b>Two-Factor Authentication (2FA)</b>'yı açın. Ardından Add NAS formunun kendisinde bir <b>TOTP Code</b> alanı belirir.</p>
     </div>
     <ol class="steps">
       <li>NAS Ekle formunda <b>anahtarı etkinleştirin</b>.</li>
-      <li><b>Kaydet &amp; Bağlan.</b> Uygulama oturum açar ve DSM ikinci faktörü ister.</li>
-      <li>Kimlik doğrulayıcınızdaki <b>kodu girin</b>.</li>
-      <li><b>Bu cihazın hatırlanıp hatırlanmayacağını seçin.</b> Hatırlanırsa DSM bir cihaz belirteci verir ve bu telefondan bir daha kod istenmez. Belirteç, parolayla aynı şekilde, platformun anahtar zincirinde saklanır.</li>
+      <li>Kimlik doğrulayıcınızdaki <b>geçerli altı haneli kodu</b>, parolanın yanındaki <b>TOTP Code</b> alanına yazın.</li>
+      <li><b>Save &amp; Connect.</b> Uygulama ikisiyle birden oturum açar.</li>
+      <li><b>Cihaz hatırlanır.</b> İlk oturum açmadan sonra DSM bir cihaz belirteci verir ve sonraki oturum açmalar kodu atlar. Belirteç, parolayla aynı şekilde, platformun anahtar zincirinde saklanır.</li>
+      <li><b>DSM daha sonra yeniden sorarsa</b>, bir <b>Two-Factor Authentication</b> ekranı kodu veya yedek kodlarınızdan birini kabul eder; ayrıca bir <b>Remember this device</b> onay kutusu vardır.</li>
     </ol>
     <div class="note warn"><b>Kodlar reddediliyorsa</b> saati kontrol edin. Kimlik doğrulayıcı kodları geçerli saatten türetilir; bu yüzden saati kayan bir telefon ya da NAS yanlış sayıyı üretir veya bekler. NAS'un zaman kaynağı <a href="/tr/guide/home/">ana ekrandaki</a> hızlı istatistikler satırında gösterilir.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Ne diyor</th><th>Ne anlama gelir</th></tr></thead>
       <tbody>
-        <tr><td>Bağlantı zaman aşımı</td><td>Hiçbir şey yanıt vermedi. Adres, bağlantı noktası ya da telefonun bulunduğu ağ - hiç denenmeyen kimlik bilgileri değil.</td></tr>
-        <tr><td>Geçersiz kimlik bilgileri</td><td>NAS yanıt verdi ve oturum açmayı reddetti. Adres ve bağlantı noktası doğru; kullanıcı adı veya parola değil.</td></tr>
+        <tr><td>The connection timed out</td><td>Hiçbir şey yanıt vermedi. Adres, bağlantı noktası ya da telefonun bulunduğu ağ - hiç denenmeyen kimlik bilgileri değil.</td></tr>
+        <tr><td>No such account or incorrect password</td><td>NAS yanıt verdi ve oturum açmayı reddetti. Adres ve bağlantı noktası doğru; kullanıcı adı veya parola değil.</td></tr>
         <tr><td>Sertifika hatası</td><td>HTTPS açık ve <b>SSL Sertifikasını Doğrula</b> da otomatik imzalı bir sertifikaya karşı açık. Doğrulamayı kapatın.</td></tr>
         <tr><td>2FA gerekli</td><td>Hesap iki faktörlü kimlik doğrulama kullanıyor ve anahtar kapalı. Açın ve tekrar deneyin.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="Bağlandıktan sonra Syno Manager ana ekranı" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Uygulama NAS'unuzun neler yapabildiğini sorar.</b> DSM'in API kataloğunu sorgular ve listeyi saklar. Bu yüzden Surveillance Station'ı olmayan bir NAS hiçbir zaman Kameralar sekmesi göstermez ve bir paket kurmak ekranının belirmesini sağlar.</li>
+          <li><b>Uygulama NAS'unuza neler yapabildiğini sorar.</b> DSM'nin API kataloğunu sorgular ve listeyi tutar. Bu yüzden <a href="/tr/guide/glossary/#surveillance-station">Surveillance Station</a> olmayan bir NAS hiçbir zaman Cameras sekmesi göstermez ve bir paket kurmak ekranının belirmesini sağlar.</li>
           <li><b>Desteklenen her kart açıktır.</b> Yeni kartlar gizli değil görünür gelir; böylece NAS'unuzun desteklediği bir özelliği görebilirsiniz. <a href="/tr/guide/customizing/">Özelleştir</a>, bir şeyleri kapattığınız yerdir; onları bulmak için gittiğiniz yer değil.</li>
           <li><b>NAS'un MAC adresi alınır</b>, böylece <a href="/tr/guide/wake-on-lan/">Wake-on-LAN</a> sonradan siz aramadan çalışabilir.</li>
           <li><b>Kısa bir karşılama bir kez görünür.</b> Uygulamanın ne yaptığını ve bir şeyleri nerede değiştireceğinizi söyler. Yeniden görünmesini durdurmak için bir onay kutusu vardır.</li>
@@ -477,7 +571,7 @@
       <li><b>DSM'in güvenlik duvarını kontrol edin.</b> Denetim Masası &rsaquo; Güvenlik &rsaquo; Güvenlik Duvarı. Yalnızca belirli adreslere izin veren bir kural, o adreslerden biri olmayan bir telefonu engeller.</li>
       <li><b>Otomatik engellemeyi kontrol edin.</b> Denetim Masası &rsaquo; Güvenlik &rsaquo; Hesap. Tekrarlanan başarısız oturum açma denemeleri telefonunuzun adresini engelleyebilir; orada listelenir ve kaldırılabilir.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/tr/help/">Sorun giderme kılavuzunun tamamı</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/tr/guide/cannot-connect/">Her bağlantı iletisi, kontrol kontrol</a> &nbsp; <a class="btn ghost" href="/tr/help/">Tam sorun giderme kılavuzu</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Sık sorulan sorular</div>
       <h2>Kurulum SSS</h2>
     </div>
-    <details open><summary>Syno Manager'ı kullanmak için neye ihtiyacım var?</summary><div class="body">DSM 7.0 veya üzerini çalıştıran bir Synology NAS, üzerinde bir DSM hesabı ve Android 7+, iOS 16+, macOS 11+ veya Windows çalıştıran bir cihaz. NAS'a hiçbir şey kurmanız gerekmez - uygulama zaten orada olan DSM'in kendi API'lerini kullanır.</div></details>
+    <details open><summary>Syno Manager'ı kullanmak için neye ihtiyacım var?</summary><div class="body">DSM 7.0 veya üstünü çalıştıran bir Synology NAS, üzerinde bir DSM hesabı ve Android 7+, iOS 16+, macOS 12+ veya Windows çalıştıran bir cihaz. NAS'a hiçbir şeyin kurulması gerekmez - uygulama zaten orada olan DSM'nin kendi API'lerini kullanır.</div></details>
     <details><summary>Hangi adresi ve bağlantı noktasını girmeliyim?</summary><div class="body">Kendi ağınızda, NAS'un yerel IP adresi ve DSM'in bağlantı noktası - HTTPS açıkken 5001, HTTPS kapalıyken 5000. Bir ana makine adı veya özel bir alan adı da girebilirsiniz. Adreslerle hiç uğraşmak istemiyorsanız Bağlantı Türü'nü QuickConnect'e çevirin ve QuickConnect ID'nizi girin.</div></details>
     <details><summary>SSL Sertifikasını Doğrula neden varsayılan olarak kapalı?</summary><div class="body">Çünkü çoğu DiskStation, bir genel otorite tarafından imzalanmadığı için bağlantı yine şifreli olsa bile doğrulamadan geçemeyen, otomatik imzalı bir sertifika sunar. Doğrulamayı kapalı bırakmak bu sertifikayı kabul eder. Örneğin Let's Encrypt'ten gerçek bir sertifika kurduysanız doğrulamayı açın.</div></details>
     <details><summary>Yönlendiricimde bağlantı noktaları açmam gerekiyor mu?</summary><div class="body">Hayır. Kendi ağınızda hiçbir şeyin yönlendirilmesi gerekmez. Dışarıdan QuickConnect bağlantıyı sizin için aktarır ve VPN de çalışır. Bağlantı noktası yönlendirme yalnızca internetten doğrudan bir yol istiyorsanız ya da ağınızın dışından RTSP üzerinden kamera canlı görüntüsü istiyorsanız gerekir.</div></details>
-    <details><summary>Bağlantı zaman aşımı diyor. Şimdi ne yapmalı?</summary><div class="body">Bu mesaj, uygulamanın hiç yanıt alamadığı anlamına gelir; bu da neredeyse her zaman adres, bağlantı noktası ya da telefonun bulunduğu ağdır. HTTPS'nin bağlantı noktasıyla eşleştiğini, yerel IP kullanıyorsanız telefonun NAS ile aynı ağda olduğunu ve DSM'in kendi web arayüzünün telefonun tarayıcısında aynı adres ve bağlantı noktasıyla yüklendiğini kontrol edin.</div></details>
-    <details><summary>Birden fazla NAS ekleyebilir miyim?</summary><div class="body">Evet, istediğiniz kadar. Her biri kendi kimlik bilgilerini, pano düzenini ve ayarlarını tutar ve aralarında cihaz listesinden geçiş yaparsınız. Bkz. <a href="/tr/guide/multi-nas/">birden fazla NAS cihazı</a>.</div></details>
+    <details><summary>Bağlantının zaman aşımına uğradığını söylüyor. Şimdi ne yapmalı?</summary><div class="body">Bu mesaj, uygulamanın hiç yanıt alamadığı anlamına gelir; bu da neredeyse her zaman adres, bağlantı noktası ya da telefonun bulunduğu ağdır. HTTPS'nin bağlantı noktasıyla eşleştiğini, yerel IP kullanıyorsanız telefonun NAS ile aynı ağda olduğunu ve DSM'in kendi web arayüzünün telefonun tarayıcısında aynı adres ve bağlantı noktasıyla yüklendiğini kontrol edin.</div></details>
+    <details><summary>Birden fazla NAS ekleyebilir miyim?</summary><div class="body">Evet, istediğiniz kadar. Her biri kendi kimlik bilgilerini tutar. Pano düzeni ve ayarlar hepsi tarafından paylaşılır ve aralarında cihaz listesinden geçiş yaparsınız. Bkz. <a href="/tr/guide/multi-nas/">birden çok NAS cihazı</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Sırayla kurulum">Sırayla kurulum, 5 adımın 1. ve 2. adımı: Neye ihtiyacınız var ve NAS'unuzu ekleyin. <a href="/tr/guide/home/">Sıradaki kurulum: ilk panonuz &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Son güncelleme: <time datetime="2026-12-06">6 Aralık 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury için FuryPath</a>, VRRooM, VERTEX2, DIVA ve diğer HDFury HDMI işlemcilerini ağınız üzerinden kontrol eder: EDID, HDR, Dolby Vision, CEC ve eARC, iPhone, Android, Mac ve Windows üzerinde.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> ağınızdaki UPS'leri izler, CyberPower, APC, Eaton veya Tripp Lite: pil, çalışma süresi, yük ve voltaj SNMP veya NUT üzerinden canlı, pile geçtiği anda bir uyarıyla.</li><li><a href="https://miyarahub.com/avr-maestro/">Denon ve Marantz için AVR Maestro</a>, AV alıcınızın kumandasıdır: bölgeler, ses modları, Audyssey ve HEOS, iPhone, iPad, Android, Mac ve Windows üzerinde.</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle için UC Remote</a>, Remote Two ve Remote 3 için ücretsiz bir Android uygulamasıdır: etkinlikler, varlıklar, şu an çalan ve ana ekran widget'ları.</li><li><a href="https://miyarahub.com/projector-pilot/">Epson için Projector Pilot</a>, Epson projektörünüzü Wi-Fi üzerinden ESC/VP21 ve PJLink ile kontrol eder: güç, görüntü, HDR, lens belleği ve keystone, Android üzerinde.</li></ul>
     </nav>
     <div class="flinks"><a href="/tr/">Ana sayfa</a><a href="/tr/guide/">Kullanım Kılavuzu</a><a href="/tr/guide/getting-started/">Başlarken</a><a href="/tr/compatible-nas/">Uyumluluk</a><a href="/tr/best-synology-nas-app/">Neden geçmeli</a><a href="/tr/synology-app-for-iphone/">iPhone & iPad</a><a href="/tr/synology-app-for-android/">Android</a><a href="/tr/synology-app-for-mac-windows/">Mac & Windows</a><a href="/tr/ds-finder-alternative/">DS finder ile karşılaştırma</a><a href="/tr/help/">Yardım</a><a href="/tr/privacy/">Gizlilik</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hata bildir</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Son sürüm: Syno Manager <span class="release-version">3.9.1</span>, <span class="release-os">Android, iOS, macOS ve Windows</span> için, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager bağımsız bir uygulamadır; Synology Inc. ile bağlantılı değildir, onun tarafından onaylanmamış veya desteklenmemiştir. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ve QuickConnect, Synology Inc.'in ticari markalarıdır.</p>
   </div>
 </footer>

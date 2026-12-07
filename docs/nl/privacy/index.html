@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy - wat Syno Manager verstuurt" />
 <meta name="twitter:description" content="Je NAS-gegevens blijven van jou. Crashrapporten staan standaard aan, analytics alleen als je dat kiest." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Stuurt Syno Manager mijn NAS-gegevens ergens naartoe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nee. Je telefoon verbindt rechtstreeks met je NAS, via je lokale netwerk of de route op afstand die je hebt ingesteld. Er zit geen MiyaraHub-server in dat pad, dus je bestanden, foto's, camerabeelden, logboeken, gebruikscijfers en configuratie bereiken ons of wie dan ook nooit."
+        "text": "Nee. Je telefoon verbindt rechtstreeks met je NAS. Er zit geen MiyaraHub-server in dat pad, dus je bestanden, foto's, camerabeelden, logboeken, gebruikscijfers en configuratie bereiken ons of wie dan ook nooit."
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "Verlaat er helemaal niets mijn telefoon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Je NAS-gegevens niet, maar een paar dingen wel, en elk daarvan wordt op deze pagina benoemd. Op Android en iOS gaan crashrapporten naar Firebase Crashlytics: ze staan standaard aan, netwerkadressen en hostnamen in appfouten worden eerst gemaskeerd, en je kunt ze uitzetten in Instellingen > Info > Juridisch. Gebruiksanalyse gaat alleen naar Firebase Analytics als je ja zegt op een eenmalige vraag, en je kunt dat antwoord op dezelfde plek wijzigen. Bij inloggen met QuickConnect vragen we de servers van Synology om je NAS te vinden, en de DSM-updatecontrole stuurt alleen het model van je NAS naar Synology, met een eigen schakelaar in Instellingen. De apps voor macOS en Windows starten Firebase nooit."
+        "text": "Je NAS-data niet, maar een paar dingen wel. Op Android en iOS gaan crashrapporten naar Firebase Crashlytics: standaard aan, met adressen en hostnamen in app-fouten gemaskeerd, en een schakelaar onder Settings › About › Legal. Gebruiksanalyses gaan alleen naar Firebase Analytics als je ze zelf inschakelt, en dat wijzig je op dezelfde plek. Een aanmelding via QuickConnect vraagt de servers van Synology je NAS te vinden, en de DSM-updatecontrole stuurt alleen je NAS-model naar Synology. De apps voor macOS en Windows starten Firebase nooit."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Waar worden mijn NAS-inloggegevens opgeslagen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In de beveiligde opslag van het platform - de Keychain op iOS en de door Keystore ondersteunde opslag op Android - nooit in platte tekst. Ze zijn bovendien uitdrukkelijk uitgesloten van de cloudback-up en apparaatoverdracht van Android, dus een telefoon terugzetten vanaf een back-up neemt je NAS-wachtwoorden niet mee."
+        "text": "In de beveiligde opslag van het platform - de Keychain op iOS, de op Keystore gebaseerde opslag op Android - nooit als platte tekst, en uitdrukkelijk uitgesloten van Android-cloudback-up en apparaatoverdracht. Op iPhone en iPad bevat een versleutelde apparaatback-up ze wel."
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "Stuurt de assistent mijn vragen naar een server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nee. Hij draait een model dat al op je apparaat staat - Gemini Nano via AICore op Android, Apple Intelligence op iOS. Het werkt zonder netwerk, en de build van de app faalt als er ergens in de assistent een cloudhost, cloud-SDK of API-sleutel opduikt."
+        "text": "Nee. Het draait een model dat al op je apparaat staat en werkt met het netwerk uit. Een test in de testsuite van de app faalt als de code van de assistent een cloud-eindpunt van Gemini, Vertex AI of OpenAI noemt of een hard-gecodeerde API-sleutel bevat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Zijn er advertenties of trackers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De app bevat geen advertenties, geen abonnementen en geen aankopen in de app. Gebruiksanalyse staat uit tenzij je ervoor kiest, en de Android-app verwijdert de machtigingen voor de advertentie-ID."
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/nl/">Home</a> &rsaquo; Privacy</div>
     <div class="eyebrow">Privacy</div>
     <h1>Wat de telefoon verlaat, <span class="g">en wat niet</span></h1>
-    <p>Concreet in plaats van geruststellend. Hieronder staat wat de app echt doet, inclusief alles wat wordt verzonden en de schakelaar die het stopt.</p>
+    <p>Syno Manager praat rechtstreeks met je NAS, zonder MiyaraHub-server ertussen. Hieronder staat wat de app echt doet, inclusief alles wat wel wordt verzonden en de schakelaar die het stopt.</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>Je bestanden, foto's en camerastreams</td><td class="yes">Van telefoon rechtstreeks naar NAS, via de route die je hebt ingesteld.</td></tr>
         <tr><td>Je DSM-gebruikersnaam, wachtwoord en 2FA-apparaattoken</td><td class="yes">De keychain of keystore van het apparaat. Nergens naartoe verzonden behalve naar je NAS, om in te loggen.</td></tr>
         <tr><td>Je vragen aan de assistent en de antwoorden</td><td class="yes">Nergens. Verwerkt door een model op het apparaat.</td></tr>
-        <tr><td>App-instellingen - thema, indeling, polling, eenheden</td><td class="yes">Het apparaat, tenzij je ze zelf exporteert.</td></tr>
+        <tr><td>App-instellingen - thema, indeling, eenheden</td><td class="yes">Het apparaat, tenzij je ze zelf exporteert.</td></tr>
         <tr><td><b>Crashrapporten</b></td><td><b>Firebase Crashlytics</b>, op Android en iOS. Standaard aan, met een schakelaar in Instellingen &rsaquo; Info &rsaquo; Juridisch. Zie hieronder.</td></tr>
         <tr><td><b>Gebruiksanalyse</b></td><td><b>Firebase Analytics</b>, op Android en iOS, en alleen als je ervoor kiest. Uit tot je ja zegt. Zie hieronder.</td></tr>
         <tr><td><b>Het model van je NAS</b>, voor de DSM-updatecontrole</td><td><b>Synology</b> (www.synology.com). Standaard aan, met een schakelaar in Instellingen; als die uit staat, wordt er niets verzonden.</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>De beveiligde opslag van het platform.</b> De Keychain op iOS en macOS; de door Keystore ondersteunde versleutelde opslag op Android. Nooit in platte tekst en nooit in een gewoon voorkeurenbestand.</li>
-      <li><b>Uitgesloten van apparaatback-ups.</b> De app sluit zijn bestanden met beveiligde opslag uitdrukkelijk uit van de cloudback-up van Android <em>en</em> van apparaatoverdracht, dus een telefoon terugzetten of overzetten neemt je NAS-wachtwoorden niet mee. Je voert ze eenmalig opnieuw in.</li>
+      <li><b>Uitgesloten van Android-apparaatback-ups.</b> De app sluit zijn bestanden met beveiligde opslag uitdrukkelijk uit van de cloudback-up van Android <em>en</em> apparaatoverdracht, dus een Android-telefoon terugzetten of migreren brengt je NAS-wachtwoorden niet mee. Je voert ze één keer opnieuw in. Op iPhone en iPad houdt de keychain ze in een versleutelde apparaatback-up, dus een teruggezette of gemigreerde iPhone behoudt ze.</li>
       <li><b>Uitgesloten van de eigen instellingenexport van de app.</b> Het bestand van <a href="/nl/guide/backup-restore/">Back-up &amp; herstel</a> bevat bewust geen verbindingen, wachtwoorden of sessies - een draagbaar bestand met NAS-wachtwoorden erin is een draagbaar bestand met NAS-wachtwoorden erin.</li>
       <li><b>Gewist wanneer onleesbaar.</b> Als opgeslagen inloggegevens niet kunnen worden ontsleuteld - wat kan gebeuren na het terugzetten op nieuwe hardware - wist de app ze en vraagt hij je aan te melden, in plaats van het opnieuw te proberen met iets wat hij niet kan lezen.</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">De assistent</div>
-      <h2>Afgedwongen door de build, niet door een belofte</h2>
+      <h2>Gecontroleerd door een test, niet door een belofte</h2>
       <p class="lead">De <a href="/nl/guide/assistant/">assistent op het apparaat</a> gebruikt een model dat al op je telefoon staat. Je vraag, de gegevens van je NAS en het antwoord verlaten het apparaat nooit, en het werkt met het netwerk uitgeschakeld.</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">Het deel dat je duidelijk moet horen: dit is geen beleid dat iemand moet onthouden. Een controle in de build van de app <b>faalt</b> als er ergens in de code van de assistent een cloudhost, een cloud-SDK of een API-sleutel verschijnt. De garantie is structureel.</p>
+    <p style="color:var(--steel);max-width:74ch">Het deel dat duidelijk gezegd moet worden: dit is geen beleid dat iemand hoeft te onthouden. Een test in de testsuite van de app <b>faalt</b> als de code van de assistent een cloud-eindpunt van Gemini, Vertex AI of OpenAI noemt, een cloudmodelklasse of een hard-gecodeerde API-sleutel.</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Stuurt Syno Manager mijn NAS-gegevens ergens naartoe?</summary><div class="body">Nee. Je telefoon verbindt rechtstreeks met je NAS. Er zit geen MiyaraHub-server in dat pad, dus je bestanden, foto's, camerabeelden, logboeken, gebruikscijfers en configuratie bereiken ons of wie dan ook nooit.</div></details>
     <details><summary>Verlaat er helemaal niets mijn telefoon?</summary><div class="body">Je NAS-gegevens niet, maar een paar dingen wel. Op Android en iOS gaan crashrapporten naar Firebase Crashlytics: standaard aan, met gemaskeerde adressen en hostnamen in appfouten, en een schakelaar in Instellingen &rsaquo; Info &rsaquo; Juridisch. Gebruiksanalyse gaat alleen naar Firebase Analytics als je ervoor kiest, en dat kun je op dezelfde plek wijzigen. Bij inloggen met QuickConnect vragen we de servers van Synology om je NAS te vinden, en de DSM-updatecontrole stuurt alleen het model van je NAS naar Synology. De apps voor macOS en Windows starten Firebase nooit.</div></details>
-    <details><summary>Waar worden mijn NAS-inloggegevens opgeslagen?</summary><div class="body">In de beveiligde opslag van het platform - de Keychain op iOS, de door Keystore ondersteunde opslag op Android - nooit in platte tekst, en uitdrukkelijk uitgesloten van de cloudback-up en apparaatoverdracht van Android.</div></details>
-    <details><summary>Stuurt de assistent mijn vragen naar een server?</summary><div class="body">Nee. Hij draait een model dat al op je apparaat staat en werkt zonder netwerk. De build van de app faalt als er ergens in de assistent een cloudhost, SDK of API-sleutel opduikt.</div></details>
+    <details><summary>Waar worden mijn NAS-inloggegevens opgeslagen?</summary><div class="body">In de beveiligde opslag van het platform - de Keychain op iOS, de op Keystore gebaseerde opslag op Android - nooit als platte tekst, en uitdrukkelijk uitgesloten van Android-cloudback-up en apparaatoverdracht. Op iPhone en iPad bevat een versleutelde apparaatback-up ze wel.</div></details>
+    <details><summary>Stuurt de assistent mijn vragen naar een server?</summary><div class="body">Nee. Het draait een model dat al op je apparaat staat en werkt met het netwerk uit. Een test in de testsuite van de app faalt als de code van de assistent een cloud-eindpunt van Gemini, Vertex AI of OpenAI noemt of een hard-gecodeerde API-sleutel bevat.</div></details>
     <details><summary>Zijn er advertenties of trackers?</summary><div class="body">De app bevat geen advertenties, geen abonnementen en geen aankopen in de app. Gebruiksanalyse staat uit tenzij je ervoor kiest, en de Android-app verwijdert de machtigingen voor de advertentie-ID.</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NASのヘルプとトラブルシューティング - Syno Manager" />
 <meta name="twitter:description" content="接続タイムアウト、証明書エラー、2FA、表示されないタブ、空白の写真タイル、外出先でのカメラの不具合、古いウィジェットなど、それぞれの意味を解説します。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager に「接続タイムアウト」と表示されます。どういう意味ですか？",
+      "name": "接続がタイムアウトしたと表示されます。これはどういう意味ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "指定したアドレスとポートで、何も応答がなかったということです。認証情報は試されていません。HTTPSとポートが合っているか（HTTPSオンなら5001、オフなら5000）、スマートフォンがNASに到達できるネットワークにあるか、DSM自体のウェブインターフェースがスマートフォンのブラウザーで同じアドレスで開けるかを確認してください。"
+        "text": "指定したアドレスとポートで何も応答がなく、認証情報は試されていないということです。HTTPSとポートが合っているか、スマートフォンがNASに到達できるネットワークにあるか、DSM自体のウェブインターフェースがスマートフォンのブラウザーで同じアドレスで開けるかを確認してください。"
       }
     },
     {
       "@type": "Question",
-      "name": "パスワードが正しいのに「認証情報が無効」と表示されるのはなぜですか？",
+      "name": "パスワードが正しいのに、アカウントがない、またはパスワードが違うと表示されるのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NASが応答したうえで、サインインを拒否したからです。入力ミスがないか、アカウントで2段階認証を使っていないか（2FAの切り替えがオンである必要があります）、コントロールパネルのセキュリティ、アカウントにあるDSMの自動ブロック一覧で、繰り返しの試行によりスマートフォンのアドレスがブロックされていないかを確認してください。"
+        "text": "NASが応答したうえで、サインインを拒否したからです。入力ミスがないか、アカウントで2FAを使っていないか、繰り返しの試行によりスマートフォンのアドレスがブロックされていないかをDSMの自動ブロック一覧で確認してください。"
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "あるはずのタブが表示されないのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "そのタブの元となるパッケージがNASにインストールされていないか、サブビューが非表示になっています。アプリは接続時にNASができることを読み取るため、そのあとにインストールしたパッケージは更新が必要です。下に引っ張って更新するか、アプリを開き直してください。"
+        "text": "そのタブの元となるパッケージがインストールされていないか、サブビューが非表示になっています。接続したあとにインストールしたパッケージは更新が必要です。下に引っ張って更新するか、アプリを開き直してください。"
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "自宅ではカメラが動くのに、外出先では動きません。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NASの設定で「DSMポート経由でカメラのライブビューをトンネリング」をオンにしてください。オフの場合、ライブビューはポート554のRTSPに直接接続しますが、通常はネットワークの外から到達できません。"
+        "text": "「DSMポート経由でカメラのライブビューをトンネリング」をオンにしてください。オフの場合、ライブビューはポート554のRTSPを必要としますが、通常は外部から到達できません。"
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "写真が空白のタイルで表示されます。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DSM 7.2.2以降では、NASがHEICファイルのプレビューを作成しなくなり、Syno Manager がそれらをデバイス上でデコードします。HEIC以外の古い写真も空白の場合は、NASのサムネイルが本当にない状態です。写真画面の再インデックスで、NASに再作成させてください。"
+        "text": "DSM 7.2.2以降ではNASがHEIC写真のプレビューを作成しなくなったため、HEIC写真はデバイス上でデコードされます。古い写真も空白の場合は、写真画面の再インデックスを使ってください。"
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "ウィジェットの数値が古いのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ウィジェットをいつ更新してよいかを決めるのはAndroidとiOSであり、どちらもバッテリー節約のために更新を制限しているからです。まさにこの理由で、各ウィジェットにデータを取得した時刻が表示されます。アプリを開くのが、最も確実な更新方法です。"
+        "text": "ウィジェットをいつ更新してよいかを決めるのはOSだからです。まさにこの理由で、各ウィジェットにデータを取得した時刻が表示されます。アプリを開くのが、最も確実な更新方法です。"
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; ヘルプ</div>
     <div class="eyebrow">ヘルプ</div>
     <h1>何かが<span class="g">おかしい</span>とき</h1>
-    <p>ほとんどの問題は、いくつかのパターンに分類できます。以下では、それぞれの症状が実際に何を意味するかを説明します。それが解決への一番の近道であることがほとんどです。</p>
+    <p>Syno Managerアプリの問題のほとんどは、いくつかの型のどれかに当てはまります。以下では、それぞれについて、その症状が実際に何を意味するかを説明します。それが、たいてい解決への近道です。</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">接続</div>
-      <h2>「接続タイムアウト」</h2>
+      <h2>「The connection timed out」</h2>
       <p class="lead">これは<b>何も応答がなかった</b>ことを意味します。認証情報は試されていないため、原因はアドレス、ポート、またはネットワークのいずれかで、パスワードではありません。</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>DSMのファイアウォールを確認します。</b>コントロールパネル &rsaquo; セキュリティ &rsaquo; ファイアウォール。特定のアドレスだけを許可するルールがあると、それ以外のスマートフォンはブロックされます。</li>
       <li><b>NASが起動しているか確認します。</b>スリープ中のNASは応答しません。まず<a href="/ja/guide/wake-on-lan/">起こして</a>ください。</li>
     </ol>
+    <p style="margin-top:18px">接続に失敗したときにアプリが表示するすべてのメッセージと、それを解決する確認項目：<a href="/ja/guide/cannot-connect/">アプリがNASに接続できない</a>。</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">サインイン</div>
-      <h2>「認証情報が無効」または証明書エラー</h2>
+      <h2>「No such account or incorrect password」または証明書エラー</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>メッセージ</th><th>意味</th><th>対処</th></tr></thead>
       <tbody>
-        <tr><td>認証情報が無効</td><td>NASが応答したうえで、サインインを拒否しました。アドレスとポートは正しいです。</td><td>ユーザー名とパスワードを確認してください。アカウントで2FAを使っていないか確認してください。切り替えがオンである必要があります。失敗した試行でアドレスがブロックされていないか、<b>コントロールパネル &rsaquo; セキュリティ &rsaquo; アカウント</b>のDSMの自動ブロック一覧を確認してください。</td></tr>
+        <tr><td>アカウントがない、またはパスワードが違います</td><td>NASが応答したうえで、サインインを拒否しました。アドレスとポートは正しいです。</td><td>ユーザー名とパスワードを確認してください。アカウントで2FAを使っていないか確認してください。切り替えがオンである必要があります。失敗した試行でアドレスがブロックされていないか、<b>コントロールパネル &rsaquo; セキュリティ &rsaquo; アカウント</b>のDSMの自動ブロック一覧を確認してください。</td></tr>
         <tr><td>証明書エラー</td><td>HTTPSがオンで、証明書の検証もオンのまま、自己署名証明書に接続しています。</td><td><b>SSL証明書を検証</b>をオフにしてください。ほとんどのDiskStationは自己署名証明書を使用しており、どちらの設定でも接続は暗号化されたままです。</td></tr>
         <tr><td>2FA が必要</td><td>アカウントが2段階認証を使っていますが、切り替えがオフです。</td><td>NASの設定で<b>2段階認証（2FA）</b>をオンにして、再接続してください。</td></tr>
         <tr><td>2FAコードが拒否される</td><td>原因はたいていコードではなく時計です。</td><td>コードは現在時刻から生成されます。スマートフォンの時計とNASの時計を確認してください。NASの時刻ソースは、ホーム画面のクイック統計の行に表示されます。</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">よくある質問</div>
       <h2>トラブルシューティングに関するよくある質問</h2>
     </div>
-    <details open><summary>「接続タイムアウト」と表示されます。どういう意味ですか？</summary><div class="body">指定したアドレスとポートで何も応答がなく、認証情報は試されていないということです。HTTPSとポートが合っているか、スマートフォンがNASに到達できるネットワークにあるか、DSM自体のウェブインターフェースがスマートフォンのブラウザーで同じアドレスで開けるかを確認してください。</div></details>
-    <details><summary>パスワードが正しいのに「認証情報が無効」と表示されるのはなぜですか？</summary><div class="body">NASが応答したうえで、サインインを拒否したからです。入力ミスがないか、アカウントで2FAを使っていないか、繰り返しの試行によりスマートフォンのアドレスがブロックされていないかをDSMの自動ブロック一覧で確認してください。</div></details>
+    <details open><summary>接続がタイムアウトしたと表示されます。これはどういう意味ですか？</summary><div class="body">指定したアドレスとポートで何も応答がなく、認証情報は試されていないということです。HTTPSとポートが合っているか、スマートフォンがNASに到達できるネットワークにあるか、DSM自体のウェブインターフェースがスマートフォンのブラウザーで同じアドレスで開けるかを確認してください。</div></details>
+    <details><summary>パスワードが正しいのに、アカウントがない、またはパスワードが違うと表示されるのはなぜですか？</summary><div class="body">NASが応答したうえで、サインインを拒否したからです。入力ミスがないか、アカウントで2FAを使っていないか、繰り返しの試行によりスマートフォンのアドレスがブロックされていないかをDSMの自動ブロック一覧で確認してください。</div></details>
     <details><summary>あるはずのタブが表示されないのはなぜですか？</summary><div class="body">そのタブの元となるパッケージがインストールされていないか、サブビューが非表示になっています。接続したあとにインストールしたパッケージは更新が必要です。下に引っ張って更新するか、アプリを開き直してください。</div></details>
     <details><summary>自宅ではカメラが動くのに、外出先では動きません。</summary><div class="body">「DSMポート経由でカメラのライブビューをトンネリング」をオンにしてください。オフの場合、ライブビューはポート554のRTSPを必要としますが、通常は外部から到達できません。</div></details>
     <details><summary>写真が空白のタイルで表示されます。</summary><div class="body">DSM 7.2.2以降ではNASがHEIC写真のプレビューを作成しなくなったため、HEIC写真はデバイス上でデコードされます。古い写真も空白の場合は、写真画面の再インデックスを使ってください。</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS verbinden - Syno Manager Einrichtung" />
 <meta name="twitter:description" content="Füge dein Synology NAS in unter einer Minute hinzu: Adresse und Port, HTTPS, selbstsignierte Zertifikate, QuickConnect, 2FA und Hilfe bei Verbindungsproblemen." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Eine unabhängige App zum Überwachen und Verwalten eines Synology-NAS von Android, iOS, macOS und Windows aus. Live-Messwerte für System, Speicher und Netzwerk, Docker- und Paket-Zentrum-Steuerung, Live-Ansicht der Surveillance Station, Synology Photos und Drive, Hyper Backup und Active Backup, Download Station, Wake-on-LAN und ein Assistent auf dem Gerät. Nicht verbunden mit, empfohlen von oder gesponsert von Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "de",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Was brauche ich, um Syno Manager zu nutzen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ein Synology NAS mit DSM 7.0 oder neuer, ein DSM-Konto darauf und ein Gerät mit Android 7+, iOS 16+, macOS 11+ oder Windows. Auf dem NAS muss nichts installiert werden - die App nutzt die eigenen APIs von DSM, die bereits vorhanden sind."
+        "text": "Ein Synology NAS mit DSM 7.0 oder neuer, ein DSM-Konto darauf und ein Gerät mit Android 7+, iOS 16+, macOS 12+ oder Windows. Auf dem NAS muss nichts installiert werden - die App nutzt die eigenen APIs von DSM, die schon vorhanden sind."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Es steht dort Verbindungs-Timeout. Was nun?",
+      "name": "Es heißt, die Verbindung sei abgelaufen. Was nun?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Diese Meldung heißt, dass die App nie eine Antwort bekommen hat, was fast immer an der Adresse, am Port oder am Netzwerk liegt, in dem das Handy ist. Prüfe, ob HTTPS zum Port passt, ob das Handy im selben Netzwerk wie das NAS ist, wenn du eine lokale IP nutzt, und ob die eigene Weboberfläche von DSM im Browser des Handys unter derselben Adresse und demselben Port lädt."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich mehr als ein NAS hinzufügen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, so viele du willst. Jedes behält seine eigenen Zugangsdaten. Dashboard-Layout und Einstellungen gelten für alle gemeinsam, und zwischen ihnen wechselst du in der Geräteliste. Siehe mehrere NAS-Geräte (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Zwei-Faktor-Authentifizierung",
+  "inLanguage": "de",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Aktiviere den Schalter im Formular NAS hinzufügen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Gib den aktuellen sechsstelligen Code deiner Authenticator-App in das Feld TOTP-Code neben dem Passwort ein."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Speichern & Verbinden. Die App meldet sich mit beidem gleichzeitig an."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Das Gerät wird gemerkt. Nach der ersten Anmeldung stellt DSM ein Gerätetoken aus, und spätere Anmeldungen überspringen den Code. Das Token wird genauso gespeichert wie das Passwort, im Schlüsselbund der Plattform."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Fragt DSM später erneut, nimmt ein Bildschirm Zwei-Faktor-Authentifizierung den Code oder einen deiner Backup-Codes entgegen, mit dem Kontrollkästchen Dieses Gerät merken."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "Die kurze Checkliste",
+  "inLanguage": "de",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Öffne DSM im Browser des Handys genau unter der Adresse und dem Port, die du eingegeben hast. Erreicht auch der Browser es nicht, liegt das Problem am Netzwerk oder an der Adresse, nicht an der App."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Prüfe, ob HTTPS zum Port passt. Port 5001 ohne HTTPS oder 5000 mit HTTPS läuft in ein Timeout. Das sind verschiedene Listener."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Schalte SSL-Zertifikat prüfen aus, wenn das NAS das mitgelieferte Zertifikat verwendet."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Prüfe das Netzwerk des Handys. Eine lokale IP ist über mobile Daten nicht erreichbar. Verbinde dich entweder mit dem WLAN oder nutze QuickConnect, eine Domain oder ein VPN."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Erlaube unter iOS den Zugriff auf das lokale Netzwerk. Einstellungen › Apps › Syno Manager › Lokales Netzwerk. Ohne ihn blockiert iOS stillschweigend Verbindungen zu Adressen in deinem eigenen Netzwerk."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Prüfe die Firewall von DSM. Systemsteuerung › Sicherheit › Firewall. Eine Regel, die nur bestimmte Adressen zulässt, blockiert ein Handy, das keine davon ist."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Prüfe die automatische Sperre. Systemsteuerung › Sicherheit › Konto. Wiederholte fehlgeschlagene Anmeldungen können die Adresse deines Handys sperren; sie steht dort in der Liste und lässt sich entfernen."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/de/">Start</a> &rsaquo; <a href="/de/guide/">Benutzerhandbuch</a> &rsaquo; Erste Schritte</div>
       <div class="eyebrow">Erste Schritte</div>
       <h1>Verbunden in <span class="g">unter einer Minute</span></h1>
-      <p>Auf dem NAS wird nichts installiert. Syno Manager spricht mit den eigenen APIs von DSM, die schon laufen - du sagst nur, wo deine DiskStation ist und wer du bist.</p>
+      <p>Syno Manager verbindet sich mit deinem Synology NAS, ohne dass darauf etwas installiert werden muss. Es nutzt die eigenen APIs von <a href="/de/guide/glossary/#dsm">DSM</a>, die ohnehin laufen - du sagst nur, wo deine DiskStation steht und wer du bist.</p>
     </div>
     <div class="hero-shot"><img alt="Das Formular NAS hinzufügen in Syno Manager" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Ein Synology NAS</td><td>Jedes Modell mit <b>DSM 7.0 oder neuer</b>. Darauf wird nichts installiert - die App nutzt dieselben APIs wie die Weboberfläche von DSM.</td></tr>
         <tr><td>Ein DSM-Konto</td><td>Dein normaler DSM-Benutzername und dein Passwort. Ein Administratorkonto sieht alles; ein Nicht-Administrator sieht, was DSM ihm zeigt, und die App blendet den Rest aus, statt Steuerelemente zu zeigen, die abgelehnt würden.</td></tr>
-        <tr><td>Dein Gerät</td><td><b>Android 7.0</b> oder neuer, <b>iOS 16.0</b> oder neuer, <b>macOS 11.0</b> oder neuer oder <b>Windows</b>. Dieselbe App auf allen vieren.</td></tr>
-        <tr><td>Ein Weg zum NAS</td><td>Dasselbe lokale Netzwerk, ein VPN hinein, eine eigene Domain oder QuickConnect. Jeder einzelne reicht.</td></tr>
+        <tr><td>Dein Gerät</td><td><b>Android 7.0</b> oder neuer, <b>iOS 16.0</b> oder neuer, <b>macOS 12.0</b> oder neuer oder <b>Windows</b>. Dieselbe App auf allen vieren.</td></tr>
+        <tr><td>Ein Weg zum NAS</td><td>Dasselbe lokale Netzwerk, ein <a href="/de/guide/glossary/#vpn">VPN</a> dorthin, eine eigene Domain oder <a href="/de/guide/glossary/#quickconnect">QuickConnect</a>. Jedes davon genügt.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Du brauchst kein Administratorkonto</b>, nur um nachzusehen. Das Überwachen funktioniert mit jedem DSM-Benutzer. Steuerungsaktionen - einen Container neu starten, ein Backup ausführen, ein Laufwerk auswerfen - brauchen die Berechtigung, die DSM selbst für diese Aktion verlangt, und die App meldet eine Ablehnung, statt so zu tun, als hätte es geklappt.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Wo deine ID steht.</b> In DSM unter <b>Systemsteuerung &rsaquo; Externer Zugriff &rsaquo; QuickConnect</b>. Dort muss es zuerst aktiviert sein.</li>
       <li><b>Was es dich kostet.</b> Das Relay fügt Latenz hinzu, daher laden Vorschaubilder und Live-Ansicht langsamer als in deinem eigenen Netzwerk. Alles funktioniert trotzdem.</li>
-      <li><b>Was es dir spart.</b> Keine Portweiterleitung, kein Dynamic-DNS, das du aktuell halten musst, und nichts, was auf deiner Seite dem Internet ausgesetzt ist.</li>
+      <li><b>Was es dir erspart.</b> Keine <a href="/de/guide/glossary/#port-forwarding">Portweiterleitung</a>, kein dynamisches DNS, das du aktuell halten musst, und nichts, was auf deiner Seite ins Internet freigegeben ist.</li>
     </ul>
-    <div class="note"><b>Du kannst beides haben.</b> Fügst du dasselbe NAS zweimal hinzu - einmal per lokaler IP, einmal per QuickConnect -, hast du einen schnellen Eintrag für zu Hause und einen verlässlichen für unterwegs. Das sind getrennte Einträge mit getrennten Layouts, nimm also, was dir gerade näher ist.</div>
+    <div class="note"><b>Du kannst beides haben.</b> Wenn du dasselbe NAS zweimal hinzufügst - einmal per lokaler IP, einmal per QuickConnect -, hast du einen schnellen Eintrag für zu Hause und einen zuverlässigen für unterwegs. Es sind getrennte Einträge, nimm also den, der dir gerade näher liegt.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Zwei-Faktor-Authentifizierung</h2>
-      <p class="lead">Wenn dein DSM-Konto durch eine Authenticator-App geschützt ist, schalte <b>Zwei-Faktor-Authentifizierung (2FA)</b> vor dem Speichern ein. Die App fragt direkt nach Annahme des Passworts nach deinem sechsstelligen Code.</p>
+      <p class="lead">Wenn dein DSM-Konto durch eine Authenticator-App geschützt ist, schalte vor dem Speichern die <b>Zwei-Faktor-Authentifizierung (2FA)</b> ein. Dann erscheint im Formular NAS hinzufügen selbst ein Feld <b>TOTP-Code</b>.</p>
     </div>
     <ol class="steps">
       <li><b>Aktiviere den Schalter</b> im Formular NAS hinzufügen.</li>
-      <li><b>Speichern &amp; Verbinden.</b> Die App meldet sich an, und DSM fragt nach dem zweiten Faktor.</li>
-      <li><b>Gib den Code</b> aus deiner Authenticator-App ein.</li>
-      <li><b>Wähle, ob dieses Gerät gemerkt werden soll.</b> Wenn ja, stellt DSM ein Geräte-Token aus, und dieses Handy wird nicht erneut nach einem Code gefragt. Das Token wird genauso gespeichert wie das Passwort, im Schlüsselbund der Plattform.</li>
+      <li><b>Gib den aktuellen sechsstelligen Code</b> deiner Authenticator-App in das Feld <b>TOTP-Code</b> neben dem Passwort ein.</li>
+      <li><b>Speichern &amp; Verbinden.</b> Die App meldet sich mit beidem gleichzeitig an.</li>
+      <li><b>Das Gerät wird gemerkt.</b> Nach der ersten Anmeldung stellt DSM ein Gerätetoken aus, und spätere Anmeldungen überspringen den Code. Das Token wird genauso gespeichert wie das Passwort, im Schlüsselbund der Plattform.</li>
+      <li><b>Fragt DSM später erneut</b>, nimmt ein Bildschirm <b>Zwei-Faktor-Authentifizierung</b> den Code oder einen deiner Backup-Codes entgegen, mit dem Kontrollkästchen <b>Dieses Gerät merken</b>.</li>
     </ol>
     <div class="note warn"><b>Wenn Codes abgelehnt werden</b>, prüfe die Uhr. Authenticator-Codes werden aus der aktuellen Uhrzeit berechnet, ein Handy oder NAS mit abgedrifteter Uhr erzeugt oder erwartet also die falsche Zahl. Die Zeitquelle des NAS steht in der Schnellstatus-Zeile des <a href="/de/guide/home/">Startbildschirms</a>.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Was es sagt</th><th>Was es bedeutet</th></tr></thead>
       <tbody>
-        <tr><td>Verbindungs-Timeout</td><td>Nichts hat geantwortet. Die Adresse, der Port oder das Netzwerk, in dem das Handy ist - nicht die Zugangsdaten, die nie ausprobiert wurden.</td></tr>
-        <tr><td>Ungültige Zugangsdaten</td><td>Das NAS hat geantwortet und die Anmeldung abgelehnt. Adresse und Port stimmen; Benutzername oder Passwort nicht.</td></tr>
+        <tr><td>Zeitüberschreitung bei der Verbindung</td><td>Nichts hat geantwortet. Die Adresse, der Port oder das Netzwerk, in dem das Handy ist - nicht die Zugangsdaten, die nie ausprobiert wurden.</td></tr>
+        <tr><td>Kein solches Konto oder falsches Passwort</td><td>Das NAS hat geantwortet und die Anmeldung abgelehnt. Adresse und Port stimmen; Benutzername oder Passwort nicht.</td></tr>
         <tr><td>Zertifikatsfehler</td><td>HTTPS ist an, und <b>SSL-Zertifikat prüfen</b> ist ebenfalls an, gegen ein selbstsigniertes Zertifikat. Schalte die Prüfung aus.</td></tr>
         <tr><td>2FA erforderlich</td><td>Das Konto nutzt Zwei-Faktor-Authentifizierung, und der Schalter ist aus. Schalte ihn ein und versuch es erneut.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="Der Startbildschirm von Syno Manager nach dem Verbinden" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Die App fragt, was dein NAS kann.</b> Sie fragt den API-Katalog von DSM ab und merkt sich die Liste. Deshalb zeigt ein NAS ohne Surveillance Station nie einen Tab Kameras, und deshalb erscheint der Bildschirm eines Pakets, sobald du es installierst.</li>
+          <li><b>Die App fragt, was dein NAS kann.</b> Sie fragt den API-Katalog von DSM ab und behält die Liste. Deshalb zeigt ein NAS ohne <a href="/de/guide/glossary/#surveillance-station">Surveillance Station</a> nie einen Kameras-Tab, und deshalb erscheint nach der Installation eines Pakets dessen Bildschirm.</li>
           <li><b>Jede unterstützte Karte ist eingeschaltet.</b> Neue Karten kommen sichtbar statt versteckt, sodass eine Funktion, die dein NAS unterstützt, auch eine ist, die du siehst. Unter <a href="/de/guide/customizing/">Anpassen</a> schaltest du Dinge aus - dort findest du sie nicht erst.</li>
           <li><b>Die MAC-Adresse des NAS wird erfasst</b>, damit <a href="/de/guide/wake-on-lan/">Wake-on-LAN</a> später funktioniert, ohne dass du sie nachschlagen musst.</li>
           <li><b>Einmal erscheint eine kurze Begrüßung.</b> Sie sagt, was die App tut und wo du etwas ändern kannst. Es gibt ein Kontrollkästchen, damit sie nicht wieder erscheint.</li>
@@ -477,7 +571,7 @@
       <li><b>Prüfe die Firewall von DSM.</b> Systemsteuerung &rsaquo; Sicherheit &rsaquo; Firewall. Eine Regel, die nur bestimmte Adressen zulässt, blockiert ein Handy, das keine davon ist.</li>
       <li><b>Prüfe die automatische Sperre.</b> Systemsteuerung &rsaquo; Sicherheit &rsaquo; Konto. Wiederholte fehlgeschlagene Anmeldungen können die Adresse deines Handys sperren; sie steht dort in der Liste und lässt sich entfernen.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/de/help/">Vollständige Anleitung zur Fehlerbehebung</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/de/guide/cannot-connect/">Jede Verbindungsmeldung, Prüfung für Prüfung</a> &nbsp; <a class="btn ghost" href="/de/help/">Vollständige Anleitung zur Fehlerbehebung</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Häufige Fragen</div>
       <h2>FAQ zur Einrichtung</h2>
     </div>
-    <details open><summary>Was brauche ich, um Syno Manager zu nutzen?</summary><div class="body">Ein Synology NAS mit DSM 7.0 oder neuer, ein DSM-Konto darauf und ein Gerät mit Android 7+, iOS 16+, macOS 11+ oder Windows. Auf dem NAS muss nichts installiert werden - die App nutzt die eigenen APIs von DSM, die bereits vorhanden sind.</div></details>
+    <details open><summary>Was brauche ich, um Syno Manager zu nutzen?</summary><div class="body">Ein Synology NAS mit DSM 7.0 oder neuer, ein DSM-Konto darauf und ein Gerät mit Android 7+, iOS 16+, macOS 12+ oder Windows. Auf dem NAS muss nichts installiert werden - die App nutzt die eigenen APIs von DSM, die schon vorhanden sind.</div></details>
     <details><summary>Welche Adresse und welchen Port gebe ich ein?</summary><div class="body">In deinem eigenen Netzwerk die lokale IP-Adresse des NAS und den Port von DSM - 5001 mit HTTPS, oder 5000 ohne HTTPS. Du kannst auch einen Hostnamen oder eine eigene Domain eingeben. Wenn du dich gar nicht mit Adressen befassen willst, stelle den Verbindungstyp auf QuickConnect und gib deine QuickConnect-ID ein.</div></details>
     <details><summary>Warum ist SSL-Zertifikat prüfen standardmäßig aus?</summary><div class="body">Weil die meisten DiskStations ein selbstsigniertes Zertifikat vorlegen, das nicht von einer öffentlichen Stelle signiert ist und deshalb die Prüfung nicht besteht, obwohl die Verbindung trotzdem verschlüsselt ist. Ist die Prüfung aus, wird dieses Zertifikat akzeptiert. Wenn du ein echtes Zertifikat installiert hast - zum Beispiel von Let's Encrypt -, schalte die Prüfung ein.</div></details>
     <details><summary>Muss ich Ports an meinem Router öffnen?</summary><div class="body">Nein. In deinem eigenen Netzwerk muss nichts weitergeleitet werden. Von außen leitet QuickConnect die Verbindung für dich weiter, und auch ein VPN funktioniert. Portweiterleitung brauchst du nur, wenn du ausdrücklich einen direkten Weg aus dem Internet willst oder die Kamera-Live-Ansicht über RTSP von außerhalb deines Netzwerks.</div></details>
-    <details><summary>Es steht dort Verbindungs-Timeout. Was nun?</summary><div class="body">Diese Meldung heißt, dass die App nie eine Antwort bekommen hat, was fast immer an der Adresse, am Port oder am Netzwerk liegt, in dem das Handy ist. Prüfe, ob HTTPS zum Port passt, ob das Handy im selben Netzwerk wie das NAS ist, wenn du eine lokale IP nutzt, und ob die eigene Weboberfläche von DSM im Browser des Handys unter derselben Adresse und demselben Port lädt.</div></details>
-    <details><summary>Kann ich mehr als ein NAS hinzufügen?</summary><div class="body">Ja, so viele du willst. Jedes behält seine eigenen Zugangsdaten, sein Dashboard-Layout und seine Einstellungen, und du wechselst in der Geräteliste zwischen ihnen. Siehe <a href="/de/guide/multi-nas/">mehrere NAS-Geräte</a>.</div></details>
+    <details><summary>Es heißt, die Verbindung sei abgelaufen. Was nun?</summary><div class="body">Diese Meldung heißt, dass die App nie eine Antwort bekommen hat, was fast immer an der Adresse, am Port oder am Netzwerk liegt, in dem das Handy ist. Prüfe, ob HTTPS zum Port passt, ob das Handy im selben Netzwerk wie das NAS ist, wenn du eine lokale IP nutzt, und ob die eigene Weboberfläche von DSM im Browser des Handys unter derselben Adresse und demselben Port lädt.</div></details>
+    <details><summary>Kann ich mehr als ein NAS hinzufügen?</summary><div class="body">Ja, so viele du willst. Jedes behält seine eigenen Zugangsdaten. Dashboard-Layout und Einstellungen gelten für alle gemeinsam, und zwischen ihnen wechselst du in der Geräteliste. Siehe <a href="/de/guide/multi-nas/">mehrere NAS-Geräte</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="In der richtigen Reihenfolge einrichten">Einrichtung der Reihe nach, Schritte 1 und 2 von 5: Was du brauchst und dein NAS hinzufügen. <a href="/de/guide/home/">Als Nächstes: dein erstes Dashboard &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,13 +604,16 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Zuletzt aktualisiert am <time datetime="2026-12-06">6. Dezember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
       <p class="more-h" id="more-h">Mehr von MiyaraHub</p>
-      <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath für HDFury</a> steuert VRRooM, VERTEX2, DIVA und andere HDFury-HDMI-Prozessoren über dein Netzwerk: EDID, HDR, Dolby Vision, CEC und eARC, auf iPhone, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> überwacht die USV in Ihrem Netzwerk, von CyberPower, APC, Eaton oder Tripp Lite: Akku, Laufzeit, Last und Spannung live über SNMP oder NUT, mit einer Meldung, sobald auf Akkubetrieb umgeschaltet wird.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro für Denon und Marantz</a> ist die Fernbedienung für deinen AV-Receiver: Zonen, Klangmodi, Audyssey und HEOS, auf iPhone, iPad, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote für Unfolded Circle</a> ist eine kostenlose Android-App für die Remote Two und die Remote 3: Aktivitäten, Entitäten, Wiedergabe und Widgets für den Startbildschirm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot für Epson</a> steuert deinen Epson-Projektor per WLAN mit ESC/VP21 und PJLink: Ein/Aus, Bild, HDR, Linsenspeicher und Trapezkorrektur, auf Android.</li></ul>
+      <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath für HDFury</a> steuert VRRooM, VERTEX2, DIVA und andere HDFury-HDMI-Prozessoren über dein Netzwerk: EDID, HDR, Dolby Vision, CEC und eARC, auf iPhone, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> überwacht die USV in Ihrem Netzwerk, von CyberPower, APC, Eaton oder Tripp Lite: Akku, Laufzeit, Last und Spannung live über SNMP oder NUT, mit einer Meldung, sobald auf Akkubetrieb umgeschaltet wird.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro für Denon und Marantz</a> ist die Fernbedienung für deinen AV-Receiver: Zonen, Klangmodi, Audyssey und HEOS, auf iPhone, iPad, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote für Unfolded Circle</a> ist eine kostenlose Android-App für die Remote Two und die Remote 3: Aktivitäten, Entitäten, Wiedergabe und Widgets für den Startbildschirm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot für Epson</a> steuert deinen Epson-Projektor über Wi-Fi mit ESC/VP21 und PJLink: Ein/Aus, Bild, HDR, Linsenspeicher und Trapezkorrektur, auf Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/de/">Start</a><a href="/de/guide/">Anleitung</a><a href="/de/guide/getting-started/">Erste Schritte</a><a href="/de/compatible-nas/">Kompatibilität</a><a href="/de/best-synology-nas-app/">Warum wechseln</a><a href="/de/synology-app-for-iphone/">iPhone & iPad</a><a href="/de/synology-app-for-android/">Android</a><a href="/de/synology-app-for-mac-windows/">Mac & Windows</a><a href="/de/ds-finder-alternative/">vs. DS finder</a><a href="/de/help/">Hilfe</a><a href="/de/privacy/">Datenschutz</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Fehler melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Aktuelle Version: Syno Manager <span class="release-version">3.9.1</span> für <span class="release-os">Android, iOS, macOS und Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager ist eine unabhängige App und steht in keiner Verbindung zu Synology Inc., wird weder von Synology Inc. unterstützt noch gesponsert. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station und QuickConnect sind Marken von Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="手机上的 Synology Photos、Drive 和摄像头 - Syno Manager" />
 <meta name="twitter:description" content="按文件夹浏览 Synology Photos，全屏滑动切换照片，设备端 HEIC 解码，浏览 Synology Drive，并实时观看 Surveillance Station。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "能在全屏模式下滑动切换照片吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。打开任意照片，向左或向右滑动即可切换到下一张或上一张，无需先返回网格，这是全屏照片查看器的常规用法，现在这个查看器也是如此。"
+        "text": "可以。打开任意照片后向左或向右滑动，即可切换到下一张或上一张，无需先返回网格视图。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "为什么我的一些 iPhone 照片在其他应用里显示为空白方块？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "在 DSM 7.2.2 及更高版本上，NAS 不再为 HEIC 文件生成预览图。Syno Manager 改为在你的设备上解码这些照片，和 Synology 自家的应用做法一样，因此最近的 iPhone 照片会显示为图片，而不是损坏的方块。"
+        "text": "在 DSM 7.2.2 及更高版本中，NAS 不再为 HEIC 文件生成预览图。Syno Manager 会改在你的设备上解码这些照片，因此最新的 iPhone 照片会正常显示，而不是一个个损坏的缩略图。"
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "不在家时能查看摄像头吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。添加 NAS 时开启“通过 DSM 端口隧道传输摄像头实时画面”，实时画面就会通过你已在使用的 DSM HTTPS 端口传输，因此无需暴露 RTSP 的 554 端口。关闭该开关时，实时画面直接连接 RTSP，在你自己的网络中更快，但该端口必须可访问。"
+        "text": "可以。添加 NAS 时打开“通过 DSM 端口隧道传输摄像头实时画面”，实时画面就会通过你已在使用的 DSM HTTPS 端口传输，因此无需开放 RTSP 端口 554。"
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "为什么有些摄像头显示“点按查看”，而不是显示画面？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "因为它们是 H.265 摄像头。DSM 只会为 H.264 摄像头生成实时快照图像，所以 H.265 摄像头在你打开其视频流之前没有静态图可显示。卡片会如实说明，而不是显示一个空框。"
+        "text": "因为它们是 H.265。DSM 只为 H.264 摄像头生成实时快照图片，所以 H.265 摄像头在打开视频流之前没有静态画面可显示。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以回放录像吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "应用提供的是实时画面。查看和导出录像请在 Surveillance Station 中进行，那里有时间轴和导出工具。"
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 媒体</div>
       <div class="eyebrow">媒体</div>
       <h1>图片、文件与<span class="g">大门口</span></h1>
-      <p>三个子视图：用于 Synology Photos 图库的 <b>Photos</b>、用于 Synology Drive 和团队文件夹的 <b>Drive</b>，以及用于 Surveillance Station 实时画面的<b>摄像头</b>。三者都可以通过 QuickConnect 使用，而不仅限于你自己的网络。</p>
+      <p>在 Syno Manager 中，Media 标签页打开三个 Synology 应用：<b>Photos</b> 用于你的 Synology Photos 照片库，<b>Drive</b> 用于 Synology Drive 和团队文件夹，<b>Cameras</b> 用于 <a href="/zh-hans/guide/glossary/#surveillance-station">Surveillance Station</a> 实时画面。这三个都可以通过 <a href="/zh-hans/guide/glossary/#quickconnect">QuickConnect</a> 使用，而不只限于你自己的网络。</p>
     </div>
     <div class="hero-shot"><img alt="带缩略图预览的 Synology Photos 图库" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">实时画面如何连接</a></li>
+      <li><a href="#if-it-fails">如果无法正常使用</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在应用中：</b><span class="path">More &rsaquo; Media &rsaquo; Photos</span>、<span class="path">More &rsaquo; Media &rsaquo; Drive</span>、<span class="path">More &rsaquo; Media &rsaquo; Cameras</span>。不在底部栏中的标签页位于 More 下。</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>相册，包括你自己的和共享的。</b>你自己的相册，以及别人与你共享的相册（通过访问密钥打开）。</li>
       <li><b>全屏并支持双指缩放。</b>点按任意照片即可。</li>
       <li>直接在手机上<b>下载或分享</b>任意照片。</li>
-      <li><b>重建图库索引。</b>当方块显示为空白时，让 NAS 重新生成缩略图，这与 DSM 自带的重建索引是同一操作，只是从这里启动。</li>
-      <li><b>离家在外也能用。</b>缩略图和完整图片可通过 QuickConnect、VPN 或移动数据加载，而不仅限于局域网。</li>
+      <li><b>重新索引照片库。</b>当图块显示为空白时，让 NAS 重建缩略图，操作与 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 自带的重新索引相同，只是从这里发起。</li>
+      <li><b>离开家也能使用。</b>缩略图和完整图片可通过 QuickConnect、<a href="/zh-hans/guide/glossary/#vpn">VPN</a> 或移动数据加载，而不只限于局域网。</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">全屏</div>
       <h2>从一张照片滑动到下一张</h2>
       <p class="lead">打开照片后，<b>向左或向右滑动</b>即可切换到下一张或上一张，无需中途退回网格。双指缩放对当前屏幕上的任何照片依然有效。</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">摄像头</div>
-      <h2>Surveillance Station 实时画面</h2>
+      <h2>我能在手机上观看 Surveillance Station 的实时画面吗？</h2>
     </div>
     <div class="with-shot left">
       <img alt="Surveillance Station 摄像头网格" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">故障排除</div>
+      <h2>如果无法正常使用</h2>
+    </div>
+    <ul>
+      <li>照片图块是空白的：请参阅<a href="/zh-hans/help/#photos">照片库中的空白图块</a>。</li>
+      <li>实时画面在家能用，离家不能用：请在 NAS 的配置中开启实时画面隧道。参见<a href="/zh-hans/help/#cameras">离开家时的摄像头</a>。</li>
+      <li>缺少某个视图：它的软件包未安装，或是在你连接之后才安装的（下拉刷新），或是在该标签页的 &#8942; 菜单 &rsaquo; Customize views 中被隐藏了。请参阅<a href="/zh-hans/help/#missing">帮助</a>。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常见问题</div>
       <h2>媒体 FAQ</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

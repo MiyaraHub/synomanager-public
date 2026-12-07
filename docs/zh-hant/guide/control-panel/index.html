@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="管理 Synology 使用者、排程工作與 UPS - Syno Manager" />
 <meta name="twitter:description" content="在手機上管理 Synology 使用者帳號（系統帳號受到保護）、執行並切換排程工作，並查看 UPS 電量與預估續航時間。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款獨立的 App，可在 Android、iOS、macOS 與 Windows 上監控並管理 Synology NAS。提供即時的系統、儲存空間與網路讀數，Docker 與套件中心控制、Surveillance Station 即時檢視、Synology Photos 與 Drive、Hyper Backup 與 Active Backup、Download Station、Wake-on-LAN，以及裝置端助理。與 Synology Inc. 無關聯，亦未獲其認可或贊助。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "zh-Hant",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "可以在 App 裡新增或編輯 DSM 使用者嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。可以新增使用者、編輯詳細資料、變更密碼或刪除帳號。系統帳號 - admin、guest 與 DSM 建立的服務帳號 - 會被偵測出來並受到保護，無法刪除，因為移除其中任何一個都會讓 NAS 出現很難復原的問題。"
+        "text": "可以。可以新增使用者、編輯詳細資料、變更密碼或刪除帳號。系統帳號 - admin、guest 與 DSM 建立的服務帳號 - 會被偵測出來並受到保護，無法刪除。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "可以手動執行排程工作嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，只要是 DSM 允許手動觸發的工作，都有「立即執行」。你也可以不開啟 DSM，直接啟用或停用任何工作。"
+        "text": "可以，只要是 DSM 允許手動觸發的工作都可以。你也可以不開啟 DSM，直接啟用或停用任何工作。"
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "可以變更 NAS 在電池供電時等待多久才關機嗎？",
+      "name": "可以變更電池供電時的關機原則嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不行。App 只回報 UPS 狀態；關機原則要在 DSM 的「硬體與電源」中設定，那裡會明確說明設定的後果。"
+        "text": "不行。App 只回報 UPS 狀態；原則要在 DSM 的「硬體與電源」中設定，那裡會明確說明後果。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼看不到「電源」子檢視？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因為沒有連接 UPS，或 DSM 中已關閉 UPS 支援。App 會隱藏不存在之硬體的畫面。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/zh-hant/">首頁</a> &rsaquo; <a href="/zh-hant/guide/">使用指南</a> &rsaquo; 控制台</div>
       <div class="eyebrow">控制台</div>
       <h1>帳號、排程<span class="g">與電源</span></h1>
-      <p>四個子檢視：<b>使用者</b>、<b>工作</b>、<b>電源</b>（UPS），以及<b>設定</b> - App 本身的偏好設定，不必離開目前所在的分頁就能開啟。</p>
+      <p>在 Syno Manager 中，Control Panel 分頁涵蓋帳號、排程與電源，分為四個子檢視：<b>Users</b>、<b>Tasks</b>、用於 <a href="/zh-hant/guide/glossary/#ups">UPS</a> 的 <b>Power</b>，以及 <b>Settings</b> - 應用程式本身的偏好設定，不必離開您目前所在的分頁即可進入。</p>
     </div>
     <div class="hero-shot"><img alt="工作排程器，顯示排程工作及其切換開關與「立即執行」" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">工作排程器</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">設定</a></li>
+      <li><a href="#if-it-fails">如果無法運作</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在應用程式中：</b><span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>。不在底部列的分頁會收在 More 之下。</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">使用者</div>
@@ -311,7 +325,7 @@
         <p class="lead">NAS 上的每個帳號，顯示名稱、說明，以及已設定時的電子郵件地址。DSM 已停用的帳號會標示<b>已過期</b>標籤。</p>
         <h3 style="margin-top:20px">你可以做什麼</h3>
         <ul class="plain">
-          <li><b>新增使用者</b>，填入 DSM 要求的資料。</li>
+          <li><b>新增使用者</b>，填入 <a href="/zh-hant/guide/glossary/#dsm">DSM</a> 要求的資料。</li>
           <li><b>編輯</b>現有帳號。</li>
           <li><b>變更密碼。</b></li>
           <li><b>刪除</b>你自己建立的帳號。</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>最上方的篩選器</b> - <b>全部</b>、<b>啟用中</b>或<b>未啟用</b>。選擇未啟用可只檢視你手動執行的工作，選擇啟用中則會隱藏它們。</li>
-      <li><b>工作名稱與類型</b> - Hyper Backup 工作、使用者自訂的指令碼、資源回收筒清理 - 各自標示是哪一類。</li>
+      <li><b>工作名稱及其類型</b> - <a href="/zh-hant/guide/glossary/#hyper-backup">Hyper Backup</a> 工作、使用者自訂指令碼、資源回收筒清理 - 每一項都標示了它屬於哪一種。</li>
       <li><b>它實際做什麼。</b>指令碼工作會顯示它執行的指令；備份工作會顯示其說明。</li>
       <li><b>下次執行</b>，以日期與時間表示。</li>
       <li><b>每個工作各有一個開關</b>，不必開啟 DSM 就能啟用或停用。</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">電源</div>
-      <h2>UPS</h2>
+      <h2>我可以用手機監控我的 Synology UPS 嗎？</h2>
     </div>
     <div class="with-shot left">
       <img alt="UPS 狀態，顯示型號、電量、連線模式與預估續航時間" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>已啟用</td><td>DSM 中是否已開啟 UPS 支援。</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>電量會影響健康狀態標章。</b>正在放電的 UPS 會顯示在<a href="/zh-hant/guide/home/#header">主畫面</a>，不必開啟這個分頁 - 這正是重點，因為等你想到要檢查時，可能已經沒剩多少時間了。</div>
+        <div class="note"><b>主畫面上也看得到電量。</b><a href="/zh-hant/guide/home/">主畫面</a>上的 UPS 卡片不需開啟此分頁，就會顯示正在放電的 UPS - 這正是重點，因為等您想到要查看時，剩下的時間可能已經不多了。</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">設定</div>
       <h2>App 本身的偏好設定</h2>
-      <p class="lead">第四個子檢視是「設定」，內嵌在這裡，讓你不必離開分頁就能變更輪詢間隔或強調色。它與齒輪圖示開啟的是同一個畫面。</p>
+      <p class="lead">第四個子檢視是 Settings，內嵌在此處，讓您不必離開分頁就能變更主題或強調色。它與齒輪圖示開啟的畫面相同。</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/zh-hant/guide/settings/">每一項設定，逐一說明</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">疑難排解</div>
+      <h2>如果無法運作</h2>
+    </div>
+    <ul>
+      <li>帳號無法刪除：admin、guest 以及 DSM 為其套件建立的服務帳號是刻意受到保護的。</li>
+      <li>缺少 Power：只有在 NAS 連接了 UPS 時才會出現。</li>
+      <li>完全無法載入：應用程式無法連上 NAS。請依<a href="/zh-hant/guide/cannot-connect/">應用程式無法連線到您的 NAS</a>逐項檢查。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常見問題</div>
       <h2>控制台常見問題</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最後更新：<time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">適用於 HDFury 的 FuryPath</a> 透過你的網路控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 處理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支援 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 監控網路上 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：透過 SNMP 或 NUT 即時查看電池、續航時間、負載與電壓，一旦切換到電池供電就立即通知。</li><li><a href="https://miyarahub.com/avr-maestro/">適用於 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收機的遙控器：分區、音效模式、Audyssey 和 HEOS，支援 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">適用於 Unfolded Circle 的 UC Remote</a> 是一款適用於 Remote Two 和 Remote 3 的免費 Android 應用程式：活動、實體、正在播放和主畫面小工具。</li><li><a href="https://miyarahub.com/projector-pilot/">適用於 Epson 的 Projector Pilot</a> 透過 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影機：電源、畫面、HDR、鏡頭記憶和梯形校正，支援 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hant/">首頁</a><a href="/zh-hant/guide/">使用指南</a><a href="/zh-hant/guide/getting-started/">快速上手</a><a href="/zh-hant/compatible-nas/">相容性</a><a href="/zh-hant/best-synology-nas-app/">為何改用</a><a href="/zh-hant/synology-app-for-iphone/">iPhone 與 iPad</a><a href="/zh-hant/synology-app-for-android/">Android</a><a href="/zh-hant/synology-app-for-mac-windows/">Mac 與 Windows</a><a href="/zh-hant/ds-finder-alternative/">與 DS finder 比較</a><a href="/zh-hant/help/">說明</a><a href="/zh-hant/privacy/">隱私權</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">回報問題</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，支援 <span class="release-os">Android、iOS、macOS 與 Windows</span>，售價 <span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 為獨立 App，與 Synology Inc. 無任何隸屬、背書或贊助關係。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 與 QuickConnect 為 Synology Inc. 的商標。</p>
   </div>
 </footer>

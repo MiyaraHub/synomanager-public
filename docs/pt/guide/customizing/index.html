@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Personalizar cartões, separadores e vistas - Syno Manager" />
 <meta name="twitter:description" content="Reordene ou oculte cartões do painel, escolha os separadores da barra inferior, escolha que secções aparecem em cada separador e recolha o que não lê." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Uma aplicação independente para monitorizar e gerir um NAS Synology a partir de Android, iOS, macOS e Windows. Leituras de sistema, armazenamento e rede em direto, controlo de Docker e do Centro de Pacotes, vista em direto do Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e um assistente no dispositivo. Sem afiliação, aval ou patrocínio da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "pt",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "O que posso reorganizar no Syno Manager?",
+      "name": "O que posso reorganizar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Quatro coisas: que cartões do painel aparecem e por que ordem, que separadores estão na barra inferior e por que ordem, que sub-vistas aparecem dentro de cada separador e por que ordem, e se cada cartão está expandido ou recolhido. As quatro ficam memorizadas."
+        "text": "Que cartões do painel aparecem e por que ordem, que separadores estão na barra inferior e por que ordem, que sub-vistas aparecem dentro de cada separador e por que ordem, e se cada cartão está expandido ou recolhido. As quatro ficam memorizadas."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Ocultei algo e agora um cartão não faz nada.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Faz alguma coisa - diz-lhe que a vista está oculta e oferece um botão Personalizar que o leva diretamente à definição. Não abre em silêncio um ecrã diferente, que era o que fazia antes e o que parece uma ligação quebrada."
+        "text": "Diz-lhe que a vista está oculta e oferece um botão Personalizar que o leva à definição. Não abre em silêncio um ecrã diferente."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "A minha disposição fica guardada no NAS ou no telemóvel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No telemóvel. A disposição do painel, a ordem dos cartões e o estado de recolha são guardados por NAS nesse dispositivo. Para os passar para um telemóvel novo, use Cópia de segurança e restauro."
+        "text": "No telemóvel, uma só disposição para todos os NAS. Para a passar para um telemóvel novo, use Backup and Restore."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/pt/">Início</a> &rsaquo; <a href="/pt/guide/">Guia do utilizador</a> &rsaquo; Personalização</div>
       <div class="eyebrow">Personalização</div>
       <h1>Quatro camadas, <span class="g">todas memorizadas</span></h1>
-      <p>Cartões, separadores, sub-vistas e estado de recolha. Todos podem ser reordenados ou desativados, todos são memorizados entre arranques e todos podem ser repostos.</p>
+      <p>O Syno Manager permite reordenar, desativar e repor quatro camadas da sua disposição - cartões, separadores, subvistas e estado de recolha - e memoriza cada uma entre arranques.</p>
     </div>
     <div class="hero-shot"><img alt="Personalizar vistas com pré-visualização em direto e pegas de arrastar" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>Nesta página</b><ul>
+      <li><a href="#the-map">Onde vive cada uma</a></li>
+      <li><a href="#inside-a-tab">Personalizar vistas</a></li>
+      <li><a href="#a-design-rule">Nada do que oculta se torna um beco sem saída</a></li>
+      <li><a href="#starting-over">Pôr tudo de volta</a></li>
+      <li><a href="#if-it-fails">Se não funcionar</a></li>
+      <li><a href="#faq">Perguntas frequentes sobre personalização</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Na aplicação:</b> <span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>, <span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>. Dentro de qualquer separador, o menu &#8942; contém Customize views.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">O mapa</div>
       <h2>Onde vive cada uma</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Camada</th><th>Onde</th><th>Guardado</th></tr></thead>
       <tbody>
-        <tr><td>Cartões do painel</td><td>O lápis no ecrã inicial, ou <b>Definições &rsaquo; Categorias do painel</b></td><td>Por NAS</td></tr>
+        <tr><td>Cartões do painel</td><td>O lápis no ecrã inicial, ou <b>Definições &rsaquo; Categorias do painel</b></td><td>Em toda a aplicação</td></tr>
         <tr><td>Barra de navegação inferior</td><td><b>Definições &rsaquo; Personalizar navegação</b></td><td>Em toda a aplicação</td></tr>
-        <tr><td>Sub-vistas dentro de um separador</td><td>O <b>menu &#8942; do separador &rsaquo; Personalizar vistas</b></td><td>Por NAS</td></tr>
-        <tr><td>Recolhido ou expandido</td><td>A seta em qualquer cartão, com o valor por defeito em <b>Definições &rsaquo; Vista de cartão por defeito</b></td><td>Por NAS</td></tr>
+        <tr><td>Sub-vistas dentro de um separador</td><td>O <b>menu &#8942; do separador &rsaquo; Personalizar vistas</b></td><td>Em toda a aplicação</td></tr>
+        <tr><td>Recolhido ou expandido</td><td>A seta em qualquer cartão, com o valor por defeito em <b>Definições &rsaquo; Vista de cartão por defeito</b></td><td>Em toda a aplicação</td></tr>
         <tr><td>Cartões de ajuda</td><td>Dispense no cartão; restaure em <b>Definições &rsaquo; Ajuda</b></td><td>Em toda a aplicação</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">Dentro de um separador</div>
       <h2>Personalizar vistas</h2>
       <p class="lead">Todos os separadores com mais de uma secção têm um menu <b>&#8942;</b> no canto superior direito e <b>Personalizar vistas</b> dentro dele.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">Uma regra de design</div>
       <h2>Nada do que oculta se torna um beco sem saída</h2>
       <p class="lead">Ocultar coisas cria uma armadilha: um cartão do painel cujo ecrã ocultou. Toca nele e para onde vai?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Recomeçar</div>
       <h2>Pôr tudo de volta</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Resolução de problemas</div>
+      <h2>Se não funcionar</h2>
+    </div>
+    <ul>
+      <li>Precisa de novo de algo que ocultou: Reset em Customize Navigation, em Customize views de cada separador ou na barra de edição do painel repõe as predefinições.</li>
+      <li>Um cartão diz que a sua vista está oculta: toque em Customize nele para voltar a ativar a vista.</li>
+      <li>Uma vista não é oferecida de todo: o seu NAS não tem o pacote por trás dela. Veja <a href="/pt/help/#missing">Help</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Perguntas frequentes</div>
       <h2>Perguntas frequentes sobre personalização</h2>
     </div>
     <details open><summary>O que posso reorganizar?</summary><div class="body">Que cartões do painel aparecem e por que ordem, que separadores estão na barra inferior e por que ordem, que sub-vistas aparecem dentro de cada separador e por que ordem, e se cada cartão está expandido ou recolhido. As quatro ficam memorizadas.</div></details>
     <details><summary>Como oculto uma secção dentro de um separador?</summary><div class="body">Abra o separador, toque no menu de três pontos no canto superior direito e escolha Personalizar vistas. Desmarque o que não quer e arraste o resto para a ordem pretendida. Pelo menos uma vista tem de ficar visível.</div></details>
     <details><summary>Ocultei algo e agora um cartão não faz nada.</summary><div class="body">Diz-lhe que a vista está oculta e oferece um botão Personalizar que o leva à definição. Não abre em silêncio um ecrã diferente.</div></details>
-    <details><summary>A minha disposição fica guardada no NAS ou no telemóvel?</summary><div class="body">No telemóvel, por NAS. Para o passar para um telemóvel novo, use Cópia de segurança e restauro.</div></details>
+    <details><summary>A minha disposição fica guardada no NAS ou no telemóvel?</summary><div class="body">No telemóvel, uma só disposição para todos os NAS. Para a passar para um telemóvel novo, use Backup and Restore.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última atualização em <time datetime="2026-12-06">6 de dezembro de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA e outros processadores HDMI HDFury pela sua rede: EDID, HDR, Dolby Vision, CEC e eARC, no iPhone, Android, Mac e Windows.</li><li>O <a href="https://miyarahub.com/upsight/">UPSight</a> monitoriza a UPS na sua rede, da CyberPower, APC, Eaton ou Tripp Lite: bateria, autonomia, carga e tensão em direto por SNMP ou NUT, com um alerta no instante em que passa para a bateria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon e Marantz</a> é o comando do seu recetor AV: zonas, modos de som, Audyssey e HEOS, no iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> é uma app Android gratuita para o Remote Two e o Remote 3: atividades, entidades, reprodução atual e widgets do ecrã inicial.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla o seu projetor Epson por Wi-Fi com ESC/VP21 e PJLink: ligar, imagem, HDR, memória da lente e correção trapezoidal, no Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/pt/">Início</a><a href="/pt/guide/">Guia do utilizador</a><a href="/pt/guide/getting-started/">Primeiros passos</a><a href="/pt/compatible-nas/">Compatibilidade</a><a href="/pt/best-synology-nas-app/">Porquê mudar</a><a href="/pt/synology-app-for-iphone/">iPhone & iPad</a><a href="/pt/synology-app-for-android/">Android</a><a href="/pt/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pt/ds-finder-alternative/">vs DS finder</a><a href="/pt/help/">Ajuda</a><a href="/pt/privacy/">Privacidade</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Comunicar um erro</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versão: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. O Syno Manager é uma aplicação independente e não é afiliado, aprovado nem patrocinado pela Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect são marcas comerciais da Synology Inc.</p>
   </div>
 </footer>

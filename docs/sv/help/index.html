@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hjälp och felsökning för Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Anslutningsfel, certifikatfel, 2FA, saknade flikar, tomma fotorutor, kameror som felar utanför hemmet och inaktuella widgetar - vad de betyder." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En oberoende app för att övervaka och hantera en Synology NAS från Android, iOS, macOS och Windows. System-, lagrings- och nätverksavläsningar i realtid, styrning av Docker och Paketcenter, livevy från Surveillance Station, Synology Photos och Drive, Hyper Backup och Active Backup, Download Station, Wake-on-LAN och en assistent på enheten. Inte ansluten till, godkänd av eller sponsrad av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager säger tidsgräns för anslutning. Vad betyder det?",
+      "name": "Det står att anslutningen översteg tidsgränsen. Vad betyder det?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Att ingenting svarade på adressen och porten du angav. Inloggningsuppgifterna provades aldrig. Kontrollera att HTTPS stämmer med porten - 5001 med HTTPS på, 5000 med det av - att telefonen sitter på ett nätverk som når NAS-enheten, och att DSM:s eget webbgränssnitt läses in i telefonens webbläsare på samma adress."
+        "text": "Att ingenting svarade på adressen och porten du angav - inloggningsuppgifterna provades aldrig. Kontrollera att HTTPS stämmer med porten, att telefonen sitter på ett nätverk som når NAS-enheten, och att DSM:s eget webbgränssnitt läses in i telefonens webbläsare på samma adress."
       }
     },
     {
       "@type": "Question",
-      "name": "Varför säger appen ogiltiga inloggningsuppgifter när mitt lösenord är rätt?",
+      "name": "Varför står det att kontot inte finns eller att lösenordet är fel när mitt lösenord är rätt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "För att NAS-enheten svarade och nekade inloggningen. Kontrollera om det är ett skrivfel, kontrollera om kontot använder tvåfaktorsautentisering - växeln för 2FA måste vara på - och kontrollera DSM:s lista över automatiskt blockerade under Kontrollpanel, Säkerhet, Konto, ifall upprepade försök har blockerat din telefons adress."
+        "text": "För att NAS-enheten svarade och nekade inloggningen. Kontrollera om det är ett skrivfel, om kontot använder 2FA, och DSM:s lista över automatiskt blockerade ifall upprepade försök har blockerat din telefons adress."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Varför ser jag inte en flik jag väntar mig?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Antingen är paketet bakom den inte installerat på den NAS-enheten, eller så är delvyn dold. Appen läser vad din NAS kan göra när den ansluter, så ett paket som installerats sedan dess kräver en uppdatering - dra nedåt, eller öppna appen igen."
+        "text": "Antingen är paketet bakom den inte installerat, eller så är delvyn dold. Ett paket som installerats sedan du anslöt kräver en uppdatering - dra nedåt, eller öppna appen igen."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "Mina kameror fungerar hemma men inte borta.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Slå på Tunnla kamerans livevy via DSM-porten i NAS-enhetens konfiguration. Med den av ansluter livevyn direkt till RTSP på port 554, som oftast inte går att nå utanför ditt nätverk."
+        "text": "Slå på Tunnla kamerans livevy via DSM-porten. Med den av vill livevyn ha RTSP på port 554, som oftast inte går att nå utifrån."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "Mina foton visas som tomma rutor.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Från och med DSM 7.2.2 slutar NAS-enheten skapa förhandsvisningar för HEIC-filer, och Syno Manager avkodar dem på enheten i stället. Om äldre foton som inte är HEIC också är tomma saknas NAS-enhetens miniatyrer på riktigt - använd omindexering på skärmen Photos och låt NAS-enheten bygga om dem."
+        "text": "HEIC-foton avkodas på enheten eftersom DSM 7.2.2+ inte längre bygger förhandsvisningar för dem. Om äldre foton också är tomma, använd omindexering på skärmen Photos."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Varför visar min widget gamla siffror?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "För att Android och iOS avgör när en widget får uppdateras, och båda ransonerar det för att spara batteri. Varje widget visar när dess data hämtades av just den anledningen. Att öppna appen är det säkraste sättet att uppdatera den."
+        "text": "För att operativsystemet avgör när en widget får uppdateras. Varje widget visar när dess data hämtades av just den anledningen; att öppna appen är det säkraste sättet att uppdatera."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; Hjälp</div>
     <div class="eyebrow">Hjälp</div>
     <h1>När något <span class="g">inte stämmer</span></h1>
-    <p>De flesta problem faller i en handfull mönster. Under vart och ett står vad symptomet egentligen betyder, vilket oftast är den snabbaste vägen till lösningen.</p>
+    <p>De flesta problem med Syno Manager faller i en handfull former. Var och en nedan säger vad symptomet egentligen betyder, vilket oftast är den snabbaste vägen till lösningen.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Anslutning</div>
-      <h2>”Tidsgräns för anslutning”</h2>
+      <h2>"Anslutningen översteg tidsgränsen"</h2>
       <p class="lead">Det betyder att <b>ingenting svarade</b>. Dina inloggningsuppgifter provades aldrig, så problemet är adressen, porten eller nätverket - aldrig lösenordet.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Kontrollera DSM:s brandvägg.</b> Kontrollpanel &rsaquo; Säkerhet &rsaquo; Brandvägg - en regel som bara tillåter vissa adresser blockerar en telefon som inte är en av dem.</li>
       <li><b>Kontrollera att NAS-enheten är vaken.</b> En sovande NAS svarar inte. <a href="/sv/guide/wake-on-lan/">Väck den</a> först.</li>
     </ol>
+    <p style="margin-top:18px">Varje meddelande som appen visar när en anslutning misslyckas, med kontrollen som löser det: <a href="/sv/guide/cannot-connect/">Appen kan inte ansluta till din NAS</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Inloggning</div>
-      <h2>”Ogiltiga inloggningsuppgifter” eller ett certifikatfel</h2>
+      <h2>"Kontot finns inte eller lösenordet är fel" eller ett certifikatfel</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Meddelande</th><th>Vad det betyder</th><th>Lösning</th></tr></thead>
       <tbody>
-        <tr><td>Ogiltiga inloggningsuppgifter</td><td>NAS-enheten svarade och nekade inloggningen. Adress och port är rätt.</td><td>Kontrollera användarnamn och lösenord. Kontrollera om kontot använder 2FA - växeln måste vara på. Kontrollera DSM:s lista över automatiskt blockerade under <b>Kontrollpanel &rsaquo; Säkerhet &rsaquo; Konto</b> ifall misslyckade försök har blockerat din adress.</td></tr>
+        <tr><td>Kontot finns inte eller lösenordet är fel</td><td>NAS-enheten svarade och nekade inloggningen. Adress och port är rätt.</td><td>Kontrollera användarnamn och lösenord. Kontrollera om kontot använder 2FA - växeln måste vara på. Kontrollera DSM:s lista över automatiskt blockerade under <b>Kontrollpanel &rsaquo; Säkerhet &rsaquo; Konto</b> ifall misslyckade försök har blockerat din adress.</td></tr>
         <tr><td>Certifikatfel</td><td>HTTPS är på och certifikatverifiering är också på, mot ett självsignerat certifikat.</td><td>Stäng av <b>Verifiera SSL-certifikat</b>. De flesta DiskStation-enheter presenterar ett självsignerat certifikat; anslutningen förblir krypterad i båda fallen.</td></tr>
         <tr><td>2FA krävs</td><td>Kontot använder tvåfaktorsautentisering och växeln är av.</td><td>Slå på <b>Tvåfaktorsautentisering (2FA)</b> i NAS-enhetens konfiguration och anslut igen.</td></tr>
         <tr><td>2FA-koder nekas</td><td>Oftast en klocka, inte en kod.</td><td>Koderna härleds från aktuell tid. Kontrollera telefonens klocka och NAS-enhetens - NAS-enhetens tidskälla finns i startskärmens rad med snabbstatistik.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Vanliga frågor</div>
       <h2>FAQ om felsökning</h2>
     </div>
-    <details open><summary>Det står tidsgräns för anslutning. Vad betyder det?</summary><div class="body">Att ingenting svarade på adressen och porten du angav - inloggningsuppgifterna provades aldrig. Kontrollera att HTTPS stämmer med porten, att telefonen sitter på ett nätverk som når NAS-enheten, och att DSM:s eget webbgränssnitt läses in i telefonens webbläsare på samma adress.</div></details>
-    <details><summary>Varför står det ogiltiga inloggningsuppgifter när mitt lösenord är rätt?</summary><div class="body">För att NAS-enheten svarade och nekade inloggningen. Kontrollera om det är ett skrivfel, om kontot använder 2FA, och DSM:s lista över automatiskt blockerade ifall upprepade försök har blockerat din telefons adress.</div></details>
+    <details open><summary>Det står att anslutningen översteg tidsgränsen. Vad betyder det?</summary><div class="body">Att ingenting svarade på adressen och porten du angav - inloggningsuppgifterna provades aldrig. Kontrollera att HTTPS stämmer med porten, att telefonen sitter på ett nätverk som når NAS-enheten, och att DSM:s eget webbgränssnitt läses in i telefonens webbläsare på samma adress.</div></details>
+    <details><summary>Varför står det att kontot inte finns eller att lösenordet är fel när mitt lösenord är rätt?</summary><div class="body">För att NAS-enheten svarade och nekade inloggningen. Kontrollera om det är ett skrivfel, om kontot använder 2FA, och DSM:s lista över automatiskt blockerade ifall upprepade försök har blockerat din telefons adress.</div></details>
     <details><summary>Varför ser jag inte en flik jag väntar mig?</summary><div class="body">Antingen är paketet bakom den inte installerat, eller så är delvyn dold. Ett paket som installerats sedan du anslöt kräver en uppdatering - dra nedåt, eller öppna appen igen.</div></details>
     <details><summary>Mina kameror fungerar hemma men inte borta.</summary><div class="body">Slå på Tunnla kamerans livevy via DSM-porten. Med den av vill livevyn ha RTSP på port 554, som oftast inte går att nå utifrån.</div></details>
     <details><summary>Mina foton visas som tomma rutor.</summary><div class="body">HEIC-foton avkodas på enheten eftersom DSM 7.2.2+ inte längre bygger förhandsvisningar för dem. Om äldre foton också är tomma, använd omindexering på skärmen Photos.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath för HDFury</a> styr VRRooM, VERTEX2, DIVA och andra HDMI-processorer från HDFury över ditt nätverk: EDID, HDR, Dolby Vision, CEC och eARC, på iPhone, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> övervakar UPS:er på ditt nätverk, från CyberPower, APC, Eaton eller Tripp Lite: batteri, drifttid, belastning och spänning live via SNMP eller NUT, med ett larm i samma stund som den växlar till batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro för Denon och Marantz</a> är fjärrkontrollen till din AV-receiver: zoner, ljudlägen, Audyssey och HEOS, på iPhone, iPad, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote för Unfolded Circle</a> är en gratis Android-app för Remote Two och Remote 3: aktiviteter, entiteter, nu spelas och widgets för startskärmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot för Epson</a> styr din Epson-projektor över Wi-Fi med ESC/VP21 och PJLink: ström, bild, HDR, linsminne och keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/sv/">Hem</a><a href="/sv/guide/">Användarguide</a><a href="/sv/guide/getting-started/">Kom igång</a><a href="/sv/compatible-nas/">Kompatibilitet</a><a href="/sv/best-synology-nas-app/">Varför byta</a><a href="/sv/synology-app-for-iphone/">iPhone & iPad</a><a href="/sv/synology-app-for-android/">Android</a><a href="/sv/synology-app-for-mac-windows/">Mac & Windows</a><a href="/sv/ds-finder-alternative/">mot DS finder</a><a href="/sv/help/">Hjälp</a><a href="/sv/privacy/">Integritet</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportera en bugg</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Senaste version: Syno Manager <span class="release-version">3.9.1</span> för <span class="release-os">Android, iOS, macOS och Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager är en oberoende app och är inte knuten till, godkänd av eller sponsrad av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station och QuickConnect är varumärken som tillhör Synology Inc.</p>
   </div>
 </footer>

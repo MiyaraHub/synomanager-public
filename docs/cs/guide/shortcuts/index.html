@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-23" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Zkratky, Siri a hluboké odkazy - Syno Manager" />
 <meta name="twitter:description" content="Schéma URL synomanager:// otevře aplikaci na libovolné obrazovce a na Macu vidí Siri a Zkratky aplikaci Syno Manager nativně přes App Intents." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Nezávislá aplikace pro sledování a správu NAS Synology z Androidu, iOS, macOS a Windows. Živé údaje o systému, úložišti a síti, ovládání Dockeru a Centra balíčků, živý náhled Surveillance Station, Synology Photos a Drive, Hyper Backup a Active Backup, Download Station, Wake-on-LAN a asistent v zařízení. Nijak nesouvisí se společností Synology Inc., není jí schválena ani sponzorována.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/shortcuts/",
   "mainEntityOfPage": "https://synomanager.com/guide/shortcuts/",
   "inLanguage": "cs",
-  "dateModified": "2026-09-23",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Má Syno Manager schéma URL?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ano. synomanager://<name> otevře aplikaci na konkrétní obrazovce. Přehled, úložiště, systém, síť, aplikace, záloha, soubory a probuzení mají každé svůj odkaz, takže Zkratky Siri, zkratky launcheru v Androidu i automatizační aplikace mohou skočit rovnou tam, kam chcete."
+        "text": "Ano. synomanager://<name> otevře aplikaci na konkrétní obrazovce. Přehled, úložiště, systém, síť, aplikace, zálohování, soubory a probuzení mají každé jednu."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Může zkratka restartovat můj NAS jedním klepnutím?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ne, a je to záměr. Odkazy pro restart a vypnutí jen otevřou aplikaci u ovládání napájení, kde platí stávající potvrzení. Destruktivní akce se nestane jednoklepovou jen proto, že byla spuštěna z launcheru."
+        "text": "Ne, a je to záměr. Odkazy pro restart a vypnutí jen otevřou aplikaci u ovládání napájení, kde platí stávající potvrzení."
       }
     },
     {
@@ -264,8 +267,70 @@
       "name": "Funguje Syno Manager s aplikací Zkratky na Macu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ano, nativně. Otevřít sekci, Restartovat NAS a Vypnout NAS se v aplikaci Zkratky od Applu v macOS objeví jako akce Syno Manager, bez zadávání URL. Restartovat NAS a Vypnout NAS před jakoukoli akcí požádají Siri nebo Zkratky o potvrzení a pak jen otevřou aplikaci u ovládání napájení - stejné pravidlo potvrzení nejdřív jako všude jinde."
+        "text": "Ano, nativně. Otevřít sekci, Restartovat NAS a Vypnout NAS se v aplikaci Zkratky od Applu v macOS objeví jako akce Syno Manager, bez zadávání URL. Obě akce napájení před jakoukoli akcí požádají Siri nebo Zkratky o potvrzení a pak jen otevřou aplikaci u ovládání napájení."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/shortcuts/#howto-1",
+  "name": "iOS - Siri a Zkratky",
+  "inLanguage": "cs",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Otevřete Zkratky a vytvořte novou zkratku."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Přidejte akci Otevřít URL."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Zadejte odkaz, například synomanager://storage."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Pojmenujte ji něčím, co byste řekli nahlas - „Zkontroluj úložiště mého NAS“."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Přidejte ji na domovskou obrazovku, nebo se prostě zeptejte Siri."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/shortcuts/#howto-2",
+  "name": "Android - launchery a automatizace",
+  "inLanguage": "cs",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Většina launcherů umí umístit zkratku, která otevře URL."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Automatizační aplikace - Tasker, MacroDroid a podobné - ji umí otevřít z libovolného spouštěče."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Funguje i odkaz <a href=\"synomanager://system\"> v poznámce nebo na stránce."
     }
   ]
 }
@@ -310,9 +375,9 @@
         <tr><td><code>synomanager://dashboard</code></td><td>Úvodní obrazovka.</td></tr>
         <tr><td><code>synomanager://storage</code></td><td><a href="/cs/guide/storage/">Úložiště</a> - svazky, stav disků, externí.</td></tr>
         <tr><td><code>synomanager://system</code></td><td><a href="/cs/guide/system/">Systém</a> - stav, prostředky, protokoly.</td></tr>
-        <tr><td><code>synomanager://network</code></td><td><a href="/cs/guide/network/">Síť</a> - propustnost, připojení, služby, VPN, DDNS.</td></tr>
+        <tr><td><code>synomanager://network</code></td><td><a href="/cs/guide/network/">Síť</a> - propustnost, připojení, služby, <a href="/cs/guide/glossary/#vpn">VPN</a>, <a href="/cs/guide/glossary/#ddns">DDNS</a>.</td></tr>
         <tr><td><code>synomanager://apps</code></td><td><a href="/cs/guide/apps/">Aplikace</a> - balíčky, Docker, projekty, virtuální stroje.</td></tr>
-        <tr><td><code>synomanager://backup</code></td><td><a href="/cs/guide/backup/">Záloha</a> - Hyper Backup a Active Backup.</td></tr>
+        <tr><td><code>synomanager://backup</code></td><td><a href="/cs/guide/backup/">Zálohování</a> - <a href="/cs/guide/glossary/#hyper-backup">Hyper Backup</a> a Active Backup.</td></tr>
         <tr><td><code>synomanager://files</code></td><td><a href="/cs/guide/files/">Soubory</a> - File Station a sdílené složky.</td></tr>
         <tr><td><code>synomanager://wake</code></td><td>Obrazovka <a href="/cs/guide/wake-on-lan/">Probudit zařízení</a>.</td></tr>
         <tr><td><code>synomanager://reboot</code></td><td>Ovládání napájení. <b>Pouze otevře</b> - viz níže.</td></tr>
@@ -406,6 +471,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Naposledy aktualizováno <time datetime="2026-12-06">6. prosince 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -413,6 +480,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pro HDFury</a> ovládá VRRooM, VERTEX2, DIVA a další HDMI procesory HDFury přes vaši síť: EDID, HDR, Dolby Vision, CEC a eARC, na iPhonu, Androidu, Macu a Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> sleduje UPS ve vaší síti od CyberPower, APC, Eaton nebo Tripp Lite: baterii, dobu provozu, zátěž a napětí živě přes SNMP nebo NUT, s upozorněním v okamžiku přechodu na baterii.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pro Denon a Marantz</a> je dálkový ovladač vašeho AV receiveru: zóny, zvukové režimy, Audyssey a HEOS, na iPhonu, iPadu, Androidu, Macu a Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pro Unfolded Circle</a> je bezplatná aplikace pro Android určená pro Remote Two a Remote 3: aktivity, entity, právě hraje a widgety na domovské obrazovce.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pro Epson</a> ovládá váš projektor Epson přes Wi-Fi pomocí ESC/VP21 a PJLink: napájení, obraz, HDR, paměť objektivu a lichoběžníková korekce, na Androidu.</li></ul>
     </nav>
     <div class="flinks"><a href="/cs/">Domů</a><a href="/cs/guide/">Uživatelská příručka</a><a href="/cs/guide/getting-started/">Začínáme</a><a href="/cs/compatible-nas/">Kompatibilita</a><a href="/cs/best-synology-nas-app/">Proč přejít</a><a href="/cs/synology-app-for-iphone/">iPhone a iPad</a><a href="/cs/synology-app-for-android/">Android</a><a href="/cs/synology-app-for-mac-windows/">Mac a Windows</a><a href="/cs/ds-finder-alternative/">vs DS finder</a><a href="/cs/help/">Nápověda</a><a href="/cs/privacy/">Soukromí</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-shortcuts">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Nahlásit chybu</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nejnovější verze: Syno Manager <span class="release-version">3.9.1</span> pro <span class="release-os">Android, iOS, macOS a Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager je nezávislá aplikace a není spojena se společností Synology Inc., nijak ji nepodporuje ani nesponzoruje. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station a QuickConnect jsou ochranné známky společnosti Synology Inc.</p>
   </div>
 </footer>

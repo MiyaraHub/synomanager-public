@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Yhdistä Synology NAS - Syno Managerin käyttöönotto" />
 <meta name="twitter:description" content="Lisää Synology NAS alle minuutissa: osoite ja portti, HTTPS ja itse allekirjoitetut varmenteet, QuickConnect, 2FA ja mitä tehdä, kun se ei yhdistä." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Riippumaton sovellus Synology NAS -laitteen valvontaan ja hallintaan Androidilla, iOS:llä, macOS:llä ja Windowsilla. Reaaliaikaiset järjestelmä-, tallennustila- ja verkkolukemat, Dockerin ja Package Centerin hallinta, Surveillance Stationin live-kuva, Synology Photos ja Drive, Hyper Backup ja Active Backup, Download Station, Wake-on-LAN ja laitteella toimiva avustaja. Ei sidoksissa Synology Inc:iin, sen hyväksymä tai sponsoroima.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "fi",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Mitä tarvitsen Syno Managerin käyttöön?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Synology NAS, jossa on DSM 7.0 tai uudempi, DSM-tili siinä sekä laite, jossa on Android 7+, iOS 16+, macOS 11+ tai Windows. NAS:iin ei tarvitse asentaa mitään - sovellus käyttää DSM:n omia API:ja, jotka ovat jo siellä."
+        "text": "Synology NAS, jossa on DSM 7.0 tai uudempi, siihen DSM-tili ja laite, jossa on Android 7+, iOS 16+, macOS 12+ tai Windows. NAS-laitteelle ei tarvitse asentaa mitään - sovellus käyttää DSM:n omia rajapintoja, jotka ovat jo siellä."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Se sanoo yhteyden aikakatkaisu. Mitä nyt?",
+      "name": "Se sanoo, että yhteys aikakatkaistiin. Mitä nyt?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Se viesti tarkoittaa, ettei sovellus koskaan saanut vastausta, mikä on lähes aina osoite, portti tai verkko, jossa puhelin on. Tarkista, että HTTPS vastaa porttia, että puhelin on samassa verkossa NAS:in kanssa, jos käytät paikallista IP-osoitetta, ja että DSM:n oma verkkokäyttöliittymä latautuu puhelimen selaimessa samalla osoitteella ja portilla."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Voinko lisätä useamman kuin yhden NAS:in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kyllä, niin monta kuin haluat. Jokaisella on omat tunnuksensa. Kojelaudan asettelu ja asetukset ovat kaikille yhteisiä, ja vaihdat niiden välillä laitelistasta. Katso useat NAS-laitteet (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Kaksivaiheinen tunnistautuminen",
+  "inLanguage": "fi",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Kytke valitsin päälle Lisää NAS -lomakkeessa."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Kirjoita nykyinen kuusinumeroinen koodi todentajasovelluksestasi TOTP Code -kenttään salasanan viereen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect. Sovellus kirjautuu sisään molemmilla kerralla."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Laite muistetaan. Ensimmäisen kirjautumisen jälkeen DSM antaa laitetunnisteen, ja myöhemmät kirjautumiset ohittavat koodin. Tunniste tallennetaan samalla tavalla kuin salasana, alustan avainnippuun."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Jos DSM kysyy myöhemmin uudelleen, Two-Factor Authentication -näyttö ottaa koodin tai yhden varmuuskoodeistasi, ja siinä on Remember this device -valintaruutu."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "Lyhyt tarkistuslista",
+  "inLanguage": "fi",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Avaa DSM puhelimen selaimessa täsmälleen kirjoittamallasi osoitteella ja portilla. Jos selain ei tavoita sitä myöskään, ongelma on verkko tai osoite, ei sovellus."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Tarkista, että HTTPS vastaa porttia. Portti 5001 HTTPS pois päältä tai 5000 sen ollessa päällä aiheuttaa aikakatkaisun. Ne ovat eri kuuntelijoita."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Kytke Vahvista SSL-varmenne pois, jos NAS käyttää varmennetta, jonka mukana se tuli."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Tarkista puhelimen verkko. Paikallinen IP ei ole tavoitettavissa mobiilidatalla. Liity joko Wi-Fiin tai käytä QuickConnectia, verkkotunnusta tai VPN:ää."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "iOS:llä salli paikallisverkon käyttö. Asetukset › Sovellukset › Syno Manager › Paikallisverkko. Ilman sitä iOS estää hiljaa yhteydet oman verkkosi osoitteisiin."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Tarkista DSM:n palomuuri. Ohjauspaneeli › Suojaus › Palomuuri. Sääntö, joka sallii vain tietyt osoitteet, estää puhelimen, joka ei ole yksi niistä."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Tarkista automaattinen esto. Ohjauspaneeli › Suojaus › Tili. Toistuvat epäonnistuneet kirjautumiset voivat estää puhelimesi osoitteen; se on listattu siellä ja sen voi poistaa."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/fi/">Etusivu</a> &rsaquo; <a href="/fi/guide/">Käyttöopas</a> &rsaquo; Aloitus</div>
       <div class="eyebrow">Aloitus</div>
       <h1>Yhdistetty <span class="g">alle minuutissa</span></h1>
-      <p>NAS:iin ei asenneta mitään. Syno Manager puhuu DSM:n omille API:lle, jotka ovat jo käynnissä - kerrot vain, missä DiskStationisi on ja kuka olet.</p>
+      <p>Syno Manager yhdistää Synology NAS -laitteeseesi asentamatta siihen mitään. Se puhuu <a href="/fi/guide/glossary/#dsm">DSM</a>:n omille rajapinnoille, jotka ovat jo käynnissä - kerrot vain, missä DiskStationisi on ja kuka olet.</p>
     </div>
     <div class="hero-shot"><img alt="Lisää NAS -lomake Syno Managerissa" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Synology NAS</td><td>Mikä tahansa malli, jossa on <b>DSM 7.0 tai uudempi</b>. Siihen ei asenneta mitään - sovellus käyttää samoja API:ja kuin DSM:n verkkokäyttöliittymä.</td></tr>
         <tr><td>DSM-tili</td><td>Tavallinen DSM-käyttäjätunnuksesi ja salasanasi. Pääkäyttäjätili näkee kaiken; ei-pääkäyttäjä näkee sen, minkä DSM sallii, ja sovellus piilottaa loput sen sijaan, että näyttäisi ohjaimia, jotka hylätään.</td></tr>
-        <tr><td>Laitteesi</td><td><b>Android 7.0</b> tai uudempi, <b>iOS 16.0</b> tai uudempi, <b>macOS 11.0</b> tai uudempi, tai <b>Windows</b>. Sama sovellus kaikilla neljällä.</td></tr>
-        <tr><td>Reitti NAS:iin</td><td>Sama paikallinen verkko, VPN sinne, oma verkkotunnus tai QuickConnect. Mikä tahansa niistä riittää.</td></tr>
+        <tr><td>Laitteesi</td><td><b>Android 7.0</b> tai uudempi, <b>iOS 16.0</b> tai uudempi, <b>macOS 12.0</b> tai uudempi tai <b>Windows</b>. Sama sovellus kaikilla neljällä.</td></tr>
+        <tr><td>Reitti NAS:iin</td><td>Sama paikallisverkko, siihen johtava <a href="/fi/guide/glossary/#vpn">VPN</a>, oma verkkotunnus tai <a href="/fi/guide/glossary/#quickconnect">QuickConnect</a>. Mikä tahansa niistä riittää.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Et tarvitse pääkäyttäjätiliä</b> pelkkään katseluun. Valvonta toimii kenelle tahansa DSM-käyttäjälle. Hallintatoiminnot - kontin uudelleenkäynnistys, varmuuskopion ajo, aseman turvallinen poisto - vaativat sen oikeuden, jota DSM itse vaatii kyseiseen toimintoon, ja sovellus ilmoittaa hylkäyksen eikä teeskentele sen onnistuneen.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Missä tunnuksesi on.</b> DSM:ssä kohdassa <b>Ohjauspaneeli &rsaquo; Ulkoinen käyttö &rsaquo; QuickConnect</b>. Sen on oltava otettu siellä käyttöön ensin.</li>
       <li><b>Mitä se maksaa.</b> Välitys lisää viivettä, joten pikkukuvat ja reaaliaikainen kuva latautuvat hitaammin kuin omassa verkossasi. Kaikki toimii silti.</li>
-      <li><b>Mitä se säästää.</b> Ei porttien edelleenohjausta, ei dynaamista DNS:ää pidettäväksi ajan tasalla eikä mitään paljastettuna internetiin sinun puolellasi.</li>
+      <li><b>Mitä se säästää.</b> Ei <a href="/fi/guide/glossary/#port-forwarding">porttiohjausta</a>, ei ylläpidettävää dynaamista DNS:ää eikä mitään internetiin paljastettuna sinun päässäsi.</li>
     </ul>
-    <div class="note"><b>Voit pitää molemmat.</b> Saman NAS:in lisääminen kahdesti - kerran paikallisella IP:llä, kerran QuickConnectilla - antaa nopean kohteen kotiin ja luotettavan poissaoloon. Ne ovat erillisiä kohteita erillisin asettelun kanssa, joten valitse se, jota lähempänä olet.</div>
+    <div class="note"><b>Voit käyttää molempia.</b> Saman NAS-laitteen lisääminen kahdesti - kerran paikallisella IP:llä, kerran QuickConnectilla - antaa nopean merkinnän kotiin ja luotettavan merkinnän poissaoloon. Ne ovat erillisiä merkintöjä, joten valitse se, jota olet lähempänä.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Kaksivaiheinen tunnistautuminen</h2>
-      <p class="lead">Jos DSM-tilisi on suojattu todennussovelluksella, kytke <b>Kaksivaiheinen tunnistautuminen (2FA)</b> päälle ennen tallennusta. Sovellus pyytää kuusinumeroista koodiasi heti salasanan hyväksymisen jälkeen.</p>
+      <p class="lead">Jos DSM-tilisi on suojattu todentajasovelluksella, kytke <b>Two-Factor Authentication (2FA)</b> päälle ennen tallennusta. <b>TOTP Code</b> -kenttä ilmestyy sitten itse Lisää NAS -lomakkeeseen.</p>
     </div>
     <ol class="steps">
       <li><b>Kytke valitsin päälle</b> Lisää NAS -lomakkeessa.</li>
-      <li><b>Tallenna &amp; yhdistä.</b> Sovellus kirjautuu sisään, ja DSM pyytää toisen tekijän.</li>
-      <li><b>Syötä koodi</b> todennussovelluksestasi.</li>
-      <li><b>Valitse, muistetaanko tämä laite.</b> Jos muistetaan, DSM myöntää laitetunnisteen, eikä tältä puhelimelta pyydetä koodia uudelleen. Tunniste tallennetaan samalla tavalla kuin salasana, alustan avainnippuun.</li>
+      <li><b>Kirjoita nykyinen kuusinumeroinen koodi</b> todentajasovelluksestasi <b>TOTP Code</b> -kenttään salasanan viereen.</li>
+      <li><b>Save &amp; Connect.</b> Sovellus kirjautuu sisään molemmilla kerralla.</li>
+      <li><b>Laite muistetaan.</b> Ensimmäisen kirjautumisen jälkeen DSM antaa laitetunnisteen, ja myöhemmät kirjautumiset ohittavat koodin. Tunniste tallennetaan samalla tavalla kuin salasana, alustan avainnippuun.</li>
+      <li><b>Jos DSM kysyy myöhemmin uudelleen</b>, <b>Two-Factor Authentication</b> -näyttö ottaa koodin tai yhden varmuuskoodeistasi, ja siinä on <b>Remember this device</b> -valintaruutu.</li>
     </ol>
     <div class="note warn"><b>Jos koodit hylätään</b>, tarkista kello. Todennuskoodit johdetaan nykyisestä ajasta, joten puhelin tai NAS, jonka kello on mennyt väärin, tuottaa tai odottaa väärää numeroa. NAS:in aikalähde näkyy <a href="/fi/guide/home/">aloitusnäytön</a> pikatilastorivillä.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Mitä se sanoo</th><th>Mitä se tarkoittaa</th></tr></thead>
       <tbody>
-        <tr><td>Yhteyden aikakatkaisu</td><td>Mikään ei vastannut. Osoite, portti tai verkko, jossa puhelin on - ei tunnukset, joita ei koskaan kokeiltu.</td></tr>
-        <tr><td>Virheelliset tunnukset</td><td>NAS vastasi ja hylkäsi kirjautumisen. Osoite ja portti ovat oikein; käyttäjätunnus tai salasana ei ole.</td></tr>
+        <tr><td>Yhteys aikakatkaistiin</td><td>Mikään ei vastannut. Osoite, portti tai verkko, jossa puhelin on - ei tunnukset, joita ei koskaan kokeiltu.</td></tr>
+        <tr><td>Tiliä ei ole tai salasana on väärä</td><td>NAS vastasi ja hylkäsi kirjautumisen. Osoite ja portti ovat oikein; käyttäjätunnus tai salasana ei ole.</td></tr>
         <tr><td>Varmennevirhe</td><td>HTTPS on päällä ja <b>Vahvista SSL-varmenne</b> on myös päällä itse allekirjoitettua varmennetta vasten. Kytke vahvistus pois.</td></tr>
         <tr><td>2FA vaaditaan</td><td>Tili käyttää kaksivaiheista tunnistautumista ja valitsin on pois. Kytke se päälle ja yritä uudelleen.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="Syno Managerin aloitusnäyttö yhdistämisen jälkeen" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Sovellus kysyy, mitä NAS osaa.</b> Se kysyy DSM:n API-luettelon ja säilyttää listan. Siksi NAS ilman Surveillance Stationia ei koskaan näytä Kamerat-välilehteä, ja siksi paketin asentaminen saa sen näkymän ilmestymään.</li>
+          <li><b>Sovellus kysyy, mitä NAS-laitteesi osaa.</b> Se kysyy DSM:n rajapintaluettelon ja pitää listan. Siksi NAS, jossa ei ole <a href="/fi/guide/glossary/#surveillance-station">Surveillance Stationia</a>, ei koskaan näytä Kamerat-välilehteä, ja siksi paketin asentaminen saa sen näkymän ilmestymään.</li>
           <li><b>Jokainen tuettu kortti kytketään päälle.</b> Uudet kortit tulevat näkyviin eikä piiloon, joten NAS:isi tukema ominaisuus on sellainen, jonka näet. <a href="/fi/guide/customizing/">Mukauta</a> on paikka, jossa kytket asioita pois, ei paikka, josta etsit niitä.</li>
           <li><b>NAS:in MAC-osoite tallennetaan</b>, jotta <a href="/fi/guide/wake-on-lan/">Wake-on-LAN</a> toimii myöhemmin ilman että etsit sitä.</li>
           <li><b>Lyhyt tervetuloviesti ilmestyy kerran.</b> Se kertoo, mitä sovellus tekee ja mistä asioita muutetaan. Siinä on valintaruutu, jolla estät sen ilmestymisen uudelleen.</li>
@@ -477,7 +571,7 @@
       <li><b>Tarkista DSM:n palomuuri.</b> Ohjauspaneeli &rsaquo; Suojaus &rsaquo; Palomuuri. Sääntö, joka sallii vain tietyt osoitteet, estää puhelimen, joka ei ole yksi niistä.</li>
       <li><b>Tarkista automaattinen esto.</b> Ohjauspaneeli &rsaquo; Suojaus &rsaquo; Tili. Toistuvat epäonnistuneet kirjautumiset voivat estää puhelimesi osoitteen; se on listattu siellä ja sen voi poistaa.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/fi/help/">Täydellinen vianmääritysopas</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/fi/guide/cannot-connect/">Jokainen yhteysviesti, tarkistus tarkistukselta</a> &nbsp; <a class="btn ghost" href="/fi/help/">Täydellinen vianmääritysopas</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Usein kysyttyä</div>
       <h2>Käyttöönoton UKK</h2>
     </div>
-    <details open><summary>Mitä tarvitsen Syno Managerin käyttöön?</summary><div class="body">Synology NAS, jossa on DSM 7.0 tai uudempi, DSM-tili siinä sekä laite, jossa on Android 7+, iOS 16+, macOS 11+ tai Windows. NAS:iin ei tarvitse asentaa mitään - sovellus käyttää DSM:n omia API:ja, jotka ovat jo siellä.</div></details>
+    <details open><summary>Mitä tarvitsen Syno Managerin käyttöön?</summary><div class="body">Synology NAS, jossa on DSM 7.0 tai uudempi, siihen DSM-tili ja laite, jossa on Android 7+, iOS 16+, macOS 12+ tai Windows. NAS-laitteelle ei tarvitse asentaa mitään - sovellus käyttää DSM:n omia rajapintoja, jotka ovat jo siellä.</div></details>
     <details><summary>Mikä osoite ja portti syötetään?</summary><div class="body">Omassa verkossasi NAS:in paikallinen IP-osoite ja DSM:n portti - 5001 HTTPS päällä tai 5000 HTTPS pois. Voit myös syöttää isäntänimen tai oman verkkotunnuksen. Jos et halua käsitellä osoitteita lainkaan, vaihda yhteystyypiksi QuickConnect ja syötä QuickConnect-tunnuksesi.</div></details>
     <details><summary>Miksi Vahvista SSL-varmenne on oletuksena pois?</summary><div class="body">Koska useimmat DiskStationit esittävät itse allekirjoitetun varmenteen, jota julkinen taho ei ole allekirjoittanut ja joka siksi ei läpäise vahvistusta, vaikka yhteys on silti salattu. Vahvistuksen jättäminen pois hyväksyy sen varmenteen. Jos olet asentanut oikean varmenteen - esimerkiksi Let's Encryptistä - kytke vahvistus päälle.</div></details>
     <details><summary>Tarvitseeko minun avata portteja reitittimestä?</summary><div class="body">Ei. Omassa verkossasi mitään ei tarvitse ohjata edelleen. Ulkopuolelta QuickConnect välittää yhteyden puolestasi, ja VPN toimii myös. Porttien edelleenohjaus tarvitaan vain, jos haluat nimenomaan suoran reitin internetistä tai jos haluat kameran reaaliaikaisen kuvan RTSP:llä verkkosi ulkopuolelta.</div></details>
-    <details><summary>Se sanoo yhteyden aikakatkaisu. Mitä nyt?</summary><div class="body">Se viesti tarkoittaa, ettei sovellus koskaan saanut vastausta, mikä on lähes aina osoite, portti tai verkko, jossa puhelin on. Tarkista, että HTTPS vastaa porttia, että puhelin on samassa verkossa NAS:in kanssa, jos käytät paikallista IP-osoitetta, ja että DSM:n oma verkkokäyttöliittymä latautuu puhelimen selaimessa samalla osoitteella ja portilla.</div></details>
-    <details><summary>Voinko lisätä useamman kuin yhden NAS:in?</summary><div class="body">Kyllä, niin monta kuin haluat. Kullakin on omat tunnuksensa, kojelaudan asettelunsa ja asetuksensa, ja vaihdat niiden välillä laiteluettelosta. Katso <a href="/fi/guide/multi-nas/">useat NAS-laitteet</a>.</div></details>
+    <details><summary>Se sanoo, että yhteys aikakatkaistiin. Mitä nyt?</summary><div class="body">Se viesti tarkoittaa, ettei sovellus koskaan saanut vastausta, mikä on lähes aina osoite, portti tai verkko, jossa puhelin on. Tarkista, että HTTPS vastaa porttia, että puhelin on samassa verkossa NAS:in kanssa, jos käytät paikallista IP-osoitetta, ja että DSM:n oma verkkokäyttöliittymä latautuu puhelimen selaimessa samalla osoitteella ja portilla.</div></details>
+    <details><summary>Voinko lisätä useamman kuin yhden NAS:in?</summary><div class="body">Kyllä, niin monta kuin haluat. Jokaisella on omat tunnuksensa. Kojelaudan asettelu ja asetukset ovat kaikille yhteisiä, ja vaihdat niiden välillä laitelistasta. Katso <a href="/fi/guide/multi-nas/">useat NAS-laitteet</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Käyttöönotto järjestyksessä">Käyttöönotto järjestyksessä, vaiheet 1 ja 2 / 5: Mitä tarvitset ja NAS-laitteesi lisääminen. <a href="/fi/guide/home/">Seuraavaksi: ensimmäinen kojelautasi &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Päivitetty viimeksi <time datetime="2026-12-06">6. joulukuuta 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFurylle</a> ohjaa VRRooM-, VERTEX2- ja DIVA-laitteita sekä muita HDFury HDMI -prosessoreita verkossasi: EDID, HDR, Dolby Vision, CEC ja eARC, iPhonella, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> valvoo verkkosi UPS-laitetta, merkiltään CyberPower, APC, Eaton tai Tripp Lite: akku, käyttöaika, kuorma ja jännite livenä SNMP:n tai NUT:n kautta, ja hälytys heti kun laite siirtyy akkukäytölle.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonille ja Marantzille</a> on AV-vastaanottimesi kaukosäädin: alueet, äänitilat, Audyssey ja HEOS, iPhonella, iPadilla, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circlelle</a> on ilmainen Android-sovellus Remote Two- ja Remote 3 -laitteille: aktiviteetit, entiteetit, nyt soi ja aloitusnäytön widgetit.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonille</a> ohjaa Epson-projektoriasi Wi-Fin kautta ESC/VP21:llä ja PJLinkillä: virta, kuva, HDR, linssimuisti ja keystone, Androidilla.</li></ul>
     </nav>
     <div class="flinks"><a href="/fi/">Etusivu</a><a href="/fi/guide/">Käyttöopas</a><a href="/fi/guide/getting-started/">Aloittaminen</a><a href="/fi/compatible-nas/">Yhteensopivuus</a><a href="/fi/best-synology-nas-app/">Miksi vaihtaa</a><a href="/fi/synology-app-for-iphone/">iPhone & iPad</a><a href="/fi/synology-app-for-android/">Android</a><a href="/fi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/fi/ds-finder-alternative/">vs DS finder</a><a href="/fi/help/">Ohjeet</a><a href="/fi/privacy/">Tietosuoja</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Ilmoita virheestä</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Uusin versio: Syno Manager <span class="release-version">3.9.1</span> alustoille <span class="release-os">Android, iOS, macOS ja Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager on itsenäinen sovellus, eikä Synology Inc. ole sen kumppani, suosittelija tai sponsori. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ja QuickConnect ovat Synology Inc:n tavaramerkkejä.</p>
   </div>
 </footer>

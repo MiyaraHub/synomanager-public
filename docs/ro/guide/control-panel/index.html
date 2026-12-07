@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Utilizatori, sarcini și UPS Synology - Syno Manager" />
 <meta name="twitter:description" content="Gestionează conturile de utilizator Synology, cu conturile de sistem protejate, rulează sarcini programate și citește încărcarea UPS și autonomia estimată." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "O aplicație independentă pentru monitorizarea și gestionarea unui NAS Synology de pe Android, iOS, macOS și Windows. Valori live de sistem, stocare și rețea, control Docker și Package Center, vizualizare live Surveillance Station, Synology Photos și Drive, Hyper Backup și Active Backup, Download Station, Wake-on-LAN și un asistent pe dispozitiv. Nu este afiliată, susținută sau sponsorizată de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "ro",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Pot adăuga sau edita utilizatori DSM din aplicație?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da. Adaugi un utilizator, îi editezi detaliile, schimbi o parolă sau ștergi un cont. Conturile de sistem - admin, guest și conturile de serviciu create de DSM - sunt detectate și protejate la ștergere, pentru că eliminarea unuia strică NAS-ul în moduri greu de reparat."
+        "text": "Da. Adaugi un utilizator, îi editezi detaliile, schimbi o parolă sau ștergi un cont. Conturile de sistem - admin, guest și conturile de serviciu create de DSM - sunt detectate și protejate la ștergere."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Pot rula manual o sarcină programată?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da, pentru sarcinile pe care DSM permite să fie declanșate - fiecare are un buton Rulează acum. Poți activa sau dezactiva orice sarcină fără să deschizi DSM."
+        "text": "Da, pentru sarcinile pe care DSM permite să fie declanșate. Poți activa sau dezactiva orice sarcină fără să deschizi DSM."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "Pot schimba cât așteaptă NAS-ul înainte să se oprească pe baterie?",
+      "name": "Pot schimba politica de oprire pe baterie?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nu. Aplicația raportează starea UPS; politica de oprire se setează în DSM, la Hardware și alimentare, unde sunt explicate consecințele setării."
+        "text": "Nu. Aplicația raportează starea UPS; politica se setează în DSM, la Hardware și alimentare, unde sunt explicate consecințele."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "De ce lipsește sub-vizualizarea Alimentare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pentru că nu este conectat niciun UPS sau suportul UPS este oprit în DSM. Aplicația ascunde ecranele pentru hardware care nu există."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/ro/">Acasă</a> &rsaquo; <a href="/ro/guide/">Ghid de utilizare</a> &rsaquo; Panou de control</div>
       <div class="eyebrow">Panou de control</div>
       <h1>Conturi, programări <span class="g">și alimentare</span></h1>
-      <p>Patru sub-vizualizări: <b>Utilizatori</b>, <b>Sarcini</b>, <b>Alimentare</b> pentru UPS și <b>Setări</b> - preferințele proprii ale aplicației, accesibile fără să părăsești fila în care te afli.</p>
+      <p>În Syno Manager, fila Control Panel acoperă conturile, programările și alimentarea în patru sub-vizualizări: <b>Users</b>, <b>Tasks</b>, <b>Power</b> pentru <a href="/ro/guide/glossary/#ups">UPS</a> și <b>Settings</b> - preferințele proprii ale aplicației, accesibile fără a părăsi fila în care vă aflați.</p>
     </div>
     <div class="hero-shot"><img alt="Task Scheduler cu sarcini programate, comutatoare și Rulează acum" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Task Scheduler</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">Setări</a></li>
+      <li><a href="#if-it-fails">Dacă nu funcționează</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>În aplicație:</b> <span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>. Filele care nu sunt în bara de jos se află sub More.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Utilizatori</div>
@@ -311,7 +325,7 @@
         <p class="lead">Fiecare cont de pe NAS, cu numele afișat, descrierea și adresa de email unde este setată. Un chip <b>Expirat</b> marchează conturile dezactivate de DSM.</p>
         <h3 style="margin-top:20px">Ce poți face</h3>
         <ul class="plain">
-          <li><b>Adaugă un utilizator</b> cu detaliile cerute de DSM.</li>
+          <li><b>Adăugați un utilizator</b> cu datele cerute de <a href="/ro/guide/glossary/#dsm">DSM</a>.</li>
           <li><b>Editează</b> un cont existent.</li>
           <li><b>Schimbă o parolă.</b></li>
           <li><b>Șterge</b> un cont creat de tine.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Un filtru în partea de sus</b> - <b>Toate</b>, <b>Active</b> sau <b>Inactive</b>. Alege Inactive ca să vezi doar sarcinile pe care le pornești manual, sau Active ca să le ascunzi.</li>
-      <li><b>Numele sarcinii și tipul ei</b> - o sarcină Hyper Backup, un script definit de utilizator, o curățare a coșului de reciclare - fiecare etichetată cu tipul ei.</li>
+      <li><b>Numele sarcinii și tipul ei</b> - o sarcină <a href="/ro/guide/glossary/#hyper-backup">Hyper Backup</a>, un script definit de utilizator, o curățare a coșului de reciclare - fiecare etichetată cu tipul de lucru pe care îl reprezintă.</li>
       <li><b>Ce face de fapt.</b> O sarcină de tip script arată comanda pe care o rulează; o sarcină de backup arată descrierea ei.</li>
       <li><b>Următoarea rulare</b>, ca dată și oră.</li>
       <li><b>Un comutator pentru fiecare sarcină</b> ca să o activezi sau dezactivezi fără să deschizi DSM.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Alimentare</div>
-      <h2>UPS-ul</h2>
+      <h2>Pot monitoriza UPS-ul meu Synology de pe telefon?</h2>
     </div>
     <div class="with-shot left">
       <img alt="Starea UPS cu model, încărcare, mod de conectare și autonomie estimată" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Activat</td><td>Dacă suportul UPS este pornit în DSM.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>Încărcarea alimentează indicatorul de stare.</b> Un UPS care se descarcă apare pe <a href="/ro/guide/home/#header">ecranul principal</a> fără să deschizi această filă - exact asta e ideea, pentru că până te gândești să verifici, s-ar putea să nu mai ai mult timp.</div>
+        <div class="note"><b>Încărcarea apare și în ecranul principal.</b> Cardul UPS din <a href="/ro/guide/home/">ecranul principal</a> arată un UPS care se descarcă fără să deschideți această filă - și acesta e scopul, pentru că până vă gândiți să verificați, s-ar putea să nu mai aveți mult timp.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Setări</div>
       <h2>Preferințele proprii ale aplicației</h2>
-      <p class="lead">A patra sub-vizualizare este Setări, integrată aici ca să poți schimba intervalul de interogare sau culoarea de accent fără să părăsești fila. Este același ecran pe care îl deschide pictograma roții dințate.</p>
+      <p class="lead">A patra sub-vizualizare este Settings, încorporată aici ca să puteți schimba tema sau culoarea de accent fără a părăsi fila. Este același ecran pe care îl deschide pictograma în formă de roată dințată.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/ro/guide/settings/">Fiecare setare, explicată</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Depanare</div>
+      <h2>Dacă nu funcționează</h2>
+    </div>
+    <ul>
+      <li>Un cont nu poate fi șters: admin, guest și conturile de serviciu create de DSM pentru pachetele sale sunt protejate intenționat.</li>
+      <li>Power lipsește: apare doar când un UPS este conectat la NAS.</li>
+      <li>Nu se încarcă nimic: aplicația nu poate ajunge la NAS. Parcurgeți <a href="/ro/guide/cannot-connect/">Aplicația nu se poate conecta la NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Întrebări frecvente</div>
       <h2>Întrebări frecvente despre Panoul de control</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ultima actualizare: <time datetime="2026-12-06">6 decembrie 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pentru HDFury</a> controlează VRRooM, VERTEX2, DIVA și alte procesoare HDMI HDFury prin rețeaua ta: EDID, HDR, Dolby Vision, CEC și eARC, pe iPhone, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitorizează UPS-urile din rețeaua ta, de la CyberPower, APC, Eaton sau Tripp Lite: baterie, autonomie, sarcină și tensiune în timp real prin SNMP sau NUT, cu o alertă în clipa în care trece pe baterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pentru Denon și Marantz</a> este telecomanda receiverului tău AV: zone, moduri de sunet, Audyssey și HEOS, pe iPhone, iPad, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pentru Unfolded Circle</a> este o aplicație Android gratuită pentru Remote Two și Remote 3: activități, entități, redare curentă și widgeturi pentru ecranul de pornire.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pentru Epson</a> controlează proiectorul tău Epson prin Wi-Fi cu ESC/VP21 și PJLink: alimentare, imagine, HDR, memorie lentilă și keystone, pe Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ro/">Acasă</a><a href="/ro/guide/">Ghid de utilizare</a><a href="/ro/guide/getting-started/">Primii pași</a><a href="/ro/compatible-nas/">Compatibilitate</a><a href="/ro/best-synology-nas-app/">De ce să treci la noi</a><a href="/ro/synology-app-for-iphone/">iPhone & iPad</a><a href="/ro/synology-app-for-android/">Android</a><a href="/ro/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ro/ds-finder-alternative/">vs DS finder</a><a href="/ro/help/">Ajutor</a><a href="/ro/privacy/">Confidențialitate</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Raportează o eroare</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versiune: Syno Manager <span class="release-version">3.9.1</span> pentru <span class="release-os">Android, iOS, macOS și Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager este o aplicație independentă și nu este afiliată, susținută sau sponsorizată de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station și QuickConnect sunt mărci comerciale ale Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Tilpas kort, faner og visninger - Syno Manager" />
 <meta name="twitter:description" content="Omarranger eller skjul dashboardkort, vælg fanerne i bundlinjen, vælg hvilke afsnit der vises i hver fane, og fold sammen det, du ikke læser." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uafhængig app til at overvåge og administrere en Synology NAS fra Android, iOS, macOS og Windows. Live aflæsninger af system, lager og netværk, styring af Docker og Pakkecenter, livevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheden. Ikke tilknyttet, godkendt eller sponsoreret af Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "da",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Hvad kan jeg omarrangere i Syno Manager?",
+      "name": "Hvad kan jeg omarrangere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fire ting: hvilke dashboardkort der vises og i hvilken rækkefølge, hvilke faner der er i bundlinjen og i hvilken rækkefølge, hvilke underafsnit der vises i hver fane og i hvilken rækkefølge, og om hvert kort er foldet ud eller sammen. Alle fire huskes."
+        "text": "Hvilke dashboardkort der vises og i hvilken rækkefølge, hvilke faner der er i bundlinjen og i hvilken rækkefølge, hvilke underafsnit der vises i hver fane og i hvilken rækkefølge, og om hvert kort er foldet ud eller sammen. Alle fire huskes."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Jeg skjulte noget, og nu gør et kort ingenting.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det gør noget - det fortæller dig, at visningen er skjult, og tilbyder en knap Tilpas, der fører dig direkte til indstillingen. Det åbner ikke i det stille en anden skærm, hvilket det plejede og hvad der ligner et ødelagt link."
+        "text": "Det fortæller dig, at visningen er skjult, og tilbyder en knap Tilpas, der fører dig til indstillingen. Det åbner ikke i det stille en anden skærm."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Gemmes mit layout på NAS'en eller på telefonen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "På telefonen. Dashboardlayout, kortrækkefølge og sammenfoldningstilstand gemmes pr. NAS på den enhed. Brug Backup og gendannelse for at flytte dem til en ny telefon."
+        "text": "På telefonen, ét layout til alle NAS'er. For at flytte det til en ny telefon, brug Backup and Restore."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/da/">Hjem</a> &rsaquo; <a href="/da/guide/">Brugervejledning</a> &rsaquo; Tilpasning</div>
       <div class="eyebrow">Tilpasning</div>
       <h1>Fire lag, <span class="g">alle husket</span></h1>
-      <p>Kort, faner, underafsnit og sammenfoldningstilstand. Hver af dem kan omarrangeres eller slås fra, hver huskes mellem opstarter, og hver kan nulstilles.</p>
+      <p>Syno Manager lader dig omarrangere, slå fra og nulstille fire lag af sit layout - kort, faner, underfaner og sammenfoldningstilstand - og husker dem alle mellem opstarter.</p>
     </div>
     <div class="hero-shot"><img alt="Tilpas visninger med live-forhåndsvisning og trækhåndtag" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>På denne side</b><ul>
+      <li><a href="#the-map">Hvor hvert lag bor</a></li>
+      <li><a href="#inside-a-tab">Tilpas visninger</a></li>
+      <li><a href="#a-design-rule">Intet, du skjuler, bliver en blindgyde</a></li>
+      <li><a href="#starting-over">Sæt det hele tilbage</a></li>
+      <li><a href="#if-it-fails">Hvis det ikke virker</a></li>
+      <li><a href="#faq">Ofte stillede spørgsmål om tilpasning</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>I appen:</b> <span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>, <span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>. I enhver fane rummer &#8942;-menuen Customize views.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">Kortet</div>
       <h2>Hvor hvert lag bor</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Lag</th><th>Hvor</th><th>Gemt</th></tr></thead>
       <tbody>
-        <tr><td>Dashboardkort</td><td>Blyanten på startskærmen eller <b>Indstillinger &rsaquo; Dashboardkategorier</b></td><td>Pr. NAS</td></tr>
+        <tr><td>Dashboardkort</td><td>Blyanten på startskærmen eller <b>Indstillinger &rsaquo; Dashboardkategorier</b></td><td>I hele appen</td></tr>
         <tr><td>Nederste navigationslinje</td><td><b>Indstillinger &rsaquo; Tilpas navigation</b></td><td>I hele appen</td></tr>
-        <tr><td>Underafsnit i en fane</td><td>Fanens <b>&#8942;-menu &rsaquo; Tilpas visninger</b></td><td>Pr. NAS</td></tr>
-        <tr><td>Sammenfoldet eller udfoldet</td><td>Pilen på ethvert kort, med standarden i <b>Indstillinger &rsaquo; Standardvisning af kort</b></td><td>Pr. NAS</td></tr>
+        <tr><td>Underafsnit i en fane</td><td>Fanens <b>&#8942;-menu &rsaquo; Tilpas visninger</b></td><td>I hele appen</td></tr>
+        <tr><td>Sammenfoldet eller udfoldet</td><td>Pilen på ethvert kort, med standarden i <b>Indstillinger &rsaquo; Standardvisning af kort</b></td><td>I hele appen</td></tr>
         <tr><td>Hjælpekort</td><td>Afvis på kortet; gendan i <b>Indstillinger &rsaquo; Hjælp</b></td><td>I hele appen</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">Inde i en fane</div>
       <h2>Tilpas visninger</h2>
       <p class="lead">Hver fane med mere end ét afsnit har en <b>&#8942;</b>-menu øverst til højre, og <b>Tilpas visninger</b> findes i den.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">En designregel</div>
       <h2>Intet, du skjuler, bliver en blindgyde</h2>
       <p class="lead">At skjule ting skaber en fælde: et dashboardkort, hvis skærm du har skjult. Tryk på det, og hvor ender du?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Start forfra</div>
       <h2>Sæt det hele tilbage</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Fejlfinding</div>
+      <h2>Hvis det ikke virker</h2>
+    </div>
+    <ul>
+      <li>Noget, du skjulte, er nødvendigt igen: Reset i Customize Navigation, i hver fanes Customize views eller i dashboardets redigeringsværktøjslinje sætter standarderne tilbage.</li>
+      <li>Et kort siger, at dets visning er skjult: tryk på Customize på det for at slå visningen til igen.</li>
+      <li>En visning tilbydes slet ikke: din NAS har ikke den pakke, der ligger bag. Se <a href="/da/help/#missing">Help</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Ofte stillede spørgsmål</div>
       <h2>Ofte stillede spørgsmål om tilpasning</h2>
     </div>
     <details open><summary>Hvad kan jeg omarrangere?</summary><div class="body">Hvilke dashboardkort der vises og i hvilken rækkefølge, hvilke faner der er i bundlinjen og i hvilken rækkefølge, hvilke underafsnit der vises i hver fane og i hvilken rækkefølge, og om hvert kort er foldet ud eller sammen. Alle fire huskes.</div></details>
     <details><summary>Hvordan skjuler jeg et afsnit i en fane?</summary><div class="body">Åbn fanen, tryk på menuen med tre prikker øverst til højre, og vælg Tilpas visninger. Fjern fluebenet ved det, du ikke vil have, og træk resten på plads. Mindst én visning skal forblive synlig.</div></details>
     <details><summary>Jeg skjulte noget, og nu gør et kort ingenting.</summary><div class="body">Det fortæller dig, at visningen er skjult, og tilbyder en knap Tilpas, der fører dig til indstillingen. Det åbner ikke i det stille en anden skærm.</div></details>
-    <details><summary>Gemmes mit layout på NAS'en eller på telefonen?</summary><div class="body">På telefonen, pr. NAS. Brug Backup og gendannelse for at flytte det til en ny telefon.</div></details>
+    <details><summary>Gemmes mit layout på NAS'en eller på telefonen?</summary><div class="body">På telefonen, ét layout til alle NAS'er. For at flytte det til en ny telefon, brug Backup and Restore.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Senest opdateret <time datetime="2026-12-06">6. december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath til HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-processorer via dit netværk: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåger UPS'en på dit netværk, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, driftstid, belastning og spænding live via SNMP eller NUT, med en alarm i det øjeblik den skifter til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro til Denon og Marantz</a> er fjernbetjeningen til din AV-receiver: zoner, lydtilstande, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote til Unfolded Circle</a> er en gratis Android-app til Remote Two og Remote 3: aktiviteter, entiteter, afspilles nu og widgets til startskærmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot til Epson</a> styrer din Epson-projektor over Wi-Fi med ESC/VP21 og PJLink: tænd og sluk, billede, HDR, linsehukommelse og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/da/">Hjem</a><a href="/da/guide/">Brugervejledning</a><a href="/da/guide/getting-started/">Kom i gang</a><a href="/da/compatible-nas/">Kompatibilitet</a><a href="/da/best-synology-nas-app/">Hvorfor skifte</a><a href="/da/synology-app-for-iphone/">iPhone & iPad</a><a href="/da/synology-app-for-android/">Android</a><a href="/da/synology-app-for-mac-windows/">Mac & Windows</a><a href="/da/ds-finder-alternative/">vs DS finder</a><a href="/da/help/">Hjælp</a><a href="/da/privacy/">Privatliv</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportér en fejl</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Seneste udgivelse: Syno Manager <span class="release-version">3.9.1</span> til <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uafhængig app og er ikke tilknyttet, godkendt eller sponsoreret af Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemærker tilhørende Synology Inc.</p>
   </div>
 </footer>

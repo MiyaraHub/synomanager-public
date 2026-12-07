@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synologyn verkko, VPN ja DDNS -valvonta - Syno Manager" />
 <meta name="twitter:description" content="Reaaliaikainen läpäisy rajapinnoittain, aktiiviset yhteydet ja estetyt IP:t, kytkettävät DSM-palvelut, VPN-asiakasprofiilit sekä DDNS ja julkinen osoitteesi." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Riippumaton sovellus Synology NAS -laitteen valvontaan ja hallintaan Androidilla, iOS:llä, macOS:llä ja Windowsilla. Reaaliaikaiset järjestelmä-, tallennustila- ja verkkolukemat, Dockerin ja Package Centerin hallinta, Surveillance Stationin live-kuva, Synology Photos ja Drive, Hyper Backup ja Active Backup, Download Station, Wake-on-LAN ja laitteella toimiva avustaja. Ei sidoksissa Synology Inc:iin, sen hyväksymä tai sponsoroima.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "fi",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Näyttääkö sovellus, mitkä IP-osoitteet on estetty?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kyllä. Yhteydet-alinäkymä näyttää automaattisen eston käytännön - montako epäonnistunutta yritystä ja kuinka pitkässä ajassa - sekä parhaillaan estetyt osoitteet, laskurin taakse kutistettuna, jotta sata merkintää ei hautaa muuta näkymää."
+        "text": "Kyllä. Yhteydet-alinäkymä näyttää automaattisen eston käytännön ja parhaillaan estetyt osoitteet, laskurin taakse kutistettuna, jotta sata merkintää ei hautaa muuta näkymää."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Näenkö, onko VPN yhdistetty?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sovellus luettelee NAS-laitteen VPN-asiakasprofiilit ja antaa pyytää yhdistämään tai katkaisemaan yhteyden. Se ei väitä, mikä niistä on päällä, koska DSM:n tietueessa, jota se lukee, ei ole tilakenttää. Muuta väittäminen olisi lukeman keksimistä."
+        "text": "Sovellus luettelee NAS-laitteen VPN-asiakasprofiilit ja antaa pyytää yhdistämään tai katkaisemaan yhteyden. Se ei väitä, mikä niistä on päällä, koska DSM:n tietueessa, jota se lukee, ei ole tilakenttää. DSM:n Verkko-sivu tietää asian."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miksi julkinen IP-osoitteeni poikkeaa siitä, minkä verkkosivu kertoo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Koska tämä on NAS-laitteesi yhteyden osoite, luettuna DSM:n kautta. Jos puhelimesi on mobiilidatassa, sillä on eri osoite. Ne ovat kaksi eri verkkoa, ja molemmat lukemat ovat oikein."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/fi/">Etusivu</a> &rsaquo; <a href="/fi/guide/">Käyttöopas</a> &rsaquo; Verkko</div>
       <div class="eyebrow">Verkko</div>
       <h1>Mitä tapahtuu <span class="g">sisään ja ulos</span></h1>
-      <p>Viisi alinäkymää: reaaliaikainen <b>Verkko</b>-läpäisy, <b>Yhteydet</b> ja automaattinen esto, kytkettävät <b>Palvelut</b>, <b>VPN</b>-profiilit sekä <b>DDNS</b> ja julkinen osoitteesi.</p>
+      <p>Syno Managerissa Verkko-välilehti näyttää, mitä NAS-laitteesi sisään ja ulos kulkee, viidessä näkymässä: reaaliaikainen <b>Verkko</b>-läpäisy, <b>Yhteydet</b> ja <a href="/fi/guide/glossary/#auto-block">automaattinen esto</a>, kytkettävät <b>Palvelut</b>, <b>VPN</b>-profiilit sekä <b>DDNS</b> julkisine osoitteineen.</p>
     </div>
     <div class="hero-shot"><img alt="Reaaliaikainen verkon läpäisy liitännöittäin" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Palvelut</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; ulkoinen IP</a></li>
+      <li><a href="#if-it-fails">Jos se ei toimi</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Sovelluksessa:</b> <span class="path">Lisää &rsaquo; Verkko &rsaquo; Verkko</span>, <span class="path">Lisää &rsaquo; Verkko &rsaquo; Yhteydet</span>, <span class="path">Lisää &rsaquo; Verkko &rsaquo; Palvelut</span>, <span class="path">Lisää &rsaquo; Verkko &rsaquo; VPN</span>, <span class="path">Lisää &rsaquo; Verkko &rsaquo; DDNS</span>. Välilehdet, jotka eivät ole alapalkissasi, ovat kohdassa Lisää.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Verkko</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Näytetään</th><th>Merkitys</th></tr></thead>
       <tbody>
-        <tr><td>Liitännän nimi ja nopeus</td><td>Nimi, jota DSM käyttää, ja sen neuvoteltu nopeus - esimerkiksi <code>bond0 (20 Gbps)</code> kaksiporttiselle yhdistelmälle.</td></tr>
+        <tr><td>Liitännän nimi ja nopeus</td><td>Nimi, jota <a href="/fi/guide/glossary/#dsm">DSM</a> käyttää, ja sen neuvoteltu nopeus - esimerkiksi <code>bond0 (20 Gbps)</code> kaksiporttiselle yhdistelmälle.</td></tr>
         <tr><td>Osoite</td><td>IP-osoite, joka liitännällä on parhaillaan.</td></tr>
         <tr><td>LIVE-merkki</td><td>Vihreä, kun lukemat päivittyvät.</td></tr>
         <tr><td>Lataus / Lähetys</td><td>Nykyinen läpäisy, ja sen alla vierivä kaavio, josta erottaa piikin jatkuvasta liikenteestä.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Päivitä</b> lukee uudelleen sen, mitä DSM parhaillaan tietää.</li>
           <li><b>Päivitä nyt</b> pyytää NAS-laitetta julkaisemaan osoitteensa uudelleen - sama asia, jonka DSM:n oma painike tekee.</li>
         </ul>
-        <div class="note"><b>Kumpikin puolisko voi epäonnistua erikseen.</b> Alhaalla oleva DDNS-palveluntarjoaja ei vie julkisen IP:n lukemaa mukanaan, eikä lukukelvoton IP tyhjennä isäntänimen tilaa. Kaksi lukemaa, kaksi tuomiota.</div>
+        <div class="note"><b>Kumpikin puoli epäonnistuu erikseen.</b> Toimimaton <a href="/fi/guide/glossary/#ddns">DDNS</a>-palveluntarjoaja ei vie mukanaan julkisen IP:n lukemaa, eikä lukukelvoton IP tyhjennä isäntänimen tilaa. Kaksi lukemaa, kaksi tuomiota.</div>
         <div class="note" style="margin-top:14px"><b>Se kertoo, mitä DSM on tallentanut, ei suoraa testiä.</b> Sovellus ei itse selvitä isäntänimeäsi tarkistaakseen, että se osoittaa sinuun. Palveluntarjoaja, joka vastaa pyyntöön, ei kerro, onko tietueesi oikein, joten sovellus välittää DSM:n oman tuomion eikä keksi toista.</div>
       </div>
       <img alt="DDNS ja ulkoinen IP, julkinen osoite ja isäntänimi peitettyinä" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Vianmääritys</div>
+      <h2>Jos se ei toimi</h2>
+    </div>
+    <ul>
+      <li>Odottamallasi liitännällä ei ole korttia: sovellus näyttää liitännät, jotka DSM ilmoittaa, joten tarkista, että se on otettu käyttöön DSM:ssä kohdassa Ohjauspaneeli &rsaquo; Verkko.</li>
+      <li>Näkymä puuttuu: sen pakettia ei ole asennettu, se asennettiin yhdistämisen jälkeen (vedä alas päivittääksesi) tai se on piilotettu välilehden &#8942;-valikossa &rsaquo; Mukauta näkymiä. Katso <a href="/fi/help/#missing">Ohje</a>.</li>
+      <li>Mikään ei lataudu: sovellus ei tavoita NAS-laitetta. Käy läpi <a href="/fi/guide/cannot-connect/">Sovellus ei yhdistä NAS-laitteeseesi</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Usein kysyttyä</div>
       <h2>Usein kysyttyä verkosta</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Päivitetty viimeksi <time datetime="2026-12-06">6. joulukuuta 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFurylle</a> ohjaa VRRooM-, VERTEX2- ja DIVA-laitteita sekä muita HDFury HDMI -prosessoreita verkossasi: EDID, HDR, Dolby Vision, CEC ja eARC, iPhonella, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> valvoo verkkosi UPS-laitetta, merkiltään CyberPower, APC, Eaton tai Tripp Lite: akku, käyttöaika, kuorma ja jännite livenä SNMP:n tai NUT:n kautta, ja hälytys heti kun laite siirtyy akkukäytölle.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonille ja Marantzille</a> on AV-vastaanottimesi kaukosäädin: alueet, äänitilat, Audyssey ja HEOS, iPhonella, iPadilla, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circlelle</a> on ilmainen Android-sovellus Remote Two- ja Remote 3 -laitteille: aktiviteetit, entiteetit, nyt soi ja aloitusnäytön widgetit.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonille</a> ohjaa Epson-projektoriasi Wi-Fin kautta ESC/VP21:llä ja PJLinkillä: virta, kuva, HDR, linssimuisti ja keystone, Androidilla.</li></ul>
     </nav>
     <div class="flinks"><a href="/fi/">Etusivu</a><a href="/fi/guide/">Käyttöopas</a><a href="/fi/guide/getting-started/">Aloittaminen</a><a href="/fi/compatible-nas/">Yhteensopivuus</a><a href="/fi/best-synology-nas-app/">Miksi vaihtaa</a><a href="/fi/synology-app-for-iphone/">iPhone & iPad</a><a href="/fi/synology-app-for-android/">Android</a><a href="/fi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/fi/ds-finder-alternative/">vs DS finder</a><a href="/fi/help/">Ohjeet</a><a href="/fi/privacy/">Tietosuoja</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Ilmoita virheestä</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Uusin versio: Syno Manager <span class="release-version">3.9.1</span> alustoille <span class="release-os">Android, iOS, macOS ja Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager on itsenäinen sovellus, eikä Synology Inc. ole sen kumppani, suosittelija tai sponsori. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ja QuickConnect ovat Synology Inc:n tavaramerkkejä.</p>
   </div>
 </footer>

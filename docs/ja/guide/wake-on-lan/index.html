@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS向けWake-on-LAN - Syno Manager" />
 <meta name="twitter:description" content="スリープ中のSynology、またはNAS経由でネットワーク上のあらゆるマシンを起こせます。外出先からでも使えます。VPNやルーターの転送が必要なケースもはっきりお伝えします。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "ja",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "どこからでもNASを起こせますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NASが起動していなくても、ネットワークに到達できる経路がある場合に限ります。ネットワークへのVPN接続か、Wake-on-LANを転送するよう設定したルーターです。電源が切れたNASは自分のWakeパケットを中継できず、QuickConnectでは電源が切れたNASに到達できません。同じネットワーク内なら問題なく動作します。"
+        "text": "NASが起動していなくても、ネットワークに到達できる経路がある場合に限ります。VPN、またはWake-on-LANを転送するよう設定したルーターです。電源が切れたNASは自分のWakeパケットを中継できず、QuickConnectでは電源が切れたNASに到達できません。同じネットワーク内なら問題なく動作します。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "NAS経由でパソコンを起こせますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。こちらはNAS自体が起動していれば、どこからでも使えます。通常の接続でNASに依頼すると、NASがLAN上にマジックパケットをブロードキャストします。Synology純正のDS Routerアプリと同じ方法です。"
+        "text": "はい。こちらはNAS自体が起動していれば、どこからでも使えます。通常の接続でNASに依頼すると、NASがLAN上にマジックパケットをブロードキャストします。"
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "別のデバイスを追加するには何が必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "わかりやすい名前と、そのMACアドレスです。MACアドレスは、ルーターのデバイス一覧か、マシン本体のネットワーク設定で確認できることが多いです。"
+        "text": "わかりやすい名前と、そのMACアドレスです。MACアドレスは、多くの場合ルーターのデバイス一覧で確認できます。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Wakeを送信しても何も起きません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "対象のマシンでWake-on-LANが有効になっているか、BIOS、ネットワークアダプター、WindowsのFast Startupがオフかを確認してください。有線Ethernetで接続されていること、NAS自体を起こす場合はコントロールパネルでNASのWake-on-LANが有効になっていることも確認してください。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "DiskStationを起こす",
+  "inLanguage": "ja",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "設定は不要です。初めて接続したときにアプリがNASのMACアドレスを取得するので、必要になる前からボタンが使える状態になっています。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "設定 › NASデバイスの管理を開きます。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "NASの隣のWakeをタップします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "少し待ってから接続をタップします。NASの起動には時間がかかり、アプリはNASが応答するまで起動したふりをすることはありません。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "NAS経由でその他のデバイスを起こす",
+  "inLanguage": "ja",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "「デバイスを追加」をタップします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "「デスクトップ」「ゲーミングPC」「サーバー」など、わかりやすい名前を付けます。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "MACアドレスを入力します。ルーターのデバイス一覧で確認するのが最も簡単です。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "保存します。専用のWakeボタン付きで一覧に表示されます。"
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1><span class="g">ソファから</span>電源をオン</h1>
-      <p>デバイス一覧の接続の隣にNAS自身用の<b>Wake</b>ボタンがあり、ネットワーク上のそれ以外の機器用に<b>デバイスのWake</b>画面があります。一方はどこからでも使えますが、もう一方には正直にお伝えしておく注意点があります。</p>
+      <p>Syno Managerアプリは、デバイス一覧のConnectの隣にある<b>Wake</b>ボタンでスリープ中のNASを起動し、ネットワーク上のそれ以外の機器は<b>Wake devices</b>画面から起動します。片方はどこからでも使えますが、もう片方には正直な但し書きがあります。</p>
     </div>
     <div class="hero-shot"><img alt="デバイスのWake画面" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>NAS</td><td>同じネットワーク内</td><td class="yes">対応</td><td>スマートフォンがパケットを直接ブロードキャストします。設定は不要です。</td></tr>
         <tr><td>その他のデバイス</td><td>同じネットワーク内</td><td class="yes">対応</td><td>同じです。スマートフォンまたはNASのどちらからでも送信できます。</td></tr>
         <tr><td>その他のデバイス（NASが起動中）</td><td>どこからでも</td><td class="yes">対応</td><td><b>NASが中継します。</b>通常の接続でNASにアクセスすると、NASがLAN上でブロードキャストします。DS Routerと同じ方法です。</td></tr>
-        <tr><td>電源が切れているNAS自体</td><td>ネットワークの外</td><td class="no">設定が必要</td><td>電源が切れたNASは自分のWakeを中継できず、QuickConnectでは電源が切れたNASに到達できません。ネットワークへの<b>VPN</b>接続、またはLANのブロードキャストアドレスへ<b>UDPポート9</b>を転送するルーターが必要です。</td></tr>
+        <tr><td>電源が切れているNAS自体</td><td>ネットワークの外</td><td class="no">設定が必要</td><td>電源が切れたNASは自分自身のウェイクを中継できず、<a href="/ja/guide/glossary/#quickconnect">QuickConnect</a>も電源の入っていないNASには到達できません。ネットワークへの<b>VPN</b>、または<b>UDPポート9</b>をLANのブロードキャストアドレスへ転送するルーターが必要です。</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>真ん中の行が役に立ちます。</b>電車の中から自宅のデスクトップを起こせて、ルーターの設定はまったく不要です。常時稼働しているNASがブロードキャストしてくれるからです。</div>
@@ -325,7 +398,7 @@
       <li>NASの隣の<b>Wakeをタップ</b>します。</li>
       <li><b>少し待ってから</b>接続をタップします。NASの起動には時間がかかり、アプリはNASが応答するまで起動したふりをすることはありません。</li>
     </ol>
-    <div class="note warn"><b>NAS側でもWake-on-LANを有効にする必要があります。</b>DSMの<b>コントロールパネル &rsaquo; ハードウェア &amp; 電源 &rsaquo; 全般</b>で設定します。無効になっているNASは、誰が送っても、そのパケットを無視します。</div>
+    <div class="note warn"><b>NAS側でもWake-on-LANを有効にする必要があります。</b><a href="/ja/guide/glossary/#dsm">DSM</a>の<b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b>にあります。オフになっているNASは、誰が送ってもパケットを無視します。</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

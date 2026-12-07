@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake-on-LAN para NAS Synology - Syno Manager" />
 <meta name="twitter:description" content="Acorde uma Synology adormecida, ou qualquer máquina da rede através dela, de qualquer lugar. O que precisa de VPN ou de reencaminhamento no router, às claras." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Uma aplicação independente para monitorizar e gerir um NAS Synology a partir de Android, iOS, macOS e Windows. Leituras de sistema, armazenamento e rede em direto, controlo de Docker e do Centro de Pacotes, vista em direto do Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e um assistente no dispositivo. Sem afiliação, aval ou patrocínio da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "pt",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Consigo acordar o meu NAS de qualquer lugar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Só se houver uma via para a sua rede que não dependa de o NAS estar ligado - uma VPN para a rede, ou um router configurado para reencaminhar Wake-on-LAN. Um NAS desligado não consegue retransmitir o seu próprio pacote de despertar, e o QuickConnect não chega a um NAS desligado. Na mesma rede, funciona sem mais."
+        "text": "Só se houver uma via para a sua rede que não dependa de o NAS estar ligado - uma VPN, ou um router configurado para reencaminhar Wake-on-LAN. Um NAS desligado não consegue retransmitir o seu próprio pacote de despertar, e o QuickConnect não chega a um NAS desligado. Na mesma rede, funciona sem mais."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Consigo acordar o meu PC através do NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim, e esta funciona de qualquer lugar, desde que o próprio NAS esteja ligado. Pede ao NAS pela sua ligação normal e o NAS difunde o pacote mágico na rede local por si. É o mesmo caminho que a aplicação DS Router da própria Synology usa."
+        "text": "Sim, e esta funciona de qualquer lugar desde que o próprio NAS esteja ligado. Pede ao NAS pela sua ligação normal e ele difunde o pacote mágico na rede local por si."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "O que preciso para adicionar outro dispositivo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Um nome que reconheça e o seu endereço MAC. Normalmente encontra o MAC na lista de dispositivos do router, ou na própria máquina, nas definições de rede."
+        "text": "Um nome que reconheça e o seu endereço MAC, que costuma estar na lista de dispositivos do router."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Enviei um despertar e não aconteceu nada.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verifique se o Wake-on-LAN está ativado na máquina de destino - na BIOS, no adaptador de rede e com o Arranque rápido do Windows desativado. Verifique também se está em Ethernet com cabo e se o NAS tem o Wake-on-LAN ativado no Painel de controlo, caso seja o NAS que está a acordar."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "Acordar a sua DiskStation",
+  "inLanguage": "pt",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Nada para configurar. A aplicação captura o endereço MAC do NAS na primeira vez que liga, por isso o botão está pronto antes de precisar dele."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Abra Definições › Gerir dispositivos NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Toque em Acordar junto ao NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Dê-lhe um momento e toque em Ligar. Um NAS demora a arrancar, e a aplicação não finge que está ligado antes de ele responder."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "Acordar outros dispositivos através do NAS",
+  "inLanguage": "pt",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Toque em Adicionar dispositivo."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Dê-lhe um nome que reconheça - “Computador”, “PC de jogos”, “Servidor”."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Introduza o endereço MAC. A lista de dispositivos do router costuma ser o sítio mais fácil para o encontrar."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Guarde. Aparece na lista com o seu próprio botão Acordar."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/pt/">Início</a> &rsaquo; <a href="/pt/guide/">Guia do utilizador</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>Ligue as coisas <span class="g">do sofá</span></h1>
-      <p>Um botão <b>Acordar</b> junto a Ligar na lista de dispositivos para o próprio NAS, e um ecrã <b>Acordar dispositivos</b> para tudo o resto na sua rede. Um deles funciona de qualquer lugar; o outro tem uma ressalva honesta.</p>
+      <p>O Syno Manager acorda um NAS em suspensão com o botão <b>Wake</b> junto a Connect na lista de dispositivos, e qualquer outra coisa na sua rede a partir do ecrã <b>Wake devices</b>. Um deles funciona de qualquer lugar; o outro tem uma ressalva honesta.</p>
     </div>
     <div class="hero-shot"><img alt="O ecrã Acordar dispositivos" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>O NAS</td><td>Na mesma rede</td><td class="yes">Sim</td><td>O telemóvel difunde o pacote diretamente. Nada para configurar.</td></tr>
         <tr><td>Outro dispositivo</td><td>Na mesma rede</td><td class="yes">Sim</td><td>Igual - tanto o telemóvel como o NAS podem enviá-lo.</td></tr>
         <tr><td>Outro dispositivo, NAS ligado</td><td>Em qualquer lugar</td><td class="yes">Sim</td><td><b>O NAS retransmite-o por si.</b> Chega ao NAS pela sua ligação normal e ele difunde na rede local. É o caminho do DS Router.</td></tr>
-        <tr><td>O próprio NAS, enquanto está desligado</td><td>Fora da sua rede</td><td class="no">Requer configuração</td><td>Um NAS desligado não consegue retransmitir o seu próprio despertar, e o QuickConnect não chega a um NAS desligado. Precisa de uma <b>VPN</b> para a rede, ou de um router que reencaminhe a <b>porta UDP 9</b> para o endereço de difusão da rede local.</td></tr>
+        <tr><td>O próprio NAS, enquanto está desligado</td><td>Fora da sua rede</td><td class="no">Requer configuração</td><td>Um NAS desligado não consegue retransmitir o seu próprio despertar, e o <a href="/pt/guide/glossary/#quickconnect">QuickConnect</a> não consegue chegar a um NAS desligado. Precisa de uma <b>VPN</b> para a rede, ou de um router a reencaminhar a <b>porta UDP 9</b> para o endereço de difusão da LAN.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>A linha do meio é a útil.</b> Acordar um computador de secretária em casa a partir de um comboio funciona e não precisa de qualquer configuração do router - porque é o NAS, sempre ligado, que faz a difusão.</div>
@@ -325,7 +398,7 @@
       <li><b>Toque em Acordar</b> junto ao NAS.</li>
       <li><b>Dê-lhe um momento</b> e toque em Ligar. Um NAS demora a arrancar, e a aplicação não finge que está ligado antes de ele responder.</li>
     </ol>
-    <div class="note warn"><b>O Wake-on-LAN também tem de estar ativado no NAS.</b> No DSM, em <b>Painel de controlo &rsaquo; Hardware &amp; energia &rsaquo; Geral</b>. Um NAS com isso desativado ignora o pacote, seja quem for que o envie.</div>
+    <div class="note warn"><b>O Wake-on-LAN também tem de estar ativado no NAS.</b> <a href="/pt/guide/glossary/#dsm">DSM</a>, em <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b>. Um NAS com ele desativado ignora o pacote, seja quem for que o envie.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última atualização em <time datetime="2026-12-06">6 de dezembro de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA e outros processadores HDMI HDFury pela sua rede: EDID, HDR, Dolby Vision, CEC e eARC, no iPhone, Android, Mac e Windows.</li><li>O <a href="https://miyarahub.com/upsight/">UPSight</a> monitoriza a UPS na sua rede, da CyberPower, APC, Eaton ou Tripp Lite: bateria, autonomia, carga e tensão em direto por SNMP ou NUT, com um alerta no instante em que passa para a bateria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon e Marantz</a> é o comando do seu recetor AV: zonas, modos de som, Audyssey e HEOS, no iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> é uma app Android gratuita para o Remote Two e o Remote 3: atividades, entidades, reprodução atual e widgets do ecrã inicial.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla o seu projetor Epson por Wi-Fi com ESC/VP21 e PJLink: ligar, imagem, HDR, memória da lente e correção trapezoidal, no Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/pt/">Início</a><a href="/pt/guide/">Guia do utilizador</a><a href="/pt/guide/getting-started/">Primeiros passos</a><a href="/pt/compatible-nas/">Compatibilidade</a><a href="/pt/best-synology-nas-app/">Porquê mudar</a><a href="/pt/synology-app-for-iphone/">iPhone & iPad</a><a href="/pt/synology-app-for-android/">Android</a><a href="/pt/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pt/ds-finder-alternative/">vs DS finder</a><a href="/pt/help/">Ajuda</a><a href="/pt/privacy/">Privacidade</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Comunicar um erro</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versão: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. O Syno Manager é uma aplicação independente e não é afiliado, aprovado nem patrocinado pela Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect são marcas comerciais da Synology Inc.</p>
   </div>
 </footer>

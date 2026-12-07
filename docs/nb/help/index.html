@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hjelp og feilsøking for Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Tidsavbrudd, sertifikatfeil, 2FA, manglende faner, tomme bilderuter, kameraer som svikter borte fra hjemmet og utdaterte widgeter - hva hver av dem betyr." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager sier tidsavbrudd for tilkobling. Hva betyr det?",
+      "name": "Det står at tilkoblingen fikk tidsavbrudd. Hva betyr det?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At ingenting svarte på adressen og porten du oppga. Påloggingen ble aldri prøvd. Sjekk at HTTPS stemmer med porten - 5001 med HTTPS på, 5000 med det av - at telefonen er på et nettverk som kan nå NAS-en, og at DSMs eget webgrensesnitt lastes i telefonens nettleser på samme adresse."
+        "text": "At ingenting svarte på adressen og porten du oppga - påloggingen ble aldri prøvd. Sjekk at HTTPS stemmer med porten, at telefonen er på et nettverk som kan nå NAS-en, og at DSMs eget webgrensesnitt lastes i telefonens nettleser på samme adresse."
       }
     },
     {
       "@type": "Question",
-      "name": "Hvorfor sier appen ugyldig pålogging når passordet mitt er riktig?",
+      "name": "Hvorfor står det at kontoen ikke finnes eller at passordet er feil når passordet mitt er riktig?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fordi NAS-en svarte og avviste innloggingen. Sjekk for skrivefeil, sjekk om kontoen bruker tofaktorautentisering - 2FA-bryteren må være på - og sjekk DSMs liste over automatisk blokkering under Kontrollpanel, Sikkerhet, Konto, i tilfelle gjentatte forsøk har blokkert telefonens adresse."
+        "text": "Fordi NAS-en svarte og avviste innloggingen. Sjekk for skrivefeil, sjekk om kontoen bruker 2FA, og sjekk DSMs liste over automatisk blokkering i tilfelle gjentatte forsøk har blokkert telefonens adresse."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Hvorfor ser jeg ikke en fane jeg forventer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enten er pakken bak den ikke installert på den NAS-en, eller visningen er skjult. Appen leser hva NAS-en din kan når den kobler til, så en pakke installert siden da trenger en oppdatering - dra ned, eller åpne appen på nytt."
+        "text": "Enten er pakken bak den ikke installert, eller visningen er skjult. En pakke installert etter at du koblet til trenger en oppdatering - dra ned, eller åpne appen på nytt."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "Kameraene mine fungerer hjemme, men ikke borte.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Slå på Tunnelér direktevisning fra kamera via DSM-porten i NAS-ens konfigurasjon. Når den er av, kobler direktevisningen rett til RTSP på port 554, som som regel ikke kan nås utenfra nettverket ditt."
+        "text": "Slå på Tunnelér direktevisning fra kamera via DSM-porten. Når den er av, vil direktevisningen ha RTSP på port 554, som som regel ikke kan nås utenfra."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "Bildene mine vises som tomme ruter.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "På DSM 7.2.2 og nyere slutter NAS-en å lage forhåndsvisninger av HEIC-filer, og Syno Manager dekoder dem på enheten i stedet. Hvis eldre bilder som ikke er HEIC også er tomme, mangler NAS-ens miniatyrbilder faktisk - bruk reindeksering på Bilder-skjermen og la NAS-en bygge dem på nytt."
+        "text": "HEIC-bilder dekodes på enheten fordi DSM 7.2.2+ ikke lenger lager forhåndsvisninger av dem. Hvis eldre bilder også er tomme, bruk reindeksering på Bilder-skjermen."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Hvorfor viser widgeten min gamle tall?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fordi Android og iOS bestemmer når en widget kan oppdateres, og begge rasjonerer det for å spare batteri. Hver widget viser når dataene ble hentet av akkurat denne grunnen. Å åpne appen er den sikreste måten å oppdatere den på."
+        "text": "Fordi operativsystemet bestemmer når en widget kan oppdateres. Hver widget viser når dataene ble hentet av akkurat den grunnen; å åpne appen er den sikreste oppdateringen."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; Hjelp</div>
     <div class="eyebrow">Hjelp</div>
     <h1>Når noe <span class="g">ikke er som det skal</span></h1>
-    <p>De fleste problemer faller i en håndfull former. Hver av dem under sier hva symptomet egentlig betyr, som som regel er den raskeste veien til løsningen.</p>
+    <p>De fleste problemer med Syno Manager faller inn under en håndfull former. Hver av dem under sier hva symptomet egentlig betyr, noe som som regel er den raskeste veien til løsningen.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Tilkobling</div>
-      <h2>«Tidsavbrudd for tilkobling»</h2>
+      <h2>«The connection timed out»</h2>
       <p class="lead">Dette betyr at <b>ingenting svarte</b>. Påloggingen din ble aldri prøvd, så problemet er adressen, porten eller nettverket - aldri passordet.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Sjekk DSMs brannmur.</b> Kontrollpanel &rsaquo; Sikkerhet &rsaquo; Brannmur - en regel som bare tillater bestemte adresser blokkerer en telefon som ikke er en av dem.</li>
       <li><b>Sjekk at NAS-en er våken.</b> En sovende NAS svarer ikke. <a href="/nb/guide/wake-on-lan/">Vekk den</a> først.</li>
     </ol>
+    <p style="margin-top:18px">Hver melding appen viser når en tilkobling feiler, med kontrollen som løser det: <a href="/nb/guide/cannot-connect/">Appen kan ikke koble til NAS-en din</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Innlogging</div>
-      <h2>«Ugyldig pålogging» eller en sertifikatfeil</h2>
+      <h2>«No such account or incorrect password» eller en sertifikatfeil</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Melding</th><th>Hva det betyr</th><th>Løsning</th></tr></thead>
       <tbody>
-        <tr><td>Ugyldig pålogging</td><td>NAS-en svarte og avviste innloggingen. Adresse og port er riktige.</td><td>Sjekk brukernavn og passord. Sjekk om kontoen bruker 2FA - bryteren må være på. Sjekk DSMs liste over automatisk blokkering under <b>Kontrollpanel &rsaquo; Sikkerhet &rsaquo; Konto</b> i tilfelle mislykkede forsøk har blokkert adressen din.</td></tr>
+        <tr><td>No such account or incorrect password</td><td>NAS-en svarte og avviste innloggingen. Adresse og port er riktige.</td><td>Sjekk brukernavn og passord. Sjekk om kontoen bruker 2FA - bryteren må være på. Sjekk DSMs liste over automatisk blokkering under <b>Kontrollpanel &rsaquo; Sikkerhet &rsaquo; Konto</b> i tilfelle mislykkede forsøk har blokkert adressen din.</td></tr>
         <tr><td>Sertifikatfeil</td><td>HTTPS er på og sertifikatverifisering er også på, mot et selvsignert sertifikat.</td><td>Slå <b>Verifiser SSL-sertifikat</b> av. De fleste DiskStations bruker et selvsignert sertifikat; tilkoblingen forblir kryptert uansett.</td></tr>
         <tr><td>2FA kreves</td><td>Kontoen bruker tofaktorautentisering og bryteren er av.</td><td>Slå på <b>Tofaktorautentisering (2FA)</b> i NAS-ens konfigurasjon og koble til på nytt.</td></tr>
         <tr><td>2FA-koder avvises</td><td>Som regel en klokke, ikke en kode.</td><td>Kodene utledes fra gjeldende tid. Sjekk telefonens klokke og NAS-ens - NAS-ens tidskilde står i hurtigstatistikk-raden på startskjermen.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Vanlige spørsmål</div>
       <h2>Vanlige spørsmål om feilsøking</h2>
     </div>
-    <details open><summary>Det står tidsavbrudd for tilkobling. Hva betyr det?</summary><div class="body">At ingenting svarte på adressen og porten du oppga - påloggingen ble aldri prøvd. Sjekk at HTTPS stemmer med porten, at telefonen er på et nettverk som kan nå NAS-en, og at DSMs eget webgrensesnitt lastes i telefonens nettleser på samme adresse.</div></details>
-    <details><summary>Hvorfor står det ugyldig pålogging når passordet mitt er riktig?</summary><div class="body">Fordi NAS-en svarte og avviste innloggingen. Sjekk for skrivefeil, sjekk om kontoen bruker 2FA, og sjekk DSMs liste over automatisk blokkering i tilfelle gjentatte forsøk har blokkert telefonens adresse.</div></details>
+    <details open><summary>Det står at tilkoblingen fikk tidsavbrudd. Hva betyr det?</summary><div class="body">At ingenting svarte på adressen og porten du oppga - påloggingen ble aldri prøvd. Sjekk at HTTPS stemmer med porten, at telefonen er på et nettverk som kan nå NAS-en, og at DSMs eget webgrensesnitt lastes i telefonens nettleser på samme adresse.</div></details>
+    <details><summary>Hvorfor står det at kontoen ikke finnes eller at passordet er feil når passordet mitt er riktig?</summary><div class="body">Fordi NAS-en svarte og avviste innloggingen. Sjekk for skrivefeil, sjekk om kontoen bruker 2FA, og sjekk DSMs liste over automatisk blokkering i tilfelle gjentatte forsøk har blokkert telefonens adresse.</div></details>
     <details><summary>Hvorfor ser jeg ikke en fane jeg forventer?</summary><div class="body">Enten er pakken bak den ikke installert, eller visningen er skjult. En pakke installert etter at du koblet til trenger en oppdatering - dra ned, eller åpne appen på nytt.</div></details>
     <details><summary>Kameraene mine fungerer hjemme, men ikke borte.</summary><div class="body">Slå på Tunnelér direktevisning fra kamera via DSM-porten. Når den er av, vil direktevisningen ha RTSP på port 554, som som regel ikke kan nås utenfra.</div></details>
     <details><summary>Bildene mine vises som tomme ruter.</summary><div class="body">HEIC-bilder dekodes på enheten fordi DSM 7.2.2+ ikke lenger lager forhåndsvisninger av dem. Hvis eldre bilder også er tomme, bruk reindeksering på Bilder-skjermen.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

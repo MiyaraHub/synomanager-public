@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology felhasználók, feladatok és UPS - Syno Manager" />
 <meta name="twitter:description" content="Kezelje a Synology fiókokat védett rendszerfiókokkal, futtassa az ütemezett feladatokat, és nézze az UPS töltöttségét és üzemidejét a telefonról." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "hu",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Hozzáadhatok vagy szerkeszthetek DSM-felhasználókat az alkalmazásból?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Igen. Hozzáadhat felhasználót, szerkesztheti az adatait, módosíthat jelszót vagy törölhet fiókot. A rendszerfiókok - az admin, a guest és a DSM által létrehozott szolgáltatásfiókok - felismerésre és törlés elleni védelemre kerülnek, mert egy eltávolításuk olyan módon töri meg a NAS-t, amelyet fárasztó visszacsinálni."
+        "text": "Igen. Hozzáadhat felhasználót, szerkesztheti az adatait, módosíthat jelszót vagy törölhet fiókot. A rendszerfiókok - az admin, a guest és a DSM által létrehozott szolgáltatásfiókok - felismerésre és törlés elleni védelemre kerülnek."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Futtathatok ütemezett feladatot kézzel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Igen, azoknál a feladatoknál, amelyeket a DSM engedélyez kézi indításra - mindegyiknél van Futtatás most. Bármely feladatot engedélyezhet vagy letilthat a DSM megnyitása nélkül is."
+        "text": "Igen, azoknál a feladatoknál, amelyeket a DSM engedélyez kézi indításra. Bármely feladatot engedélyezhet vagy letilthat a DSM megnyitása nélkül is."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "Módosíthatom, mennyit vár a NAS a leállással akkumulátoros működéskor?",
+      "name": "Módosíthatom az akkumulátoros leállítási szabályt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nem. Az alkalmazás az UPS állapotát jelenti; a leállítási szabályt a DSM-ben, a Hardver és áramellátás alatt kell beállítani, ahol a beállítás következményei ki vannak fejtve."
+        "text": "Nem. Az alkalmazás az UPS állapotát jelenti; a szabályt a DSM-ben, a Hardver és áramellátás alatt kell beállítani, ahol a következmények ki vannak fejtve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miért hiányzik az Áramellátás részlap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mert nincs UPS csatlakoztatva, vagy az UPS-támogatás ki van kapcsolva a DSM-ben. Az alkalmazás elrejti a nem létező hardverhez tartozó képernyőket."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/hu/">Kezdőlap</a> &rsaquo; <a href="/hu/guide/">Felhasználói útmutató</a> &rsaquo; Vezérlőpult</div>
       <div class="eyebrow">Vezérlőpult</div>
       <h1>Fiókok, ütemezések <span class="g">és áramellátás</span></h1>
-      <p>Négy részlap: <b>Felhasználók</b>, <b>Feladatok</b>, <b>Áramellátás</b> az UPS-hez, és <b>Beállítások</b> - az alkalmazás saját beállításai, amelyek anélkül érhetők el, hogy elhagyná a fület.</p>
+      <p>A Syno Managerben a Vezérlőpult lap a fiókokat, az ütemezéseket és az energiakezelést fedi le négy nézetben: <b>Felhasználók</b>, <b>Feladatok</b>, <b>Energia</b> az <a href="/hu/guide/glossary/#ups">UPS</a>-hez, és <b>Beállítások</b> - az alkalmazás saját preferenciái, amelyek anélkül is elérhetők, hogy elhagyná az aktuális lapot.</p>
     </div>
     <div class="hero-shot"><img alt="A Feladatütemező ütemezett feladatokkal, kapcsolókkal és Futtatás most gombbal" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Feladatütemező</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">Beállítások</a></li>
+      <li><a href="#if-it-fails">Ha nem működik</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Az alkalmazásban:</b> <span class="path">Egyéb &rsaquo; Vezérlőpult &rsaquo; Felhasználók</span>, <span class="path">Egyéb &rsaquo; Vezérlőpult &rsaquo; Feladatok</span>, <span class="path">Egyéb &rsaquo; Vezérlőpult &rsaquo; Energia</span>, <span class="path">Egyéb &rsaquo; Vezérlőpult &rsaquo; Beállítások</span>. Az alsó sávban nem szereplő lapok az Egyéb menüben vannak.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Felhasználók</div>
@@ -311,7 +325,7 @@
         <p class="lead">A NAS minden fiókja a megjelenített nevével, leírásával és az e-mail-címével, ahol van megadva. A <b>Lejárt</b> címke a DSM által letiltott fiókokat jelöli.</p>
         <h3 style="margin-top:20px">Mit tehet</h3>
         <ul class="plain">
-          <li><b>Felhasználó hozzáadása</b> a DSM által kért adatokkal.</li>
+          <li><b>Felhasználó hozzáadása</b> a <a href="/hu/guide/glossary/#dsm">DSM</a> által kért adatokkal.</li>
           <li><b>Meglévő fiók</b> szerkesztése.</li>
           <li><b>Jelszó módosítása.</b></li>
           <li><b>Az Ön által létrehozott fiók</b> törlése.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Szűrő felül</b> - <b>Összes</b>, <b>Aktív</b> vagy <b>Inaktív</b>. Az Inaktív kiválasztásával csak a kézzel indított feladatokat látod, az Aktívval pedig elrejtheted őket.</li>
-      <li><b>A feladat neve és típusa</b> - Hyper Backup feladat, felhasználó által definiált szkript, lomtár-takarítás - mindegyik megjelölve, hogy milyen jellegű.</li>
+      <li><b>A feladat neve és típusa</b> - egy <a href="/hu/guide/glossary/#hyper-backup">Hyper Backup</a> feladat, egy felhasználó által megadott szkript, egy kukatisztítás - mindegyik megjelöli, milyen fajta.</li>
       <li><b>Mit csinál valójában.</b> A szkriptfeladat megmutatja a futtatott parancsot; a mentési feladat a leírását.</li>
       <li><b>Következő futás</b> dátummal és időponttal.</li>
       <li><b>Feladatonként egy kapcsoló</b> az engedélyezéséhez vagy letiltásához a DSM megnyitása nélkül.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Tápellátás</div>
-      <h2>Az UPS</h2>
+      <h2>Felügyelhetem a Synology UPS-emet a telefonomról?</h2>
     </div>
     <div class="with-shot left">
       <img alt="UPS-állapot modellel, töltöttséggel, csatlakozási móddal és becsült üzemidővel" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Engedélyezve</td><td>Be van-e egyáltalán kapcsolva az UPS-támogatás a DSM-ben.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>A töltöttség beleszámít az állapotjelzőbe.</b> A kisülő UPS megjelenik a <a href="/hu/guide/home/#header">kezdőképernyőn</a> anélkül, hogy megnyitná ezt a fület - és ez a lényeg, mert mire eszébe jut ellenőrizni, lehet, hogy már nincs sok ideje.</div>
+        <div class="note"><b>A töltöttség a kezdőképernyőn is látszik.</b> Az <a href="/hu/guide/home/">kezdőképernyő</a> UPS kártyája a lemerülő UPS-t ennek a lapnak a megnyitása nélkül is mutatja - ez a lényeg, mert mire eszébe jut ellenőrizni, lehet, hogy már nincs sok ideje.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Beállítások</div>
       <h2>Az alkalmazás saját beállításai</h2>
-      <p class="lead">A negyedik részlap a Beállítások, ide beágyazva, így a lekérdezési időközt vagy a kiemelőszínt a fül elhagyása nélkül módosíthatja. Ugyanaz a képernyő, amelyet a fogaskerék ikon nyit meg.</p>
+      <p class="lead">A negyedik nézet a Beállítások, itt beágyazva, hogy a témát vagy a kiemelőszínt a lap elhagyása nélkül módosíthassa. Ugyanaz a képernyő, mint amelyet a fogaskerék ikon nyit meg.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/hu/guide/settings/">Minden beállítás, elmagyarázva</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Hibaelhárítás</div>
+      <h2>Ha nem működik</h2>
+    </div>
+    <ul>
+      <li>Egy fiók nem törölhető: az admin, a guest és a DSM által a csomagokhoz létrehozott szolgáltatásfiókok szándékosan védettek.</li>
+      <li>Az Energia hiányzik: csak akkor jelenik meg, ha a NAS-hoz UPS csatlakozik.</li>
+      <li>Semmi sem töltődik be: az alkalmazás nem éri el a NAS-t. Végezze el az <a href="/hu/guide/cannot-connect/">Az alkalmazás nem tud csatlakozni a NAS-hoz</a> lépéseit.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Gyakori kérdések</div>
       <h2>Vezérlőpult GYIK</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Utolsó frissítés: <time datetime="2026-12-06">2026. december 6.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

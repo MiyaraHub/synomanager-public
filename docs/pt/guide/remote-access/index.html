@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Aceder remotamente ao seu NAS Synology - Syno Manager" />
 <meta name="twitter:description" content="Aceda à Synology de qualquer lugar com QuickConnect, domínio próprio ou VPN. Que funcionalidades funcionam por cada via, incluindo fotos e vista das câmaras." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Uma aplicação independente para monitorizar e gerir um NAS Synology a partir de Android, iOS, macOS e Windows. Leituras de sistema, armazenamento e rede em direto, controlo de Docker e do Centro de Pacotes, vista em direto do Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e um assistente no dispositivo. Sem afiliação, aval ou patrocínio da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "pt",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Preciso de reencaminhar portas para usar o meu NAS remotamente?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Não. O QuickConnect retransmite a ligação através do serviço da Synology sem qualquer configuração do router, e uma VPN para a sua rede também funciona. O reencaminhamento de portas só é necessário se quiser especificamente uma via direta a partir da internet."
+        "text": "Não. O QuickConnect retransmite a ligação sem qualquer configuração do router, e uma VPN também funciona. O reencaminhamento de portas só é necessário se quiser especificamente uma via direta a partir da internet."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "As fotografias e a vista em direto das câmaras funcionam por QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Miniaturas, imagens completas, vista em direto das câmaras e transferências do File Station e do Drive passam todas pela via que estiver ativa, incluindo o retransmissor do QuickConnect. O retransmissor é mais lento do que a sua própria rede, mas funciona."
+        "text": "Sim. Miniaturas, imagens completas, vista em direto das câmaras e transferências do File Station e do Drive passam todas pela via ativa, incluindo o retransmissor. A vista em direto das câmaras precisa da opção do túnel pela porta do DSM ativada."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Devo adicionar o meu NAS duas vezes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "É um bom padrão. Uma entrada pelo IP local para quando está em casa - rápida e direta - e outra por QuickConnect para quando está fora. São entradas separadas com disposições separadas e mudar custa um toque."
+        "text": "É um bom padrão - uma entrada por IP local para casa e uma por QuickConnect para fora, com alternância num toque."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "O QuickConnect é seguro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A ligação é cifrada de ponta a ponta quando usa HTTPS, e o retransmissor da Synology deixa passar o tráfego em vez de guardar os seus dados. As suas credenciais do DSM continuam a aplicar-se e a autenticação de dois fatores continua a funcionar."
+        "text": "A ligação é cifrada de ponta a ponta quando usa HTTPS, e o retransmissor deixa passar o tráfego em vez de guardar os seus dados. As suas credenciais do DSM e a autenticação de dois fatores continuam a aplicar-se."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Porque é que a minha entrada por IP local não funciona em dados móveis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque um endereço privado como 192.168.x.x só existe na sua própria rede. Use a entrada QuickConnect, um domínio, ou ligue-se primeiro à sua VPN."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Configurar",
+  "inLanguage": "pt",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "No DSM: Painel de controlo › Acesso externo › QuickConnect. Ative-o e anote o ID do QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Na aplicação: adicione um NAS e mude o Tipo de ligação para QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Introduza o ID - não um anfitrião e uma porta."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "As suas credenciais do DSM e o 2FA, se a conta o usar."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Guardar & ligar."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Via</th><th>Configuração</th><th>Velocidade</th><th>Expõe alguma coisa?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Ative-o no DSM e introduza o ID. Nada no router.</td><td>Mais lenta - o tráfego passa pelo retransmissor da Synology.</td><td class="yes">Nada. Nenhuma porta aberta do seu lado.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Ative-o no <a href="/pt/guide/glossary/#dsm">DSM</a> e introduza o ID. Nada no router.</td><td>Mais lenta - o tráfego passa pelo retransmissor da Synology.</td><td class="yes">Nada. Nenhuma porta aberta do seu lado.</td></tr>
         <tr><td><b>Domínio próprio / DDNS</b></td><td>Um nome de anfitrião que aponta para o seu endereço, mais um reencaminhamento de porta no router.</td><td>Direta, por isso tão rápida quanto o seu envio permitir.</td><td class="no">Sim - a porta do DSM fica acessível a partir da internet.</td></tr>
-        <tr><td><b>VPN</b></td><td>Um servidor VPN no router ou no NAS e um cliente no telemóvel.</td><td>Direta depois de ligar.</td><td class="yes">Apenas a porta da VPN. Tudo o resto permanece privado.</td></tr>
+        <tr><td><b>VPN</b></td><td>Um servidor <a href="/pt/guide/glossary/#vpn">VPN</a> no seu router ou NAS e um cliente no telemóvel.</td><td>Direta depois de ligar.</td><td class="yes">Apenas a porta da VPN. Tudo o resto permanece privado.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Se tiver dúvidas, use o QuickConnect.</b> É a opção que não exige conhecimentos de router e não abre nada, e todas as funcionalidades da aplicação funcionam com ele.</div>
@@ -328,7 +375,7 @@
         <tr><td>Cópias de segurança - estado e Executar agora</td><td class="yes">Funciona em qualquer via.</td></tr>
         <tr><td>Acordar outro dispositivo através do NAS</td><td class="yes">Funciona, desde que o próprio NAS esteja ligado.</td></tr>
         <tr><td><b>Vista em direto das câmaras</b></td><td>Ative <b>Encaminhar a vista em direto das câmaras pela porta do DSM</b>. Sem isso, a vista em direto precisa de RTSP na porta 554, que normalmente não é alcançável a partir do exterior. Veja <a href="/pt/guide/media/#streaming">como a vista em direto se liga</a>.</td></tr>
-        <tr><td><b>Acordar o próprio NAS enquanto está desligado</b></td><td>Precisa de uma VPN ou de um reencaminhamento de Wake-on-LAN no router. O QuickConnect não consegue chegar a um NAS desligado. Veja <a href="/pt/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Acordar o próprio NAS enquanto está desligado</b></td><td>Precisa de uma VPN ou de um reencaminhamento de <a href="/pt/guide/glossary/#wake-on-lan">Wake-on-LAN</a> no router. O <a href="/pt/guide/glossary/#quickconnect">QuickConnect</a> não consegue chegar a um NAS desligado. Veja <a href="/pt/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Em casa</b>, use a direta: sem retransmissor, velocidade total, miniaturas instantâneas.</li>
       <li><b>Fora</b>, mude para a do QuickConnect.</li>
-      <li><b>Mantêm disposições separadas</b>, por isso pode reduzir a entrada de fora aos poucos cartões que realmente consulta em dados móveis.</li>
       <li><b>Mudar custa um toque</b> na lista de dispositivos.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Defina <a href="/pt/guide/settings/#launch">Comportamento ao iniciar</a> como <b>Último NAS que usei</b> e a aplicação mantém aquele em que estava.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Preciso de reencaminhar portas para usar o meu NAS remotamente?</summary><div class="body">Não. O QuickConnect retransmite a ligação sem qualquer configuração do router, e uma VPN também funciona. O reencaminhamento de portas só é necessário se quiser especificamente uma via direta a partir da internet.</div></details>
     <details><summary>As fotografias e a vista em direto das câmaras funcionam por QuickConnect?</summary><div class="body">Sim. Miniaturas, imagens completas, vista em direto das câmaras e transferências do File Station e do Drive passam todas pela via ativa, incluindo o retransmissor. A vista em direto das câmaras precisa da opção do túnel pela porta do DSM ativada.</div></details>
-    <details><summary>Devo adicionar o meu NAS duas vezes?</summary><div class="body">É um bom padrão - uma entrada pelo IP local para casa e outra por QuickConnect para fora, com disposições separadas e mudança com um toque.</div></details>
+    <details><summary>Devo adicionar o meu NAS duas vezes?</summary><div class="body">É um bom padrão - uma entrada por IP local para casa e uma por QuickConnect para fora, com alternância num toque.</div></details>
     <details><summary>O QuickConnect é seguro?</summary><div class="body">A ligação é cifrada de ponta a ponta quando usa HTTPS, e o retransmissor deixa passar o tráfego em vez de guardar os seus dados. As suas credenciais do DSM e a autenticação de dois fatores continuam a aplicar-se.</div></details>
     <details><summary>Porque é que a minha entrada por IP local não funciona em dados móveis?</summary><div class="body">Porque um endereço privado como 192.168.x.x só existe na sua própria rede. Use a entrada QuickConnect, um domínio, ou ligue-se primeiro à sua VPN.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Configure por ordem">Configuração por ordem, passo 4 de 5: fora de casa. <a href="/pt/guide/home/">&larr; Anterior: o seu primeiro painel</a> &nbsp; <a href="/pt/guide/widgets/">Configuração, a seguir: widgets no ecrã principal &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última atualização em <time datetime="2026-12-06">6 de dezembro de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA e outros processadores HDMI HDFury pela sua rede: EDID, HDR, Dolby Vision, CEC e eARC, no iPhone, Android, Mac e Windows.</li><li>O <a href="https://miyarahub.com/upsight/">UPSight</a> monitoriza a UPS na sua rede, da CyberPower, APC, Eaton ou Tripp Lite: bateria, autonomia, carga e tensão em direto por SNMP ou NUT, com um alerta no instante em que passa para a bateria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon e Marantz</a> é o comando do seu recetor AV: zonas, modos de som, Audyssey e HEOS, no iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> é uma app Android gratuita para o Remote Two e o Remote 3: atividades, entidades, reprodução atual e widgets do ecrã inicial.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla o seu projetor Epson por Wi-Fi com ESC/VP21 e PJLink: ligar, imagem, HDR, memória da lente e correção trapezoidal, no Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/pt/">Início</a><a href="/pt/guide/">Guia do utilizador</a><a href="/pt/guide/getting-started/">Primeiros passos</a><a href="/pt/compatible-nas/">Compatibilidade</a><a href="/pt/best-synology-nas-app/">Porquê mudar</a><a href="/pt/synology-app-for-iphone/">iPhone & iPad</a><a href="/pt/synology-app-for-android/">Android</a><a href="/pt/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pt/ds-finder-alternative/">vs DS finder</a><a href="/pt/help/">Ajuda</a><a href="/pt/privacy/">Privacidade</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Comunicar um erro</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versão: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. O Syno Manager é uma aplicação independente e não é afiliado, aprovado nem patrocinado pela Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect são marcas comerciais da Synology Inc.</p>
   </div>
 </footer>

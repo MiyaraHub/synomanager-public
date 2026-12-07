@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology CPU, RAM, Temperature & Fans - Syno Manager" />
 <meta name="twitter:description" content="Watch CPU, RAM, load, disk I/O and temperature, change the fan speed mode, check for DSM updates, and restart or shut down your Synology from your phone." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/system/",
   "mainEntityOfPage": "https://synomanager.com/guide/system/",
   "inLanguage": "en",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Can I change the fan speed from the app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. System Health has a Cooling card with Full Speed, Cool and Quiet. The app reads the mode the NAS is currently in, writes your choice, and reads it back to confirm. A NAS reporting a mode outside those three keeps a read-only display rather than being misrepresented."
+        "text": "Yes. System Health has a Cooling card with Full, Cool and Quiet. The app reads the mode the NAS is currently in, writes your choice, and reads it back to confirm. A NAS reporting a mode outside those three keeps a read-only display rather than being misrepresented."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Can I restart or shut down my NAS from my phone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, from the Power Controls card at the bottom of System Health. Both are confirmed before they run, because they affect every connected user. Shutting down remotely is worth thinking twice about - a powered-off NAS cannot be woken over the internet without a VPN or a router configured for Wake-on-LAN."
+        "text": "Yes, from Power Controls at the bottom of System Health. Both are confirmed before they run. Shutting down remotely is worth thinking twice about - a powered-off NAS cannot be woken over the internet without a VPN or a router configured for Wake-on-LAN."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "What is Identify NAS for?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It blinks the NAS's status light so you can tell which box in a rack or a cupboard you are looking at. Silence beep stops the alarm buzzer without silencing the condition that set it off - fix the cause too."
+        "text": "It blinks the NAS's status light so you can tell which box in a rack or a cupboard you are looking at. Silence beep stops the alarm buzzer without silencing the condition that set it off."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Do the logs refresh by themselves?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, and deliberately. A log used to re-read on a timer whether or not you were reading it, which cost battery and network for nothing. It now loads once and holds still. Press play to follow it live, press again to pause, and it stops following on its own when you leave the screen."
+        "text": "No, and deliberately. A log loads once and holds still so you can read it. Press play to follow it live, press again to pause, and it stops following on its own when you leave the screen or background the app."
       }
     },
     {
@@ -265,6 +268,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Long-press any line for the system Copy / Select all / Share bar, or use the export button beside the live toggle on the System tab, or above the list on the Connection tab. It opens a sheet with Save to a file, Share or email, and Copy to clipboard, and it exports exactly the entries on screen after the level filter and the search - one entry per line, with time, level, user and description separated by tabs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my load average high when CPU looks fine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Load average counts processes waiting, and they are often waiting on disks rather than CPU. Check Disk I/O utilisation on the same screen - a high utilisation percentage with low CPU is the usual explanation."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; System</div>
       <div class="eyebrow">System</div>
       <h1>What the box is <span class="g">actually doing</span></h1>
-      <p>Three sub-views: <b>System Health</b> for the state of the machine, <b>Resources</b> for live charts, and <b>Logs</b> for what DSM has recorded. Plus the controls that change something - fan mode, the identify light, DSM updates, restart and shutdown.</p>
+      <p>In Syno Manager, the System tab shows what your NAS is actually doing, in three sub-views: <b>System Health</b> for the state of the machine, <b>Resources</b> for live charts, and <b>Logs</b> for what <a href="/guide/glossary/#dsm">DSM</a> has recorded. Plus the controls that change something - fan mode, the identify light, DSM updates, restart and shutdown.</p>
     </div>
     <div class="hero-shot"><img alt="System Health with CPU and RAM gauges, load average, disk I/O and temperature history" src="../../screenshots/system-health.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -311,7 +322,10 @@
       <li><a href="#power">Power controls</a></li>
       <li><a href="#resources">Resources</a></li>
       <li><a href="#logs">Logs</a></li>
+      <li><a href="#if-it-fails">If it does not work</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In the app:</b> <span class="path">System &rsaquo; System Health</span>, <span class="path">System &rsaquo; Resources</span>, <span class="path">System &rsaquo; Logs</span>.</div>
 
     <div class="section-head" id="health">
       <div class="eyebrow">System Health</div>
@@ -341,14 +355,14 @@
       <div>
         <p class="lead">The Cooling card shows fan status and the mode the NAS is in, as a three-way control:</p>
         <ul class="plain">
-          <li><b>Full Speed</b> - maximum airflow, maximum noise. Right for a rack or a cupboard.</li>
+          <li><b>Full</b> - maximum airflow, maximum noise. Right for a rack or a cupboard.</li>
           <li><b>Cool</b> - the balanced default.</li>
           <li><b>Quiet</b> - lower speed, higher temperatures. Right for a NAS in a living room, if the drives can take it.</li>
         </ul>
         <div class="note"><b>Confirmed, not assumed.</b> The app reads the current mode from the NAS, writes your choice, then <b>reads it back</b>. A mode the NAS quietly refused is reported as refused, rather than sitting on screen looking as though it applied.</div>
         <div class="note" style="margin-top:14px"><b>An unrecognised mode stays read-only.</b> If your NAS reports a cooling mode outside those three, the card shows what it reported and does not offer to change it - rather than mislabelling it as one of the three it knows.</div>
       </div>
-      <img alt="The Cooling card with Full Speed, Cool and Quiet, plus Identify and Power Controls" src="../../screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
+      <img alt="The Cooling card with Full, Cool and Quiet, plus Identify and Power Controls" src="../../screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
   </div>
 </section>
@@ -381,14 +395,14 @@
   <div class="wrap">
     <div class="section-head" id="power">
       <div class="eyebrow">Power Controls</div>
-      <h2>Restart and shut down</h2>
+      <h2>Can I restart or shut down my Synology from my phone?</h2>
       <p class="lead">At the bottom of System Health, and marked in red, because they affect every connected user - including the person mid-way through a file copy.</p>
     </div>
     <ul class="plain">
       <li><b>Restart NAS</b> - a clean reboot. Confirmed before it runs.</li>
       <li><b>Shutdown NAS</b> - a clean power-off. Confirmed before it runs.</li>
     </ul>
-    <div class="note stop"><b>Think before shutting down remotely.</b> A powered-off NAS cannot relay its own wake packet. Bringing it back from outside your network needs a VPN into it, or a router set up to forward Wake-on-LAN. See <a href="/guide/wake-on-lan/">Wake-on-LAN</a> for what works from where.</div>
+    <div class="note stop"><b>Think before shutting down remotely.</b> A powered-off NAS cannot relay its own wake packet. Bringing it back from outside your network needs a <a href="/guide/glossary/#vpn">VPN</a> into it, or a router set up to forward <a href="/guide/glossary/#wake-on-lan">Wake-on-LAN</a>. See <a href="/guide/wake-on-lan/">Wake-on-LAN</a> for what works from where.</div>
     <div class="note" style="margin-top:14px"><b>Shortcuts do not skip the confirmation.</b> The <code>synomanager://reboot</code> and <code>synomanager://shutdown</code> <a href="/guide/shortcuts/">links</a> deliberately only <em>open the app</em> at this screen. A destructive action does not become one-tap because it was triggered from a launcher.</div>
   </div>
 </section>
@@ -409,7 +423,7 @@
           <li><b>Disk Read</b> and <b>Disk Write</b>, each with its own chart, plus overall disk utilisation.</li>
           <li><b>Load Averages</b> over one, five and fifteen minutes.</li>
         </ul>
-        <div class="note">Charts fill at the <a href="/guide/settings/#preferences">polling interval</a>. A shorter interval gives finer detail and costs more battery; a longer one is kinder and coarser.</div>
+        <div class="note">Charts take a new reading every five seconds while the screen is open.</div>
       </div>
     </div>
   </div>
@@ -426,22 +440,36 @@
       <li><b>It loads once and holds still.</b> A log that re-reads on a timer while you are trying to read a line is useless, and it costs battery and network for nothing.</li>
       <li><b>Press play to follow live.</b> Press it again to pause. Following stops on its own when you leave the screen or send the app to the background, so a forgotten log tab is not quietly polling in your pocket.</li>
       <li><b>There is a search box</b> for finding one line in a long log.</li>
-      <li><b>Container and stack logs work the same way</b> - see <a href="/guide/apps/#docker">Docker</a>.</li>
+      <li><b>Container and stack logs are simpler</b>: no follow-live and no search - see <a href="/guide/apps/#logs">Docker logs</a>.</li>
       <li><b>The text is selectable.</b> Long-press a line and the system Copy / Select all / Share bar comes up, the same as anywhere else text sits on the screen.</li>
       <li><b>Export what you are looking at.</b> An export button sits beside the live toggle on the System tab, and above the list on the Connection tab. It opens a sheet with three ways out: <b>Save to a file</b>, <b>Share</b> to send it or email it, or <b>Copy to clipboard</b>.</li>
     </ul>
     <div class="note"><b>It exports what is on screen, not the whole log.</b> Whatever the level filter chip and the search box have narrowed the list down to is what goes out - nothing you have already filtered away comes back in the export. The file is plain text, one entry per line, with time, level, user and description separated by tabs.</div>
-    <div class="note warn"><b>If the log will not load</b> and reports a connection timeout while the rest of the app is fine, the Log Center service on the NAS is the thing not answering, not your connection. Check that Log Center is installed and running in DSM's Package Center - the system log API is part of it.</div>
+    <div class="note warn"><b>If the log will not load</b> and reports a connection timeout while the rest of the app is fine, the <a href="/guide/glossary/#log-center">Log Center</a> service on the NAS is the thing not answering, not your connection. Check that Log Center is installed and running in DSM's <a href="/guide/glossary/#package-center">Package Center</a> - the system log API is part of it.</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Troubleshooting</div>
+      <h2>If it does not work</h2>
+    </div>
+    <ul>
+      <li>The system log will not load while everything else works: Log Center on the NAS is not answering, or the account lacks the rights. See <a href="/help/#logs">Help</a>.</li>
+      <li>A restart or shutdown asks for confirmation every time: that is deliberate, shortcuts included.</li>
+      <li>Nothing loads at all: the app cannot reach the NAS. Work through <a href="/guide/cannot-connect/">The app cannot connect to your NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Common questions</div>
       <h2>System FAQ</h2>
     </div>
-    <details open><summary>Can I change the fan speed from the app?</summary><div class="body">Yes. System Health has a Cooling card with Full Speed, Cool and Quiet. The app reads the mode the NAS is currently in, writes your choice, and reads it back to confirm. A NAS reporting a mode outside those three keeps a read-only display rather than being misrepresented.</div></details>
+    <details open><summary>Can I change the fan speed from the app?</summary><div class="body">Yes. System Health has a Cooling card with Full, Cool and Quiet. The app reads the mode the NAS is currently in, writes your choice, and reads it back to confirm. A NAS reporting a mode outside those three keeps a read-only display rather than being misrepresented.</div></details>
     <details><summary>Can I restart or shut down my NAS from my phone?</summary><div class="body">Yes, from Power Controls at the bottom of System Health. Both are confirmed before they run. Shutting down remotely is worth thinking twice about - a powered-off NAS cannot be woken over the internet without a VPN or a router configured for Wake-on-LAN.</div></details>
     <details><summary>What is Identify NAS for?</summary><div class="body">It blinks the NAS's status light so you can tell which box in a rack or a cupboard you are looking at. Silence beep stops the alarm buzzer without silencing the condition that set it off.</div></details>
     <details><summary>Do the logs refresh by themselves?</summary><div class="body">No, and deliberately. A log loads once and holds still so you can read it. Press play to follow it live, press again to pause, and it stops following on its own when you leave the screen or background the app.</div></details>
@@ -458,6 +486,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -465,6 +495,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-system">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

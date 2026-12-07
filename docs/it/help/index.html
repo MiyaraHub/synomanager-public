@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Aiuto e risoluzione problemi per NAS Synology - Syno Manager" />
 <meta name="twitter:description" content="Timeout di connessione, errori di certificato, 2FA, schede mancanti, riquadri foto vuoti, telecamere ko fuori casa, widget obsoleti: cosa significano." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Un'app indipendente per monitorare e gestire un NAS Synology da Android, iOS, macOS e Windows. Letture di sistema, archiviazione e rete in tempo reale, controllo di Docker e del Centro pacchetti, visualizzazione live di Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e un assistente sul dispositivo. Non affiliata, approvata né sponsorizzata da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager dice timeout di connessione. Cosa significa?",
+      "name": "Dice che la connessione è scaduta. Che cosa significa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Che nulla ha risposto all'indirizzo e alla porta che hai indicato. Le credenziali non sono mai state provate. Controlla che HTTPS corrisponda alla porta (5001 con HTTPS attivo, 5000 senza), che il telefono sia su una rete che raggiunge il NAS e che l'interfaccia web di DSM si carichi nel browser del telefono allo stesso indirizzo."
+        "text": "Che nulla ha risposto all'indirizzo e alla porta che hai indicato: le credenziali non sono mai state provate. Controlla che HTTPS corrisponda alla porta, che il telefono sia su una rete che raggiunge il NAS e che l'interfaccia web di DSM si carichi nel browser del telefono allo stesso indirizzo."
       }
     },
     {
       "@type": "Question",
-      "name": "Perché l'app dice credenziali non valide se la password è giusta?",
+      "name": "Perché dice account inesistente o password errata quando la mia password è giusta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Perché il NAS ha risposto e ha rifiutato l'accesso. Controlla di non aver sbagliato a digitare, controlla se l'account usa l'autenticazione a due fattori (l'opzione 2FA deve essere attiva) e controlla l'elenco di blocco automatico di DSM in Pannello di controllo, Sicurezza, Account, nel caso tentativi ripetuti abbiano bloccato l'indirizzo del tuo telefono."
+        "text": "Perché il NAS ha risposto e ha rifiutato l'accesso. Controlla di non aver sbagliato a digitare, controlla se l'account usa il 2FA e controlla l'elenco di blocco automatico di DSM nel caso tentativi ripetuti abbiano bloccato l'indirizzo del tuo telefono."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Perché non vedo una scheda che mi aspetto?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O il pacchetto che la alimenta non è installato su quel NAS, oppure la sottovista è nascosta. L'app legge ciò che il tuo NAS può fare quando si connette, quindi un pacchetto installato dopo richiede un aggiornamento: tira verso il basso, o riapri l'app."
+        "text": "O il pacchetto che la alimenta non è installato, oppure la sottovista è nascosta. Un pacchetto installato dopo la connessione richiede un aggiornamento: tira verso il basso, o riapri l'app."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "Le mie telecamere funzionano a casa ma non fuori.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Attiva Tunnel della visualizzazione live delle telecamere tramite la porta DSM nella configurazione del NAS. Con l'opzione disattivata, la visualizzazione live si connette direttamente a RTSP sulla porta 554, di solito non raggiungibile da fuori della tua rete."
+        "text": "Attiva Tunnel della visualizzazione live delle telecamere tramite la porta DSM. Con l'opzione disattivata, la visualizzazione live richiede RTSP sulla porta 554, di solito non raggiungibile da fuori."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "Le mie foto sono riquadri vuoti.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da DSM 7.2.2 in poi il NAS smette di creare le anteprime dei file HEIC, e Syno Manager le decodifica invece sul dispositivo. Se anche le foto più vecchie non HEIC sono vuote, le miniature del NAS mancano davvero: usa la reindicizzazione nella schermata Foto e lascia che il NAS le ricostruisca."
+        "text": "Le foto HEIC vengono decodificate sul dispositivo perché da DSM 7.2.2+ il NAS non ne crea più le anteprime. Se anche le foto più vecchie sono vuote, usa la reindicizzazione nella schermata Foto."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Perché il mio widget mostra numeri vecchi?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Perché Android e iOS decidono quando un widget può aggiornarsi, ed entrambi lo razionano per risparmiare batteria. Ogni widget mostra quando sono stati acquisiti i suoi dati proprio per questo motivo. Aprire l'app è il modo più sicuro per aggiornarlo."
+        "text": "Perché è il sistema operativo a decidere quando un widget può aggiornarsi. Ogni widget mostra quando sono stati acquisiti i suoi dati proprio per questo motivo; aprire l'app è l'aggiornamento più sicuro."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/it/">Home</a> &rsaquo; Aiuto</div>
     <div class="eyebrow">Aiuto</div>
     <h1>Quando qualcosa <span class="g">non va</span></h1>
-    <p>La maggior parte dei problemi rientra in poche categorie. Qui sotto, ognuna spiega cosa significa davvero il sintomo, che di solito è la strada più rapida verso la soluzione.</p>
+    <p>La maggior parte dei problemi di Syno Manager rientra in poche forme. Ognuna qui sotto dice che cosa significa davvero il sintomo, che di solito è la via più rapida verso la soluzione.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Connessione</div>
-      <h2>«Timeout di connessione»</h2>
+      <h2>«La connessione è scaduta»</h2>
       <p class="lead">Significa che <b>nulla ha risposto</b>. Le tue credenziali non sono mai state provate, quindi il problema è l'indirizzo, la porta o la rete, mai la password.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Controlla il firewall di DSM.</b> Pannello di controllo &rsaquo; Sicurezza &rsaquo; Firewall: una regola che consente solo certi indirizzi bloccherà un telefono che non è tra questi.</li>
       <li><b>Controlla che il NAS sia attivo.</b> Un NAS in stop non risponde. <a href="/it/guide/wake-on-lan/">Riattivalo</a> prima.</li>
     </ol>
+    <p style="margin-top:18px">Ogni messaggio che l'app mostra quando una connessione fallisce, con il controllo che lo risolve: <a href="/it/guide/cannot-connect/">L'app non riesce a connettersi al tuo NAS</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Accesso</div>
-      <h2>«Credenziali non valide» o un errore di certificato</h2>
+      <h2>«Account inesistente o password errata» oppure un errore di certificato</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Messaggio</th><th>Cosa significa</th><th>Soluzione</th></tr></thead>
       <tbody>
-        <tr><td>Credenziali non valide</td><td>Il NAS ha risposto e ha rifiutato l'accesso. Indirizzo e porta sono giusti.</td><td>Controlla nome utente e password. Controlla se l'account usa il 2FA: l'opzione deve essere attiva. Controlla l'elenco di blocco automatico di DSM in <b>Pannello di controllo &rsaquo; Sicurezza &rsaquo; Account</b>, nel caso i tentativi falliti abbiano bloccato il tuo indirizzo.</td></tr>
+        <tr><td>Account inesistente o password errata</td><td>Il NAS ha risposto e ha rifiutato l'accesso. Indirizzo e porta sono giusti.</td><td>Controlla nome utente e password. Controlla se l'account usa il 2FA: l'opzione deve essere attiva. Controlla l'elenco di blocco automatico di DSM in <b>Pannello di controllo &rsaquo; Sicurezza &rsaquo; Account</b>, nel caso i tentativi falliti abbiano bloccato il tuo indirizzo.</td></tr>
         <tr><td>Errore del certificato</td><td>HTTPS è attivo e anche la verifica del certificato è attiva, ma il certificato è autofirmato.</td><td>Disattiva <b>Verifica certificato SSL</b>. La maggior parte delle DiskStation presenta un certificato autofirmato; la connessione resta cifrata in entrambi i casi.</td></tr>
         <tr><td>2FA richiesta</td><td>L'account usa l'autenticazione a due fattori e l'opzione è disattivata.</td><td>Attiva <b>Autenticazione a due fattori (2FA)</b> nella configurazione del NAS e riconnettiti.</td></tr>
         <tr><td>Codici 2FA rifiutati</td><td>Di solito è un orologio, non un codice.</td><td>I codici derivano dall'ora corrente. Controlla l'orologio del telefono e quello del NAS: l'origine dell'ora del NAS si trova nella riga delle statistiche rapide della schermata Home.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Domande frequenti</div>
       <h2>FAQ sulla risoluzione dei problemi</h2>
     </div>
-    <details open><summary>Dice timeout di connessione. Cosa significa?</summary><div class="body">Che nulla ha risposto all'indirizzo e alla porta che hai indicato: le credenziali non sono mai state provate. Controlla che HTTPS corrisponda alla porta, che il telefono sia su una rete che raggiunge il NAS e che l'interfaccia web di DSM si carichi nel browser del telefono allo stesso indirizzo.</div></details>
-    <details><summary>Perché dice credenziali non valide se la password è giusta?</summary><div class="body">Perché il NAS ha risposto e ha rifiutato l'accesso. Controlla di non aver sbagliato a digitare, controlla se l'account usa il 2FA e controlla l'elenco di blocco automatico di DSM nel caso tentativi ripetuti abbiano bloccato l'indirizzo del tuo telefono.</div></details>
+    <details open><summary>Dice che la connessione è scaduta. Che cosa significa?</summary><div class="body">Che nulla ha risposto all'indirizzo e alla porta che hai indicato: le credenziali non sono mai state provate. Controlla che HTTPS corrisponda alla porta, che il telefono sia su una rete che raggiunge il NAS e che l'interfaccia web di DSM si carichi nel browser del telefono allo stesso indirizzo.</div></details>
+    <details><summary>Perché dice account inesistente o password errata quando la mia password è giusta?</summary><div class="body">Perché il NAS ha risposto e ha rifiutato l'accesso. Controlla di non aver sbagliato a digitare, controlla se l'account usa il 2FA e controlla l'elenco di blocco automatico di DSM nel caso tentativi ripetuti abbiano bloccato l'indirizzo del tuo telefono.</div></details>
     <details><summary>Perché non vedo una scheda che mi aspetto?</summary><div class="body">O il pacchetto che la alimenta non è installato, oppure la sottovista è nascosta. Un pacchetto installato dopo la connessione richiede un aggiornamento: tira verso il basso, o riapri l'app.</div></details>
     <details><summary>Le mie telecamere funzionano a casa ma non fuori.</summary><div class="body">Attiva Tunnel della visualizzazione live delle telecamere tramite la porta DSM. Con l'opzione disattivata, la visualizzazione live richiede RTSP sulla porta 554, di solito non raggiungibile da fuori.</div></details>
     <details><summary>Le mie foto sono riquadri vuoti.</summary><div class="body">Le foto HEIC vengono decodificate sul dispositivo perché da DSM 7.2.2+ il NAS non ne crea più le anteprime. Se anche le foto più vecchie sono vuote, usa la reindicizzazione nella schermata Foto.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath per HDFury</a> controlla VRRooM, VERTEX2, DIVA e altri processori HDMI HDFury attraverso la tua rete: EDID, HDR, Dolby Vision, CEC ed eARC, su iPhone, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitora il gruppo di continuità sulla tua rete, di CyberPower, APC, Eaton o Tripp Lite: batteria, autonomia, carico e tensione in tempo reale via SNMP o NUT, con un avviso nel momento in cui passa a batteria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro per Denon e Marantz</a> è il telecomando del tuo ricevitore AV: zone, modalità audio, Audyssey e HEOS, su iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote per Unfolded Circle</a> è un'app Android gratuita per Remote Two e Remote 3: attività, entità, riproduzione in corso e widget per la schermata Home.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot per Epson</a> controlla il tuo proiettore Epson via Wi-Fi con ESC/VP21 e PJLink: accensione, immagine, HDR, memoria dell'obiettivo e correzione trapezoidale, su Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/it/">Home</a><a href="/it/guide/">Guida utente</a><a href="/it/guide/getting-started/">Per iniziare</a><a href="/it/compatible-nas/">Compatibilità</a><a href="/it/best-synology-nas-app/">Perché passare</a><a href="/it/synology-app-for-iphone/">iPhone e iPad</a><a href="/it/synology-app-for-android/">Android</a><a href="/it/synology-app-for-mac-windows/">Mac e Windows</a><a href="/it/ds-finder-alternative/">vs DS finder</a><a href="/it/help/">Aiuto</a><a href="/it/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Segnala un bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versione: Syno Manager <span class="release-version">3.9.1</span> per <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager è un'app indipendente e non è affiliata, approvata o sponsorizzata da Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect sono marchi di Synology Inc.</p>
   </div>
 </footer>

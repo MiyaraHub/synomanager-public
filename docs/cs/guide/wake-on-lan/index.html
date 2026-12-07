@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake-on-LAN pro NAS Synology - Syno Manager" />
 <meta name="twitter:description" content="Probuďte spící Synology nebo jakýkoli počítač ve vaší síti přes něj - funguje to odkudkoli. Co vyžaduje VPN nebo přesměrování na routeru, řečeno jasně." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Nezávislá aplikace pro sledování a správu NAS Synology z Androidu, iOS, macOS a Windows. Živé údaje o systému, úložišti a síti, ovládání Dockeru a Centra balíčků, živý náhled Surveillance Station, Synology Photos a Drive, Hyper Backup a Active Backup, Download Station, Wake-on-LAN a asistent v zařízení. Nijak nesouvisí se společností Synology Inc., není jí schválena ani sponzorována.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "cs",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Mohu své NAS probudit odkudkoli?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jen pokud existuje cesta do vaší sítě, která nezávisí na tom, zda je NAS vzhůru - VPN do sítě, nebo router nastavený na přeposílání Wake-on-LAN. Vypnuté NAS nemůže přenést vlastní probouzecí paket a QuickConnect se k vypnutému NAS nedostane. Ve stejné síti to prostě funguje."
+        "text": "Jen pokud existuje cesta do vaší sítě, která nezávisí na tom, zda je NAS vzhůru - VPN, nebo router nastavený na přeposílání Wake-on-LAN. Vypnuté NAS nemůže přenést vlastní probouzecí paket a QuickConnect se k vypnutému NAS nedostane. Ve stejné síti to prostě funguje."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Mohu probudit svůj počítač přes NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ano, a tohle funguje odkudkoli, pokud je samotné NAS zapnuté. Požádáte NAS přes běžné připojení a NAS za vás rozešle magický paket do LAN. Je to stejná cesta, jakou používá vlastní aplikace Synology DS Router."
+        "text": "Ano, a tohle funguje odkudkoli, pokud je samotné NAS zapnuté. Požádáte NAS běžným připojením a ono za vás rozešle magický paket do LAN."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "Co potřebuji k přidání dalšího zařízení?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Název, který poznáte, a jeho MAC adresu. MAC obvykle najdete v seznamu zařízení na routeru nebo přímo na daném počítači v síťových nastaveních."
+        "text": "Název, který poznáte, a jeho MAC adresu, která bývá v seznamu zařízení na routeru."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Poslal jsem probuzení a nic se nestalo.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zkontrolujte, zda je Wake-on-LAN zapnuté na cílovém počítači - v BIOSu, na síťovém adaptéru a s vypnutým Rychlým spuštěním ve Windows. Zkontrolujte také, že je na kabelovém Ethernetu, a pokud budíte NAS, že má Wake-on-LAN zapnuté v Ovládacím panelu."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "Probuzení vašeho DiskStation",
+  "inLanguage": "cs",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Není co nastavovat. Aplikace zachytí MAC adresu NAS při prvním připojení, takže tlačítko je připravené dřív, než ho potřebujete."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Otevřete Nastavení › Správa zařízení NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Klepněte na Probudit vedle NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Chvilku počkejte a klepněte na Připojit. NAS se spouští delší dobu a aplikace nebude předstírat, že běží, dokud neodpoví."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "Probouzení dalších zařízení přes NAS",
+  "inLanguage": "cs",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Klepněte na Přidat zařízení."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Dejte mu název, který poznáte - „Stolní PC“, „Herní PC“, „Server“."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Zadejte jeho MAC adresu. Nejsnáze ji najdete v seznamu zařízení na routeru."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Uložte. Objeví se v seznamu s vlastním tlačítkem Probudit."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/cs/">Domů</a> &rsaquo; <a href="/cs/guide/">Uživatelská příručka</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>Zapínejte věci <span class="g">z gauče</span></h1>
-      <p>Tlačítko <b>Probudit</b> vedle Připojit v seznamu zařízení pro samotné NAS a obrazovka <b>Probudit zařízení</b> pro vše ostatní ve vaší síti. Jedno funguje odkudkoli, druhé má upřímný háček.</p>
+      <p>Syno Manager probudí spící NAS tlačítkem <b>Probudit</b> vedle Připojit v seznamu zařízení a cokoli jiného ve vaší síti z obrazovky <b>Probudit zařízení</b>. Jedno z toho funguje odkudkoli; druhé má upřímný háček.</p>
     </div>
     <div class="hero-shot"><img alt="Obrazovka Probudit zařízení" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>NAS</td><td>Ve stejné síti</td><td class="yes">Ano</td><td>Telefon rozešle paket přímo. Nic k nastavování.</td></tr>
         <tr><td>Jiné zařízení</td><td>Ve stejné síti</td><td class="yes">Ano</td><td>Stejně - může ho poslat telefon i NAS.</td></tr>
         <tr><td>Jiné zařízení, NAS je zapnuté</td><td>Kdekoli</td><td class="yes">Ano</td><td><b>NAS ho za vás přenese.</b> Spojíte se s NAS běžným připojením a ono rozešle paket do LAN. Je to cesta, kterou používá DS Router.</td></tr>
-        <tr><td>Samotné NAS, když je vypnuté</td><td>Mimo vaši síť</td><td class="no">Vyžaduje nastavení</td><td>Vypnuté NAS nemůže přenést vlastní probuzení a QuickConnect se k vypnutému NAS nedostane. Potřebujete <b>VPN</b> do sítě, nebo router přeposílající <b>UDP port 9</b> na broadcastovou adresu LAN.</td></tr>
+        <tr><td>Samotné NAS, když je vypnuté</td><td>Mimo vaši síť</td><td class="no">Vyžaduje nastavení</td><td>Vypnutý NAS nemůže přenést své vlastní probuzení a <a href="/cs/guide/glossary/#quickconnect">QuickConnect</a> nedosáhne na vypnutý NAS. Potřebujete <b>VPN</b> do sítě nebo router přesměrovávající <b>port UDP 9</b> na adresu broadcast sítě LAN.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Prostřední řádek je ten užitečný.</b> Probuzení stolního počítače doma z vlaku funguje a nepotřebuje žádné nastavení routeru - protože broadcast zajišťuje stále zapnuté NAS.</div>
@@ -325,7 +398,7 @@
       <li><b>Klepněte na Probudit</b> vedle NAS.</li>
       <li><b>Chvilku počkejte</b> a klepněte na Připojit. NAS se spouští delší dobu a aplikace nebude předstírat, že běží, dokud neodpoví.</li>
     </ol>
-    <div class="note warn"><b>Wake-on-LAN musí být zapnuté i na NAS.</b> V DSM pod <b>Ovládací panel &rsaquo; Hardware &amp; napájení &rsaquo; Obecné</b>. NAS s vypnutou funkcí paket ignoruje, ať ho pošle kdokoli.</div>
+    <div class="note warn"><b>Wake-on-LAN musí být zapnut i na NAS.</b> <a href="/cs/guide/glossary/#dsm">DSM</a>, v <b>Ovládací panel &rsaquo; Hardware &amp; napájení &rsaquo; Obecné</b>. NAS s vypnutou funkcí paket ignoruje, ať ho pošle kdokoli.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Naposledy aktualizováno <time datetime="2026-12-06">6. prosince 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pro HDFury</a> ovládá VRRooM, VERTEX2, DIVA a další HDMI procesory HDFury přes vaši síť: EDID, HDR, Dolby Vision, CEC a eARC, na iPhonu, Androidu, Macu a Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> sleduje UPS ve vaší síti od CyberPower, APC, Eaton nebo Tripp Lite: baterii, dobu provozu, zátěž a napětí živě přes SNMP nebo NUT, s upozorněním v okamžiku přechodu na baterii.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pro Denon a Marantz</a> je dálkový ovladač vašeho AV receiveru: zóny, zvukové režimy, Audyssey a HEOS, na iPhonu, iPadu, Androidu, Macu a Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pro Unfolded Circle</a> je bezplatná aplikace pro Android určená pro Remote Two a Remote 3: aktivity, entity, právě hraje a widgety na domovské obrazovce.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pro Epson</a> ovládá váš projektor Epson přes Wi-Fi pomocí ESC/VP21 a PJLink: napájení, obraz, HDR, paměť objektivu a lichoběžníková korekce, na Androidu.</li></ul>
     </nav>
     <div class="flinks"><a href="/cs/">Domů</a><a href="/cs/guide/">Uživatelská příručka</a><a href="/cs/guide/getting-started/">Začínáme</a><a href="/cs/compatible-nas/">Kompatibilita</a><a href="/cs/best-synology-nas-app/">Proč přejít</a><a href="/cs/synology-app-for-iphone/">iPhone a iPad</a><a href="/cs/synology-app-for-android/">Android</a><a href="/cs/synology-app-for-mac-windows/">Mac a Windows</a><a href="/cs/ds-finder-alternative/">vs DS finder</a><a href="/cs/help/">Nápověda</a><a href="/cs/privacy/">Soukromí</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Nahlásit chybu</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nejnovější verze: Syno Manager <span class="release-version">3.9.1</span> pro <span class="release-os">Android, iOS, macOS a Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager je nezávislá aplikace a není spojena se společností Synology Inc., nijak ji nepodporuje ani nesponzoruje. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station a QuickConnect jsou ochranné známky společnosti Synology Inc.</p>
   </div>
 </footer>

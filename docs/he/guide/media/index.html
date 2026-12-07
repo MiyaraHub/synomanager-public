@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Photos, Drive ומצלמות בנייד - Syno Manager" />
 <meta name="twitter:description" content="גלשו ב-Synology Photos לפי תיקייה, החליקו בין תמונות במסך מלא, פענוח HEIC על המכשיר, נווטו ב-Synology Drive, וצפו חי ב-Surveillance Station." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "אפליקציה עצמאית לניטור וניהול של Synology NAS מ-Android, iOS, macOS ו-Windows. קריאות מערכת, אחסון ורשת חיות, שליטה ב-Docker ובמרכז החבילות, צפייה חיה ב-Surveillance Station, Synology Photos ו-Drive, Hyper Backup ו-Active Backup, Download Station, Wake-on-LAN ועוזר שרץ במכשיר. אין שום זיקה ל-Synology Inc., והיא אינה מאושרת או ממומנת על ידה.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "he",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "אפשר להחליק בין תמונות במסך מלא?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "כן. פותחים כל תמונה ומחליקים שמאלה או ימינה כדי לעבור לבאה או לקודמת בלי לחזור קודם לרשת - הדרך הרגילה שבה מציג תמונות במסך מלא מתנהג, ועכשיו גם המציג הזה."
+        "text": "כן. פתח כל תמונה והחלק שמאלה או ימינה כדי לעבור לתמונה הבאה או הקודמת, בלי לחזור קודם לרשת התמונות."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "למה חלק מתמונות ה-iPhone שלי מופיעות כאריחים ריקים באפליקציות אחרות?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ב-DSM 7.2.2 ומעלה ה-NAS מפסיק לבנות תמונות מקדימות לקובצי HEIC. Syno Manager מפענחת את התמונות האלה במכשיר שלכם במקום, כמו שהאפליקציה של Synology עצמה עושה, כך שצילומי iPhone אחרונים מופיעים כתמונות ולא כאריחים שבורים."
+        "text": "ב-DSM 7.2.2 ואילך ה-NAS מפסיק ליצור תמונות תצוגה מקדימה לקובצי HEIC. Syno Manager מפענח את התמונות האלה במכשיר שלך, כך שצילומי iPhone חדשים מופיעים כתמונות ולא כאריחים שבורים."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "אפשר לצפות במצלמות שלי כשאני לא בבית?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "כן. הפעילו את Tunnel camera live view through DSM port כשאתם מוסיפים את ה-NAS, והצפייה החיה עוברת דרך פורט ה-HTTPS של DSM שאתם כבר משתמשים בו, כך שאין צורך לחשוף את פורט RTSP 554. כשהמתג כבוי, הצפייה החיה מתחברת ישירות ל-RTSP - מהר יותר ברשת שלכם, אבל הפורט הזה חייב להיות נגיש."
+        "text": "כן. הפעל את האפשרות להעביר צפייה חיה במצלמות דרך יציאת DSM כשאתה מוסיף את ה-NAS, והצפייה החיה תועבר דרך יציאת ה-HTTPS של DSM שבה אתה כבר משתמש, כך שאין צורך לחשוף את יציאת RTSP 554."
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "למה חלק מהמצלמות אומרות tap to view במקום להציג תמונה?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "כי הן H.265. DSM מפיק תמונות חיות רק למצלמות H.264, ולכן למצלמת H.265 אין תמונת סטילס להציג עד שפותחים את הזרם שלה. הכרטיס אומר זאת ולא מציג קופסה ריקה."
+        "text": "כי הן H.265. DSM מייצר תמונות מצב חיות רק עבור מצלמות H.264, ולכן למצלמת H.265 אין תמונה להציג עד שפותחים את הזרם שלה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "האם אפשר לנגן הקלטה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "האפליקציה מציגה צפייה חיה. צפייה בצילומים מוקלטים וייצוא שלהם נעשים ב-Surveillance Station עצמו, שם נמצאים ציר הזמן וכלי הייצוא."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/he/">בית</a> &rsaquo; <a href="/he/guide/">מדריך למשתמש</a> &rsaquo; מדיה</div>
       <div class="eyebrow">מדיה</div>
       <h1>תמונות, קבצים ו<span class="g">דלת הכניסה</span></h1>
-      <p>שלוש תצוגות משנה: <b>Photos</b> לספריית Synology Photos שלכם, <b>Drive</b> ל-Synology Drive ולתיקיות צוות, ו-<b>Cameras</b> לצפייה חיה ב-Surveillance Station. שלושתן עובדות דרך QuickConnect, לא רק ברשת שלכם.</p>
+      <p>ב-Syno Manager, הלשונית מדיה פותחת שלוש אפליקציות של Synology: <b>Photos</b> לספריית Synology Photos שלך, <b>Drive</b> ל-Synology Drive ולתיקיות צוות, ו-<b>מצלמות</b> לתצוגה חיה של <a href="/he/guide/glossary/#surveillance-station">Surveillance Station</a>. כל שלוש עובדות גם דרך <a href="/he/guide/glossary/#quickconnect">QuickConnect</a>, לא רק ברשת שלך.</p>
     </div>
     <div class="hero-shot"><img alt="ספריית Synology Photos עם תצוגות מקדימות ממוזערות" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">איך הצפייה החיה מתחברת</a></li>
+      <li><a href="#if-it-fails">אם זה לא עובד</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>באפליקציה:</b> <span class="path">עוד &rsaquo; מדיה &rsaquo; Photos</span>, <span class="path">עוד &rsaquo; מדיה &rsaquo; Drive</span>, <span class="path">עוד &rsaquo; מדיה &rsaquo; מצלמות</span>. לשוניות שאינן בסרגל התחתון שלך נמצאות תחת עוד.</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>אלבומים, שלכם ומשותפים.</b> האלבומים שלכם ועוד אלבומים שאחרים שיתפו איתכם, נפתחים עם מפתח הגישה שלהם.</li>
       <li><b>מסך מלא עם זום בצביטה.</b> נוגעים בכל תמונה.</li>
       <li><b>הורידו או שתפו</b> כל תמונה ישירות מהטלפון.</li>
-      <li><b>אינדוקס מחדש של הספרייה.</b> מבקשים מה-NAS לבנות מחדש את התמונות הממוזערות כשאריחים מופיעים ריקים - אותה פעולה כמו האינדוקס מחדש של DSM עצמו, שמופעלת מכאן.</li>
-      <li><b>זה עובד הרחק מהבית.</b> תמונות ממוזערות ותמונות מלאות נטענות דרך QuickConnect, VPN או נתונים סלולריים, לא רק ב-LAN.</li>
+      <li><b>אינדוקס מחדש של הספרייה.</b> בקש מה-NAS לבנות מחדש את התמונות הממוזערות כשאריחים מופיעים ריקים - אותה פעולה כמו האינדוקס מחדש של <a href="/he/guide/glossary/#dsm">DSM</a> עצמו, שמופעלת מכאן.</li>
+      <li><b>זה עובד גם מחוץ לבית.</b> תמונות ממוזערות ותמונות מלאות נטענות דרך QuickConnect, <a href="/he/guide/glossary/#vpn">VPN</a> או רשת סלולרית, לא רק ברשת המקומית.</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">מסך מלא</div>
       <h2>מחליקים מתמונה לתמונה</h2>
       <p class="lead">פותחים תמונה ו<b>מחליקים שמאלה או ימינה</b> כדי לעבור לבאה או לקודמת, בלי לחזור לרשת באמצע. זום בצביטה עדיין עובד על כל תמונה שעל המסך.</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">מצלמות</div>
-      <h2>צפייה חיה ב-Surveillance Station</h2>
+      <h2>אפשר לצפות בתצוגה החיה של Surveillance Station בטלפון?</h2>
     </div>
     <div class="with-shot left">
       <img alt="רשת המצלמות של Surveillance Station" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">פתרון בעיות</div>
+      <h2>אם זה לא עובד</h2>
+    </div>
+    <ul>
+      <li>אריחי התמונות ריקים: ראה <a href="/he/help/#photos">אריחים ריקים בספריית התמונות</a>.</li>
+      <li>התצוגה החיה עובדת בבית אבל לא מחוצה לו: הפעל את מנהרת התצוגה החיה בתצורת ה-NAS. ראה <a href="/he/help/#cameras">מצלמות מחוץ לבית</a>.</li>
+      <li>תצוגה חסרה: החבילה שלה אינה מותקנת, היא הותקנה אחרי שהתחברת (משוך למטה לרענון), או שהיא מוסתרת בתפריט &#8942; של הלשונית &rsaquo; התאמת תצוגות. ראה <a href="/he/help/#missing">עזרה</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">שאלות נפוצות</div>
       <h2>שאלות נפוצות על מדיה (FAQ)</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">עודכן לאחרונה <time datetime="2026-12-06">6 בדצמבר 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath עבור HDFury</a> שולט ב-VRRooM, ב-VERTEX2, ב-DIVA ובמעבדי HDMI נוספים של HDFury דרך הרשת שלך: EDID, HDR, Dolby Vision, CEC ו-eARC, ב-iPhone, ב-Android, ב-Mac וב-Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> מנטר את ה-UPS ברשת שלך, של CyberPower, APC, Eaton או Tripp Lite: סוללה, זמן פעולה, עומס ומתח בזמן אמת דרך SNMP או NUT, עם התראה ברגע שהוא עובר לסוללה.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro עבור Denon ו-Marantz</a> הוא השלט של מקלט ה-AV שלך: אזורים, מצבי סאונד, Audyssey ו-HEOS, ב-iPhone, ב-iPad, ב-Android, ב-Mac וב-Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote עבור Unfolded Circle</a> היא אפליקציית Android חינמית עבור Remote Two ו-Remote 3: פעילויות, ישויות, מה שמתנגן כעת וווידג'טים של מסך הבית.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot עבור Epson</a> שולט במקרן Epson שלך דרך Wi-Fi באמצעות ESC/VP21 ו-PJLink: הפעלה, תמונה, HDR, זיכרון עדשה ותיקון טרפז, ב-Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/he/">בית</a><a href="/he/guide/">מדריך למשתמש</a><a href="/he/guide/getting-started/">תחילת העבודה</a><a href="/he/compatible-nas/">תאימות</a><a href="/he/best-synology-nas-app/">למה לעבור</a><a href="/he/synology-app-for-iphone/">iPhone ו-iPad</a><a href="/he/synology-app-for-android/">Android</a><a href="/he/synology-app-for-mac-windows/">Mac ו-Windows</a><a href="/he/ds-finder-alternative/">לעומת DS finder</a><a href="/he/help/">עזרה</a><a href="/he/privacy/">פרטיות</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">דווחו על באג</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">הגרסה האחרונה: Syno Manager <span class="release-version">3.9.1</span> עבור <span class="release-os">Android, iOS, macOS וגם Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager היא אפליקציה עצמאית ואינה קשורה ל-Synology Inc., אינה מאושרת על ידה ואינה בחסותה. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ו-QuickConnect הם סימנים מסחריים של Synology Inc.</p>
   </div>
 </footer>

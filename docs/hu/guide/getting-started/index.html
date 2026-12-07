@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS csatlakoztatása - Syno Manager beállítás" />
 <meta name="twitter:description" content="Adja hozzá Synology NAS-át egy percen belül: cím és port, HTTPS és önaláírt tanúsítványok, QuickConnect, 2FA, és mit tegyen, ha nem csatlakozik." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "hu",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Mi kell a Syno Manager használatához?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DSM 7.0 vagy újabb rendszert futtató Synology NAS, azon egy DSM-fiók, valamint Android 7+, iOS 16+, macOS 11+ vagy Windows rendszerű eszköz. A NAS-ra nem kell semmit telepíteni - az alkalmazás a DSM saját API-it használja, amelyek már ott vannak."
+        "text": "DSM 7.0 vagy újabb verziót futtató Synology NAS, egy DSM-fiók rajta, és Android 7+, iOS 16+, macOS 12+ vagy Windows rendszert futtató eszköz. A NAS-ra semmit sem kell telepíteni - az alkalmazás a DSM saját API-jait használja, amelyek már ott vannak."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Azt írja, hogy időtúllépés a kapcsolatban. Mit tegyek?",
+      "name": "Azt írja, hogy a kapcsolat időtúllépést szenvedett. Mit tegyek?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ez az üzenet azt jelenti, hogy az alkalmazás soha nem kapott választ, ami szinte mindig a címen, a porton vagy azon a hálózaton múlik, amelyen a telefon van. Ellenőrizze, hogy a HTTPS megfelel-e a portnak, hogy a telefon ugyanazon a hálózaton van-e, mint a NAS, ha helyi IP-t használ, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen és porton."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Hozzáadhatok egynél több NAS-t?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Igen, annyit, amennyit csak szeretne. Mindegyik megtartja a saját hitelesítő adatait. Az irányítópult elrendezése és a beállítások közösek, és az eszközlistából válthat köztük. Lásd a több NAS-eszközről szóló részt (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Kétlépcsős hitelesítés",
+  "inLanguage": "hu",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Kapcsolja be a kapcsolót a NAS hozzáadása űrlapon."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Írja be az aktuális hatjegyű kódot a hitelesítő alkalmazásból a TOTP-kód mezőbe, a jelszó mellett."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Mentés és csatlakozás. Az alkalmazás mindkettővel egyszerre jelentkezik be."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Az eszközt megjegyzi. Az első bejelentkezés után a DSM eszköztokent ad ki, és a későbbi bejelentkezések kihagyják a kódot. A tokent ugyanúgy tárolja, mint a jelszót, a platform kulcstartójában."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Ha a DSM később újra kérné, egy Kétlépcsős hitelesítés képernyő elfogadja a kódot vagy az egyik tartalék kódját, egy Eszköz megjegyzése jelölőnégyzettel."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "A rövid ellenőrzőlista",
+  "inLanguage": "hu",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Nyissa meg a DSM-et a telefon böngészőjében pontosan azon a címen és porton, amelyet beírt. Ha a böngésző sem éri el, a hiba a hálózatban vagy a címben van, nem az alkalmazásban."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Ellenőrizze, hogy a HTTPS megfelel-e a portnak. Az 5001-es port kikapcsolt HTTPS-sel, vagy az 5000-es bekapcsolttal időtúllépést ad. Ezek különböző figyelők."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Kapcsolja ki az SSL-tanúsítvány ellenőrzését, ha a NAS a gyárilag kapott tanúsítványt használja."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Ellenőrizze a telefon hálózatát. A helyi IP mobiladaton nem érhető el. Csatlakozzon a Wi-Fi-hez, vagy használjon QuickConnectet, tartományt vagy VPN-t."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "iOS-en engedélyezze a helyi hálózati hozzáférést. Beállítások › Alkalmazások › Syno Manager › Helyi hálózat. Enélkül az iOS csendben blokkolja a saját hálózatán lévő címekre irányuló kapcsolatokat."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Ellenőrizze a DSM tűzfalát. Vezérlőpult › Biztonság › Tűzfal. Az a szabály, amely csak bizonyos címeket enged, blokkolja azt a telefont, amely nem tartozik közéjük."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Ellenőrizze az automatikus blokkolást. Vezérlőpult › Biztonság › Fiók. Az ismétlődő sikertelen bejelentkezések blokkolhatják a telefon címét; ott szerepelni fog, és eltávolítható."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/hu/">Főoldal</a> &rsaquo; <a href="/hu/guide/">Felhasználói útmutató</a> &rsaquo; Első lépések</div>
       <div class="eyebrow">Első lépések</div>
       <h1>Csatlakoztatva <span class="g">egy percen belül</span></h1>
-      <p>A NAS-ra semmi sem települ. A Syno Manager a DSM saját, már futó API-ival kommunikál - csak azt kell megmondania, hol van a DiskStation, és ki Ön.</p>
+      <p>A Syno Manager anélkül csatlakozik a Synology NAS-hoz, hogy bármit telepítene rá. A <a href="/hu/guide/glossary/#dsm">DSM</a> saját, már futó API-jaival kommunikál - csak azt kell megadnia, hol van a DiskStation, és ki Ön.</p>
     </div>
     <div class="hero-shot"><img alt="A NAS hozzáadása űrlap a Syno Managerben" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Synology NAS</td><td>Bármely <b>DSM 7.0 vagy újabb</b> rendszert futtató modell. Nincs rajta semmi telepítve - az alkalmazás ugyanazokat az API-kat használja, mint a DSM webes felülete.</td></tr>
         <tr><td>DSM-fiók</td><td>A megszokott DSM-felhasználóneve és jelszava. A rendszergazdai fiók mindent lát; a nem rendszergazda azt látja, amit a DSM engedélyez, és az alkalmazás elrejti a többit, ahelyett, hogy olyan vezérlőket mutatna, amelyeket elutasítanának.</td></tr>
-        <tr><td>Az Ön eszköze</td><td><b>Android 7.0</b> vagy újabb, <b>iOS 16.0</b> vagy újabb, <b>macOS 11.0</b> vagy újabb, illetve <b>Windows</b>. Ugyanaz az alkalmazás mind a négyen.</td></tr>
-        <tr><td>Útvonal a NAS-hoz</td><td>Ugyanaz a helyi hálózat, VPN a hálózatba, egyéni tartomány vagy QuickConnect. Bármelyik elég.</td></tr>
+        <tr><td>Az Ön eszköze</td><td><b>Android 7.0</b> vagy újabb, <b>iOS 16.0</b> vagy újabb, <b>macOS 12.0</b> vagy újabb, illetve <b>Windows</b>. Ugyanaz az alkalmazás mind a négyen.</td></tr>
+        <tr><td>Útvonal a NAS-hoz</td><td>Ugyanaz a helyi hálózat, egy abba vezető <a href="/hu/guide/glossary/#vpn">VPN</a>, egy egyéni tartománynév vagy a <a href="/hu/guide/glossary/#quickconnect">QuickConnect</a>. Bármelyik elég.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Nincs szüksége rendszergazdai fiókra</b> a puszta megtekintéshez. A monitorozás bármely DSM-felhasználónak működik. A vezérlési műveletekhez - konténer újraindítása, mentés futtatása, meghajtó kiadása - az a jogosultság kell, amelyet maga a DSM megkövetel az adott művelethez, és az alkalmazás elutasítás esetén ezt jelzi, nem tesz úgy, mintha sikerült volna.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Hol található az azonosító.</b> A DSM-ben, a <b>Vezérlőpult &rsaquo; Külső hozzáférés &rsaquo; QuickConnect</b> alatt. Ott előbb engedélyezni kell.</li>
       <li><b>Mibe kerül.</b> Az átjátszó késleltetést ad hozzá, így a miniatűrök és az élő nézet lassabban töltődnek be, mint a saját hálózatán. Minden továbbra is működik.</li>
-      <li><b>Mit spórol meg.</b> Nincs portátirányítás, nincs naprakészen tartandó dinamikus DNS, és az Ön oldalán semmi sincs kitéve az internetnek.</li>
+      <li><b>Mit spórol meg.</b> Nincs <a href="/hu/guide/glossary/#port-forwarding">porttovábbítás</a>, nem kell naprakészen tartani dinamikus DNS-t, és az Ön oldalán semmi sem kerül ki az internetre.</li>
     </ul>
-    <div class="note"><b>Lehet mindkettő.</b> Ha ugyanazt a NAS-t kétszer adja hozzá - egyszer helyi IP-vel, egyszer QuickConnecttel -, kap egy gyors belépőt otthonra és egy megbízhatót távolra. Külön bejegyzések külön elrendezéssel, így azt válassza, amelyikhez közelebb van.</div>
+    <div class="note"><b>Mindkettő lehet.</b> Ha ugyanazt a NAS-t kétszer adja hozzá - egyszer helyi IP-vel, egyszer QuickConnecttel - gyors bejegyzése lesz otthonra és megbízható bejegyzése távolra. Külön bejegyzések, ezért válassza azt, amelyikhez közelebb van.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Kétlépcsős hitelesítés</h2>
-      <p class="lead">Ha a DSM-fiókját hitelesítő alkalmazás védi, mentés előtt kapcsolja be a <b>Kétlépcsős hitelesítést (2FA)</b>. Az alkalmazás közvetlenül a jelszó elfogadása után kéri a hatjegyű kódot.</p>
+      <p class="lead">Ha a DSM-fiókját hitelesítő alkalmazás védi, mentés előtt kapcsolja be a <b>Kétlépcsős hitelesítést (2FA)</b>. Ekkor egy <b>TOTP-kód</b> mező jelenik meg magán a NAS hozzáadása űrlapon.</p>
     </div>
     <ol class="steps">
       <li><b>Kapcsolja be a kapcsolót</b> a NAS hozzáadása űrlapon.</li>
-      <li><b>Mentés &amp; csatlakozás.</b> Az alkalmazás bejelentkezik, és a DSM elkéri a második tényezőt.</li>
-      <li><b>Adja meg a kódot</b> a hitelesítő alkalmazásból.</li>
-      <li><b>Döntse el, megjegyezze-e ezt az eszközt.</b> Ha igen, a DSM eszköztokent állít ki, és ezt a telefont többé nem kéri kódra. A tokent ugyanúgy tárolja, mint a jelszót, a platform kulcstartójában.</li>
+      <li><b>Írja be az aktuális hatjegyű kódot</b> a hitelesítő alkalmazásból a <b>TOTP-kód</b> mezőbe, a jelszó mellett.</li>
+      <li><b>Mentés és csatlakozás.</b> Az alkalmazás mindkettővel egyszerre jelentkezik be.</li>
+      <li><b>Az eszközt megjegyzi.</b> Az első bejelentkezés után a DSM eszköztokent ad ki, és a későbbi bejelentkezések kihagyják a kódot. A tokent ugyanúgy tárolja, mint a jelszót, a platform kulcstartójában.</li>
+      <li><b>Ha a DSM később újra kérné</b>, egy <b>Kétlépcsős hitelesítés</b> képernyő elfogadja a kódot vagy az egyik tartalék kódját, egy <b>Eszköz megjegyzése</b> jelölőnégyzettel.</li>
     </ol>
     <div class="note warn"><b>Ha a kódokat elutasítja</b>, ellenőrizze az órát. A hitelesítő kódok az aktuális időből származnak, így az a telefon vagy NAS, amelynek órája elcsúszott, rossz számot generál vagy vár. A NAS időforrása a <a href="/hu/guide/home/">kezdőképernyő</a> gyorsstatisztikai során látható.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Mit mond</th><th>Mit jelent</th></tr></thead>
       <tbody>
-        <tr><td>Kapcsolat időtúllépése</td><td>Semmi nem válaszolt. A cím, a port vagy az a hálózat, amelyen a telefon van - nem a hitelesítő adatok, amelyeket még ki sem próbált.</td></tr>
-        <tr><td>Érvénytelen hitelesítő adatok</td><td>A NAS válaszolt, és elutasította a bejelentkezést. A cím és a port helyes; a felhasználónév vagy a jelszó nem.</td></tr>
+        <tr><td>A kapcsolat időtúllépést szenvedett</td><td>Semmi nem válaszolt. A cím, a port vagy az a hálózat, amelyen a telefon van - nem a hitelesítő adatok, amelyeket még ki sem próbált.</td></tr>
+        <tr><td>Nincs ilyen fiók vagy hibás a jelszó</td><td>A NAS válaszolt, és elutasította a bejelentkezést. A cím és a port helyes; a felhasználónév vagy a jelszó nem.</td></tr>
         <tr><td>Tanúsítványhiba</td><td>A HTTPS be van kapcsolva, és az <b>SSL-tanúsítvány ellenőrzése</b> is be van kapcsolva önaláírt tanúsítvánnyal szemben. Kapcsolja ki az ellenőrzést.</td></tr>
         <tr><td>2FA szükséges</td><td>A fiók kétlépcsős hitelesítést használ, és a kapcsoló ki van kapcsolva. Kapcsolja be, és próbálja újra.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="A Syno Manager kezdőképernyője csatlakozás után" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Az alkalmazás megkérdezi, mit tud a NAS.</b> Lekérdezi a DSM API-katalógusát, és megtartja a listát. Ezért nem mutat soha Kamerák fület az a NAS, amelyen nincs Surveillance Station, és ezért jelenik meg egy csomag telepítése után a képernyője.</li>
+          <li><b>Az alkalmazás megkérdezi, mire képes a NAS.</b> Lekérdezi a DSM API-katalógusát, és megtartja a listát. Ezért nem mutat soha Kamerák lapot az a NAS, amelyen nincs <a href="/hu/guide/glossary/#surveillance-station">Surveillance Station</a>, és ezért jelenik meg egy csomag telepítésekor a képernyője.</li>
           <li><b>Minden támogatott kártya be van kapcsolva.</b> Az új kártyák láthatóan érkeznek, nem elrejtve, így a NAS által támogatott funkciót látni is lehet. A <a href="/hu/guide/customizing/">Testreszabás</a> az a hely, ahol kikapcsol dolgokat, nem az, ahol megkeresi őket.</li>
           <li><b>A NAS MAC-címét rögzíti</b>, így a <a href="/hu/guide/wake-on-lan/">Wake-on-LAN</a> később működhet anélkül, hogy utána kellene néznie.</li>
           <li><b>Egy rövid üdvözlés egyszer jelenik meg.</b> Elmondja, mit tud az alkalmazás, és hol módosíthat dolgokat. Van egy jelölőnégyzet, amellyel megakadályozhatja az újbóli megjelenését.</li>
@@ -477,7 +571,7 @@
       <li><b>Ellenőrizze a DSM tűzfalát.</b> Vezérlőpult &rsaquo; Biztonság &rsaquo; Tűzfal. Az a szabály, amely csak bizonyos címeket enged, blokkolja azt a telefont, amely nem tartozik közéjük.</li>
       <li><b>Ellenőrizze az automatikus blokkolást.</b> Vezérlőpult &rsaquo; Biztonság &rsaquo; Fiók. Az ismétlődő sikertelen bejelentkezések blokkolhatják a telefon címét; ott szerepelni fog, és eltávolítható.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/hu/help/">Teljes hibaelhárítási útmutató</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/hu/guide/cannot-connect/">Minden csatlakozási üzenet, ellenőrzésenként</a> &nbsp; <a class="btn ghost" href="/hu/help/">Teljes hibaelhárítási útmutató</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Gyakori kérdések</div>
       <h2>Beállítás GYIK</h2>
     </div>
-    <details open><summary>Mi kell a Syno Manager használatához?</summary><div class="body">DSM 7.0 vagy újabb rendszert futtató Synology NAS, azon egy DSM-fiók, valamint Android 7+, iOS 16+, macOS 11+ vagy Windows rendszerű eszköz. A NAS-ra nem kell semmit telepíteni - az alkalmazás a DSM saját API-it használja, amelyek már ott vannak.</div></details>
+    <details open><summary>Mi kell a Syno Manager használatához?</summary><div class="body">DSM 7.0 vagy újabb verziót futtató Synology NAS, egy DSM-fiók rajta, és Android 7+, iOS 16+, macOS 12+ vagy Windows rendszert futtató eszköz. A NAS-ra semmit sem kell telepíteni - az alkalmazás a DSM saját API-jait használja, amelyek már ott vannak.</div></details>
     <details><summary>Milyen címet és portot adjak meg?</summary><div class="body">A saját hálózatán a NAS helyi IP-címét és a DSM portját - 5001 bekapcsolt HTTPS mellett, vagy 5000 kikapcsolt HTTPS mellett. Gazdanevet vagy egyéni tartományt is megadhat. Ha egyáltalán nem szeretne címekkel foglalkozni, váltson a Kapcsolat típusa beállítással QuickConnectre, és adja meg a QuickConnect ID-t.</div></details>
     <details><summary>Miért van alapértelmezetten kikapcsolva az SSL-tanúsítvány ellenőrzése?</summary><div class="body">Mert a legtöbb DiskStation önaláírt tanúsítványt mutat, amelyet nem nyilvános hitelesítésszolgáltató írt alá, ezért az ellenőrzésen elbukik, miközben a kapcsolat továbbra is titkosított. Az ellenőrzés kikapcsolása elfogadja ezt a tanúsítványt. Ha valódi tanúsítványt telepített - például a Let's Encrypttől -, kapcsolja be az ellenőrzést.</div></details>
     <details><summary>Kell portot nyitnom az útválasztómon?</summary><div class="body">Nem. A saját hálózatán semmit sem kell továbbítani. Kívülről a QuickConnect átjátssza Önnek a kapcsolatot, és a VPN is működik. A portátirányításra csak akkor van szükség, ha kifejezetten közvetlen útvonalat szeretne az internetről, vagy ha a kamerák élő nézetét RTSP-n szeretné a hálózatán kívülről elérni.</div></details>
-    <details><summary>Azt írja, hogy időtúllépés a kapcsolatban. Mit tegyek?</summary><div class="body">Ez az üzenet azt jelenti, hogy az alkalmazás soha nem kapott választ, ami szinte mindig a címen, a porton vagy azon a hálózaton múlik, amelyen a telefon van. Ellenőrizze, hogy a HTTPS megfelel-e a portnak, hogy a telefon ugyanazon a hálózaton van-e, mint a NAS, ha helyi IP-t használ, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen és porton.</div></details>
-    <details><summary>Hozzáadhatok egynél több NAS-t?</summary><div class="body">Igen, ahányat csak szeretne. Mindegyik megőrzi a saját hitelesítő adatait, irányítópult-elrendezését és beállításait, és az eszközlistán válthat köztük. Lásd a <a href="/hu/guide/multi-nas/">több NAS-eszközt</a>.</div></details>
+    <details><summary>Azt írja, hogy a kapcsolat időtúllépést szenvedett. Mit tegyek?</summary><div class="body">Ez az üzenet azt jelenti, hogy az alkalmazás soha nem kapott választ, ami szinte mindig a címen, a porton vagy azon a hálózaton múlik, amelyen a telefon van. Ellenőrizze, hogy a HTTPS megfelel-e a portnak, hogy a telefon ugyanazon a hálózaton van-e, mint a NAS, ha helyi IP-t használ, és hogy a DSM saját webes felülete betöltődik-e a telefon böngészőjében ugyanazon a címen és porton.</div></details>
+    <details><summary>Hozzáadhatok egynél több NAS-t?</summary><div class="body">Igen, annyit, amennyit csak szeretne. Mindegyik megtartja a saját hitelesítő adatait. Az irányítópult elrendezése és a beállítások közösek, és az eszközlistából válthat köztük. Lásd a <a href="/hu/guide/multi-nas/">több NAS-eszközről</a> szóló részt.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Beállítás sorrendben">Beállítás sorrendben, az 1. és 2. lépés az 5-ből: Amire szüksége van, és a NAS hozzáadása. <a href="/hu/guide/home/">Beállítás, következő: az első irányítópult &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Utolsó frissítés: <time datetime="2026-12-06">2026. december 6.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

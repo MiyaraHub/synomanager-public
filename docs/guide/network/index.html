@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Network, VPN & DDNS Monitor - Syno Manager" />
 <meta name="twitter:description" content="Live throughput per interface, active connections and blocked IPs, DSM services you can toggle, VPN client profiles, and DDNS with your public address." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "en",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Does the app show which IP addresses are blocked?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The Connections sub-view shows the auto-block policy - how many failed attempts within how long - and the list of addresses currently blocked, collapsed behind a count so a hundred entries do not bury the rest of the screen."
+        "text": "Yes. The Connections sub-view shows the auto-block policy and the list of addresses currently blocked, collapsed behind a count so a hundred entries do not bury the rest of the screen."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Can I tell whether my VPN is connected?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The app lists the VPN client profiles your NAS has and lets you ask it to connect or disconnect one. It does not claim which one is up, because the DSM record it reads carries no status field. Saying otherwise would be inventing a reading."
+        "text": "The app lists the VPN client profiles your NAS has and lets you ask it to connect or disconnect one. It does not claim which one is up, because the DSM record it reads carries no status field. DSM's Network page is the place that knows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my public IP different from what a website tells me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because this is the address your NAS's connection has, read through DSM. If your phone is on mobile data it has a different one. They are two different networks and both readings are correct."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; Network</div>
       <div class="eyebrow">Network</div>
       <h1>What is going <span class="g">in and out</span></h1>
-      <p>Five sub-views: live <b>Network</b> throughput, <b>Connections</b> with auto-block, <b>Services</b> you can toggle, <b>VPN</b> profiles, and <b>DDNS</b> with your public address.</p>
+      <p>In Syno Manager, the Network tab shows what is going in and out of your NAS, in five sub-views: live <b>Network</b> throughput, <b>Connections</b> with <a href="/guide/glossary/#auto-block">auto-block</a>, <b>Services</b> you can toggle, <b>VPN</b> profiles, and <b>DDNS</b> with your public address.</p>
     </div>
     <div class="hero-shot"><img alt="Live network throughput per interface" src="../../screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; external IP</a></li>
+      <li><a href="#if-it-fails">If it does not work</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In the app:</b> <span class="path">More &rsaquo; Network &rsaquo; Network</span>, <span class="path">More &rsaquo; Network &rsaquo; Connections</span>, <span class="path">More &rsaquo; Network &rsaquo; Services</span>, <span class="path">More &rsaquo; Network &rsaquo; VPN</span>, <span class="path">More &rsaquo; Network &rsaquo; DDNS</span>. Tabs that are not in your bottom bar are under More.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Network</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Shown</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td>Interface name and speed</td><td>The name DSM uses and its negotiated speed - <code>bond0 (20 Gbps)</code> for a two-port aggregate, for example.</td></tr>
+        <tr><td>Interface name and speed</td><td>The name <a href="/guide/glossary/#dsm">DSM</a> uses and its negotiated speed - <code>bond0 (20 Gbps)</code> for a two-port aggregate, for example.</td></tr>
         <tr><td>Address</td><td>The IP the interface currently holds.</td></tr>
         <tr><td>LIVE indicator</td><td>Green while the figures are updating.</td></tr>
         <tr><td>Download / Upload</td><td>Current throughput, each with a rolling chart underneath so a burst is distinguishable from sustained traffic.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Refresh</b> re-reads what DSM currently holds.</li>
           <li><b>Update now</b> asks the NAS to publish its address again - the same thing DSM's own button does.</li>
         </ul>
-        <div class="note"><b>Each half fails on its own.</b> A DDNS provider that is down does not take the public-IP reading with it, and an unreadable IP does not blank the hostname status. Two readings, two verdicts.</div>
+        <div class="note"><b>Each half fails on its own.</b> A <a href="/guide/glossary/#ddns">DDNS</a> provider that is down does not take the public-IP reading with it, and an unreadable IP does not blank the hostname status. Two readings, two verdicts.</div>
         <div class="note" style="margin-top:14px"><b>It reports what DSM stores, not a live test.</b> The app does not resolve your hostname itself to check it points at you. A provider that answers a request says nothing about whether your record is correct, so the app relays DSM's own verdict rather than inventing a second one.</div>
       </div>
       <img alt="DDNS and external IP, with the public address and hostname obscured" src="../../screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Troubleshooting</div>
+      <h2>If it does not work</h2>
+    </div>
+    <ul>
+      <li>An interface you expect has no card: the app shows the interfaces DSM reports, so check it is enabled in DSM under Control Panel &rsaquo; Network.</li>
+      <li>A view is missing: its package is not installed, it was installed after you connected (pull down to refresh), or it is hidden in the tab's &#8942; menu &rsaquo; Customize views. See <a href="/help/#missing">Help</a>.</li>
+      <li>Nothing loads at all: the app cannot reach the NAS. Work through <a href="/guide/cannot-connect/">The app cannot connect to your NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Common questions</div>
       <h2>Network FAQ</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

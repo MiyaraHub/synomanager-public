@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Personnaliser cartes, onglets et vues - Syno Manager" />
 <meta name="twitter:description" content="Réorganisez ou masquez les cartes du tableau de bord, choisissez les onglets de la barre du bas, les sections de chaque onglet, et réduisez le superflu." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Une application indépendante pour surveiller et gérer un NAS Synology depuis Android, iOS, macOS et Windows. Mesures système, stockage et réseau en direct, contrôle de Docker et du Centre de paquets, vue en direct de Surveillance Station, Synology Photos et Drive, Hyper Backup et Active Backup, Download Station, Wake-on-LAN et un assistant sur l'appareil. Non affiliée à Synology Inc., ni approuvée ou parrainée par elle.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "fr",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Que puis-je réorganiser dans Syno Manager ?",
+      "name": "Que puis-je réorganiser ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Quatre choses : les cartes du tableau de bord affichées et leur ordre, les onglets de la barre du bas et leur ordre, les sous-vues affichées dans chaque onglet et leur ordre, et si chaque carte est développée ou réduite. Les quatre sont mémorisées."
+        "text": "Les cartes du tableau de bord affichées et leur ordre, les onglets de la barre du bas et leur ordre, les sous-vues affichées dans chaque onglet et leur ordre, et si chaque carte est développée ou réduite. Les quatre sont mémorisées."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "J'ai masqué quelque chose et maintenant une carte ne fait plus rien.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Elle fait quelque chose : elle vous dit que la vue est masquée et propose un bouton Personnaliser qui vous mène directement au réglage. Elle n'ouvrira pas en silence un autre écran, comme elle le faisait auparavant, ce qui passait pour un lien cassé."
+        "text": "Elle vous dit que la vue est masquée et propose un bouton Personnaliser qui mène au réglage. Elle n'ouvrira pas en silence un autre écran."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Ma disposition est-elle stockée sur le NAS ou sur le téléphone ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sur le téléphone. La disposition du tableau de bord, l'ordre des cartes et l'état réduit ou développé sont conservés par NAS sur cet appareil. Pour les transférer sur un nouveau téléphone, utilisez Sauvegarde et restauration."
+        "text": "Sur le téléphone, une seule disposition pour tous les NAS. Pour la transférer vers un nouveau téléphone, utilisez Sauvegarde et restauration."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/fr/">Accueil</a> &rsaquo; <a href="/fr/guide/">Guide d'utilisation</a> &rsaquo; Personnalisation</div>
       <div class="eyebrow">Personnalisation</div>
       <h1>Quatre niveaux, <span class="g">tous mémorisés</span></h1>
-      <p>Cartes, onglets, sous-vues et état réduit ou développé. Chacun peut être réorganisé ou désactivé, chacun est mémorisé d'un lancement à l'autre, et chacun peut être réinitialisé.</p>
+      <p>Syno Manager vous permet de réorganiser, désactiver et réinitialiser quatre niveaux de sa disposition - cartes, onglets, sous-vues et état de repli - et se souvenir de chacun d'eux entre les lancements.</p>
     </div>
     <div class="hero-shot"><img alt="Personnaliser les vues avec aperçu en direct et poignées de déplacement" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>Sur cette page</b><ul>
+      <li><a href="#the-map">Où se trouve chacun</a></li>
+      <li><a href="#inside-a-tab">Personnaliser les vues</a></li>
+      <li><a href="#a-design-rule">Rien de ce que vous masquez ne devient une impasse</a></li>
+      <li><a href="#starting-over">Tout remettre en place</a></li>
+      <li><a href="#if-it-fails">En cas de problème</a></li>
+      <li><a href="#faq">FAQ sur la personnalisation</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Dans l'application :</b> <span class="path">Accueil &rsaquo; Réglages &rsaquo; Personnaliser la navigation</span>, <span class="path">Accueil &rsaquo; Réglages &rsaquo; Catégories du tableau de bord</span>. Dans n'importe quel onglet, le menu &#8942; contient Personnaliser les vues.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">La carte</div>
       <h2>Où se trouve chacun</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Niveau</th><th>Où</th><th>Stockage</th></tr></thead>
       <tbody>
-        <tr><td>Cartes du tableau de bord</td><td>Le crayon sur l'écran d'accueil, ou <b>Réglages &rsaquo; Catégories du tableau de bord</b></td><td>Par NAS</td></tr>
+        <tr><td>Cartes du tableau de bord</td><td>Le crayon sur l'écran d'accueil, ou <b>Réglages &rsaquo; Catégories du tableau de bord</b></td><td>Dans toute l'application</td></tr>
         <tr><td>Barre de navigation du bas</td><td><b>Réglages &rsaquo; Personnaliser la navigation</b></td><td>Dans toute l'application</td></tr>
-        <tr><td>Sous-vues d'un onglet</td><td>Le <b>menu &#8942; &rsaquo; Personnaliser les vues</b> de l'onglet</td><td>Par NAS</td></tr>
-        <tr><td>Réduit ou développé</td><td>Le chevron de chaque carte, avec la valeur par défaut dans <b>Réglages &rsaquo; Affichage par défaut des cartes</b></td><td>Par NAS</td></tr>
+        <tr><td>Sous-vues d'un onglet</td><td>Le <b>menu &#8942; &rsaquo; Personnaliser les vues</b> de l'onglet</td><td>Dans toute l'application</td></tr>
+        <tr><td>Réduit ou développé</td><td>Le chevron de chaque carte, avec la valeur par défaut dans <b>Réglages &rsaquo; Affichage par défaut des cartes</b></td><td>Dans toute l'application</td></tr>
         <tr><td>Cartes d'aide</td><td>Fermez-les sur la carte ; rétablissez-les dans <b>Réglages &rsaquo; Aide</b></td><td>Dans toute l'application</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">Dans un onglet</div>
       <h2>Personnaliser les vues</h2>
       <p class="lead">Chaque onglet comportant plus d'une section a un menu <b>&#8942;</b> en haut à droite, et <b>Personnaliser les vues</b> s'y trouve.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">Une règle de conception</div>
       <h2>Rien de ce que vous masquez ne devient une impasse</h2>
       <p class="lead">Masquer des éléments crée un piège : une carte du tableau de bord dont vous avez masqué l'écran. Si vous la touchez, où va-t-elle ?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Repartir de zéro</div>
       <h2>Tout remettre en place</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Dépannage</div>
+      <h2>En cas de problème</h2>
+    </div>
+    <ul>
+      <li>Vous avez masqué quelque chose dont vous avez de nouveau besoin : Réinitialiser, dans Personnaliser la navigation, dans Personnaliser les vues de chaque onglet ou dans la barre d'édition du tableau de bord, rétablit les valeurs par défaut.</li>
+      <li>Une carte indique que sa vue est masquée : touchez Personnaliser sur la carte pour réactiver la vue.</li>
+      <li>Une vue n'est pas proposée du tout : votre NAS n'a pas le paquet correspondant. Voir <a href="/fr/help/#missing">Aide</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Questions fréquentes</div>
       <h2>FAQ sur la personnalisation</h2>
     </div>
     <details open><summary>Que puis-je réorganiser ?</summary><div class="body">Les cartes du tableau de bord affichées et leur ordre, les onglets de la barre du bas et leur ordre, les sous-vues affichées dans chaque onglet et leur ordre, et si chaque carte est développée ou réduite. Les quatre sont mémorisées.</div></details>
     <details><summary>Comment masquer une section dans un onglet ?</summary><div class="body">Ouvrez l'onglet, touchez le menu à trois points en haut à droite et choisissez Personnaliser les vues. Décochez ce dont vous ne voulez pas et faites glisser le reste dans l'ordre. Au moins une vue doit rester visible.</div></details>
     <details><summary>J'ai masqué quelque chose et maintenant une carte ne fait plus rien.</summary><div class="body">Elle vous dit que la vue est masquée et propose un bouton Personnaliser qui mène au réglage. Elle n'ouvrira pas en silence un autre écran.</div></details>
-    <details><summary>Ma disposition est-elle stockée sur le NAS ou sur le téléphone ?</summary><div class="body">Sur le téléphone, par NAS. Pour le transférer sur un nouveau téléphone, utilisez Sauvegarde et restauration.</div></details>
+    <details><summary>Ma disposition est-elle stockée sur le NAS ou sur le téléphone ?</summary><div class="body">Sur le téléphone, une seule disposition pour tous les NAS. Pour la transférer vers un nouveau téléphone, utilisez Sauvegarde et restauration.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pour HDFury</a> pilote VRRooM, VERTEX2, DIVA et d'autres processeurs HDMI HDFury via votre réseau : EDID, HDR, Dolby Vision, CEC et eARC, sur iPhone, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> surveille l'onduleur de votre réseau, de CyberPower, APC, Eaton ou Tripp Lite : batterie, autonomie, charge et tension en direct via SNMP ou NUT, avec une alerte dès qu'il passe sur batterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pour Denon et Marantz</a> est la télécommande de votre récepteur AV : zones, modes sonores, Audyssey et HEOS, sur iPhone, iPad, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pour Unfolded Circle</a> est une application Android gratuite pour la Remote Two et la Remote 3 : activités, entités, lecture en cours et widgets d'écran d'accueil.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pour Epson</a> pilote votre projecteur Epson en Wi-Fi avec ESC/VP21 et PJLink : alimentation, image, HDR, mémoire d'objectif et correction trapézoïdale, sur Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/fr/">Accueil</a><a href="/fr/guide/">Guide d'utilisation</a><a href="/fr/guide/getting-started/">Premiers pas</a><a href="/fr/compatible-nas/">Compatibilité</a><a href="/fr/best-synology-nas-app/">Pourquoi changer</a><a href="/fr/synology-app-for-iphone/">iPhone et iPad</a><a href="/fr/synology-app-for-android/">Android</a><a href="/fr/synology-app-for-mac-windows/">Mac et Windows</a><a href="/fr/ds-finder-alternative/">vs DS finder</a><a href="/fr/help/">Aide</a><a href="/fr/privacy/">Confidentialité</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Signaler un bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Dernière version : Syno Manager <span class="release-version">3.9.1</span> pour <span class="release-os">Android, iOS, macOS et Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager est une application indépendante, sans affiliation, approbation ni parrainage de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station et QuickConnect sont des marques de Synology Inc.</p>
   </div>
 </footer>

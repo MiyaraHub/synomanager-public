@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Настройка карточек, вкладок и разделов - Syno Manager" />
 <meta name="twitter:description" content="Меняйте порядок или скрывайте карточки панели, выбирайте вкладки нижней панели, решайте, какие разделы показывать в каждой вкладке, и сворачивайте лишнее." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "ru",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Что можно переставить в Syno Manager?",
+      "name": "Что можно переставить?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Четыре вещи: какие карточки панели показываются и в каком порядке, какие вкладки есть в нижней панели и в каком порядке, какие подразделы показываются внутри каждой вкладки и в каком порядке, и развёрнута или свёрнута каждая карточка. Всё это запоминается."
+        "text": "Какие карточки панели показываются и в каком порядке, какие вкладки есть в нижней панели и в каком порядке, какие подразделы показываются внутри каждой вкладки и в каком порядке, и развёрнута или свёрнута каждая карточка. Всё это запоминается."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Я что-то скрыл, и теперь карточка ничего не делает.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Она делает кое-что - сообщает, что раздел скрыт, и предлагает кнопку «Настроить», которая ведёт прямо к нужной настройке. Она не станет молча открывать другой экран, как делала раньше, а это выглядит как сломанная ссылка."
+        "text": "Она сообщает, что раздел скрыт, и предлагает кнопку «Настроить», которая ведёт к нужной настройке. Она не станет молча открывать другой экран."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Моя раскладка хранится на NAS или на телефоне?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "На телефоне. Раскладка панели, порядок карточек и состояние сворачивания хранятся на этом устройстве отдельно для каждого NAS. Чтобы перенести их на новый телефон, используйте резервное копирование и восстановление."
+        "text": "На телефоне - одна раскладка для всех NAS. Чтобы перенести ее на новый телефон, используйте Backup and Restore."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство</a> &rsaquo; Настройка</div>
       <div class="eyebrow">Настройка</div>
       <h1>Четыре уровня, <span class="g">всё запоминается</span></h1>
-      <p>Карточки, вкладки, подразделы и состояние сворачивания. Каждый из них можно переставить или отключить, каждый запоминается между запусками, и каждый можно сбросить.</p>
+      <p>Syno Manager позволяет менять порядок, отключать и сбрасывать четыре уровня своей раскладки - карточки, вкладки, подразделы и состояние сворачивания - и помнит каждый из них между запусками.</p>
     </div>
     <div class="hero-shot"><img alt="Настройка разделов с живым предпросмотром и маркерами перетаскивания" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>На этой странице</b><ul>
+      <li><a href="#the-map">Где что находится</a></li>
+      <li><a href="#inside-a-tab">Настроить разделы</a></li>
+      <li><a href="#a-design-rule">То, что вы скрыли, не становится тупиком</a></li>
+      <li><a href="#starting-over">Вернуть всё как было</a></li>
+      <li><a href="#if-it-fails">Если что-то не работает</a></li>
+      <li><a href="#faq">Вопросы о настройке</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>В приложении:</b> <span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>, <span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>. Внутри любой вкладки меню &#8942; содержит Customize views.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">Карта</div>
       <h2>Где что находится</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Уровень</th><th>Где</th><th>Хранится</th></tr></thead>
       <tbody>
-        <tr><td>Карточки панели</td><td>Карандаш на главном экране или <b>Настройки &rsaquo; Категории панели</b></td><td>Для каждого NAS</td></tr>
+        <tr><td>Карточки панели</td><td>Карандаш на главном экране или <b>Настройки &rsaquo; Категории панели</b></td><td>Для всего приложения</td></tr>
         <tr><td>Нижняя панель навигации</td><td><b>Настройки &rsaquo; Настройка навигации</b></td><td>Для всего приложения</td></tr>
-        <tr><td>Подразделы внутри вкладки</td><td><b>Меню &#8942; вкладки &rsaquo; Настроить разделы</b></td><td>Для каждого NAS</td></tr>
-        <tr><td>Свёрнуто или развёрнуто</td><td>Стрелка на любой карточке, значение по умолчанию - в <b>Настройки &rsaquo; Вид карточек по умолчанию</b></td><td>Для каждого NAS</td></tr>
+        <tr><td>Подразделы внутри вкладки</td><td><b>Меню &#8942; вкладки &rsaquo; Настроить разделы</b></td><td>Для всего приложения</td></tr>
+        <tr><td>Свёрнуто или развёрнуто</td><td>Стрелка на любой карточке, значение по умолчанию - в <b>Настройки &rsaquo; Вид карточек по умолчанию</b></td><td>Для всего приложения</td></tr>
         <tr><td>Карточки-подсказки</td><td>Закройте на самой карточке; восстановите в <b>Настройки &rsaquo; Помощь</b></td><td>Для всего приложения</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">Внутри вкладки</div>
       <h2>Настроить разделы</h2>
       <p class="lead">У каждой вкладки с несколькими разделами вверху справа есть меню <b>&#8942;</b>, а в нём - <b>Настроить разделы</b>.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">Принцип проектирования</div>
       <h2>То, что вы скрыли, не становится тупиком</h2>
       <p class="lead">Скрытие создаёт ловушку: карточка панели, экран которой вы скрыли. Коснись её - и куда она ведёт?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Начать заново</div>
       <h2>Вернуть всё как было</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Устранение неполадок</div>
+      <h2>Если что-то не работает</h2>
+    </div>
+    <ul>
+      <li>Скрытое снова понадобилось: Reset в Customize Navigation, в Customize views каждой вкладки или на панели редактирования дашборда возвращает значения по умолчанию.</li>
+      <li>Карточка сообщает, что ее вид скрыт: нажмите на ней Customize, чтобы снова включить вид.</li>
+      <li>Вид не предлагается вообще: на вашем NAS нет стоящего за ним пакета. См. <a href="/ru/help/#missing">Справка</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Частые вопросы</div>
       <h2>Вопросы о настройке</h2>
     </div>
     <details open><summary>Что можно переставить?</summary><div class="body">Какие карточки панели показываются и в каком порядке, какие вкладки есть в нижней панели и в каком порядке, какие подразделы показываются внутри каждой вкладки и в каком порядке, и развёрнута или свёрнута каждая карточка. Всё это запоминается.</div></details>
     <details><summary>Как скрыть раздел внутри вкладки?</summary><div class="body">Откройте вкладку, коснитесь меню с тремя точками вверху справа и выберите «Настроить разделы». Снимите отметки с ненужного и перетащите остальное в нужный порядок. Хотя бы один раздел должен оставаться видимым.</div></details>
     <details><summary>Я что-то скрыл, и теперь карточка ничего не делает.</summary><div class="body">Она сообщает, что раздел скрыт, и предлагает кнопку «Настроить», которая ведёт к нужной настройке. Она не станет молча открывать другой экран.</div></details>
-    <details><summary>Моя раскладка хранится на NAS или на телефоне?</summary><div class="body">На телефоне, отдельно для каждого NAS. Чтобы перенести на новый телефон, используйте резервное копирование и восстановление.</div></details>
+    <details><summary>Моя раскладка хранится на NAS или на телефоне?</summary><div class="body">На телефоне - одна раскладка для всех NAS. Чтобы перенести ее на новый телефон, используйте Backup and Restore.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

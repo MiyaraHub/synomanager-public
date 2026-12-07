@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Docker, pakketten &amp; VM's voor Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Installeer DSM-pakketten vanuit Package Center, start, stop en herstart Docker-containers, lees logboeken, draai Compose-stacks en bestuur virtuele machines." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/apps/",
   "mainEntityOfPage": "https://synomanager.com/guide/apps/",
   "inLanguage": "nl",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Kan ik een DSM-pakket installeren vanaf mijn telefoon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Package Center in de app heeft dezelfde catalogus als DSM - Geïnstalleerd, Alle pakketten, Bèta en Community - met een zoekvak. Kies een pakket, kies het volume en installeer. Bijwerken en verwijderen werken op dezelfde manier, en elke actie wordt bevestigd doordat de pakketlijst opnieuw wordt ingelezen, niet doordat het verzoek met OK terugkomt."
+        "text": "Ja. Package Center in de app heeft dezelfde catalogus als DSM - Geïnstalleerd, Alle pakketten, Bèta en Community - met een zoekvak. Kies een pakket, kies het volume en installeer. Bijwerken en verwijderen werken op dezelfde manier, en elke actie wordt bevestigd doordat de pakketlijst opnieuw wordt ingelezen."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Kan ik Docker Compose-stacks bedienen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. In de subweergave Projecten staan je Compose-projecten, en je start of stopt de hele stack in één keer, zonder elke container apart te zoeken. Stacklogboeken openen op dezelfde manier als containerlogboeken."
+        "text": "Ja. De subweergave Projects toont je Compose-projecten en start of stopt de hele stack. Stacklogs openen vanuit het project als alleen-lezen tekst."
       }
     },
     {
@@ -256,8 +259,47 @@
       "name": "Kan ik virtuele machines starten en stoppen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, als Virtual Machine Manager is geïnstalleerd. Start, sluit af of forceer uit voor elke machine. Geforceerd uitzetten vraagt om ingedrukt houden ter bevestiging, omdat het neerkomt op de stekker eruit trekken. Een machine in een toestand die de NAS niet als draaiend of uit aanduidt, wordt precies zo getoond en krijgt de herstelknop in plaats van een Start die niet kan werken."
+        "text": "Ja, als Virtual Machine Manager is geïnstalleerd. Start, sluit af of forceer uit voor elke machine. Geforceerd uitzetten vraagt om ingedrukt houden ter bevestiging, omdat het neerkomt op de stekker eruit trekken."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan ik vanuit de app een nieuwe container aanmaken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nee. Een container aanmaken betekent een image kiezen, poorten koppelen, volumes mounten en omgevingsvariabelen instellen - een formulier dat thuishoort op een scherm waar je alles tegelijk ziet. De app draait en bewaakt wat je in DSM of Portainer hebt aangemaakt."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/apps/#howto-1",
+  "name": "Wat er gebeurt als je op Installeren tikt",
+  "inLanguage": "nl",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Zoek of filter naar het pakket dat je wilt."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Installeren. Een dialoog noemt het pakket, toont eventuele afhankelijkheden en vraagt op welk volume je wilt installeren - met de vrije ruimte van elk volume erbij, zodat je niet blind kiest."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Bevestigen. De NAS installeert het, inclusief afhankelijkheden."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "De lijst leest zichzelf opnieuw in. De knop wisselt naar Verwijderen omdat de pakketlijst nu zegt dat het is geïnstalleerd - niet omdat het verzoek met OK terugkwam."
     }
   ]
 }
@@ -287,7 +329,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Gebruikershandleiding</a> &rsaquo; Apps</div>
       <div class="eyebrow">Apps</div>
       <h1>Alles wat <span class="g">je NAS draait</span></h1>
-      <p>Vier subweergaven: <b>Package Center</b> voor DSM-pakketten, <b>Docker</b> voor containers, <b>Projecten</b> voor Compose-stacks en <b>Virtuele machines</b> als VMM is geïnstalleerd.</p>
+      <p>In Syno Manager beheert het tabblad Apps wat je NAS draait, in vier subweergaven: <b>Package Center</b> voor <a href="/nl/guide/glossary/#dsm">DSM</a>-pakketten, <b>Docker</b> voor containers, <b>Projects</b> voor Compose-stacks en <b>Virtual Machines</b> als VMM is geïnstalleerd.</p>
     </div>
     <div class="hero-shot"><img alt="Docker-containers met status en bediening" src="/screenshots/docker.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -349,7 +391,7 @@
         <div class="shots one"><img alt="De installatiedialoog met het pakket, de afhankelijkheid en het doelvolume" src="/screenshots/packages-install.webp" width="1324" height="2644" decoding="async" loading="lazy" /></div>
       </div>
     </div>
-    <div class="note warn" style="margin-top:24px"><b>Een pakket installeren voegt schermen toe aan de app.</b> De tabbladenlijst wordt opgebouwd uit wat je NAS bij het verbinden meldt, dus na het installeren van bijvoorbeeld Download Station trek je omlaag om te verversen of open je de app opnieuw, waarna de bijbehorende subweergave verschijnt.</div>
+    <div class="note warn" style="margin-top:24px"><b>Een pakket installeren voegt schermen toe aan de app.</b> De tabbladenlijst wordt opgebouwd uit wat je NAS bij het verbinden meldt, dus na het installeren van bijvoorbeeld <a href="/nl/guide/glossary/#download-station">Download Station</a> trek je omlaag om te verversen of open je de app opnieuw, en verschijnt de subweergave.</div>
   </div>
 </section>
 
@@ -357,7 +399,7 @@
   <div class="wrap">
     <div class="section-head" id="docker">
       <div class="eyebrow">Docker</div>
-      <h2>Elke container, met de knoppen die ertoe doen</h2>
+      <h2>Kan ik Docker-containers vanaf mijn telefoon beheren?</h2>
       <p class="lead">Een statuskop - <b>draaiend van totaal</b> - en daaronder elke container van de NAS in één lijst.</p>
     </div>
     <ul class="plain">
@@ -376,14 +418,14 @@
   <div class="wrap">
     <div class="section-head" id="logs">
       <div class="eyebrow">Logboeken</div>
-      <h2>Eén keer lezen, bewust live volgen</h2>
-      <p class="lead">Container- en stacklogboeken gedragen zich op dezelfde manier als <a href="/nl/guide/system/#logs">het systeemlogboek</a>, en om dezelfde reden.</p>
+      <h2>Eenmaal gelezen, verversen als je erom vraagt</h2>
+      <p class="lead">Container- en stacklogs zijn eenvoudiger dan <a href="/nl/guide/system/#logs">het systeemlog</a>: ze hebben geen live meelezen en geen zoekfunctie.</p>
     </div>
     <ul class="plain">
       <li><b>Het laadt één keer en blijft stilstaan</b>, zodat een regel niet wegscrolt terwijl je hem leest.</li>
-      <li><b>Druk op afspelen om live te volgen</b>, druk nogmaals om te pauzeren.</li>
-      <li><b>Volgen stopt vanzelf</b> zodra je het scherm verlaat of de app naar de achtergrond stuurt - geen vergeten tabblad dat in je zak blijft pollen.</li>
-      <li><b>Zoek</b> naar één regel in een lang logboek.</li>
+      <li><b>Refresh</b> leest het log opnieuw in, met de knop of door omlaag te trekken.</li>
+      <li><b>Spring naar onderen</b> in een containerlog met de pijlknop; het toont de laatste 500 regels.</li>
+      <li><b>De tekst is selecteerbaar</b>, dus je kunt een regel kopiëren.</li>
     </ul>
   </div>
 </section>
@@ -401,7 +443,7 @@
         <ul class="plain" style="margin-top:16px">
           <li><b>Elk project</b> toont zijn naam en hoeveel van zijn containers actief zijn.</li>
           <li><b>Start of stop het project</b> als één geheel.</li>
-          <li><b>Stacklogboeken</b> openen zoals containerlogboeken.</li>
+          <li><b>Stacklogs</b> openen als alleen-lezen tekst met een verversknop.</li>
           <li><b>Geen projecten zegt dat ook</b> - “Docker Compose-projecten verschijnen hier” - in plaats van een leeg scherm.</li>
         </ul>
       </div>
@@ -436,7 +478,7 @@
     </div>
     <details open><summary>Kan ik een DSM-pakket installeren vanaf mijn telefoon?</summary><div class="body">Ja. Package Center in de app heeft dezelfde catalogus als DSM - Geïnstalleerd, Alle pakketten, Bèta en Community - met een zoekvak. Kies een pakket, kies het volume en installeer. Bijwerken en verwijderen werken op dezelfde manier, en elke actie wordt bevestigd doordat de pakketlijst opnieuw wordt ingelezen.</div></details>
     <details><summary>Kan ik een Docker-container herstarten vanuit de app?</summary><div class="body">Ja. Elke container heeft starten, stoppen en herstarten, plus een knop die het logboek opent. Een container die is gestopt toont een startknop in plaats van een stopknop die niets kan doen.</div></details>
-    <details><summary>Kan ik Docker Compose-stacks bedienen?</summary><div class="body">Ja. In de subweergave Projecten staan je Compose-projecten, en je start of stopt de hele stack. Stacklogboeken openen op dezelfde manier als containerlogboeken.</div></details>
+    <details><summary>Kan ik Docker Compose-stacks bedienen?</summary><div class="body">Ja. De subweergave Projects toont je Compose-projecten en start of stopt de hele stack. Stacklogs openen vanuit het project als alleen-lezen tekst.</div></details>
     <details><summary>Kan ik virtuele machines starten en stoppen?</summary><div class="body">Ja, als Virtual Machine Manager is geïnstalleerd. Start, sluit af of forceer uit voor elke machine. Geforceerd uitzetten vraagt om ingedrukt houden ter bevestiging, omdat het neerkomt op de stekker eruit trekken.</div></details>
     <details><summary>Kan ik vanuit de app een nieuwe container aanmaken?</summary><div class="body">Nee. Een container aanmaken betekent een image kiezen, poorten koppelen, volumes mounten en omgevingsvariabelen instellen - een formulier dat thuishoort op een scherm waar je alles tegelijk ziet. De app draait en bewaakt wat je in DSM of Portainer hebt aangemaakt.</div></details>
   </div>
@@ -450,6 +492,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -457,6 +501,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-apps">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

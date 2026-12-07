@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synologyのストレージ、RAID、SMARTヘルス - Syno Manager" />
 <meta name="twitter:description" content="RAIDタイプと空き容量付きのSynologyのボリュームとプール、ドライブごとのSMARTステータスと温度、クイックSMARTテスト、USBとeSATAの安全な取り外し。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "ja",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "NASのドライブは何度から高温ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "アプリはドライブの温度が45℃を超えるとアンバー、55℃Cを超えると赤で表示し、システム温度は50を超えるとアンバー、60を超えると赤で表示します。これらのしきい値はホーム画面のヘルスバッジにも反映されるので、ドライブが高温になれば探さなくてもそこに表示されます。"
+        "text": "アプリは、ドライブが45°Cを超えると黄色、55°Cを超えると赤、システム温度が50°Cを超えると黄色、60°Cを超えると赤で表示します。ホーム画面の健全性バッジはこれらのしきい値を使わず、DSM自身のドライブと温度の警告に従います。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "アプリからUSBドライブを安全に取り外せますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、「外部ストレージ」サブビューから可能です。取り外しは、リクエストが受け付けられたかどうかではなく、ドライブが実際にデバイス一覧から消えたことで確認されるので、取り外したと表示されたドライブは確かに取り外されています。フォーマット中や初期化中のドライブは取り外せません。"
+        "text": "はい、「外部ストレージ」サブビューから可能です。取り外しは、リクエストが受け付けられたかどうかではなく、ドライブが実際にデバイス一覧から消えたことで確認されます。フォーマット中や初期化中のドライブは取り外せません。"
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "いいえ。ボリュームやプールの作成、拡張、修復は、DSMのストレージマネージャーで行います。アプリはストレージの状態を報告し、ドライブに対する操作を行えますが、スマートフォンからアレイの構成を変更することはありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ドライブのベンダーが「不明」と表示されるのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NASがベンダーを報告しなかったからです。アプリはモデル名からメーカーを推測することはせず、伝えられた内容をそのまま表示します。推測を事実のように見せることになってしまうためです。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; ストレージ</div>
       <div class="eyebrow">ストレージ</div>
       <h1>すべてのボリューム、<span class="g">すべてのドライブ</span></h1>
-      <p>3つのサブビュー：容量とRAIDを確認する<b>ボリューム &amp; プール</b>、ドライブごとのSMARTと温度を確認する<b>ディスクのヘルス</b>、背面に接続したものを確認する<b>外部ストレージ</b>。</p>
+      <p>Syno Managerアプリでは、Storageタブが、すべてのボリュームとすべてのドライブを3つのサブビューで表示します。容量と<a href="/ja/guide/glossary/#raid">RAID</a>を示す<b>Volumes &amp; Pools</b>、ドライブごとの<a href="/ja/guide/glossary/#smart">SMART</a>と温度を示す<b>Disk Health</b>、そして背面に接続されたものを示す<b>External</b>です。</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager のストレージのボリュームとドライブ" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>表示内容</th><th>内容</th></tr></thead>
       <tbody>
-        <tr><td>ボリューム名</td><td>DSMでの名前です。<code>VOLUME_1</code>など。</td></tr>
-        <tr><td>RAIDタイプ</td><td>RAID 5、SHR、RAID 1、Basicなど、下層のプールが実際にどの構成かを示します。</td></tr>
+        <tr><td>ボリューム名</td><td><a href="/ja/guide/glossary/#dsm">DSM</a>が付けた名前のとおりです。<code>VOLUME_1</code>など。</td></tr>
+        <tr><td>RAIDタイプ</td><td>RAID 5、<a href="/ja/guide/glossary/#shr">SHR</a>、RAID 1、Basic。下にあるプールが実際にどれであっても、そのとおりに表示されます。</td></tr>
         <tr><td>状態</td><td>ボリューム自体の状態：<b>正常</b>、劣化、クラッシュ。この画面で今日中に対処すべきものがあるとすれば、劣化したアレイです。</td></tr>
         <tr><td>ドライブ数</td><td>ボリュームが使用している物理ドライブの数です。</td></tr>
-        <tr><td>使用量バー</td><td>通常は緑、80%を超えるとアンバー、90%を超えると赤になります。<a href="/ja/guide/home/#header">ヘルスバッジ</a>と同じしきい値です。</td></tr>
+        <tr><td>使用量バー</td><td>通常は緑、80%を超えると黄色、90%を超えると赤です。使用率は<a href="/ja/guide/home/#header">健全性バッジ</a>を変えませんが、ボリュームのステータスは変えます。</td></tr>
         <tr><td>使用量 / 合計 / 空き</td><td>「70%使用」と「13 TB空き」では答える質問が違うため、3つとも表示します。</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>モデル</b> - ドライブ自身のモデル名です。</li>
       <li><b>ベンダーとタイプ</b> - メーカーと、HDDかSSDか。NASがベンダーを識別できなかったドライブは、推測せずに<b>不明</b>と表示されます。</li>
       <li><b>温度</b>。下記のしきい値に基づいて色分けされます。</li>
-      <li><b>SMARTの判定</b> - ドライブ自身の自己診断が正常なら<b>SMART OK</b>と表示されます。</li>
+      <li><b>SMARTの判定</b>：ドライブ自身の自己評価が正常なら<b>SMART: normal</b>、そうでなければ<b>SMART: abnormal</b>。</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">ディスクの状態</div>
-      <h2>SMARTと、開始できるテスト</h2>
+      <h2>スマートフォンでSynologyのディスクの健全性を確認するには？</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">色の裏付けとなる数値</div>
       <h2>しきい値</h2>
-      <p class="lead">お使いのハードウェアを推測した値はありません。これらは、アプリが色を変える境界値であり、該当する場合はホーム画面のヘルスバッジも変わる境界値です。</p>
+      <p class="lead">ここにあるものは、お使いのハードウェアについての推測ではありません。アプリが色を変える境目です。ホーム画面の健全性バッジはこれらを使いません。</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>数値</th><th>アンバーになる値</th><th>赤になる値</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>ドライブの温度</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>システムの温度</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>ボリュームの使用量</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPSの充電量</td><td>50%未満</td><td>20%未満</td></tr>
+        <tr><td><a href="/ja/guide/glossary/#ups">UPS</a>の充電残量</td><td>50%未満</td><td>20%未満</td></tr>
       </tbody>
     </table></div>
     <div class="note">&deg;Cと&deg;Fは<a href="/ja/guide/settings/#preferences">設定 &rsaquo; 温度の単位</a>で切り替えられます。ホーム画面やウィジェットを含め、アプリ内のすべての温度が即座に切り替わります。</div>
@@ -424,7 +435,7 @@
       <h2>ストレージに関するよくある質問</h2>
     </div>
     <details open><summary>ドライブごとのSMARTステータスを確認できますか？</summary><div class="body">はい。「ディスクのヘルス」サブビューには、すべてのドライブがモデル、HDDかSSDか、容量、温度、SMARTの判定とともに一覧表示されます。スマートフォンから、どのドライブでもクイックSMARTテストを開始することもできます。</div></details>
-    <details><summary>NASのドライブは何度から高温ですか？</summary><div class="body">アプリはドライブの温度が45&deg;Cを超えるとアンバー、55&deg;Cを超えると赤で表示し、システム温度は50&deg;Cを超えるとアンバー、60&deg;Cを超えると赤で表示します。これらのしきい値はホーム画面のヘルスバッジにも反映されます。</div></details>
+    <details><summary>NASのドライブは何度から高温ですか？</summary><div class="body">アプリは、ドライブが45&deg;Cを超えると黄色、55&deg;Cを超えると赤、システム温度が50&deg;Cを超えると黄色、60&deg;Cを超えると赤で表示します。ホーム画面の健全性バッジはこれらのしきい値を使わず、DSM自身のドライブと温度の警告に従います。</div></details>
     <details><summary>アプリからUSBドライブを安全に取り外せますか？</summary><div class="body">はい、「外部ストレージ」サブビューから可能です。取り外しは、リクエストが受け付けられたかどうかではなく、ドライブが実際にデバイス一覧から消えたことで確認されます。フォーマット中や初期化中のドライブは取り外せません。</div></details>
     <details><summary>アプリからボリュームを作成・拡張できますか？</summary><div class="body">いいえ。ボリュームやプールの作成、拡張、修復は、DSMのストレージマネージャーで行います。アプリはストレージの状態を報告し、ドライブに対する操作を行えますが、スマートフォンからアレイの構成を変更することはありません。</div></details>
     <details><summary>ドライブのベンダーが「不明」と表示されるのはなぜですか？</summary><div class="body">NASがベンダーを報告しなかったからです。アプリはモデル名からメーカーを推測することはせず、伝えられた内容をそのまま表示します。推測を事実のように見せることになってしまうためです。</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

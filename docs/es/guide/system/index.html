@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CPU, RAM y ventiladores de Synology - Syno Manager" />
 <meta name="twitter:description" content="Vigila CPU, RAM, carga, E/S de disco y temperatura, cambia el modo del ventilador, busca actualizaciones de DSM y reinicia o apaga tu Synology desde el móvil." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Una app independiente para monitorizar y gestionar un Synology NAS desde Android, iOS, macOS y Windows. Lecturas de sistema, almacenamiento y red en directo, control de Docker y del Centro de paquetes, vista en directo de Surveillance Station, Synology Photos y Drive, Hyper Backup y Active Backup, Download Station, Wake-on-LAN y un asistente en el dispositivo. Sin afiliación, aval ni patrocinio de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/system/",
   "mainEntityOfPage": "https://synomanager.com/guide/system/",
   "inLanguage": "es",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "¿Puedo cambiar la velocidad del ventilador desde la app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Estado del sistema tiene una tarjeta de Refrigeración con Velocidad máxima, Fresco y Silencioso. La app lee el modo en el que está el NAS, escribe tu elección y la vuelve a leer para confirmarla. Un NAS que informa de un modo fuera de esos tres mantiene una vista de solo lectura en lugar de ser malinterpretado."
+        "text": "Sí. Estado del sistema tiene una tarjeta Refrigeración con Completo, Fresco y Silencioso. La app lee el modo en que está el NAS, escribe tu elección y la vuelve a leer para confirmarla. Un NAS que informa de un modo fuera de esos tres mantiene una visualización de solo lectura en lugar de falsearlo."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "¿Puedo reiniciar o apagar mi NAS desde el teléfono?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, desde la tarjeta Controles de energía al final de Estado del sistema. Ambas acciones se confirman antes de ejecutarse, porque afectan a todos los usuarios conectados. Apagar en remoto merece pensarlo dos veces: un NAS apagado no se puede despertar por internet sin una VPN o un router configurado para Wake-on-LAN."
+        "text": "Sí, desde Controles de energía al final de Estado del sistema. Ambas acciones se confirman antes de ejecutarse. Apagar en remoto merece pensarlo dos veces: un NAS apagado no se puede despertar por internet sin una VPN o un router configurado para Wake-on-LAN."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "¿Para qué sirve Identificar NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hace parpadear la luz de estado del NAS para que sepas cuál es la caja que tienes delante en un rack o un armario. Silenciar pitido detiene el zumbador de alarma sin silenciar la condición que lo activó: soluciona también la causa."
+        "text": "Hace parpadear la luz de estado del NAS para que sepas cuál es la caja que tienes delante en un rack o un armario. Silenciar pitido detiene el zumbador de alarma sin silenciar la condición que lo activó."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "¿Los registros se actualizan solos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, y es a propósito. Antes un registro se releía con un temporizador estuvieras leyéndolo o no, lo que gastaba batería y red para nada. Ahora se carga una vez y se queda quieto. Pulsa reproducir para seguirlo en directo, pulsa de nuevo para pausar, y deja de seguirse solo cuando sales de la pantalla."
+        "text": "No, y es a propósito. Un registro se carga una vez y se queda quieto para que puedas leerlo. Pulsa reproducir para seguirlo en directo, pulsa de nuevo para pausar, y deja de seguirse solo cuando sales de la pantalla o mandas la app a segundo plano."
       }
     },
     {
@@ -265,6 +268,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Sí. Mantén pulsada cualquier línea para ver la barra del sistema Copiar / Seleccionar todo / Compartir, o usa el botón de exportar junto al interruptor de directo en la pestaña Sistema, o sobre la lista en la pestaña Conexión. Abre una hoja con Guardar en un archivo, Compartir o enviar por correo y Copiar al portapapeles, y exporta exactamente las entradas que hay en pantalla tras el filtro de nivel y la búsqueda: una entrada por línea, con hora, nivel, usuario y descripción separados por tabuladores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué mi carga media es alta si la CPU parece estar bien?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La carga media cuenta los procesos en espera, y a menudo esperan a los discos y no a la CPU. Comprueba la utilización de E/S de disco en la misma pantalla: un porcentaje de utilización alto con la CPU baja es la explicación habitual."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/es/">Inicio</a> &rsaquo; <a href="/es/guide/">Guía de usuario</a> &rsaquo; Sistema</div>
       <div class="eyebrow">Sistema</div>
       <h1>Lo que <span class="g">realmente hace</span> la caja</h1>
-      <p>Tres subvistas: <b>Estado del sistema</b> para el estado de la máquina, <b>Recursos</b> para los gráficos en directo y <b>Registros</b> para lo que DSM ha anotado. Además de los controles que cambian algo: modo del ventilador, luz de identificación, actualizaciones de DSM, reinicio y apagado.</p>
+      <p>En Syno Manager, la pestaña Sistema muestra lo que tu NAS está haciendo realmente, en tres subvistas: <b>Estado del sistema</b> para el estado de la máquina, <b>Recursos</b> para gráficos en vivo y <b>Registros</b> para lo que <a href="/es/guide/glossary/#dsm">DSM</a> ha registrado. Además de los controles que cambian algo - modo de ventilador, luz de identificación, actualizaciones de DSM, reinicio y apagado.</p>
     </div>
     <div class="hero-shot"><img alt="Estado del sistema con indicadores de CPU y RAM, carga media, E/S de disco e historial de temperatura" src="/screenshots/system-health.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -311,7 +322,10 @@
       <li><a href="#power">Controles de energía</a></li>
       <li><a href="#resources">Recursos</a></li>
       <li><a href="#logs">Registros</a></li>
+      <li><a href="#if-it-fails">Si no funciona</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>En la app:</b> <span class="path">Sistema &rsaquo; Estado del sistema</span>, <span class="path">Sistema &rsaquo; Recursos</span>, <span class="path">Sistema &rsaquo; Registros</span>.</div>
 
     <div class="section-head" id="health">
       <div class="eyebrow">Estado del sistema</div>
@@ -341,14 +355,14 @@
       <div>
         <p class="lead">La tarjeta de Refrigeración muestra el estado del ventilador y el modo en que está el NAS, como un control de tres opciones:</p>
         <ul class="plain">
-          <li><b>Velocidad máxima</b>: máximo flujo de aire, máximo ruido. Adecuado para un rack o un armario.</li>
+          <li><b>Completo</b> - máximo flujo de aire, máximo ruido. Adecuado para un rack o un armario.</li>
           <li><b>Fresco</b>: el valor equilibrado predeterminado.</li>
           <li><b>Silencioso</b>: menor velocidad, mayores temperaturas. Adecuado para un NAS en el salón, si los discos lo aguantan.</li>
         </ul>
         <div class="note"><b>Confirmado, no supuesto.</b> La app lee el modo actual del NAS, escribe tu elección y después <b>la vuelve a leer</b>. Un modo que el NAS rechazó en silencio se informa como rechazado, en lugar de quedarse en pantalla como si se hubiera aplicado.</div>
         <div class="note" style="margin-top:14px"><b>Un modo no reconocido sigue siendo de solo lectura.</b> Si tu NAS informa de un modo de refrigeración fuera de esos tres, la tarjeta muestra lo que informó y no ofrece cambiarlo, en lugar de etiquetarlo mal como uno de los tres que conoce.</div>
       </div>
-      <img alt="La tarjeta de Refrigeración con Velocidad máxima, Fresco y Silencioso, además de Identificar y Controles de energía" src="/screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
+      <img alt="La tarjeta Refrigeración con Completo, Fresco y Silencioso, además de Identificar y Controles de energía" src="/screenshots/system-cooling.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
   </div>
 </section>
@@ -381,14 +395,14 @@
   <div class="wrap">
     <div class="section-head" id="power">
       <div class="eyebrow">Controles de energía</div>
-      <h2>Reiniciar y apagar</h2>
+      <h2>¿Puedo reiniciar o apagar mi Synology desde el teléfono?</h2>
       <p class="lead">Al final de Estado del sistema y marcados en rojo, porque afectan a todos los usuarios conectados, incluida la persona que está a mitad de copiar un archivo.</p>
     </div>
     <ul class="plain">
       <li><b>Reiniciar NAS</b>: un reinicio limpio. Se confirma antes de ejecutarse.</li>
       <li><b>Apagar NAS</b>: un apagado limpio. Se confirma antes de ejecutarse.</li>
     </ul>
-    <div class="note stop"><b>Piénsalo antes de apagar en remoto.</b> Un NAS apagado no puede retransmitir su propio paquete de reactivación. Volver a encenderlo desde fuera de tu red requiere una VPN hacia él o un router configurado para redirigir Wake-on-LAN. Consulta <a href="/es/guide/wake-on-lan/">Wake-on-LAN</a> para ver qué funciona desde dónde.</div>
+    <div class="note stop"><b>Piénsalo antes de apagar en remoto.</b> Un NAS apagado no puede retransmitir su propio paquete de despertar. Volver a encenderlo desde fuera de tu red requiere una <a href="/es/guide/glossary/#vpn">VPN</a> hasta él, o un router configurado para reenviar <a href="/es/guide/glossary/#wake-on-lan">Wake-on-LAN</a>. Consulta <a href="/es/guide/wake-on-lan/">Wake-on-LAN</a> para saber qué funciona desde dónde.</div>
     <div class="note" style="margin-top:14px"><b>Los accesos directos no se saltan la confirmación.</b> Los <a href="/es/guide/shortcuts/">enlaces</a> <code>synomanager://reboot</code> y <code>synomanager://shutdown</code> solo <em>abren la app</em> en esta pantalla, a propósito. Una acción destructiva no se convierte en un toque por haberse lanzado desde un launcher.</div>
   </div>
 </section>
@@ -409,7 +423,7 @@
           <li><b>Lectura de disco</b> y <b>Escritura de disco</b>, cada una con su propio gráfico, además de la utilización global del disco.</li>
           <li><b>Cargas medias</b> a uno, cinco y quince minutos.</li>
         </ul>
-        <div class="note">Los gráficos se llenan al ritmo del <a href="/es/guide/settings/#preferences">intervalo de sondeo</a>. Un intervalo más corto da más detalle y gasta más batería; uno más largo es más amable y más grueso.</div>
+        <div class="note">Los gráficos toman una lectura nueva cada cinco segundos mientras la pantalla está abierta.</div>
       </div>
     </div>
   </div>
@@ -426,22 +440,36 @@
       <li><b>Se carga una vez y se queda quieto.</b> Un registro que se relee con un temporizador mientras intentas leer una línea es inútil, y gasta batería y red para nada.</li>
       <li><b>Pulsa reproducir para seguirlo en directo.</b> Púlsalo de nuevo para pausar. El seguimiento se detiene solo cuando sales de la pantalla o mandas la app a segundo plano, así que una pestaña de registro olvidada no está consultando en silencio en tu bolsillo.</li>
       <li><b>Hay un cuadro de búsqueda</b> para encontrar una línea en un registro largo.</li>
-      <li><b>Los registros de contenedores y stacks funcionan igual</b>: consulta <a href="/es/guide/apps/#docker">Docker</a>.</li>
+      <li><b>Los registros de contenedores y pilas son más simples</b>: sin seguimiento en vivo ni búsqueda - consulta <a href="/es/guide/apps/#logs">Registros de Docker</a>.</li>
       <li><b>El texto se puede seleccionar.</b> Mantén pulsada una línea y aparece la barra del sistema Copiar / Seleccionar todo / Compartir, igual que en cualquier otro texto de la pantalla.</li>
       <li><b>Exporta lo que estás viendo.</b> Hay un botón de exportar junto al interruptor de directo en la pestaña Sistema y sobre la lista en la pestaña Conexión. Abre una hoja con tres salidas: <b>Guardar en un archivo</b>, <b>Compartir</b> para enviarlo o mandarlo por correo, o <b>Copiar al portapapeles</b>.</li>
     </ul>
     <div class="note"><b>Exporta lo que hay en pantalla, no todo el registro.</b> Sale lo que el chip de filtro de nivel y el cuadro de búsqueda hayan dejado en la lista: nada de lo que ya filtraste vuelve a entrar en la exportación. El archivo es texto sin formato, una entrada por línea, con hora, nivel, usuario y descripción separados por tabuladores.</div>
-    <div class="note warn"><b>Si el registro no carga</b> y se informa de un tiempo de espera de conexión agotado mientras el resto de la app va bien, lo que no responde es el servicio Centro de registros del NAS, no tu conexión. Comprueba que Centro de registros está instalado y en ejecución en el Centro de paquetes de DSM: la API del registro del sistema forma parte de él.</div>
+    <div class="note warn"><b>Si el registro no carga</b> y informa de un tiempo de conexión agotado mientras el resto de la app va bien, lo que no responde es el servicio <a href="/es/guide/glossary/#log-center">Log Center</a> del NAS, no tu conexión. Comprueba que Log Center está instalado y en ejecución en el <a href="/es/guide/glossary/#package-center">Centro de paquetes</a> de DSM - la API del registro del sistema forma parte de él.</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Solución de problemas</div>
+      <h2>Si no funciona</h2>
+    </div>
+    <ul>
+      <li>El registro del sistema no carga mientras todo lo demás funciona: Log Center en el NAS no responde, o la cuenta carece de permisos. Consulta <a href="/es/help/#logs">Ayuda</a>.</li>
+      <li>Un reinicio o apagado pide confirmación cada vez: es a propósito, atajos incluidos.</li>
+      <li>No carga nada: la app no puede llegar al NAS. Sigue <a href="/es/guide/cannot-connect/">La app no puede conectarse a tu NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Preguntas frecuentes</div>
       <h2>Preguntas frecuentes sobre el sistema</h2>
     </div>
-    <details open><summary>¿Puedo cambiar la velocidad del ventilador desde la app?</summary><div class="body">Sí. Estado del sistema tiene una tarjeta de Refrigeración con Velocidad máxima, Fresco y Silencioso. La app lee el modo en el que está el NAS, escribe tu elección y la vuelve a leer para confirmarla. Un NAS que informa de un modo fuera de esos tres mantiene una vista de solo lectura en lugar de ser malinterpretado.</div></details>
+    <details open><summary>¿Puedo cambiar la velocidad del ventilador desde la app?</summary><div class="body">Sí. Estado del sistema tiene una tarjeta Refrigeración con Completo, Fresco y Silencioso. La app lee el modo en que está el NAS, escribe tu elección y la vuelve a leer para confirmarla. Un NAS que informa de un modo fuera de esos tres mantiene una visualización de solo lectura en lugar de falsearlo.</div></details>
     <details><summary>¿Puedo reiniciar o apagar mi NAS desde el teléfono?</summary><div class="body">Sí, desde Controles de energía al final de Estado del sistema. Ambas acciones se confirman antes de ejecutarse. Apagar en remoto merece pensarlo dos veces: un NAS apagado no se puede despertar por internet sin una VPN o un router configurado para Wake-on-LAN.</div></details>
     <details><summary>¿Para qué sirve Identificar NAS?</summary><div class="body">Hace parpadear la luz de estado del NAS para que sepas cuál es la caja que tienes delante en un rack o un armario. Silenciar pitido detiene el zumbador de alarma sin silenciar la condición que lo activó.</div></details>
     <details><summary>¿Los registros se actualizan solos?</summary><div class="body">No, y es a propósito. Un registro se carga una vez y se queda quieto para que puedas leerlo. Pulsa reproducir para seguirlo en directo, pulsa de nuevo para pausar, y deja de seguirse solo cuando sales de la pantalla o mandas la app a segundo plano.</div></details>
@@ -458,6 +486,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última actualización: <time datetime="2026-12-06">6 de diciembre de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -465,6 +495,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA y otros procesadores HDMI de HDFury a través de tu red: EDID, HDR, Dolby Vision, CEC y eARC, en iPhone, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> supervisa el SAI de tu red, de CyberPower, APC, Eaton o Tripp Lite: batería, autonomía, carga y voltaje en directo por SNMP o NUT, con una alerta en cuanto pasa a batería.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon y Marantz</a> es el mando a distancia de tu receptor AV: zonas, modos de sonido, Audyssey y HEOS, en iPhone, iPad, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> es una aplicación gratuita de Android para el Remote Two y el Remote 3: actividades, entidades, reproducción actual y widgets de la pantalla de inicio.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla tu proyector Epson por Wi-Fi con ESC/VP21 y PJLink: encendido, imagen, HDR, memoria de lente y corrección trapezoidal, en Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/es/">Inicio</a><a href="/es/guide/">Guía de usuario</a><a href="/es/guide/getting-started/">Primeros pasos</a><a href="/es/compatible-nas/">Compatibilidad</a><a href="/es/best-synology-nas-app/">Por qué cambiar</a><a href="/es/synology-app-for-iphone/">iPhone & iPad</a><a href="/es/synology-app-for-android/">Android</a><a href="/es/synology-app-for-mac-windows/">Mac & Windows</a><a href="/es/ds-finder-alternative/">vs DS finder</a><a href="/es/help/">Ayuda</a><a href="/es/privacy/">Privacidad</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-system">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Informar de un error</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versión: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS y Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager es una app independiente y no está afiliada, respaldada ni patrocinada por Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station y QuickConnect son marcas registradas de Synology Inc.</p>
   </div>
 </footer>

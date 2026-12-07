@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake-on-LAN for Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Wake a sleeping Synology, or any machine on your network through it - which works from anywhere. What needs a VPN or a router forward, stated plainly." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "en",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Can I wake my NAS from anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only if there is a route to your network that does not depend on the NAS being awake - a VPN into the network, or a router configured to forward Wake-on-LAN. A powered-off NAS cannot relay its own wake packet, and QuickConnect cannot reach a NAS that is off. On the same network it just works."
+        "text": "Only if there is a route to your network that does not depend on the NAS being awake - a VPN, or a router configured to forward Wake-on-LAN. A powered-off NAS cannot relay its own wake packet, and QuickConnect cannot reach a NAS that is off. On the same network it just works."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Can I wake my PC through the NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, and this one does work from anywhere, as long as the NAS itself is on. You ask the NAS over your normal connection and the NAS broadcasts the magic packet on the LAN for you. It is the same path Synology's own DS Router app uses."
+        "text": "Yes, and this does work from anywhere as long as the NAS itself is on. You ask the NAS over your normal connection and it broadcasts the magic packet on the LAN for you."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "What do I need to add another device?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A name you will recognise and its MAC address. You can usually find the MAC in your router's device list, or on the machine itself under its network settings."
+        "text": "A name you will recognise and its MAC address, which is usually in your router's device list."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "I sent a wake and nothing happened.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check Wake-on-LAN is enabled on the target machine - in its BIOS, on its network adapter, and with Windows Fast Startup off. Also check it is on wired Ethernet, and that the NAS has Wake-on-LAN enabled in Control Panel if it is the NAS you are waking."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "Waking your DiskStation",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Nothing to configure. The app captures the NAS's MAC address the first time you connect, so the button is ready before you need it."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Open Settings \u203a Manage NAS Devices."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Tap Wake next to the NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Give it a moment and tap Connect. A NAS takes a while to boot, and the app will not pretend it is up before it answers."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "Waking other devices through the NAS",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Tap Add device."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Give it a name you will recognise - \"Desktop\", \"Games PC\", \"Server\"."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Enter its MAC address. Your router's device list is usually the easiest place to find it."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Save. It appears in the list with its own Wake button."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>Turn things on <span class="g">from the sofa</span></h1>
-      <p>A <b>Wake</b> button next to Connect in the device list for the NAS itself, and a <b>Wake devices</b> screen for everything else on your network. One of those works from anywhere; the other has an honest caveat.</p>
+      <p>Syno Manager wakes a sleeping NAS with the <b>Wake</b> button next to Connect in the device list, and anything else on your network from the <b>Wake devices</b> screen. One of those works from anywhere; the other has an honest caveat.</p>
     </div>
     <div class="hero-shot"><img alt="The Wake devices screen" src="../../screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>The NAS</td><td>On the same network</td><td class="yes">Yes</td><td>Your phone broadcasts the packet directly. Nothing to set up.</td></tr>
         <tr><td>Another device</td><td>On the same network</td><td class="yes">Yes</td><td>Same - either your phone or the NAS can send it.</td></tr>
         <tr><td>Another device, NAS is on</td><td>Anywhere</td><td class="yes">Yes</td><td><b>The NAS relays it for you.</b> You reach the NAS over your normal connection and it broadcasts on the LAN. This is the DS Router path.</td></tr>
-        <tr><td>The NAS itself, while it is off</td><td>Outside your network</td><td class="no">Needs setup</td><td>A powered-off NAS cannot relay its own wake, and QuickConnect cannot reach a NAS that is off. You need a <b>VPN</b> into the network, or a router forwarding <b>UDP port 9</b> to the LAN broadcast address.</td></tr>
+        <tr><td>The NAS itself, while it is off</td><td>Outside your network</td><td class="no">Needs setup</td><td>A powered-off NAS cannot relay its own wake, and <a href="/guide/glossary/#quickconnect">QuickConnect</a> cannot reach a NAS that is off. You need a <b>VPN</b> into the network, or a router forwarding <b>UDP port 9</b> to the LAN broadcast address.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>The middle row is the useful one.</b> Waking a desktop at home from a train works, and needs no router configuration at all - because the always-on NAS is doing the broadcasting.</div>
@@ -325,7 +398,7 @@
       <li><b>Tap Wake</b> next to the NAS.</li>
       <li><b>Give it a moment</b> and tap Connect. A NAS takes a while to boot, and the app will not pretend it is up before it answers.</li>
     </ol>
-    <div class="note warn"><b>Wake-on-LAN has to be enabled on the NAS too.</b> DSM, under <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b>. A NAS with it switched off will ignore the packet no matter who sends it.</div>
+    <div class="note warn"><b>Wake-on-LAN has to be enabled on the NAS too.</b> <a href="/guide/glossary/#dsm">DSM</a>, under <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b>. A NAS with it switched off will ignore the packet no matter who sends it.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

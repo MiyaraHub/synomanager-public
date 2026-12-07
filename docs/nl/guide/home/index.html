@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS-dashboard op je telefoon - Syno Manager" />
 <meta name="twitter:description" content="Het startscherm van Syno Manager: een gezondheidsbadge die de oorzaak noemt, snelle statistieken en elke dashboardkaart - herschik, klap in of verberg ze." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "nl",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "Wat betekent de gezondheidsbadge eigenlijk?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Het is een samenvatting van alles wat de app kan lezen: SMART-status van schijven, volumegebruik, systeemtemperatuur, UPS-lading, ventilatorstatus en gemiddelde belasting. Tik erop en hij vertelt welke daarvan de oorzaak is, in plaats van alleen Waarschuwing te zeggen. Een badge die iets niet kan lezen, zegt dat, in plaats van een groen vinkje te tonen bij een mislukte uitlezing."
+        "text": "Het combineert vier dingen: de eigen systeemstatus van DSM, de status en het SMART-resultaat van elke schijf, de status van elk volume en de temperatuurwaarschuwing van DSM. Tik erop en het zegt welke daarvan de oorzaak is, in plaats van alleen Warning te melden. Als de app de NAS niet kan bereiken, zegt de kop dat in plaats van een oordeel te tonen."
       }
     },
     {
       "@type": "Question",
-      "name": "Kan ik kiezen welke kaarten op het startscherm verschijnen?",
+      "name": "Kan ik kiezen welke kaarten verschijnen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Tik linksboven op het potlood om Dashboard bewerken te openen, sleep dan om te herschikken, tik op de rode min om een kaart te verwijderen, op Toevoegen om er een terug te halen, op Terugzetten voor de standaardwaarden en op Klaar om af te ronden. Kaarten voor services die je NAS niet draait worden nooit aangeboden."
+        "text": "Ja - tik op het potlood om Dashboard bewerken te openen, sleep dan om te herschikken, tik op de rode min om te verwijderen, op Toevoegen om er een terug te halen, op Terugzetten voor de standaardwaarden en op Klaar om af te ronden. Kaarten voor services die je NAS niet draait worden nooit aangeboden."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Blijven ingeklapte kaarten ingeklapt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. De inklapstatus wordt per weergave onthouden en blijft bestaan als je de app sluit. Een ingeklapte rij heeft nog steeds een statussymbool met een eigen vorm - een vinkje, een driehoek, een kruis, een streepje voor onbekend, een zandloper tijdens het laden - zodat het goed leesbaar is voor wie rood niet van groen kan onderscheiden."
+        "text": "Ja, per weergave, en het blijft bestaan als je de app sluit. Een ingeklapte rij heeft nog steeds een statussymbool met een eigen vorm, dus het leest goed zonder op kleur te vertrouwen."
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "Kan het startscherm per NAS verschillen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nee. Indeling, volgorde en inklapstatus worden eenmaal op dit apparaat bewaard en gelden voor elke NAS die je toevoegt."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Wat gebeurt er als ik op het startscherm op terug druk?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "De app vraagt Syno Manager afsluiten? met Blijven en App afsluiten, in plaats van zomaar te sluiten. Elk ander scherm heeft een terugpijl, en een terugveeggebaar of terugknop gaat daar gewoon een pagina terug."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "Herschikken, verwijderen, terugzetten",
+  "inLanguage": "nl",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Sleep een kaart aan zijn handvat om hem te verplaatsen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Tik op de rode min om een kaart van het dashboard te halen. Hij wordt niet verwijderd, alleen verborgen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Toevoegen opent de lijst met kaarten die je hebt verwijderd, zodat je er een terug kunt zetten."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Terugzetten herstelt de standaardset en volgorde."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Klaar verlaat de bewerkmodus. De indeling wordt tussendoor opgeslagen."
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Gebruikershandleiding</a> &rsaquo; Het startscherm</div>
       <div class="eyebrow">Het startscherm</div>
       <h1>De hele NAS, <span class="g">één scherm verderop</span></h1>
-      <p>Een gezondheidskop die benoemt wat er mis is, een rij met de vijf getallen die je het vaakst checkt, en een raster van kaarten dat je kunt herschikken, inklappen of uitzetten. Het opent zoals je het achterliet.</p>
+      <p>Het beginscherm van Syno Manager toont de hele NAS in één keer: een gezondheidskop die benoemt wat er mis is, een rij met de vijf cijfers die je het vaakst controleert en een raster van kaarten die je kunt herschikken, inklappen of uitschakelen. Het opent zoals je het hebt achtergelaten.</p>
     </div>
     <div class="hero-shot"><img alt="Startscherm van Syno Manager" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>Wat hij meeweegt</h3>
         <ul class="plain">
-          <li><b>Schijfgezondheid</b> - SMART-status van elke schijf.</li>
-          <li><b>Volumegebruik</b> - oranje boven 80% vol, rood boven 90%.</li>
-          <li><b>Systeemtemperatuur</b> - oranje boven 50&deg;C, rood boven 60&deg;C.</li>
-          <li><b>Schijftemperatuur</b> - oranje boven 45&deg;C, rood boven 55&deg;C.</li>
-          <li><b>UPS-lading</b>, als er een UPS is aangesloten.</li>
-          <li><b>Ventilatorstatus</b> en <b>gemiddelde belasting</b> ten opzichte van het aantal cores.</li>
+          <li><b>De eigen gezondheidsstatus van DSM</b> - een kritieke, gecrashte of mislukte status maakt hem rood; alles behalve normaal maakt hem oranje.</li>
+          <li><b>Schijfgezondheid</b> - een schijf die <a href="/nl/guide/glossary/#dsm">DSM</a> als kritiek markeert, of een falend <a href="/nl/guide/glossary/#smart">SMART</a>-resultaat, maakt hem rood; een schijf met een waarschuwing maakt hem oranje.</li>
+          <li><b>Volumestatus</b> - een gecrasht volume, of een volume dat DSM als in gevaar aanmerkt, maakt hem rood; een gedegradeerd volume maakt hem oranje.</li>
+          <li><b>Systeemtemperatuur</b> - oranje als DSM zijn eigen temperatuurwaarschuwing geeft.</li>
         </ul>
       </div>
       <div>
         <h3>Wat hij niet doet</h3>
-        <p style="color:var(--steel)">Hij toont geen groen vinkje bij een waarde die hij niet kon meten. Als de app de NAS niet kan bereiken, of een waarde ontbrak, zegt de kop <b>dat</b> - laden, of onbereikbaar - in plaats van een ontbrekend getal stilletjes als een goed getal te behandelen.</p>
+        <p style="color:var(--steel)">Volumegebruik, schijftemperatuur, <a href="/nl/guide/glossary/#ups">UPS</a>-lading, ventilatoren en belasting maken geen deel uit van het oordeel; ze kleuren hun eigen kaarten. Als de app nog laadt of de NAS niet kan bereiken, zegt de kop <b>dat</b> in plaats van een oordeel te tonen.</p>
         <div class="note"><b>Hij klapt ook in.</b> De kop is het hoogste onderdeel op het scherm en klapt in zoals al het andere. Ingeklapt meldt hij nog steeds de toestand waarin hij echt zit: de gezondheid die hij las, dat hij nog laadt, of dat hij de NAS niet kan bereiken.</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>Waarde</th><th>Wat het je vertelt</th></tr></thead>
       <tbody>
         <tr><td>Temp.</td><td>Systeemtemperatuur, in &deg;C of &deg;F afhankelijk van je <a href="/nl/guide/settings/#preferences">voorkeur</a>. De kleuren gaan naar oranje en dan rood naarmate hij stijgt.</td></tr>
-        <tr><td>Koeling</td><td>De ventilatormodus waarin de NAS echt staat - Volle snelheid, Koel of Stil. Wijzig hem via <a href="/nl/guide/system/#cooling">Systeem</a>.</td></tr>
+        <tr><td>Koeling</td><td>De ventilatorsnelheidsmodus waarin de NAS zich echt bevindt - Full, Cool of Quiet. Wijzig hem via <a href="/nl/guide/system/#cooling">System</a>.</td></tr>
         <tr><td>Sessies</td><td>Hoeveel verbindingen DSM nu heeft. Tik door naar <a href="/nl/guide/network/#connections">Actieve verbindingen</a> om te zien wie het zijn.</td></tr>
         <tr><td>Uptime</td><td>Hoe lang geleden de NAS voor het laatst is opgestart.</td></tr>
         <tr><td>Tijd</td><td>De eigen klok van de NAS en de tijdbron waarmee hij synchroniseert. Een NAS waarvan de klok is afgedreven, verstoort tweestapscodes en laat tijdstempels in logboeken liegen.</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>Kaart</th><th>Wat het toont</th><th>Opent</th></tr></thead>
       <tbody>
         <tr><td>Systeem</td><td>CPU- en RAM-metertjes met het aandeel van gebruikers uitgesplitst.</td><td><a href="/nl/guide/system/">Systeemgezondheid</a></td></tr>
-        <tr><td>Opslag</td><td>Elk volume met RAID-type, een gebruiksbalk, gebruikt en vrij.</td><td><a href="/nl/guide/storage/">Volumes &amp; pools</a></td></tr>
+        <tr><td>Opslag</td><td>Elk volume met <a href="/nl/guide/glossary/#raid">RAID</a>-type, een gebruiksbalk, gebruikt en vrij.</td><td><a href="/nl/guide/storage/">Volumes &amp; pools</a></td></tr>
         <tr><td>Netwerk</td><td>Live download en upload op de primaire interface, met een sparkline.</td><td><a href="/nl/guide/network/">Netwerk</a></td></tr>
         <tr><td>Resourcemonitor</td><td>Doorlopende grafieken van CPU, geheugen en schijf-I/O.</td><td><a href="/nl/guide/system/#resources">Resources</a></td></tr>
         <tr><td>Schijfgezondheid</td><td>SMART-status en temperatuur per schijf.</td><td><a href="/nl/guide/storage/#disk-health">Schijfgezondheid</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>Bewaking</td><td>Hoeveel camera's online zijn van het totaal.</td><td><a href="/nl/guide/media/#cameras">Camera's</a></td></tr>
         <tr><td>Photos</td><td>Bibliotheekgrootte en aantal albums.</td><td><a href="/nl/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive en teammappen.</td><td><a href="/nl/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>Back-up</td><td>Hyper Backup-taken met grootte en volgende run.</td><td><a href="/nl/guide/backup/">Back-up</a></td></tr>
+        <tr><td>Back-up</td><td><a href="/nl/guide/glossary/#hyper-backup">Hyper Backup</a>-taken met grootte en volgende uitvoering.</td><td><a href="/nl/guide/backup/">Back-up</a></td></tr>
         <tr><td>Active Backup</td><td>Apparaten en taken onder Active Backup for Business.</td><td><a href="/nl/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>Actieve downloads met snelheid en voortgang.</td><td><a href="/nl/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/nl/guide/glossary/#download-station">Download Station</a></td><td>Actieve downloads met snelheid en voortgang.</td><td><a href="/nl/guide/downloads/">Download Station</a></td></tr>
         <tr><td>Taakplanner</td><td>Ingeschakelde versus uitgeschakelde taken en de eerstvolgende die draaien.</td><td><a href="/nl/guide/control-panel/#tasks">Taken</a></td></tr>
         <tr><td>UPS-status</td><td>Model, lading, geschatte looptijd en of hij online is.</td><td><a href="/nl/guide/control-panel/#ups">Aan/uit</a></td></tr>
-        <tr><td>DDNS &amp; extern IP</td><td>Je openbare adres en de hostnaam die de NAS publiceert, met een verversknop.</td><td><a href="/nl/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>Logboekcentrum</td><td>De meest recente items uit het systeemlogboek, eenmaal gelezen, met een verversknop.</td><td><a href="/nl/guide/system/#logs">Logboeken</a></td></tr>
+        <tr><td><a href="/nl/guide/glossary/#ddns">DDNS</a> &amp; External IP</td><td>Je openbare adres en de hostnaam die de NAS publiceert, met een verversknop.</td><td><a href="/nl/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/nl/guide/glossary/#log-center">Logboekcentrum</a></td><td>De meest recente items uit het systeemlogboek, eenmaal gelezen, met een verversknop.</td><td><a href="/nl/guide/system/#logs">Logboeken</a></td></tr>
         <tr><td>Gedeelde mappen</td><td>Sharenamen, hun volume en of ze ACL's hebben.</td><td><a href="/nl/guide/files/#shares">Gedeelde mappen</a></td></tr>
         <tr><td>Actieve verbindingen</td><td>Wie is aangemeld, vanaf waar, via welk protocol.</td><td><a href="/nl/guide/network/#connections">Verbindingen</a></td></tr>
         <tr><td>Services</td><td>Draaiende versus gestopte DSM-services.</td><td><a href="/nl/guide/network/#services">Services</a></td></tr>
         <tr><td>Gebruikers</td><td>DSM-accounts en hun status.</td><td><a href="/nl/guide/control-panel/#users">Gebruikers</a></td></tr>
         <tr><td>Bestandsbrowser</td><td>Een route naar File Station.</td><td><a href="/nl/guide/files/">File Station</a></td></tr>
         <tr><td>USB-apparaten / externe opslag</td><td>Aangesloten USB- en eSATA-apparaten, met veilig uitwerpen.</td><td><a href="/nl/guide/storage/#external">Extern</a></td></tr>
-        <tr><td>VPN</td><td>VPN-clientprofielen die op de NAS zijn ingesteld.</td><td><a href="/nl/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/nl/guide/glossary/#vpn">VPN</a></td><td>VPN-clientprofielen die op de NAS zijn ingesteld.</td><td><a href="/nl/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>Meldingen</td><td>Hoe DSM is ingesteld om je te waarschuwen - push, e-mail, sms.</td><td>Meldingsinstellingen</td></tr>
         <tr><td>Note Station / Office / Contacten</td><td>Notitieboeken, documenten en adresboeken.</td><td><a href="/nl/guide/files/">Bestanden</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>Klaar</b> verlaat de bewerkmodus. De indeling wordt tussendoor opgeslagen.</li>
         </ol>
         <div class="note"><b>Kaarten blijven werken terwijl je bewerkt.</b> Ze tonen live gegevens in de bewerkmodus in plaats van grijze vakken te worden, zodat je ziet wat je verplaatst. Een kaart die nog bezig is met ophalen als je de bewerkmodus opent, kan even leeg lijken - dat is het ophalen, niet de kaart.</div>
-        <div class="note" style="margin-top:14px"><b>Per NAS, niet per app.</b> Elke NAS die je toevoegt bewaart zijn eigen indeling, dus een mediaserver en een back-updoel hoeven er niet hetzelfde uit te zien.</div>
+        <div class="note" style="margin-top:14px"><b>Eén indeling voor elke NAS.</b> Het dashboard dat je indeelt, wordt op dit apparaat bewaard en elke NAS die je toevoegt opent ermee.</div>
       </div>
       <img alt="De modus Dashboard bewerken met werkbalk, sleephandvatten en verwijderknoppen" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">Actueel blijven</div>
       <h2>Hoe vaak het ververst</h2>
-      <p class="lead">Live waarden worden gepolld op een timer die je instelt in <a href="/nl/guide/settings/#preferences">Instellingen &rsaquo; Pollinginterval</a>: systeemwaarden op het korte interval, opslag op een langer, omdat het volumegebruik niet elke vijf seconden verandert en vragen batterij kost.</p>
+      <p class="lead">Live metingen worden op vaste timers ververst: CPU, geheugen en netwerk elke vijf seconden, systeemstatus en opslag elke dertig, omdat het volumegebruik niet elke vijf seconden verandert en vragen batterij kost.</p>
     </div>
     <ul class="plain">
-      <li><b>Trek omlaag om te verversen</b>: alles tegelijk, welk interval ook is ingesteld.</li>
+      <li><b>Trek omlaag om alles in één keer te verversen</b>, zonder op een timer te wachten.</li>
       <li><b>Logboeken pollen niet.</b> De kaart Logboekcentrum leest eenmaal en heeft een verversknop, in plaats van op een timer opnieuw te lezen of je nu kijkt of niet.</li>
-      <li><b>Pollen stopt op de achtergrond.</b> De app slurpt je batterij niet leeg terwijl hij niet op het scherm staat.</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>Overal voorbij het startscherm</b> brengt terug je een pagina omhoog - naar dezelfde plek als de terugpijl in de appbalk.</li>
       <li><b>Op het startscherm zelf</b> vraagt een terugveeggebaar of terugknop <b>Syno Manager afsluiten?</b> met <b>Blijven</b> en <b>App afsluiten</b>, in plaats van zomaar te sluiten.</li>
+      <li><b>Om direct naar een instelling of weergave te gaan</b>, tik je op het vak <b>Search settings and pages</b> bovenaan Home, of op het zoekpictogram in de bovenbalk van elk tabblad. <a href="/nl/guide/search/">Search</a> beschrijft wat het vindt en hoe het een typefout leest.</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">Veelgestelde vragen</div>
       <h2>Veelgestelde vragen over het startscherm</h2>
     </div>
-    <details open><summary>Wat betekent de gezondheidsbadge eigenlijk?</summary><div class="body">Het is een samenvatting van alles wat de app kan lezen: SMART-status van schijven, volumegebruik, systeemtemperatuur, UPS-lading, ventilatorstatus en gemiddelde belasting. Tik erop en hij vertelt welke daarvan de oorzaak is, in plaats van alleen Waarschuwing te zeggen. Een badge die iets niet kan lezen, zegt dat, in plaats van een groen vinkje te tonen bij een mislukte uitlezing.</div></details>
+    <details open><summary>Wat betekent de gezondheidsbadge eigenlijk?</summary><div class="body">Het combineert vier dingen: de eigen systeemstatus van DSM, de status en het SMART-resultaat van elke schijf, de status van elk volume en de temperatuurwaarschuwing van DSM. Tik erop en het zegt welke daarvan de oorzaak is, in plaats van alleen Warning te melden. Als de app de NAS niet kan bereiken, zegt de kop dat in plaats van een oordeel te tonen.</div></details>
     <details><summary>Kan ik kiezen welke kaarten verschijnen?</summary><div class="body">Ja - tik op het potlood om Dashboard bewerken te openen, sleep dan om te herschikken, tik op de rode min om te verwijderen, op Toevoegen om er een terug te halen, op Terugzetten voor de standaardwaarden en op Klaar om af te ronden. Kaarten voor services die je NAS niet draait worden nooit aangeboden.</div></details>
     <details><summary>Blijven ingeklapte kaarten ingeklapt?</summary><div class="body">Ja, per weergave, en het blijft bestaan als je de app sluit. Een ingeklapte rij heeft nog steeds een statussymbool met een eigen vorm, dus het leest goed zonder op kleur te vertrouwen.</div></details>
     <details><summary>Waarom ontbreekt een kaart die ik wil?</summary><div class="body">Of hij staat uit in Dashboard bewerken, of je NAS draait de service erachter niet. Elke kaart die de NAS ondersteunt staat standaard aan, dus een ontbrekende die je nooit hebt aangeraakt betekent dat het pakket niet is geïnstalleerd.</div></details>
-    <details><summary>Kan het startscherm per NAS verschillen?</summary><div class="body">Ja. Indeling, volgorde en inklapstatus worden per NAS bewaard, dus elk apparaat opent zoals jij het hebt ingericht.</div></details>
+    <details><summary>Kan het startscherm per NAS verschillen?</summary><div class="body">Nee. Indeling, volgorde en inklapstatus worden eenmaal op dit apparaat bewaard en gelden voor elke NAS die je toevoegt.</div></details>
     <details><summary>Wat gebeurt er als ik op het startscherm op terug druk?</summary><div class="body">De app vraagt Syno Manager afsluiten? met Blijven en App afsluiten, in plaats van zomaar te sluiten. Elk ander scherm heeft een terugpijl, en een terugveeggebaar of terugknop gaat daar gewoon een pagina terug.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="In volgorde instellen">In volgorde instellen, stap 3 van 5: Je eerste dashboard. <a href="/nl/guide/getting-started/#form">&larr; Vorige: je NAS toevoegen</a> &nbsp; <a href="/nl/guide/remote-access/">Hierna instellen: buitenshuis &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

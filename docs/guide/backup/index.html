@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Hyper Backup Monitor on Your Phone - Syno Manager" />
 <meta name="twitter:description" content="Every Hyper Backup task with the space it really takes at its destination, plus Active Backup for Business devices and deduplicated size by workload." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup/",
   "inLanguage": "en",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "What is the difference between backup size and source size?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Source size is how much data the task is backing up. Backup size is how much space it actually occupies at the destination, after deduplication and compression. Seeing both together is how you tell what those two are saving you - and whether a destination is filling up faster than the source is growing."
+        "text": "Source size is how much data the task is backing up. Backup size is how much space it actually occupies at the destination, after deduplication and compression. Seeing both together shows what those are saving you, and whether a destination is filling faster than its source is growing."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Does it show Active Backup for Business?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The card and its detail view show the total deduplicated size of the backup repository, broken down by workload - PCs, servers, virtual machines and DSM devices - each with its device count, plus every protected device with its last backup time and a Backup Now button."
+        "text": "Yes - the deduplicated repository size broken down by workload, each with its device count, plus every protected device with its last backup time and a Backup Now button."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Will it tell me if a backup failed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Task state is shown per task, and a failed task also raises the health badge on the home screen, so you find out without going looking."
+        "text": "Yes. Task state is shown per task, and a failed task shows a red error icon on the home screen's Backup card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I restore from a backup in the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Restores are done in Hyper Backup or Active Backup, where the version picker and the target selection live. The app monitors and triggers backups; it does not put data back."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; Backup</div>
       <div class="eyebrow">Backup</div>
       <h1>Did the backup <span class="g">actually run?</span></h1>
-      <p>The question a NAS owner asks most often, answered in one screen. <b>Backup</b> covers Hyper Backup; <b>Active Backup</b> covers Active Backup for Business.</p>
+      <p>Syno Manager shows whether your Synology backups actually ran, in one screen: <b>Backup</b> covers <a href="/guide/glossary/#hyper-backup">Hyper Backup</a> and <b>Active Backup</b> covers Active Backup for Business.</p>
     </div>
     <div class="hero-shot"><img alt="Hyper Backup tasks with backup size, source size and next run" src="../../screenshots/backup-hyper.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -304,7 +315,7 @@
 
     <div class="section-head" id="hyper">
       <div class="eyebrow">Hyper Backup</div>
-      <h2>Every task, and what it is doing</h2>
+      <h2>Did my Hyper Backup tasks run?</h2>
       <p class="lead">A summary at the top - how many tasks, how many healthy, how many in trouble - then a card per task.</p>
     </div>
     <div class="tscroll"><table class="t">
@@ -342,7 +353,7 @@
   <div class="wrap">
     <div class="section-head" id="active">
       <div class="eyebrow">Active Backup</div>
-      <h2>Active Backup for Business</h2>
+      <h2>Can I check Active Backup for Business from my phone?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -350,7 +361,7 @@
         <h3 style="margin-top:20px">Backup size</h3>
         <ul class="plain">
           <li><b>The total deduplicated size</b> of the repository, per volume.</li>
-          <li><b>Broken down by workload</b> - PCs, servers, virtual machines and DSM devices - each with its own device count and size.</li>
+          <li><b>Broken down by workload</b> - PCs, servers, virtual machines and <a href="/guide/glossary/#dsm">DSM</a> devices - each with its own device count and size.</li>
           <li><b>Labelled as what it is:</b> deduplicated size on the destination, as reported by Active Backup. Not a sum of source sizes dressed up as one.</li>
         </ul>
         <h3 style="margin-top:22px">Devices</h3>
@@ -394,7 +405,7 @@
     </div>
     <ul class="plain">
       <li><b>The task says so</b> on its card, with the state the NAS reported.</li>
-      <li><b>The home screen's health badge</b> reflects it, so a failed backup surfaces on the first screen you see rather than three taps in.</li>
+      <li><b>The home screen's Backup card</b> marks it with a red error icon, so a failed backup surfaces on the first screen you see rather than three taps in.</li>
       <li><b>A device that has never been backed up</b> is shown as <b>Never</b> rather than as a blank or a zero - those would read as "fine".</li>
     </ul>
     <div class="note"><b>What the app will not do:</b> create or edit a backup task, change a retention policy, or restore from a backup. Those are Hyper Backup's own job, and a restore in particular is not something to start by accident on a phone.</div>
@@ -410,7 +421,7 @@
     <details open><summary>Can I start a backup from my phone?</summary><div class="body">Yes. Every Hyper Backup task has a Run Now button, and a running task shows a live progress bar you can cancel.</div></details>
     <details><summary>What is the difference between backup size and source size?</summary><div class="body">Source size is how much data the task is backing up. Backup size is how much space it actually occupies at the destination, after deduplication and compression. Seeing both together shows what those are saving you, and whether a destination is filling faster than its source is growing.</div></details>
     <details><summary>Does it show Active Backup for Business?</summary><div class="body">Yes - the deduplicated repository size broken down by workload, each with its device count, plus every protected device with its last backup time and a Backup Now button.</div></details>
-    <details><summary>Will it tell me if a backup failed?</summary><div class="body">Yes. Task state is shown per task, and a failed task also raises the health badge on the home screen.</div></details>
+    <details><summary>Will it tell me if a backup failed?</summary><div class="body">Yes. Task state is shown per task, and a failed task shows a red error icon on the home screen's Backup card.</div></details>
     <details><summary>Can I restore from a backup in the app?</summary><div class="body">No. Restores are done in Hyper Backup or Active Backup, where the version picker and the target selection live. The app monitors and triggers backups; it does not put data back.</div></details>
   </div>
 </section>
@@ -423,6 +434,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -430,6 +443,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

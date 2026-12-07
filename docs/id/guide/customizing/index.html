@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Sesuaikan Kartu, Tab &amp; Tampilan - Syno Manager" />
 <meta name="twitter:description" content="Susun ulang atau sembunyikan kartu dasbor, pilih tab di bilah bawah, tentukan bagian mana yang muncul di setiap tab, dan ciutkan yang tidak Anda baca." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Aplikasi independen untuk memantau dan mengelola NAS Synology dari Android, iOS, macOS, dan Windows. Pembacaan sistem, penyimpanan, dan jaringan secara langsung, kontrol Docker dan Package Center, tampilan langsung Surveillance Station, Synology Photos dan Drive, Hyper Backup dan Active Backup, Download Station, Wake-on-LAN, dan asisten di perangkat. Tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "id",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Apa yang bisa saya susun ulang di Syno Manager?",
+      "name": "Apa yang bisa saya susun ulang?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Empat hal: kartu dasbor mana yang muncul dan urutannya, tab mana yang ada di bilah bawah dan urutannya, sub-tampilan mana yang muncul di setiap tab dan urutannya, dan apakah setiap kartu diperluas atau diciutkan. Keempatnya diingat."
+        "text": "Kartu dasbor mana yang muncul dan urutannya, tab mana yang ada di bilah bawah dan urutannya, sub-tampilan mana yang muncul di setiap tab dan urutannya, dan apakah setiap kartu diperluas atau diciutkan. Keempatnya diingat."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Saya menyembunyikan sesuatu dan sekarang sebuah kartu tidak melakukan apa-apa.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sebenarnya melakukan sesuatu - kartu memberi tahu bahwa tampilannya disembunyikan dan menawarkan tombol Sesuaikan yang langsung membawa Anda ke pengaturannya. Kartu tidak akan diam-diam membuka layar lain, yang dulu dilakukannya dan terasa seperti tautan rusak."
+        "text": "Kartu memberi tahu bahwa tampilannya disembunyikan dan menawarkan tombol Sesuaikan yang membawa Anda ke pengaturannya. Kartu tidak akan diam-diam membuka layar lain."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Apakah tata letak saya disimpan di NAS atau di ponsel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Di ponsel. Tata letak dasbor, urutan kartu, dan status ciut disimpan per NAS di perangkat itu. Untuk memindahkannya ke ponsel baru, gunakan Cadangkan dan Pulihkan."
+        "text": "Di ponsel, satu tata letak untuk setiap NAS. Untuk memindahkannya ke ponsel baru, gunakan Cadangkan dan Pulihkan."
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; <a href="/id/guide/">Panduan Pengguna</a> &rsaquo; Menyesuaikan</div>
       <div class="eyebrow">Menyesuaikan</div>
       <h1>Empat lapisan, <span class="g">semuanya diingat</span></h1>
-      <p>Kartu, tab, sub-tampilan, dan status ciut. Semuanya bisa disusun ulang atau dimatikan, semuanya diingat di antara peluncuran, dan semuanya bisa direset.</p>
+      <p>Syno Manager memungkinkan Anda mengurutkan ulang, mematikan, dan mengatur ulang empat lapisan tata letaknya - kartu, tab, sub-tampilan, dan status ciut - dan mengingat semuanya di antara peluncuran.</p>
     </div>
     <div class="hero-shot"><img alt="Sesuaikan Tampilan dengan pratinjau langsung dan gagang seret" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>Di halaman ini</b><ul>
+      <li><a href="#the-map">Di mana masing-masing berada</a></li>
+      <li><a href="#inside-a-tab">Sesuaikan tampilan</a></li>
+      <li><a href="#a-design-rule">Tidak ada yang Anda sembunyikan menjadi jalan buntu</a></li>
+      <li><a href="#starting-over">Mengembalikan semuanya</a></li>
+      <li><a href="#if-it-fails">Jika tidak berfungsi</a></li>
+      <li><a href="#faq">FAQ Menyesuaikan</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Di aplikasi:</b> <span class="path">Beranda &rsaquo; Pengaturan &rsaquo; Sesuaikan Navigasi</span>, <span class="path">Beranda &rsaquo; Pengaturan &rsaquo; Kategori Dasbor</span>. Di dalam tab mana pun, menu &#8942; berisi Sesuaikan tampilan.</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">Petanya</div>
       <h2>Di mana masing-masing berada</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Lapisan</th><th>Lokasi</th><th>Disimpan</th></tr></thead>
       <tbody>
-        <tr><td>Kartu dasbor</td><td>Ikon pensil di layar beranda, atau <b>Pengaturan &rsaquo; Kategori Dasbor</b></td><td>Per NAS</td></tr>
+        <tr><td>Kartu dasbor</td><td>Ikon pensil di layar beranda, atau <b>Pengaturan &rsaquo; Kategori Dasbor</b></td><td>Seluruh aplikasi</td></tr>
         <tr><td>Bilah navigasi bawah</td><td><b>Pengaturan &rsaquo; Sesuaikan Navigasi</b></td><td>Seluruh aplikasi</td></tr>
-        <tr><td>Sub-tampilan di dalam tab</td><td><b>Menu &#8942; &rsaquo; Sesuaikan tampilan</b> pada tab</td><td>Per NAS</td></tr>
-        <tr><td>Diciutkan atau diperluas</td><td>Chevron pada kartu mana pun, dengan bawaannya di <b>Pengaturan &rsaquo; Tampilan Kartu Bawaan</b></td><td>Per NAS</td></tr>
+        <tr><td>Sub-tampilan di dalam tab</td><td><b>Menu &#8942; &rsaquo; Sesuaikan tampilan</b> pada tab</td><td>Seluruh aplikasi</td></tr>
+        <tr><td>Diciutkan atau diperluas</td><td>Chevron pada kartu mana pun, dengan bawaannya di <b>Pengaturan &rsaquo; Tampilan Kartu Bawaan</b></td><td>Seluruh aplikasi</td></tr>
         <tr><td>Kartu bantuan</td><td>Tutup di kartunya; pulihkan di <b>Pengaturan &rsaquo; Bantuan</b></td><td>Seluruh aplikasi</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">Di dalam tab</div>
       <h2>Sesuaikan tampilan</h2>
       <p class="lead">Setiap tab dengan lebih dari satu bagian memiliki menu <b>&#8942;</b> di kanan atas, dan <b>Sesuaikan tampilan</b> ada di dalamnya.</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">Aturan desain</div>
       <h2>Tidak ada yang Anda sembunyikan menjadi jalan buntu</h2>
       <p class="lead">Menyembunyikan sesuatu menciptakan jebakan: kartu dasbor yang layarnya Anda sembunyikan. Ketuk, lalu ke mana perginya?</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">Mulai dari awal</div>
       <h2>Mengembalikan semuanya</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Pemecahan masalah</div>
+      <h2>Jika tidak berfungsi</h2>
+    </div>
+    <ul>
+      <li>Sesuatu yang Anda sembunyikan dibutuhkan lagi: Atur ulang di Sesuaikan Navigasi, di Sesuaikan tampilan tiap tab, atau di bilah alat edit dasbor akan mengembalikan bawaannya.</li>
+      <li>Kartu menyatakan tampilannya disembunyikan: ketuk Sesuaikan padanya untuk mengaktifkan kembali tampilan itu.</li>
+      <li>Sebuah tampilan sama sekali tidak ditawarkan: NAS Anda tidak memiliki paket di baliknya. Lihat <a href="/id/help/#missing">Bantuan</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Pertanyaan umum</div>
       <h2>FAQ Menyesuaikan</h2>
     </div>
     <details open><summary>Apa yang bisa saya susun ulang?</summary><div class="body">Kartu dasbor mana yang muncul dan urutannya, tab mana yang ada di bilah bawah dan urutannya, sub-tampilan mana yang muncul di setiap tab dan urutannya, dan apakah setiap kartu diperluas atau diciutkan. Keempatnya diingat.</div></details>
     <details><summary>Bagaimana cara menyembunyikan bagian di dalam tab?</summary><div class="body">Buka tab, ketuk menu tiga titik di kanan atas dan pilih Sesuaikan tampilan. Hapus centang yang tidak Anda inginkan dan seret sisanya ke urutan yang diinginkan. Setidaknya satu tampilan harus tetap terlihat.</div></details>
     <details><summary>Saya menyembunyikan sesuatu dan sekarang sebuah kartu tidak melakukan apa-apa.</summary><div class="body">Kartu memberi tahu bahwa tampilannya disembunyikan dan menawarkan tombol Sesuaikan yang membawa Anda ke pengaturannya. Kartu tidak akan diam-diam membuka layar lain.</div></details>
-    <details><summary>Apakah tata letak saya disimpan di NAS atau di ponsel?</summary><div class="body">Di ponsel, per NAS. Untuk memindahkannya ke ponsel baru, gunakan Cadangkan dan Pulihkan.</div></details>
+    <details><summary>Apakah tata letak saya disimpan di NAS atau di ponsel?</summary><div class="body">Di ponsel, satu tata letak untuk setiap NAS. Untuk memindahkannya ke ponsel baru, gunakan Cadangkan dan Pulihkan.</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Terakhir diperbarui <time datetime="2026-12-06">6 Desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath untuk HDFury</a> mengendalikan VRRooM, VERTEX2, DIVA, dan prosesor HDMI HDFury lainnya melalui jaringan Anda: EDID, HDR, Dolby Vision, CEC, dan eARC, di iPhone, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> memantau UPS di jaringan Anda, dari CyberPower, APC, Eaton, atau Tripp Lite: baterai, perkiraan waktu operasi, beban, dan tegangan secara langsung lewat SNMP atau NUT, dengan peringatan begitu perangkat beralih ke baterai.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro untuk Denon dan Marantz</a> adalah remote untuk receiver AV Anda: zona, mode suara, Audyssey, dan HEOS, di iPhone, iPad, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote untuk Unfolded Circle</a> adalah aplikasi Android gratis untuk Remote Two dan Remote 3: aktivitas, entitas, sedang diputar, dan widget layar utama.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot untuk Epson</a> mengendalikan proyektor Epson Anda lewat Wi-Fi dengan ESC/VP21 dan PJLink: daya, gambar, HDR, memori lensa, dan keystone, di Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/id/">Beranda</a><a href="/id/guide/">Panduan Pengguna</a><a href="/id/guide/getting-started/">Memulai</a><a href="/id/compatible-nas/">Kompatibilitas</a><a href="/id/best-synology-nas-app/">Mengapa beralih</a><a href="/id/synology-app-for-iphone/">iPhone & iPad</a><a href="/id/synology-app-for-android/">Android</a><a href="/id/synology-app-for-mac-windows/">Mac & Windows</a><a href="/id/ds-finder-alternative/">vs DS finder</a><a href="/id/help/">Bantuan</a><a href="/id/privacy/">Privasi</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Laporkan bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Rilis terbaru: Syno Manager <span class="release-version">3.9.1</span> untuk <span class="release-os">Android, iOS, macOS dan Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager adalah aplikasi independen dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, dan QuickConnect adalah merek dagang Synology Inc.</p>
   </div>
 </footer>

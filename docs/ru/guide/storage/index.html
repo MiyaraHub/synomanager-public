@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Хранилище Synology, RAID и состояние SMART - Syno Manager" />
 <meta name="twitter:description" content="Тома и пулы Synology с типом RAID и свободным местом, состояние SMART и температура каждого диска, быстрый тест SMART и безопасное извлечение USB и eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "ru",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Какая температура диска NAS считается слишком высокой?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Приложение окрашивает диск в янтарный цвет выше 45 градусов C и в красный выше 55 градусов C, а температуру системы - в янтарный выше 50 и в красный выше 60. Эти же пороги влияют на значок состояния на главном экране, так что перегретый диск заметен там без дополнительных поисков."
+        "text": "Приложение окрашивает диск в желтый при температуре выше 45°C и в красный выше 55°C, а температуру системы - в желтый выше 50°C и в красный выше 60°C. Значок состояния на главном экране этих порогов не использует; он следует собственным предупреждениям DSM о дисках и температуре."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Можно ли безопасно извлечь USB-диск из приложения?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да, в подразделе «Внешние». Извлечение подтверждается тем, что диск действительно пропал из списка устройств, а не тем, что запрос принят, - поэтому диск, который сообщает об извлечении, действительно извлечён. Диск, который форматируется или инициализируется, извлечь нельзя."
+        "text": "Да, в подразделе «Внешние». Извлечение подтверждается тем, что диск действительно пропал из списка устройств, а не тем, что запрос принят. Диск, который форматируется или инициализируется, извлечь нельзя."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Нет. Создание, расширение и восстановление томов и пулов выполняются в Менеджере хранения DSM. Приложение сообщает, что происходит с вашим хранилищем, и позволяет выполнять действия с дисками, но не перестраивает массив с телефона."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему у диска в поле производителя указано «Неизвестно»?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Потому что NAS его не сообщил. Приложение показывает то, что ему сказали, а не выводит производителя из строки модели - это была бы догадка, выданная за факт."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство пользователя</a> &rsaquo; Хранилище</div>
       <div class="eyebrow">Хранилище</div>
       <h1>Каждый том, <span class="g">каждый диск</span></h1>
-      <p>Три подраздела: <b>Тома &amp; пулы</b> - ёмкость и RAID, <b>Состояние дисков</b> - SMART и температура каждого диска, <b>Внешние</b> - всё, что подключено сзади.</p>
+      <p>В Syno Manager вкладка Storage показывает каждый том и каждый диск в трех подразделах: <b>Volumes &amp; Pools</b> для емкости и <a href="/ru/guide/glossary/#raid">RAID</a>, <b>Disk Health</b> для <a href="/ru/guide/glossary/#smart">SMART</a> и температуры каждого диска и <b>External</b> для всего, что подключено сзади.</p>
     </div>
     <div class="hero-shot"><img alt="Тома и диски хранилища в Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Показано</th><th>Значение</th></tr></thead>
       <tbody>
-        <tr><td>Имя тома</td><td>Так, как его называет DSM - <code>VOLUME_1</code> и так далее.</td></tr>
-        <tr><td>Тип RAID</td><td>RAID 5, SHR, RAID 1, Basic - чем бы ни был пул на самом деле.</td></tr>
+        <tr><td>Имя тома</td><td>Так, как называет его <a href="/ru/guide/glossary/#dsm">DSM</a> - <code>VOLUME_1</code> и так далее.</td></tr>
+        <tr><td>Тип RAID</td><td>RAID 5, <a href="/ru/guide/glossary/#shr">SHR</a>, RAID 1, Basic - чем бы пул на самом деле ни был.</td></tr>
         <tr><td>Состояние</td><td>Собственное состояние тома: <b>норма</b>, деградирован, вышел из строя. Деградировавший массив - единственное, на этом экране, с чем стоит что-то делать сегодня.</td></tr>
         <tr><td>Число дисков</td><td>Сколько физических дисков входит в том.</td></tr>
-        <tr><td>Полоса заполнения</td><td>Обычно зелёная, янтарная выше 80% и красная выше 90%. Те же пороги использует <a href="/ru/guide/home/#header">значок состояния</a>.</td></tr>
+        <tr><td>Полоса заполнения</td><td>Зеленый в норме, желтый выше 80% и красный выше 90%. Заполнение не меняет <a href="/ru/guide/home/#header">значок состояния</a>; меняет его статус тома.</td></tr>
         <tr><td>Занято / Всего / Свободно</td><td>Все три значения, потому что «заполнено на 70%» и «свободно 13 ТБ» отвечают на разные вопросы.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Модель</b> - строка модели самого диска.</li>
       <li><b>Производитель и тип</b> - изготовитель и HDD это или SSD. Если NAS не смог определить производителя диска, показывается <b>Неизвестно</b>, а не догадка.</li>
       <li><b>Температура</b> с цветом по порогам ниже.</li>
-      <li><b>Вердикт SMART</b> - <b>SMART OK</b>, если самооценка диска в порядке.</li>
+      <li><b>Вердикт SMART</b> - <b>SMART: normal</b>, когда собственная оценка диска исправна, <b>SMART: abnormal</b>, когда нет.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Состояние дисков</div>
-      <h2>SMART и тест, который можно запустить</h2>
+      <h2>Как проверить состояние дисков Synology с телефона?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Числа за цветами</div>
       <h2>Пороги</h2>
-      <p class="lead">Здесь нет догадок о вашем оборудовании - это точки, в которых приложение меняет цвет и, где это уместно, значок состояния на главном экране.</p>
+      <p class="lead">Здесь нет ничего, что было бы догадкой о вашем оборудовании, - это точки, в которых приложение меняет цвет. Значок состояния на главном экране их не использует.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Показание</th><th>Янтарный при</th><th>Красный при</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Температура диска</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Температура системы</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Заполнение тома</td><td>80%</td><td>90%</td></tr>
-        <tr><td>Заряд ИБП</td><td>ниже 50%</td><td>ниже 20%</td></tr>
+        <tr><td>Заряд <a href="/ru/guide/glossary/#ups">UPS</a></td><td>ниже 50%</td><td>ниже 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Переключайтесь между &deg;C и &deg;F в <a href="/ru/guide/settings/#preferences">«Настройки &rsaquo; Единица температуры»</a>. Все температуры в приложении меняются сразу, включая те, что на главном экране и в виджетах.</div>
@@ -424,7 +435,7 @@
       <h2>Вопросы о хранилище</h2>
     </div>
     <details open><summary>Можно ли увидеть состояние SMART каждого диска?</summary><div class="body">Да. Подраздел «Состояние дисков» показывает все диски: модель, HDD это или SSD, ёмкость, температуру и вердикт SMART. Быстрый тест SMART на любом диске тоже можно запустить с телефона.</div></details>
-    <details><summary>Какая температура диска NAS считается слишком высокой?</summary><div class="body">Приложение окрашивает диск в янтарный цвет выше 45&deg;C и в красный выше 55&deg;C, а температуру системы - в янтарный выше 50&deg;C и в красный выше 60&deg;C. Эти же пороги влияют на значок состояния на главном экране.</div></details>
+    <details><summary>Какая температура диска NAS считается слишком высокой?</summary><div class="body">Приложение окрашивает диск в желтый при температуре выше 45&deg;C и в красный выше 55&deg;C, а температуру системы - в желтый выше 50&deg;C и в красный выше 60&deg;C. Значок состояния на главном экране этих порогов не использует; он следует собственным предупреждениям DSM о дисках и температуре.</div></details>
     <details><summary>Можно ли безопасно извлечь USB-диск из приложения?</summary><div class="body">Да, в подразделе «Внешние». Извлечение подтверждается тем, что диск действительно пропал из списка устройств, а не тем, что запрос принят. Диск, который форматируется или инициализируется, извлечь нельзя.</div></details>
     <details><summary>Можно ли создать или расширить том из приложения?</summary><div class="body">Нет. Создание, расширение и восстановление томов и пулов выполняются в Менеджере хранения DSM. Приложение сообщает, что происходит с вашим хранилищем, и позволяет выполнять действия с дисками, но не перестраивает массив с телефона.</div></details>
     <details><summary>Почему у диска в поле производителя указано «Неизвестно»?</summary><div class="body">Потому что NAS его не сообщил. Приложение показывает то, что ему сказали, а не выводит производителя из строки модели - это была бы догадка, выданная за факт.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Almacenamiento, RAID y SMART de Synology - Syno Manager" />
 <meta name="twitter:description" content="Volúmenes y pools de Synology con tipo de RAID y espacio libre, estado SMART y temperatura por disco, prueba SMART rápida y expulsión segura de USB y eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Una app independiente para monitorizar y gestionar un Synology NAS desde Android, iOS, macOS y Windows. Lecturas de sistema, almacenamiento y red en directo, control de Docker y del Centro de paquetes, vista en directo de Surveillance Station, Synology Photos y Drive, Hyper Backup y Active Backup, Download Station, Wake-on-LAN y un asistente en el dispositivo. Sin afiliación, aval ni patrocinio de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "es",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "¿Qué temperatura es demasiado alta para un disco de NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La app marca un disco en ámbar por encima de 45 grados C y en rojo por encima de 55 grados C, y la temperatura del sistema en ámbar por encima de 50 y en rojo por encima de 60. Esos umbrales también alimentan la insignia de estado de la pantalla de inicio, así que un disco caliente aparece ahí sin que tengas que buscarlo."
+        "text": "La app colorea un disco de ámbar por encima de 45°C y de rojo por encima de 55°C, y la temperatura del sistema de ámbar por encima de 50°C y de rojo por encima de 60°C. La insignia de salud de la pantalla de inicio no usa estos umbrales; sigue las advertencias propias de DSM sobre discos y temperatura."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "¿Puedo expulsar con seguridad un disco USB desde la app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, desde la subvista Externos. La expulsión se confirma porque el disco desaparece realmente de la lista de dispositivos, no porque se acepte la solicitud, así que un disco que dice haberse expulsado de verdad lo ha hecho. Un disco que se está formateando o inicializando no se puede expulsar."
+        "text": "Sí, desde la subvista Externos. La expulsión se confirma porque el disco desaparece realmente de la lista de dispositivos, no porque se acepte la solicitud. Un disco que se está formateando o inicializando no se puede expulsar."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. Crear, ampliar y reparar volúmenes y pools se hace en el Administrador de almacenamiento de DSM. La app informa de lo que hace tu almacenamiento y te deja actuar sobre los discos; no reestructura tu matriz desde un teléfono."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué un disco muestra Desconocido como fabricante?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque el NAS no informó de ninguno. La app muestra lo que se le dijo en lugar de deducir un fabricante a partir de la cadena del modelo, lo que sería una suposición presentada como un hecho."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/es/">Inicio</a> &rsaquo; <a href="/es/guide/">Guía de usuario</a> &rsaquo; Almacenamiento</div>
       <div class="eyebrow">Almacenamiento</div>
       <h1>Cada volumen, <span class="g">cada disco</span></h1>
-      <p>Tres subvistas: <b>Volúmenes &amp; pools</b> para capacidad y RAID, <b>Estado de los discos</b> para SMART y temperatura por disco, y <b>Externos</b> para todo lo que esté conectado en la parte trasera.</p>
+      <p>En Syno Manager, la pestaña Almacenamiento muestra cada volumen y cada disco, en tres subvistas: <b>Volúmenes &amp; grupos</b> para capacidad y <a href="/es/guide/glossary/#raid">RAID</a>, <b>Estado de discos</b> para <a href="/es/guide/glossary/#smart">SMART</a> y temperatura por disco, y <b>Externos</b> para todo lo conectado por detrás.</p>
     </div>
     <div class="hero-shot"><img alt="Volúmenes y discos de almacenamiento en Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Se muestra</th><th>Significado</th></tr></thead>
       <tbody>
-        <tr><td>Nombre del volumen</td><td>Tal como lo nombra DSM: <code>VOLUME_1</code>, y así sucesivamente.</td></tr>
-        <tr><td>Tipo de RAID</td><td>RAID 5, SHR, RAID 1, Basic: sea lo que sea el pool que hay debajo.</td></tr>
+        <tr><td>Nombre del volumen</td><td>Tal como lo nombra <a href="/es/guide/glossary/#dsm">DSM</a> - <code>VOLUME_1</code>, y así sucesivamente.</td></tr>
+        <tr><td>Tipo de RAID</td><td>RAID 5, <a href="/es/guide/glossary/#shr">SHR</a>, RAID 1, Basic - lo que sea realmente el grupo subyacente.</td></tr>
         <tr><td>Estado</td><td>El estado propio del volumen: <b>normal</b>, degradado, fallido. Una matriz degradada es lo único de esta pantalla que merece actuar hoy mismo.</td></tr>
         <tr><td>Número de discos</td><td>Cuántos discos físicos abarca el volumen.</td></tr>
-        <tr><td>Barra de uso</td><td>Verde en condiciones normales, ámbar por encima del 80% y rojo por encima del 90%. Son los mismos umbrales que usa la <a href="/es/guide/home/#header">insignia de estado</a>.</td></tr>
+        <tr><td>Barra de uso</td><td>Verde normalmente, ámbar por encima del 80% y rojo por encima del 90%. El uso no cambia la <a href="/es/guide/home/#header">insignia de salud</a>; el estado de un volumen sí.</td></tr>
         <tr><td>Usado / Total / Libre</td><td>Los tres, porque «70% lleno» y «13 TB libres» responden a preguntas distintas.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Modelo</b>: la cadena de modelo del propio disco.</li>
       <li><b>Fabricante y tipo</b>: el fabricante y si es HDD o SSD. Un disco cuyo fabricante el NAS no pudo identificar se muestra como <b>Desconocido</b> en lugar de adivinarlo.</li>
       <li><b>Temperatura</b>, coloreada según los umbrales de abajo.</li>
-      <li><b>Veredicto SMART</b>: <b>SMART OK</b> cuando la propia autoevaluación del disco es saludable.</li>
+      <li><b>Veredicto SMART</b> - <b>SMART: normal</b> cuando la autoevaluación del propio disco es sana, <b>SMART: anormal</b> cuando no lo es.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Estado de los discos</div>
-      <h2>SMART y una prueba que puedes iniciar</h2>
+      <h2>¿Cómo compruebo la salud de los discos de Synology desde el teléfono?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Los números detrás de los colores</div>
       <h2>Umbrales</h2>
-      <p class="lead">Nada de esto es una suposición sobre tu hardware: son los puntos en los que la app cambia un color y, cuando corresponde, la insignia de estado de la pantalla de inicio.</p>
+      <p class="lead">Nada de esto es una suposición sobre tu hardware - son los puntos en los que la app cambia un color. La insignia de salud de la pantalla de inicio no los usa.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Lectura</th><th>Ámbar en</th><th>Rojo en</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Temperatura del disco</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Temperatura del sistema</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Uso del volumen</td><td>80%</td><td>90%</td></tr>
-        <tr><td>Carga del SAI</td><td>por debajo del 50%</td><td>por debajo del 20%</td></tr>
+        <tr><td>Carga del <a href="/es/guide/glossary/#ups">UPS</a></td><td>por debajo del 50%</td><td>por debajo del 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Cambia entre &deg;C y &deg;F en <a href="/es/guide/settings/#preferences">Ajustes &rsaquo; Unidad de temperatura</a>. Todas las temperaturas de la app lo siguen al instante, incluidas las de la pantalla de inicio y las de los widgets.</div>
@@ -424,7 +435,7 @@
       <h2>Preguntas frecuentes sobre almacenamiento</h2>
     </div>
     <details open><summary>¿Puedo ver el estado SMART de cada disco?</summary><div class="body">Sí. La subvista Estado de los discos lista cada disco con su modelo, si es HDD o SSD, su capacidad, su temperatura y su veredicto SMART. También puedes iniciar una prueba SMART rápida en cualquier disco desde el teléfono.</div></details>
-    <details><summary>¿Qué temperatura es demasiado alta para un disco de NAS?</summary><div class="body">La app marca un disco en ámbar por encima de 45&deg;C y en rojo por encima de 55&deg;C, y la temperatura del sistema en ámbar por encima de 50&deg;C y en rojo por encima de 60&deg;C. Esos umbrales también alimentan la insignia de estado de la pantalla de inicio.</div></details>
+    <details><summary>¿Qué temperatura es demasiado alta para un disco de NAS?</summary><div class="body">La app colorea un disco de ámbar por encima de 45&deg;C y de rojo por encima de 55&deg;C, y la temperatura del sistema de ámbar por encima de 50&deg;C y de rojo por encima de 60&deg;C. La insignia de salud de la pantalla de inicio no usa estos umbrales; sigue las advertencias propias de DSM sobre discos y temperatura.</div></details>
     <details><summary>¿Puedo expulsar con seguridad un disco USB desde la app?</summary><div class="body">Sí, desde la subvista Externos. La expulsión se confirma porque el disco desaparece realmente de la lista de dispositivos, no porque se acepte la solicitud. Un disco que se está formateando o inicializando no se puede expulsar.</div></details>
     <details><summary>¿Puedo crear o ampliar un volumen desde la app?</summary><div class="body">No. Crear, ampliar y reparar volúmenes y pools se hace en el Administrador de almacenamiento de DSM. La app informa de lo que hace tu almacenamiento y te deja actuar sobre los discos; no reestructura tu matriz desde un teléfono.</div></details>
     <details><summary>¿Por qué un disco muestra Desconocido como fabricante?</summary><div class="body">Porque el NAS no informó de ninguno. La app muestra lo que se le dijo en lugar de deducir un fabricante a partir de la cadena del modelo, lo que sería una suposición presentada como un hecho.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última actualización: <time datetime="2026-12-06">6 de diciembre de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA y otros procesadores HDMI de HDFury a través de tu red: EDID, HDR, Dolby Vision, CEC y eARC, en iPhone, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> supervisa el SAI de tu red, de CyberPower, APC, Eaton o Tripp Lite: batería, autonomía, carga y voltaje en directo por SNMP o NUT, con una alerta en cuanto pasa a batería.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon y Marantz</a> es el mando a distancia de tu receptor AV: zonas, modos de sonido, Audyssey y HEOS, en iPhone, iPad, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> es una aplicación gratuita de Android para el Remote Two y el Remote 3: actividades, entidades, reproducción actual y widgets de la pantalla de inicio.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla tu proyector Epson por Wi-Fi con ESC/VP21 y PJLink: encendido, imagen, HDR, memoria de lente y corrección trapezoidal, en Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/es/">Inicio</a><a href="/es/guide/">Guía de usuario</a><a href="/es/guide/getting-started/">Primeros pasos</a><a href="/es/compatible-nas/">Compatibilidad</a><a href="/es/best-synology-nas-app/">Por qué cambiar</a><a href="/es/synology-app-for-iphone/">iPhone & iPad</a><a href="/es/synology-app-for-android/">Android</a><a href="/es/synology-app-for-mac-windows/">Mac & Windows</a><a href="/es/ds-finder-alternative/">vs DS finder</a><a href="/es/help/">Ayuda</a><a href="/es/privacy/">Privacidad</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Informar de un error</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versión: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS y Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager es una app independiente y no está afiliada, respaldada ni patrocinada por Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station y QuickConnect son marcas registradas de Synology Inc.</p>
   </div>
 </footer>

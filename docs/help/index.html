@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Help & Troubleshooting for Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Connection timeouts, certificate errors, 2FA, missing tabs, blank photo tiles, cameras failing away from home and stale widgets - what each one means." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager says connection timeout. What does that mean?",
+      "name": "It says the connection timed out. What does that mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That nothing answered at the address and port you gave. The credentials were never tried. Check that HTTPS matches the port - 5001 with HTTPS on, 5000 with it off - that the phone is on a network that can reach the NAS, and that DSM's own web interface loads in the phone's browser at the same address."
+        "text": "That nothing answered at the address and port you gave - the credentials were never tried. Check that HTTPS matches the port, that the phone is on a network that can reach the NAS, and that DSM's own web interface loads in the phone's browser at the same address."
       }
     },
     {
       "@type": "Question",
-      "name": "Why does the app say invalid credentials when my password is right?",
+      "name": "Why does it say no such account or incorrect password when my password is right?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because the NAS answered and refused the sign-in. Check for a typo, check whether the account uses two-factor authentication - the 2FA toggle has to be on - and check DSM's auto-block list under Control Panel, Security, Account, in case repeated attempts have blocked your phone's address."
+        "text": "Because the NAS answered and refused the sign-in. Check for a typo, check whether the account uses 2FA, and check DSM's auto-block list in case repeated attempts have blocked your phone's address."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Why can I not see a tab I expect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Either the package behind it is not installed on that NAS, or the sub-view is hidden. The app reads what your NAS can do when it connects, so a package installed since then needs a refresh - pull down, or reopen the app."
+        "text": "Either the package behind it is not installed, or the sub-view is hidden. A package installed since you connected needs a refresh - pull down, or reopen the app."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "My cameras work at home but not away.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Turn on Tunnel camera live view through DSM port in the NAS's configuration. With it off, live view connects straight to RTSP on port 554, which is usually not reachable from outside your network."
+        "text": "Turn on Tunnel camera live view through DSM port. With it off, live view wants RTSP on port 554, which is usually not reachable from outside."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "My photos show as blank tiles.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On DSM 7.2.2 and later the NAS stops building previews for HEIC files, and Syno Manager decodes those on the device instead. If older non-HEIC photos are also blank, the NAS's thumbnails are genuinely missing - use re-index on the Photos screen and let the NAS rebuild them."
+        "text": "HEIC photos are decoded on the device because DSM 7.2.2+ no longer builds previews for them. If older photos are blank too, use re-index on the Photos screen."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Why is my widget showing old numbers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because Android and iOS decide when a widget may refresh, and both ration it to save battery. Each widget shows when its data was captured for exactly this reason. Opening the app is the surest way to refresh it."
+        "text": "Because the operating system decides when a widget may refresh. Each widget shows when its data was captured for exactly that reason; opening the app is the surest refresh."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/">Home</a> &rsaquo; Help</div>
     <div class="eyebrow">Help</div>
     <h1>When something <span class="g">is not right</span></h1>
-    <p>Most problems fall into one of a handful of shapes. Each one below says what the symptom actually means, which is usually the fastest route to the fix.</p>
+    <p>Most Syno Manager problems fall into one of a handful of shapes. Each one below says what the symptom actually means, which is usually the fastest route to the fix.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Connection</div>
-      <h2>"Connection timeout"</h2>
+      <h2>"The connection timed out"</h2>
       <p class="lead">This means <b>nothing answered</b>. Your credentials were never tried, so the problem is the address, the port, or the network - never the password.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Check DSM's firewall.</b> Control Panel &rsaquo; Security &rsaquo; Firewall - a rule allowing only certain addresses will block a phone that is not one of them.</li>
       <li><b>Check the NAS is awake.</b> A sleeping NAS does not answer. <a href="/guide/wake-on-lan/">Wake it</a> first.</li>
     </ol>
+    <p style="margin-top:18px">Every message the app shows when a connection fails, with the check that fixes it: <a href="/guide/cannot-connect/">The app cannot connect to your NAS</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Sign-in</div>
-      <h2>"Invalid credentials" or a certificate error</h2>
+      <h2>"No such account or incorrect password" or a certificate error</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Message</th><th>What it means</th><th>Fix</th></tr></thead>
       <tbody>
-        <tr><td>Invalid credentials</td><td>The NAS answered and refused the sign-in. Address and port are right.</td><td>Check the username and password. Check whether the account uses 2FA - the toggle has to be on. Check DSM's auto-block list under <b>Control Panel &rsaquo; Security &rsaquo; Account</b> in case failed attempts have blocked your address.</td></tr>
+        <tr><td>No such account or incorrect password</td><td>The NAS answered and refused the sign-in. Address and port are right.</td><td>Check the username and password. Check whether the account uses 2FA - the toggle has to be on. Check DSM's auto-block list under <b>Control Panel &rsaquo; Security &rsaquo; Account</b> in case failed attempts have blocked your address.</td></tr>
         <tr><td>Certificate error</td><td>HTTPS is on and certificate verification is also on, against a self-signed certificate.</td><td>Turn <b>Verify SSL Certificate</b> off. Most DiskStations present a self-signed certificate; the connection stays encrypted either way.</td></tr>
         <tr><td>2FA required</td><td>The account uses two-factor authentication and the toggle is off.</td><td>Turn on <b>Two-Factor Authentication (2FA)</b> in the NAS's configuration and reconnect.</td></tr>
         <tr><td>2FA codes rejected</td><td>Usually a clock, not a code.</td><td>Codes are derived from the current time. Check the phone's clock and the NAS's - the NAS's time source is on the home screen's quick-stats row.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Common questions</div>
       <h2>Troubleshooting FAQ</h2>
     </div>
-    <details open><summary>It says connection timeout. What does that mean?</summary><div class="body">That nothing answered at the address and port you gave - the credentials were never tried. Check that HTTPS matches the port, that the phone is on a network that can reach the NAS, and that DSM's own web interface loads in the phone's browser at the same address.</div></details>
-    <details><summary>Why does it say invalid credentials when my password is right?</summary><div class="body">Because the NAS answered and refused the sign-in. Check for a typo, check whether the account uses 2FA, and check DSM's auto-block list in case repeated attempts have blocked your phone's address.</div></details>
+    <details open><summary>It says the connection timed out. What does that mean?</summary><div class="body">That nothing answered at the address and port you gave - the credentials were never tried. Check that HTTPS matches the port, that the phone is on a network that can reach the NAS, and that DSM's own web interface loads in the phone's browser at the same address.</div></details>
+    <details><summary>Why does it say no such account or incorrect password when my password is right?</summary><div class="body">Because the NAS answered and refused the sign-in. Check for a typo, check whether the account uses 2FA, and check DSM's auto-block list in case repeated attempts have blocked your phone's address.</div></details>
     <details><summary>Why can I not see a tab I expect?</summary><div class="body">Either the package behind it is not installed, or the sub-view is hidden. A package installed since you connected needs a refresh - pull down, or reopen the app.</div></details>
     <details><summary>My cameras work at home but not away.</summary><div class="body">Turn on Tunnel camera live view through DSM port. With it off, live view wants RTSP on port 554, which is usually not reachable from outside.</div></details>
     <details><summary>My photos show as blank tiles.</summary><div class="body">HEIC photos are decoded on the device because DSM 7.2.2+ no longer builds previews for them. If older photos are blank too, use re-index on the Photos screen.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Pemantau Jaringan, VPN &amp; DDNS Synology - Syno Manager" />
 <meta name="twitter:description" content="Throughput langsung per antarmuka, koneksi aktif dan IP terblokir, layanan DSM yang bisa diaktifkan, profil klien VPN, dan DDNS dengan alamat publik Anda." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Aplikasi independen untuk memantau dan mengelola NAS Synology dari Android, iOS, macOS, dan Windows. Pembacaan sistem, penyimpanan, dan jaringan secara langsung, kontrol Docker dan Package Center, tampilan langsung Surveillance Station, Synology Photos dan Drive, Hyper Backup dan Active Backup, Download Station, Wake-on-LAN, dan asisten di perangkat. Tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "id",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Apakah aplikasi menampilkan alamat IP mana yang diblokir?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ya. Sub-tampilan Koneksi menampilkan kebijakan blokir otomatis - berapa kali percobaan gagal dalam berapa lama - dan daftar alamat yang sedang diblokir, dilipat di balik jumlahnya agar seratus entri tidak menutupi sisa layar."
+        "text": "Ya. Sub-tampilan Koneksi menampilkan kebijakan blokir otomatis dan daftar alamat yang sedang diblokir, dilipat di balik jumlahnya agar seratus entri tidak menutupi sisa layar."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Bisakah saya tahu apakah VPN saya terhubung?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aplikasi menampilkan profil klien VPN yang dimiliki NAS Anda dan memungkinkan Anda meminta NAS untuk menghubungkan atau memutus salah satunya. Aplikasi tidak menyatakan mana yang aktif, karena catatan DSM yang dibacanya tidak memiliki kolom status. Mengatakan sebaliknya sama saja dengan mengarang pembacaan."
+        "text": "Aplikasi menampilkan profil klien VPN yang dimiliki NAS Anda dan memungkinkan Anda meminta NAS untuk menghubungkan atau memutus salah satunya. Aplikasi tidak menyatakan mana yang aktif, karena catatan DSM yang dibacanya tidak memiliki kolom status. Halaman Jaringan DSM adalah tempat yang tahu jawabannya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mengapa IP publik saya berbeda dari yang ditampilkan sebuah situs web?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karena ini adalah alamat yang dimiliki koneksi NAS Anda, dibaca melalui DSM. Jika ponsel Anda memakai data seluler, alamatnya berbeda. Keduanya adalah jaringan yang berbeda dan kedua pembacaan itu benar."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; <a href="/id/guide/">Panduan Pengguna</a> &rsaquo; Jaringan</div>
       <div class="eyebrow">Jaringan</div>
       <h1>Apa yang sedang <span class="g">masuk dan keluar</span></h1>
-      <p>Lima sub-tampilan: throughput <b>Jaringan</b> langsung, <b>Koneksi</b> dengan blokir otomatis, <b>Layanan</b> yang bisa diaktifkan atau dinonaktifkan, profil <b>VPN</b>, dan <b>DDNS</b> dengan alamat publik Anda.</p>
+      <p>Di Syno Manager, tab Jaringan menampilkan apa yang keluar masuk NAS Anda, dalam lima sub-tampilan: throughput <b>Jaringan</b> langsung, <b>Koneksi</b> dengan <a href="/id/guide/glossary/#auto-block">blokir otomatis</a>, <b>Layanan</b> yang bisa Anda aktifkan atau matikan, profil <b>VPN</b>, dan <b>DDNS</b> dengan alamat publik Anda.</p>
     </div>
     <div class="hero-shot"><img alt="Throughput jaringan langsung per antarmuka" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Layanan</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; IP eksternal</a></li>
+      <li><a href="#if-it-fails">Jika tidak berfungsi</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Di aplikasi:</b> <span class="path">Lainnya &rsaquo; Jaringan &rsaquo; Jaringan</span>, <span class="path">Lainnya &rsaquo; Jaringan &rsaquo; Koneksi</span>, <span class="path">Lainnya &rsaquo; Jaringan &rsaquo; Layanan</span>, <span class="path">Lainnya &rsaquo; Jaringan &rsaquo; VPN</span>, <span class="path">Lainnya &rsaquo; Jaringan &rsaquo; DDNS</span>. Tab yang tidak ada di bilah bawah Anda ada di bawah Lainnya.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Jaringan</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Ditampilkan</th><th>Arti</th></tr></thead>
       <tbody>
-        <tr><td>Nama dan kecepatan antarmuka</td><td>Nama yang digunakan DSM dan kecepatan hasil negosiasinya - <code>bond0 (20 Gbps)</code> untuk gabungan dua port, misalnya.</td></tr>
+        <tr><td>Nama dan kecepatan antarmuka</td><td>Nama yang dipakai <a href="/id/guide/glossary/#dsm">DSM</a> dan kecepatan hasil negosiasinya - <code>bond0 (20 Gbps)</code> untuk agregat dua port, misalnya.</td></tr>
         <tr><td>Alamat</td><td>IP yang saat ini dipegang antarmuka.</td></tr>
         <tr><td>Indikator LIVE</td><td>Hijau selama angka-angkanya diperbarui.</td></tr>
         <tr><td>Unduh / Unggah</td><td>Throughput saat ini, masing-masing dengan grafik bergulir di bawahnya sehingga lonjakan sesaat bisa dibedakan dari lalu lintas yang berkelanjutan.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Segarkan</b> membaca ulang apa yang saat ini dipegang DSM.</li>
           <li><b>Perbarui sekarang</b> meminta NAS mempublikasikan alamatnya lagi - sama seperti tombol bawaan DSM.</li>
         </ul>
-        <div class="note"><b>Setiap bagian gagal sendiri-sendiri.</b> Penyedia DDNS yang sedang down tidak ikut menggagalkan pembacaan IP publik, dan IP yang tidak terbaca tidak mengosongkan status hostname. Dua pembacaan, dua vonis.</div>
+        <div class="note"><b>Tiap bagian gagal sendiri-sendiri.</b> Penyedia <a href="/id/guide/glossary/#ddns">DDNS</a> yang mati tidak membawa pembacaan IP publik bersamanya, dan IP yang tidak terbaca tidak mengosongkan status nama host. Dua pembacaan, dua vonis.</div>
         <div class="note" style="margin-top:14px"><b>Yang dilaporkan adalah apa yang disimpan DSM, bukan uji langsung.</b> Aplikasi tidak me-resolve hostname Anda sendiri untuk memeriksa apakah mengarah ke Anda. Penyedia yang menjawab permintaan tidak membuktikan bahwa record Anda benar, jadi aplikasi meneruskan vonis DSM sendiri, bukan mengarang vonis kedua.</div>
       </div>
       <img alt="DDNS dan IP eksternal, dengan alamat publik dan hostname disamarkan" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Pemecahan masalah</div>
+      <h2>Jika tidak berfungsi</h2>
+    </div>
+    <ul>
+      <li>Antarmuka yang Anda harapkan tidak punya kartu: aplikasi menampilkan antarmuka yang dilaporkan DSM, jadi periksa apakah antarmuka itu aktif di DSM pada Panel Kontrol &rsaquo; Jaringan.</li>
+      <li>Sebuah tampilan tidak ada: paketnya belum terpasang, dipasang setelah Anda terhubung (tarik ke bawah untuk menyegarkan), atau disembunyikan di menu &#8942; tab &rsaquo; Sesuaikan tampilan. Lihat <a href="/id/help/#missing">Bantuan</a>.</li>
+      <li>Tidak ada yang termuat sama sekali: aplikasi tidak bisa menjangkau NAS. Ikuti <a href="/id/guide/cannot-connect/">Aplikasi tidak bisa terhubung ke NAS Anda</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Pertanyaan umum</div>
       <h2>FAQ Jaringan</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Terakhir diperbarui <time datetime="2026-12-06">6 Desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath untuk HDFury</a> mengendalikan VRRooM, VERTEX2, DIVA, dan prosesor HDMI HDFury lainnya melalui jaringan Anda: EDID, HDR, Dolby Vision, CEC, dan eARC, di iPhone, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> memantau UPS di jaringan Anda, dari CyberPower, APC, Eaton, atau Tripp Lite: baterai, perkiraan waktu operasi, beban, dan tegangan secara langsung lewat SNMP atau NUT, dengan peringatan begitu perangkat beralih ke baterai.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro untuk Denon dan Marantz</a> adalah remote untuk receiver AV Anda: zona, mode suara, Audyssey, dan HEOS, di iPhone, iPad, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote untuk Unfolded Circle</a> adalah aplikasi Android gratis untuk Remote Two dan Remote 3: aktivitas, entitas, sedang diputar, dan widget layar utama.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot untuk Epson</a> mengendalikan proyektor Epson Anda lewat Wi-Fi dengan ESC/VP21 dan PJLink: daya, gambar, HDR, memori lensa, dan keystone, di Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/id/">Beranda</a><a href="/id/guide/">Panduan Pengguna</a><a href="/id/guide/getting-started/">Memulai</a><a href="/id/compatible-nas/">Kompatibilitas</a><a href="/id/best-synology-nas-app/">Mengapa beralih</a><a href="/id/synology-app-for-iphone/">iPhone & iPad</a><a href="/id/synology-app-for-android/">Android</a><a href="/id/synology-app-for-mac-windows/">Mac & Windows</a><a href="/id/ds-finder-alternative/">vs DS finder</a><a href="/id/help/">Bantuan</a><a href="/id/privacy/">Privasi</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Laporkan bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Rilis terbaru: Syno Manager <span class="release-version">3.9.1</span> untuk <span class="release-os">Android, iOS, macOS dan Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager adalah aplikasi independen dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, dan QuickConnect adalah merek dagang Synology Inc.</p>
   </div>
 </footer>

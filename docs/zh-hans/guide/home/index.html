@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="手机上的 Synology NAS 仪表盘 - Syno Manager" />
 <meta name="twitter:description" content="Syno Manager 主屏幕：指出原因的健康徽章、快速统计行，以及所有仪表盘卡片，均可重新排序、折叠或隐藏。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "健康徽章究竟是什么意思？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "它是应用能读取到的所有内容的汇总：硬盘 SMART 状态、存储空间使用率、系统温度、UPS 电量、风扇状态和平均负载。点按它，它会告诉你是其中哪一项导致的，而不只是说“警告”。读不到某项内容时，徽章会如实说明，而不是在读取失败的情况下显示健康的对勾。"
+        "text": "它综合四项内容：DSM 自身的系统健康状态、每块硬盘的状态和 SMART 结果、每个存储卷的状态，以及 DSM 的系统温度警告。点按它，它会告诉你是其中哪一项造成的，而不是只说 Warning。如果应用无法连接到 NAS，标题栏会直接这样说明，而不是显示一个结论。"
       }
     },
     {
       "@type": "Question",
-      "name": "能选择主屏幕上显示哪些卡片吗？",
+      "name": "能选择显示哪些卡片吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。点按左上角的铅笔进入“编辑仪表盘”，然后拖动排序，点按红色减号移除卡片，用“添加”找回，用“重置”恢复默认值，用“完成”结束。你的 NAS 没有运行的服务，其卡片永远不会提供。"
+        "text": "可以。点按铅笔进入“编辑仪表盘”，然后拖动排序，点按红色减号移除，用“添加”找回，用“重置”恢复默认值，用“完成”结束。你的 NAS 没有运行的服务，其卡片永远不会提供。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "折叠的卡片会一直保持折叠吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "会。折叠状态按视图记住，关闭应用后依然保留。折叠的行仍带有形状各异的状态图标：对勾、三角形、叉号、表示未知的短横线、加载时的沙漏，因此即使分不清红绿的人也能正确理解。"
+        "text": "会，按视图记住，关闭应用后依然保留。折叠的行仍带有形状各异的状态图标，因此不依赖颜色也能正确理解。"
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "不同的 NAS 可以有不同的主屏幕吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。布局、顺序和折叠状态只在这台设备上保存一份，并应用于你添加的每一台 NAS。"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "在主屏幕上执行返回会怎样？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "应用会询问“退出 Syno Manager？”，并提供“留下”和“退出应用”，而不是直接关闭。其他每个界面都有返回箭头，在那里执行返回手势或按返回键，只会返回上一页。"
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "重新排序、移除、重置",
+  "inLanguage": "zh-Hans",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "按住手柄拖动卡片即可移动。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "点按红色减号即可把卡片从仪表盘上拿掉。它没有被删除，只是被隐藏。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "添加会打开你已移除的卡片列表，让你把其中一张放回去。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "重置恢复默认的卡片集和顺序。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "完成退出编辑模式。布局会随时保存。"
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 主屏幕</div>
       <div class="eyebrow">主屏幕</div>
       <h1>整台 NAS，<span class="g">一屏尽览</span></h1>
-      <p>标题栏指出问题所在，一行显示你最常查看的五个数据，下面是一组可以重新排序、折叠或关闭的卡片。它会按你离开时的样子打开。</p>
+      <p>Syno Manager 的主屏幕一次呈现整台 NAS：一个指出问题所在的健康标题栏、一排你最常查看的五个数字，以及一组可以重新排序、折叠或关闭的卡片。它打开时保持你上次离开的样子。</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager 主屏幕" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>它综合考量什么</h3>
         <ul class="plain">
-          <li><b>硬盘健康</b>：每块硬盘的 SMART 状态。</li>
-          <li><b>存储空间使用率</b>：超过 80% 为琥珀色，超过 90% 为红色。</li>
-          <li><b>系统温度</b>：超过 50&deg;C 为琥珀色，超过 60&deg;C 为红色。</li>
-          <li><b>硬盘温度</b>：超过 45&deg;C 为琥珀色，超过 55&deg;C 为红色。</li>
-          <li>连接了 UPS 时的 <b>UPS 电量</b>。</li>
-          <li><b>风扇状态</b>，以及相对于核心数的<b>平均负载</b>。</li>
+          <li><b>DSM 自身的健康状态</b>：状态为 critical、crashed 或 failed 时变红；任何不是 normal 的状态都会变为琥珀色。</li>
+          <li><b>硬盘健康</b>：<a href="/zh-hans/guide/glossary/#dsm">DSM</a> 标记为 critical 的硬盘，或 <a href="/zh-hans/guide/glossary/#smart">SMART</a> 结果即将失败的硬盘，会变红；处于 warning 的硬盘会变为琥珀色。</li>
+          <li><b>存储卷状态</b>：存储卷崩溃，或被 DSM 判定为处于危险中，会变红；存储卷降级会变为琥珀色。</li>
+          <li><b>系统温度</b>：DSM 发出自身的温度警告时为琥珀色。</li>
         </ul>
       </div>
       <div>
         <h3>它不会做的事</h3>
-        <p style="color:var(--steel)">它不会在读取失败的数据上显示健康的对勾。如果应用连不上 NAS，或某个值缺失，标题栏会如实说明<b>这一点</b>，即正在加载或无法连接，而不是悄悄把缺失的数字当作良好。</p>
+        <p style="color:var(--steel)">存储卷使用量、硬盘温度、<a href="/zh-hans/guide/glossary/#ups">UPS</a> 电量、风扇和负载不属于该结论；它们只给各自的卡片着色。如果应用仍在加载或无法连接到 NAS，标题栏会说明<b>这一点</b>，而不是显示一个结论。</p>
         <div class="note"><b>它也能折叠。</b>标题栏是屏幕上最高的元素，它和其他一切一样可以折叠。折叠后，它仍会报告自己的真实状态：读取到的健康状况、仍在加载，或无法连接 NAS。</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>读数</th><th>它告诉你什么</th></tr></thead>
       <tbody>
         <tr><td>温度</td><td>系统温度，按你的<a href="/zh-hans/guide/settings/#preferences">偏好</a>以 &deg;C 或 &deg;F 显示。温度升高时颜色会先变琥珀色，再变红色。</td></tr>
-        <tr><td>散热</td><td>NAS 实际所处的风扇转速模式：全速、凉爽或安静。可在<a href="/zh-hans/guide/system/#cooling">系统</a>中更改。</td></tr>
+        <tr><td>散热</td><td>NAS 实际所处的风扇转速模式：Full、Cool 或 Quiet。可在 <a href="/zh-hans/guide/system/#cooling">System</a> 中更改。</td></tr>
         <tr><td>会话</td><td>DSM 当前持有多少个连接。点进<a href="/zh-hans/guide/network/#connections">活动连接</a>可以看到它们是谁。</td></tr>
         <tr><td>运行时间</td><td>NAS 自上次启动以来已过去多久。</td></tr>
         <tr><td>时间</td><td>NAS 自己的时钟以及它同步所用的时间源。时钟出现偏差的 NAS 会导致双重验证码失效，也会让日志时间戳出错。</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>卡片</th><th>显示内容</th><th>打开</th></tr></thead>
       <tbody>
         <tr><td>系统</td><td>CPU 和 RAM 仪表，并细分出用户占用部分。</td><td><a href="/zh-hans/guide/system/">系统健康</a></td></tr>
-        <tr><td>存储</td><td>每个存储空间，附 RAID 类型、使用率进度条、已用和可用空间。</td><td><a href="/zh-hans/guide/storage/">存储空间 &amp; 存储池</a></td></tr>
+        <tr><td>存储</td><td>每个存储卷及其 <a href="/zh-hans/guide/glossary/#raid">RAID</a> 类型、使用率条、已用和可用空间。</td><td><a href="/zh-hans/guide/storage/">存储空间 &amp; 存储池</a></td></tr>
         <tr><td>网络</td><td>主网络接口上的实时下载和上传，附带迷你趋势图。</td><td><a href="/zh-hans/guide/network/">网络</a></td></tr>
         <tr><td>资源监控</td><td>滚动显示的 CPU、内存和磁盘 I/O 图表。</td><td><a href="/zh-hans/guide/system/#resources">资源</a></td></tr>
         <tr><td>硬盘健康</td><td>每块硬盘的 SMART 状态和温度。</td><td><a href="/zh-hans/guide/storage/#disk-health">硬盘健康</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>监控</td><td>总共多少个摄像头，其中多少个在线。</td><td><a href="/zh-hans/guide/media/#cameras">摄像头</a></td></tr>
         <tr><td>Photos</td><td>图库大小和相册数量。</td><td><a href="/zh-hans/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive 和团队文件夹。</td><td><a href="/zh-hans/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>备份</td><td>Hyper Backup 任务，附大小和下次运行时间。</td><td><a href="/zh-hans/guide/backup/">备份</a></td></tr>
+        <tr><td>备份</td><td><a href="/zh-hans/guide/glossary/#hyper-backup">Hyper Backup</a> 任务，含大小和下次运行时间。</td><td><a href="/zh-hans/guide/backup/">备份</a></td></tr>
         <tr><td>Active Backup</td><td>Active Backup for Business 下的设备和任务。</td><td><a href="/zh-hans/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>进行中的下载，附速度和进度。</td><td><a href="/zh-hans/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/zh-hans/guide/glossary/#download-station">Download Station</a></td><td>进行中的下载，附速度和进度。</td><td><a href="/zh-hans/guide/downloads/">Download Station</a></td></tr>
         <tr><td>任务计划程序</td><td>已启用与已禁用的任务数，以及接下来几个要运行的任务。</td><td><a href="/zh-hans/guide/control-panel/#tasks">任务</a></td></tr>
         <tr><td>UPS 状态</td><td>型号、电量、预计续航时间，以及是否在线。</td><td><a href="/zh-hans/guide/control-panel/#ups">电源</a></td></tr>
-        <tr><td>DDNS &amp;外部 IP</td><td>你的公网地址和 NAS 发布的主机名，附带刷新。</td><td><a href="/zh-hans/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>日志中心</td><td>最近的系统日志条目，只读取一次，附带刷新按钮。</td><td><a href="/zh-hans/guide/system/#logs">日志</a></td></tr>
+        <tr><td><a href="/zh-hans/guide/glossary/#ddns">DDNS</a> &amp; External IP</td><td>你的公网地址和 NAS 发布的主机名，附带刷新。</td><td><a href="/zh-hans/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/zh-hans/guide/glossary/#log-center">日志中心</a></td><td>最近的系统日志条目，只读取一次，附带刷新按钮。</td><td><a href="/zh-hans/guide/system/#logs">日志</a></td></tr>
         <tr><td>共享文件夹</td><td>共享名称、所在存储空间，以及是否带有 ACL。</td><td><a href="/zh-hans/guide/files/#shares">共享文件夹</a></td></tr>
         <tr><td>活动连接</td><td>谁已登录、来自哪里、通过哪种协议。</td><td><a href="/zh-hans/guide/network/#connections">连接</a></td></tr>
         <tr><td>服务</td><td>运行中与已停止的 DSM 服务。</td><td><a href="/zh-hans/guide/network/#services">服务</a></td></tr>
         <tr><td>用户</td><td>DSM 账户及其状态。</td><td><a href="/zh-hans/guide/control-panel/#users">用户</a></td></tr>
         <tr><td>文件浏览器</td><td>进入 File Station 的入口。</td><td><a href="/zh-hans/guide/files/">File Station</a></td></tr>
         <tr><td>USB 设备 / 外部存储</td><td>已连接的 USB 和 eSATA 设备，支持安全弹出。</td><td><a href="/zh-hans/guide/storage/#external">外部</a></td></tr>
-        <tr><td>VPN</td><td>NAS 上配置的 VPN 客户端配置文件。</td><td><a href="/zh-hans/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/zh-hans/guide/glossary/#vpn">VPN</a></td><td>NAS 上配置的 VPN 客户端配置文件。</td><td><a href="/zh-hans/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>通知</td><td>DSM 设置的通知方式：推送、电子邮件、短信。</td><td>通知设置</td></tr>
         <tr><td>Note Station / Office / Contacts</td><td>笔记本、文档和通讯录。</td><td><a href="/zh-hans/guide/files/">文件</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>完成</b>退出编辑模式。布局会随时保存。</li>
         </ol>
         <div class="note"><b>编辑时卡片仍在工作。</b>在编辑模式下它们仍显示实时数据，而不是变成灰色方块，让你能看清自己在移动什么。进入编辑模式时仍在获取数据的卡片，可能会短暂显示为空，那是数据还在获取，而不是卡片本身的问题。</div>
-        <div class="note" style="margin-top:14px"><b>按 NAS，而不是按应用。</b>你添加的每台 NAS 都保留自己的布局，因此媒体服务器和备份目标不必看起来一样。</div>
+        <div class="note" style="margin-top:14px"><b>所有 NAS 共用一种布局。</b>你排列好的仪表板保存在这台设备上，你添加的每一台 NAS 打开时都使用它。</div>
       </div>
       <img alt="“编辑仪表盘”模式，带工具栏、拖动手柄和移除按钮" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">保持最新</div>
       <h2>刷新的频率</h2>
-      <p class="lead">实时读数按你在<a href="/zh-hans/guide/settings/#preferences">设置 &rsaquo; 轮询间隔</a>中设定的计时器轮询：系统数值使用较短的间隔，存储使用较长的间隔，因为存储空间的使用率不会每五秒就变一次，而且查询会消耗电量。</p>
+      <p class="lead">实时读数按固定计时器刷新：CPU、内存和网络每五秒一次，系统状态和存储每三十秒一次，因为存储卷使用量不会每五秒变化一次，而且频繁询问会消耗电量。</p>
     </div>
     <ul class="plain">
-      <li><b>下拉刷新</b>可一次性刷新全部内容，无论间隔设成了多少。</li>
+      <li><b>下拉刷新</b>可一次刷新所有内容，无需等待计时器。</li>
       <li><b>日志不会轮询。</b>日志中心卡片只读取一次，并带有刷新按钮，而不是无论你是否在看，都按计时器反复读取。</li>
-      <li><b>在后台时轮询会停止。</b>应用不在屏幕上时，不会消耗你的电量。</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>在主屏幕之后的任何位置</b>，返回都会上一页，与应用栏中返回箭头的去向相同。</li>
       <li><b>在主屏幕本身</b>，返回手势或返回键会询问<b>退出 Syno Manager？</b>，并提供<b>留下</b>和<b>退出应用</b>，而不是直接关闭。</li>
+      <li><b>要直接跳到某项设置或某个视图</b>，请点按 Home 顶部的 <b>Search settings and pages</b> 框，或任意标签页顶栏中的搜索图标。<a href="/zh-hans/guide/search/">Search</a> 介绍了它能找到什么以及如何处理拼写错误。</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">常见问题</div>
       <h2>主屏幕常见问题</h2>
     </div>
-    <details open><summary>健康徽章究竟是什么意思？</summary><div class="body">它是应用能读取到的所有内容的汇总：硬盘 SMART 状态、存储空间使用率、系统温度、UPS 电量、风扇状态和平均负载。点按它，它会告诉你是其中哪一项导致的，而不只是说“警告”。读不到某项内容时，徽章会如实说明，而不是在读取失败的情况下显示健康的对勾。</div></details>
+    <details open><summary>健康徽章究竟是什么意思？</summary><div class="body">它综合四项内容：DSM 自身的系统健康状态、每块硬盘的状态和 SMART 结果、每个存储卷的状态，以及 DSM 的系统温度警告。点按它，它会告诉你是其中哪一项造成的，而不是只说 Warning。如果应用无法连接到 NAS，标题栏会直接这样说明，而不是显示一个结论。</div></details>
     <details><summary>能选择显示哪些卡片吗？</summary><div class="body">可以。点按铅笔进入“编辑仪表盘”，然后拖动排序，点按红色减号移除，用“添加”找回，用“重置”恢复默认值，用“完成”结束。你的 NAS 没有运行的服务，其卡片永远不会提供。</div></details>
     <details><summary>折叠的卡片会一直保持折叠吗？</summary><div class="body">会，按视图记住，关闭应用后依然保留。折叠的行仍带有形状各异的状态图标，因此不依赖颜色也能正确理解。</div></details>
     <details><summary>为什么我想要的卡片没有出现？</summary><div class="body">要么是在“编辑仪表盘”中被关闭了，要么是你的 NAS 没有运行它背后的服务。NAS 支持的每张卡片默认都是开启的，所以如果缺少一张你从没动过的卡片，就说明对应的套件没有安装。</div></details>
-    <details><summary>不同的 NAS 可以有不同的主屏幕吗？</summary><div class="body">可以。布局、顺序和折叠状态按 NAS 分别保存，因此每台设备都会按你排好的样子打开。</div></details>
+    <details><summary>不同的 NAS 可以有不同的主屏幕吗？</summary><div class="body">不会。布局、顺序和折叠状态只在这台设备上保存一份，并应用于你添加的每一台 NAS。</div></details>
     <details><summary>在主屏幕上执行返回会怎样？</summary><div class="body">应用会询问“退出 Syno Manager？”，并提供“留下”和“退出应用”，而不是直接关闭。其他每个界面都有返回箭头，在那里执行返回手势或按返回键，只会返回上一页。</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="按顺序完成设置">按顺序设置，共 5 步中的第 3 步：你的第一个仪表板。<a href="/zh-hans/guide/getting-started/#form">&larr; 上一步：添加你的 NAS</a> &nbsp; <a href="/zh-hans/guide/remote-access/">下一步设置：离开家时 &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

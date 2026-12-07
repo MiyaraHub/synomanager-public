@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Koble til Synology NAS-en din - oppsett av Syno Manager" />
 <meta name="twitter:description" content="Legg til Synology NAS-en din på under ett minutt: adresse og port, HTTPS og selvsignerte sertifikater, QuickConnect, 2FA, og hva du gjør når den ikke kobler." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "nb",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Hva trenger jeg for å bruke Syno Manager?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "En Synology NAS med DSM 7.0 eller nyere, en DSM-konto på den, og en enhet med Android 7+, iOS 16+, macOS 11+ eller Windows. Ingenting må installeres på NAS-en - appen bruker DSMs egne API-er, som allerede finnes der."
+        "text": "En Synology NAS som kjører DSM 7.0 eller nyere, en DSM-konto på den og en enhet med Android 7+, iOS 16+, macOS 12+ eller Windows. Ingenting må installeres på NAS-en - appen bruker DSMs egne API-er, som allerede er der."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Det står tidsavbrudd for tilkoblingen. Hva nå?",
+      "name": "Det står at tilkoblingen fikk tidsavbrudd. Hva nå?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Den meldingen betyr at appen aldri fikk svar, noe som nesten alltid skyldes adressen, porten eller nettverket telefonen er på. Sjekk at HTTPS stemmer med porten, at telefonen er på samme nettverk som NAS-en hvis du bruker en lokal IP, og at DSMs eget nettgrensesnitt lastes i nettleseren på telefonen på samme adresse og port."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jeg legge til mer enn én NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, så mange du vil. Hver beholder sin egen påloggingsinformasjon. Dashbordoppsettet og innstillingene deles av alle, og du bytter mellom dem fra enhetslisten. Se flere NAS-enheter (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Tofaktorautentisering",
+  "inLanguage": "nb",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Slå på bryteren i skjemaet Legg til NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Skriv inn den gjeldende sekssifrede koden fra autentiseringsappen din i feltet TOTP Code, ved siden av passordet."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect. Appen logger inn med begge samtidig."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Enheten huskes. Etter første pålogging utsteder DSM et enhetstoken, og senere pålogginger hopper over koden. Tokenet lagres på samme måte som passordet, i plattformens nøkkelring."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Hvis DSM spør igjen senere, tar et skjermbilde for Two-Factor Authentication imot koden eller en av sikkerhetskopikodene dine, med en avkrysningsboks Remember this device."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "Den korte sjekklisten",
+  "inLanguage": "nb",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Åpne DSM i nettleseren på telefonen på nøyaktig den adressen og porten du skrev. Hvis nettleseren heller ikke kommer til den, er problemet nettverket eller adressen, ikke appen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Sjekk at HTTPS stemmer med porten. Port 5001 med HTTPS av, eller 5000 med det på, gir tidsavbrudd. De er ulike lyttere."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Slå av Verifiser SSL-sertifikat hvis NAS-en bruker sertifikatet den ble levert med."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Sjekk telefonens nettverk. En lokal IP er ikke nåbar over mobildata. Enten koble til Wi-Fi, eller bruk QuickConnect, et domene eller en VPN."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "På iOS: tillat tilgang til lokalt nettverk. Innstillinger › Apper › Syno Manager › Lokalt nettverk. Uten det blokkerer iOS stille tilkoblinger til adresser på ditt eget nettverk."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Sjekk DSMs brannmur. Kontrollpanel › Sikkerhet › Brannmur. En regel som bare tillater bestemte adresser blokkerer en telefon som ikke er blant dem."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Sjekk autoblokkering. Kontrollpanel › Sikkerhet › Konto. Gjentatte mislykkede innloggingsforsøk kan blokkere telefonens adresse; den vil stå oppført der og kan fjernes."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; <a href="/nb/guide/">Brukerveiledning</a> &rsaquo; Kom i gang</div>
       <div class="eyebrow">Kom i gang</div>
       <h1>Tilkoblet på <span class="g">under ett minutt</span></h1>
-      <p>Ingenting installeres på NAS-en. Syno Manager snakker med DSMs egne API-er, som allerede kjører - du sier bare hvor DiskStation-en din er og hvem du er.</p>
+      <p>Syno Manager kobler til Synology NAS-en din uten at noe installeres på den. Den snakker med <a href="/nb/guide/glossary/#dsm">DSM</a>s egne API-er, som allerede kjører - du forteller den bare hvor DiskStation-en din er og hvem du er.</p>
     </div>
     <div class="hero-shot"><img alt="Skjemaet Legg til NAS i Syno Manager" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>En Synology NAS</td><td>Hvilken som helst modell med <b>DSM 7.0 eller nyere</b>. Ingenting installeres på den - appen bruker de samme API-ene som DSMs nettgrensesnitt.</td></tr>
         <tr><td>En DSM-konto</td><td>Ditt vanlige DSM-brukernavn og passord. En administratorkonto ser alt; en ikke-administrator ser det DSM lar den se, og appen skjuler resten i stedet for å vise kontroller som blir avvist.</td></tr>
-        <tr><td>Enheten din</td><td><b>Android 7.0</b> eller nyere, <b>iOS 16.0</b> eller nyere, <b>macOS 11.0</b> eller nyere, eller <b>Windows</b>. Samme app på alle fire.</td></tr>
-        <tr><td>En rute til NAS-en</td><td>Samme lokale nettverk, en VPN inn til det, et eget domene eller QuickConnect. Hvilken som helst av dem er nok.</td></tr>
+        <tr><td>Enheten din</td><td><b>Android 7.0</b> eller nyere, <b>iOS 16.0</b> eller nyere, <b>macOS 12.0</b> eller nyere, eller <b>Windows</b>. Samme app på alle fire.</td></tr>
+        <tr><td>En rute til NAS-en</td><td>Det samme lokale nettverket, en <a href="/nb/guide/glossary/#vpn">VPN</a> inn til det, et eget domene eller <a href="/nb/guide/glossary/#quickconnect">QuickConnect</a>. Hvilken som helst av dem er nok.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Du trenger ikke en administratorkonto</b> bare for å se. Overvåking fungerer for alle DSM-brukere. Styringshandlinger - å starte en container på nytt, kjøre en sikkerhetskopi, løse ut en disk - trenger den tillatelsen DSM selv krever for den handlingen, og appen rapporterer et avslag i stedet for å late som om det fungerte.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Hvor ID-en din finnes.</b> DSM, under <b>Kontrollpanel &rsaquo; Ekstern tilgang &rsaquo; QuickConnect</b>. Den må slås på der først.</li>
       <li><b>Hva det koster deg.</b> Reléet legger til forsinkelse, så miniatyrbilder og direkte visning laster tregere enn på ditt eget nettverk. Alt fungerer fortsatt.</li>
-      <li><b>Hva det sparer deg for.</b> Ingen portvideresending, ingen dynamisk DNS som må holdes oppdatert, og ingenting eksponert mot internett på din side.</li>
+      <li><b>Hva det sparer deg for.</b> Ingen <a href="/nb/guide/glossary/#port-forwarding">portviderekobling</a>, ingen dynamisk DNS å holde oppdatert, og ingenting eksponert mot internett på din side.</li>
     </ul>
-    <div class="note"><b>Du kan ha begge.</b> Å legge til samme NAS to ganger - én gang med lokal IP, én gang med QuickConnect - gir deg en rask oppføring for hjemme og en pålitelig for borte. De er separate oppføringer med separate oppsett, så velg den du er nærmest.</div>
+    <div class="note"><b>Du kan ha begge.</b> Hvis du legger til samme NAS to ganger - én gang med lokal IP, én gang med QuickConnect - får du en rask oppføring for hjemme og en pålitelig for borte. De er separate oppføringer, så velg den du er nærmest.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Tofaktorautentisering</h2>
-      <p class="lead">Hvis DSM-kontoen din er beskyttet av en autentiseringsapp, slår du på <b>Tofaktorautentisering (2FA)</b> før du lagrer. Appen ber om den sekssifrede koden din like etter at passordet er godtatt.</p>
+      <p class="lead">Hvis DSM-kontoen din er beskyttet av en autentiseringsapp, slår du på <b>Two-Factor Authentication (2FA)</b> før du lagrer. Et felt <b>TOTP Code</b> vises da i selve Add NAS-skjemaet.</p>
     </div>
     <ol class="steps">
       <li><b>Slå på bryteren</b> i skjemaet Legg til NAS.</li>
-      <li><b>Lagre &amp; koble til.</b> Appen logger inn, og DSM ber om den andre faktoren.</li>
-      <li><b>Skriv inn koden</b> fra autentiseringsappen din.</li>
-      <li><b>Velg om denne enheten skal huskes.</b> Hvis du gjør det, utsteder DSM et enhetstoken, og denne telefonen blir ikke bedt om kode igjen. Tokenet lagres på samme måte som passordet, i plattformens nøkkelring.</li>
+      <li><b>Skriv inn den gjeldende sekssifrede koden</b> fra autentiseringsappen din i feltet <b>TOTP Code</b>, ved siden av passordet.</li>
+      <li><b>Save &amp; Connect.</b> Appen logger inn med begge samtidig.</li>
+      <li><b>Enheten huskes.</b> Etter første pålogging utsteder DSM et enhetstoken, og senere pålogginger hopper over koden. Tokenet lagres på samme måte som passordet, i plattformens nøkkelring.</li>
+      <li><b>Hvis DSM spør igjen senere</b>, tar et skjermbilde for <b>Two-Factor Authentication</b> imot koden eller en av sikkerhetskopikodene dine, med en avkrysningsboks <b>Remember this device</b>.</li>
     </ol>
     <div class="note warn"><b>Hvis koder avvises</b>, sjekk klokken. Autentiseringskoder utledes fra gjeldende tid, så en telefon eller NAS med avvikende klokke genererer eller forventer feil tall. NAS-ens tidskilde vises i hurtigstatistikklinjen på <a href="/nb/guide/home/">startskjermen</a>.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Hva den sier</th><th>Hva det betyr</th></tr></thead>
       <tbody>
-        <tr><td>Tidsavbrudd for tilkobling</td><td>Ingenting svarte. Adressen, porten eller nettverket telefonen er på - ikke påloggingen, som aldri ble prøvd.</td></tr>
-        <tr><td>Ugyldig pålogging</td><td>NAS-en svarte og avviste innloggingen. Adressen og porten er riktige; brukernavnet eller passordet er det ikke.</td></tr>
+        <tr><td>The connection timed out</td><td>Ingenting svarte. Adressen, porten eller nettverket telefonen er på - ikke påloggingen, som aldri ble prøvd.</td></tr>
+        <tr><td>No such account or incorrect password</td><td>NAS-en svarte og avviste innloggingen. Adressen og porten er riktige; brukernavnet eller passordet er det ikke.</td></tr>
         <tr><td>Sertifikatfeil</td><td>HTTPS er på og <b>Verifiser SSL-sertifikat</b> er også på mot et selvsignert sertifikat. Slå verifiseringen av.</td></tr>
         <tr><td>2FA kreves</td><td>Kontoen bruker tofaktorautentisering og bryteren er av. Slå den på og prøv igjen.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="Startskjermen i Syno Manager etter tilkobling" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Appen spør hva NAS-en din kan gjøre.</b> Den spør DSMs API-katalog og beholder listen. Derfor viser en NAS uten Surveillance Station aldri en Kameraer-fane, og derfor får en skjerm plass når du installerer en pakke.</li>
+          <li><b>Appen spør hva NAS-en din kan gjøre.</b> Den henter DSMs API-katalog og beholder listen. Det er derfor en NAS uten <a href="/nb/guide/glossary/#surveillance-station">Surveillance Station</a> aldri viser en Cameras-fane, og derfor et skjermbilde dukker opp når du installerer en pakke.</li>
           <li><b>Alle støttede kort er slått på.</b> Nye kort kommer synlige i stedet for skjulte, så en funksjon NAS-en din støtter er en du kan se. <a href="/nb/guide/customizing/">Tilpass</a> er der du slår ting av, ikke der du går for å finne dem.</li>
           <li><b>NAS-ens MAC-adresse hentes</b> slik at <a href="/nb/guide/wake-on-lan/">Wake-on-LAN</a> kan fungere senere uten at du må slå den opp.</li>
           <li><b>En kort velkomst vises én gang.</b> Den sier hva appen gjør og hvor du endrer ting. Det er en avmerkingsboks for å hindre at den vises igjen.</li>
@@ -477,7 +571,7 @@
       <li><b>Sjekk DSMs brannmur.</b> Kontrollpanel &rsaquo; Sikkerhet &rsaquo; Brannmur. En regel som bare tillater bestemte adresser blokkerer en telefon som ikke er blant dem.</li>
       <li><b>Sjekk autoblokkering.</b> Kontrollpanel &rsaquo; Sikkerhet &rsaquo; Konto. Gjentatte mislykkede innloggingsforsøk kan blokkere telefonens adresse; den vil stå oppført der og kan fjernes.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/nb/help/">Fullstendig feilsøkingsveiledning</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/nb/guide/cannot-connect/">Hver tilkoblingsmelding, kontroll for kontroll</a> &nbsp; <a class="btn ghost" href="/nb/help/">Full feilsøkingsveiledning</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Vanlige spørsmål</div>
       <h2>FAQ om oppsett</h2>
     </div>
-    <details open><summary>Hva trenger jeg for å bruke Syno Manager?</summary><div class="body">En Synology NAS med DSM 7.0 eller nyere, en DSM-konto på den, og en enhet med Android 7+, iOS 16+, macOS 11+ eller Windows. Ingenting må installeres på NAS-en - appen bruker DSMs egne API-er, som allerede finnes der.</div></details>
+    <details open><summary>Hva trenger jeg for å bruke Syno Manager?</summary><div class="body">En Synology NAS som kjører DSM 7.0 eller nyere, en DSM-konto på den og en enhet med Android 7+, iOS 16+, macOS 12+ eller Windows. Ingenting må installeres på NAS-en - appen bruker DSMs egne API-er, som allerede er der.</div></details>
     <details><summary>Hvilken adresse og port skal jeg skrive inn?</summary><div class="body">På ditt eget nettverk: NAS-ens lokale IP-adresse og DSMs port - 5001 med HTTPS på, eller 5000 med HTTPS av. Du kan også skrive inn et vertsnavn eller et eget domene. Hvis du helst slipper adresser helt, bytter du Tilkoblingstype til QuickConnect og skriver inn QuickConnect-ID-en din.</div></details>
     <details><summary>Hvorfor er Verifiser SSL-sertifikat slått av som standard?</summary><div class="body">Fordi de fleste DiskStation-enheter bruker et selvsignert sertifikat, som ikke er signert av en offentlig utsteder og derfor feiler verifiseringen selv om tilkoblingen fortsatt er kryptert. Å la verifiseringen stå av godtar det sertifikatet. Hvis du har installert et ekte sertifikat - fra Let's Encrypt, for eksempel - slår du verifiseringen på.</div></details>
     <details><summary>Må jeg åpne porter på ruteren?</summary><div class="body">Nei. På ditt eget nettverk trenger ingenting å videresendes. Utenfra videresender QuickConnect tilkoblingen for deg, og en VPN fungerer også. Portvideresending trengs bare hvis du spesifikt vil ha en direkte rute fra internett, eller hvis du vil ha direkte kameravisning over RTSP utenfra nettverket ditt.</div></details>
-    <details><summary>Det står tidsavbrudd for tilkoblingen. Hva nå?</summary><div class="body">Den meldingen betyr at appen aldri fikk svar, noe som nesten alltid skyldes adressen, porten eller nettverket telefonen er på. Sjekk at HTTPS stemmer med porten, at telefonen er på samme nettverk som NAS-en hvis du bruker en lokal IP, og at DSMs eget nettgrensesnitt lastes i nettleseren på telefonen på samme adresse og port.</div></details>
-    <details><summary>Kan jeg legge til mer enn én NAS?</summary><div class="body">Ja, så mange du vil. Hver beholder sin egen pålogging, sitt eget dashbordoppsett og sine egne innstillinger, og du bytter mellom dem fra enhetslisten. Se <a href="/nb/guide/multi-nas/">flere NAS-enheter</a>.</div></details>
+    <details><summary>Det står at tilkoblingen fikk tidsavbrudd. Hva nå?</summary><div class="body">Den meldingen betyr at appen aldri fikk svar, noe som nesten alltid skyldes adressen, porten eller nettverket telefonen er på. Sjekk at HTTPS stemmer med porten, at telefonen er på samme nettverk som NAS-en hvis du bruker en lokal IP, og at DSMs eget nettgrensesnitt lastes i nettleseren på telefonen på samme adresse og port.</div></details>
+    <details><summary>Kan jeg legge til mer enn én NAS?</summary><div class="body">Ja, så mange du vil. Hver beholder sin egen påloggingsinformasjon. Dashbordoppsettet og innstillingene deles av alle, og du bytter mellom dem fra enhetslisten. Se <a href="/nb/guide/multi-nas/">flere NAS-enheter</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Sett opp i rekkefølge">Oppsett i rekkefølge, trinn 1 og 2 av 5: Hva du trenger og legg til NAS-en din. <a href="/nb/guide/home/">Neste i oppsettet: ditt første dashbord &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Sist oppdatert <time datetime="2026-12-06">6. desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

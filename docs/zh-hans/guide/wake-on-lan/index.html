@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS 的网络唤醒 (Wake-on-LAN) - Syno Manager" />
 <meta name="twitter:description" content="唤醒处于休眠状态的 Synology，或通过它唤醒网络中的任何设备 - 在任何地方都能用。哪些情况需要 VPN 或路由器转发，我们都说得清清楚楚。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "我可以在任何地方唤醒 NAS 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "只有当存在一条不依赖 NAS 处于开机状态的通往你网络的路线时才行 - 比如通过 VPN 接入网络，或路由器已配置转发Wake-on-LAN。关机后的 NAS 无法自己转发唤醒数据包，QuickConnect 也无法连接已关机的 NAS。在同一网络内则直接可用。"
+        "text": "只有当存在一条不依赖 NAS 处于开机状态的通往你网络的路线时才行 - 比如 VPN，或已配置转发Wake-on-LAN的路由器。关机后的 NAS 无法自己转发唤醒数据包，QuickConnect 也无法连接已关机的 NAS。在同一网络内则直接可用。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "可以通过 NAS 唤醒我的PC吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，而且这个功能在任何地方都能用，前提是 NAS 本身处于开机状态。你通过日常连接向 NAS 发出请求，再由 NAS 在局域网内为你广播魔术包。这与 Synology 自家的 DS Router 应用采用的是同一路径。"
+        "text": "可以，只要 NAS 本身处于开机状态，这种方式在任何地方都能用。你通过正常连接向 NAS 发出请求，由它在LAN内为你广播魔术包。"
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "添加其他设备需要什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "一个你能认出的名称，以及它的 MAC 地址。通常可以在路由器的设备列表中，或在设备本身的网络设置里找到 MAC 地址。"
+        "text": "一个你能认出的名称，以及它的 MAC 地址，通常可以在路由器的设备列表中找到。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "我发送了唤醒，但没有任何反应。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "请检查目标机器是否启用了Wake-on-LAN - 在它的 BIOS 中、在它的网卡上，并且 Windows 的快速启动已关闭。还要确认它使用的是有线以太网；如果你要唤醒的是 NAS，则需确认 NAS 在控制面板中启用了Wake-on-LAN。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "唤醒你的 DiskStation",
+  "inLanguage": "zh-Hans",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "无需任何配置。应用会在你首次连接时获取 NAS 的 MAC 地址，所以按钮在你需要之前就已准备就绪。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "打开设置 › 管理 NAS 设备。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "点按 NAS 旁边的“唤醒”。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "稍等片刻再点按“连接”。NAS 启动需要一段时间，在它应答之前，应用不会假装它已经开机。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "通过 NAS 唤醒其他设备",
+  "inLanguage": "zh-Hans",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "点按“添加设备”。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "起一个你能认出的名字 - “台式机”、“游戏PC”、“服务器”。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "输入它的 MAC 地址。在路由器的设备列表中通常最容易找到。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "保存。它会出现在列表中，并带有自己的“唤醒”按钮。"
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1><span class="g">躺在沙发上</span>就能开机</h1>
-      <p>设备列表中，NAS 本身的“连接”按钮旁有一个<b>唤醒</b>按钮；网络中的其他设备则通过<b>唤醒设备</b>界面操作。其中一种随处可用，另一种则有一个需要坦白说明的前提。</p>
+      <p>Syno Manager 通过设备列表中 Connect 旁边的 <b>Wake</b> 按钮唤醒休眠的 NAS，并通过 <b>Wake devices</b> 界面唤醒你网络中的其他任何设备。其中一种在任何地方都能用，另一种有一个如实说明的限制。</p>
     </div>
     <div class="hero-shot"><img alt="“唤醒设备”界面" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>NAS</td><td>在同一网络内</td><td class="yes">是</td><td>你的手机直接广播数据包。无需任何设置。</td></tr>
         <tr><td>其他设备</td><td>在同一网络内</td><td class="yes">是</td><td>同上 - 手机或 NAS 都可以发送。</td></tr>
         <tr><td>其他设备，NAS 处于开机状态</td><td>任何地方</td><td class="yes">是</td><td><b>由 NAS 为你转发。</b>你通过正常连接访问 NAS，由它在LAN内广播。这就是 DS Router 的路径。</td></tr>
-        <tr><td>NAS 本身，处于关机状态时</td><td>在你的网络之外</td><td class="no">需要设置</td><td>关机后的 NAS 无法自己转发唤醒数据包，QuickConnect 也无法连接已关机的 NAS。你需要通过 <b>VPN</b> 接入网络，或让路由器把 <b>UDP 端口 9</b> 转发到LAN广播地址。</td></tr>
+        <tr><td>NAS 本身，处于关机状态时</td><td>在你的网络之外</td><td class="no">需要设置</td><td>已关机的 NAS 无法中继它自己的唤醒，<a href="/zh-hans/guide/glossary/#quickconnect">QuickConnect</a> 也无法访问已关机的 NAS。你需要接入该网络的 <b>VPN</b>，或将 <b>UDP 端口 9</b> 转发到局域网广播地址的路由器。</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>中间这一行最实用。</b>坐在火车上唤醒家里的台式机是可行的，而且完全不需要任何路由器配置 - 因为始终开机的 NAS 在替你做广播。</div>
@@ -325,7 +398,7 @@
       <li><b>点按 NAS 旁边的“唤醒”</b>。</li>
       <li><b>稍等片刻</b>再点按“连接”。NAS 启动需要一段时间，在它应答之前，应用不会假装它已经开机。</li>
     </ol>
-    <div class="note warn"><b>NAS 上也必须启用Wake-on-LAN。</b>在 DSM 的<b>控制面板 &rsaquo; 硬件 &amp; 电源 &rsaquo; 常规</b>中设置。关闭了该功能的 NAS 无论谁来发送，都会忽略数据包。</div>
+    <div class="note warn"><b>NAS 上也必须启用 Wake-on-LAN。</b>在 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 的 <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b> 下设置。关闭该功能的 NAS 无论是谁发送，都会忽略这个数据包。</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

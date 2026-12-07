@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="プライバシー - Syno Manager が送信する情報" />
 <meta name="twitter:description" content="NASのデータはあなたのものです。クラッシュレポートは初期設定でオン、分析は同意した場合のみ。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Syno Manager はNASのデータをどこかに送信しますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。スマートフォンは、ローカルネットワークまたは設定したリモート経路を通じてNASに直接接続します。その経路にMiyaraHubのサーバーはないため、ファイル、写真、カメラ映像、ログ、利用状況、設定が、当社や他の誰かに届くことはありません。"
+        "text": "いいえ。スマートフォンはNASに直接接続します。その経路にMiyaraHubのサーバーはないため、ファイル、写真、カメラ映像、ログ、利用状況、設定が、当社や他の誰かに届くことはありません。"
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "スマートフォンから外に出るものはありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NASのデータは含まれませんが、いくつかのものは送信されます。いずれもこのページに明記しています。AndroidとiOSでは、クラッシュレポートはFirebase Crashlyticsに送信されます。初期設定でオンで、アプリのエラーに含まれるネットワークアドレスとホスト名は事前にマスクされ、「設定 > アプリについて > 法的情報」でオフにできます。利用状況の分析は、一度だけ表示される質問に「はい」と答えた場合にのみFirebase Analyticsに送信され、その回答は同じ場所で変更できます。QuickConnectでのサインインでは、NASを見つけるためにSynologyのサーバーに問い合わせます。また、DSMのアップデート確認ではNASのモデルのみがSynologyに送信され、設定に専用のスイッチがあります。macOS版とWindows版のアプリはFirebaseを起動しません。"
+        "text": "NASのデータは送信されませんが、いくつか送信されるものがあります。AndroidとiOSでは、クラッシュレポートがFirebase Crashlyticsに送られます。これは初期設定でオンで、アプリのエラーに含まれるアドレスとホスト名はマスクされ、Settings › About › Legal で切り替えられます。利用状況の分析は、同意した場合にのみFirebase Analyticsに送られ、同じ場所で変更できます。QuickConnectでのサインインでは、NASを見つけるためにSynologyのサーバーに問い合わせます。DSMのアップデート確認では、NASの機種だけがSynologyに送られます。macOSとWindowsのアプリは、Firebaseを一切起動しません。"
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "NASの認証情報はどこに保存されますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "プラットフォームのセキュアストレージ（iOSではキーチェーン、AndroidではKeystoreを基盤とするストア）に保存され、平文で保存されることはありません。さらにAndroidのクラウドバックアップとデバイス移行からも明示的に除外されているため、バックアップからスマートフォンを復元しても、NASのパスワードは引き継がれません。"
+        "text": "プラットフォームの安全なストレージに保存されます。iOSではKeychain、Androidではキーストアを基盤とするストレージで、平文では保存されず、Androidのクラウドバックアップと端末間の移行からは明示的に除外されています。iPhoneとiPadでは、暗号化された端末バックアップに含まれます。"
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "アシスタントは質問をサーバーに送信しますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。デバイス上にすでにあるモデル（AndroidではAICore経由のGemini Nano、iOSではApple Intelligence）を実行します。ネットワークがオフでも動作し、アシスタント内のどこかにクラウドホスト、クラウドSDK、APIキーが含まれると、アプリのビルドが失敗します。"
+        "text": "いいえ。すでに端末上にあるモデルを実行し、ネットワークがオフでも動作します。アプリのテストスイートには、アシスタントのコードがGemini、Vertex AI、OpenAIのクラウドエンドポイントやハードコードされたAPIキーを参照すると失敗するテストがあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "広告やトラッカーはありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "このアプリには広告、サブスクリプション、アプリ内課金はありません。利用状況の分析はオプトインしない限りオフで、Android版アプリは広告IDの権限を削除しています。"
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; プライバシー</div>
     <div class="eyebrow">プライバシー</div>
     <h1>スマートフォンから出るもの、<span class="g">出ないもの</span></h1>
-    <p>安心させる言葉ではなく、具体的に説明します。以下は、実際に送信されるものすべてと、それを止めるスイッチを含め、アプリが実際に行うことです。</p>
+    <p>Syno ManagerアプリはNASと直接通信し、間にMiyaraHubのサーバーはありません。以下は、送信されるすべてのものと、それを止めるスイッチを含め、アプリが実際に行うことです。</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>ファイル、写真、カメラのストリーム</td><td class="yes">スマートフォンからNASへ直接。設定した経路のどれを使う場合も同じです。</td></tr>
         <tr><td>DSMのユーザー名、パスワード、2FAのデバイストークン</td><td class="yes">デバイスのキーチェーンまたはキーストア。サインインのためにNASへ送る以外、どこにも送信されません。</td></tr>
         <tr><td>アシスタントへの質問とその回答</td><td class="yes">どこにも送信されません。デバイス上のモデルが処理します。</td></tr>
-        <tr><td>アプリの設定：テーマ、レイアウト、ポーリング、単位</td><td class="yes">デバイス内。ご自身で書き出さない限り、外に出ません。</td></tr>
+        <tr><td>アプリの設定：テーマ、レイアウト、単位</td><td class="yes">デバイス内。ご自身で書き出さない限り、外に出ません。</td></tr>
         <tr><td><b>クラッシュレポート</b></td><td>AndroidとiOSの<b>Firebase Crashlytics</b>。初期設定でオンで、「設定 &rsaquo; アプリについて &rsaquo; 法的情報」にスイッチがあります。詳細は下記をご覧ください。</td></tr>
         <tr><td><b>利用状況の分析</b></td><td>AndroidとiOSの<b>Firebase Analytics</b>。オプトインした場合のみで、「はい」と答えるまではオフです。詳細は下記をご覧ください。</td></tr>
         <tr><td>DSMのアップデート確認のための<b>NASのモデル</b></td><td><b>Synology</b>(www.synology.com)。初期設定でオンで、設定にスイッチがあります。オフにすると何も送信されません。</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>プラットフォームのセキュアストレージ。</b>iOSとmacOSではキーチェーン、AndroidではKeystoreを基盤とする暗号化ストアです。平文で保存されることも、通常の設定ファイルに保存されることもありません。</li>
-      <li><b>デバイスのバックアップから除外。</b>アプリはセキュアストレージのファイルを、Androidのクラウドバックアップ<em>と</em>デバイス移行から明示的に除外しているため、スマートフォンを復元・移行しても、NASのパスワードは引き継がれません。一度だけ入力し直してください。</li>
+      <li><b>Androidの端末バックアップから除外されます。</b>アプリは、安全なストレージのファイルを、Androidのクラウドバックアップ<em>と</em>端末間の移行から明示的に除外します。そのため、Androidのスマートフォンを復元または移行しても、NASのパスワードは引き継がれません。一度入力し直してください。iPhoneとiPadでは、キーチェーンが暗号化された端末バックアップにパスワードを保持するので、復元または移行したiPhoneでも保持されます。</li>
       <li><b>アプリ自身の設定エクスポートからも除外。</b><a href="/ja/guide/backup-restore/">バックアップ &amp; 復元</a>のファイルには、接続、パスワード、セッションを意図的に含めていません。NASのパスワードが入った持ち運べるファイルは、NASのパスワードが入った持ち運べるファイルにほかならないからです。</li>
       <li><b>読み取れない場合は消去。</b>保存された認証情報を復号できない場合（新しいハードウェアへの復元後に起こることがあります）、アプリは読めないものでやり直そうとせずに、それらを消去してサインインを求めます。</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">アシスタント</div>
-      <h2>約束ではなく、ビルドで強制</h2>
+      <h2>約束ではなく、テストで確認されています</h2>
       <p class="lead"><a href="/ja/guide/assistant/">オンデバイスアシスタント</a>は、スマートフォンにすでにあるモデルを使用します。質問、NASのデータ、回答がデバイスの外に出ることはなく、ネットワークをオフにしても動作します。</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">はっきりお伝えしたいのは、これは誰かが覚えておくべき方針ではないということです。アシスタントのコードのどこかにクラウドホスト、クラウドSDK、APIキーが含まれると、アプリのビルドでのチェックが<b>失敗</b>します。保証は仕組みで担保されています。</p>
+    <p style="color:var(--steel);max-width:74ch">はっきり言っておくべき点があります。これは、誰かが覚えておく必要のある方針ではありません。アプリのテストスイートには、アシスタントのコードがGemini、Vertex AI、OpenAIのクラウドエンドポイント、クラウドのモデルクラス、またはハードコードされたAPIキーを参照すると<b>失敗する</b>テストがあります。</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Syno Manager はNASのデータをどこかに送信しますか？</summary><div class="body">いいえ。スマートフォンはNASに直接接続します。その経路にMiyaraHubのサーバーはないため、ファイル、写真、カメラ映像、ログ、利用状況、設定が、当社や他の誰かに届くことはありません。</div></details>
     <details><summary>スマートフォンから外に出るものはありますか？</summary><div class="body">NASのデータは含まれませんが、いくつかのものは送信されます。AndroidとiOSでは、クラッシュレポートはFirebase Crashlyticsに送信されます。初期設定でオンで、アプリのエラーに含まれるアドレスとホスト名はマスクされ、「設定 &rsaquo; アプリについて &rsaquo; 法的情報」にスイッチがあります。利用状況の分析は、オプトインした場合にのみFirebase Analyticsに送信され、同じ場所で変更できます。QuickConnectでのサインインでは、NASを見つけるためにSynologyのサーバーに問い合わせます。また、DSMのアップデート確認ではNASのモデルのみがSynologyに送信されます。macOS版とWindows版のアプリはFirebaseを起動しません。</div></details>
-    <details><summary>NASの認証情報はどこに保存されますか？</summary><div class="body">プラットフォームのセキュアストレージ（iOSではキーチェーン、AndroidではKeystoreを基盤とするストア）に保存され、平文で保存されることはなく、Androidのクラウドバックアップとデバイス移行からも明示的に除外されています。</div></details>
-    <details><summary>アシスタントは質問をサーバーに送信しますか？</summary><div class="body">いいえ。デバイス上にすでにあるモデルを実行し、ネットワークがオフでも動作します。アシスタント内のどこかにクラウドホスト、SDK、APIキーが含まれると、アプリのビルドが失敗します。</div></details>
+    <details><summary>NASの認証情報はどこに保存されますか？</summary><div class="body">プラットフォームの安全なストレージに保存されます。iOSではKeychain、Androidではキーストアを基盤とするストレージで、平文では保存されず、Androidのクラウドバックアップと端末間の移行からは明示的に除外されています。iPhoneとiPadでは、暗号化された端末バックアップに含まれます。</div></details>
+    <details><summary>アシスタントは質問をサーバーに送信しますか？</summary><div class="body">いいえ。すでに端末上にあるモデルを実行し、ネットワークがオフでも動作します。アプリのテストスイートには、アシスタントのコードがGemini、Vertex AI、OpenAIのクラウドエンドポイントやハードコードされたAPIキーを参照すると失敗するテストがあります。</div></details>
     <details><summary>広告やトラッカーはありますか？</summary><div class="body">このアプリには広告、サブスクリプション、アプリ内課金はありません。利用状況の分析はオプトインしない限りオフで、Android版アプリは広告IDの権限を削除しています。</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

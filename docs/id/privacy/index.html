@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privasi - Apa yang Dikirim Syno Manager" />
 <meta name="twitter:description" content="Data NAS Anda tetap milik Anda. Laporan crash aktif secara default, analitik hanya jika Anda memilihnya." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Aplikasi independen untuk memantau dan mengelola NAS Synology dari Android, iOS, macOS, dan Windows. Pembacaan sistem, penyimpanan, dan jaringan secara langsung, kontrol Docker dan Package Center, tampilan langsung Surveillance Station, Synology Photos dan Drive, Hyper Backup dan Active Backup, Download Station, Wake-on-LAN, dan asisten di perangkat. Tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Apakah Syno Manager mengirim data NAS saya ke mana pun?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tidak. Ponsel Anda terhubung langsung ke NAS Anda, lewat jaringan lokal atau jalur jarak jauh yang Anda konfigurasi. Tidak ada server MiyaraHub di jalur itu, sehingga file, foto, rekaman kamera, log, angka penggunaan, dan konfigurasi Anda tidak pernah sampai ke kami maupun siapa pun."
+        "text": "Tidak. Ponsel Anda terhubung langsung ke NAS Anda. Tidak ada server MiyaraHub di jalur itu, sehingga file, foto, rekaman kamera, log, angka penggunaan, dan konfigurasi Anda tidak pernah sampai ke kami maupun siapa pun."
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "Apakah ada yang meninggalkan ponsel saya sama sekali?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Data NAS Anda tidak, tetapi ada beberapa hal yang dikirim, masing-masing disebutkan di halaman ini. Di Android dan iOS, laporan kerusakan dikirim ke Firebase Crashlytics: aktif secara default, alamat jaringan dan nama host dalam galat aplikasi disamarkan terlebih dahulu, dan Anda dapat menonaktifkannya di Pengaturan > Tentang > Legal. Analitik penggunaan dikirim ke Firebase Analytics hanya jika Anda menjawab ya pada satu pertanyaan sekali saja, dan Anda dapat mengubah jawaban itu di tempat yang sama. Masuk dengan QuickConnect meminta server Synology untuk menemukan NAS Anda, dan pemeriksaan pembaruan DSM hanya mengirim model NAS Anda ke Synology, dengan sakelarnya sendiri di Pengaturan. Aplikasi macOS dan Windows tidak pernah memulai Firebase."
+        "text": "Data NAS Anda tidak, tetapi ada beberapa hal yang dikirim. Di Android dan iOS, laporan crash dikirim ke Firebase Crashlytics: aktif secara bawaan, dengan alamat dan nama host di galat aplikasi disamarkan, dan sakelar di Pengaturan › Tentang › Legal. Analitik penggunaan dikirim ke Firebase Analytics hanya jika Anda memilih ikut, dan Anda bisa mengubahnya di tempat yang sama. Proses masuk QuickConnect meminta server Synology menemukan NAS Anda, dan pemeriksaan pembaruan DSM hanya mengirim model NAS Anda ke Synology. Aplikasi macOS dan Windows tidak pernah memulai Firebase."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Di mana kredensial NAS saya disimpan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Di penyimpanan aman platform - Keychain di iOS dan penyimpanan berbasis Keystore di Android - tidak pernah dalam teks biasa. Kredensial juga secara eksplisit dikecualikan dari cadangan cloud Android dan transfer perangkat, jadi memulihkan ponsel dari cadangan tidak membawa kata sandi NAS Anda."
+        "text": "Di penyimpanan aman platform - Keychain di iOS, penyimpanan berbasis Keystore di Android - tidak pernah dalam teks biasa, dan secara eksplisit dikecualikan dari cadangan cloud Android dan transfer perangkat. Di iPhone dan iPad, cadangan perangkat terenkripsi menyertakannya."
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "Apakah asisten mengirim pertanyaan saya ke server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tidak. Asisten menjalankan model yang sudah ada di perangkat Anda - Gemini Nano lewat AICore di Android, Apple Intelligence di iOS. Berfungsi tanpa jaringan, dan build aplikasi gagal jika host cloud, SDK cloud, atau kunci API muncul di bagian mana pun dari asisten."
+        "text": "Tidak. Ia menjalankan model yang sudah ada di perangkat Anda dan berfungsi dengan jaringan mati. Sebuah pengujian dalam rangkaian uji aplikasi akan gagal jika kode asisten menyebut endpoint cloud Gemini, Vertex AI, atau OpenAI, atau kunci API yang ditulis langsung di kode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah ada iklan atau pelacak?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak ada iklan, langganan, atau pembelian dalam aplikasi di aplikasi ini. Analitik penggunaan nonaktif kecuali Anda memilih ikut serta, dan aplikasi Android menghapus izin ID iklan."
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/id/">Beranda</a> &rsaquo; Privasi</div>
     <div class="eyebrow">Privasi</div>
     <h1>Apa yang meninggalkan ponsel, <span class="g">dan apa yang tidak</span></h1>
-    <p>Spesifik, bukan sekadar menenangkan. Berikut ini yang sebenarnya dilakukan aplikasi, termasuk setiap hal yang memang dikirim dan sakelar yang menghentikannya.</p>
+    <p>Syno Manager berbicara langsung dengan NAS Anda, tanpa server MiyaraHub di antaranya. Di bawah ini apa yang sebenarnya dilakukan aplikasi, termasuk setiap hal yang memang dikirim dan sakelar yang menghentikannya.</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>File, foto, dan streaming kamera Anda</td><td class="yes">Ponsel ke NAS, langsung, lewat jalur mana pun yang Anda konfigurasi.</td></tr>
         <tr><td>Nama pengguna, kata sandi, dan token perangkat 2FA DSM Anda</td><td class="yes">Keychain atau keystore perangkat. Tidak pernah dikirim ke mana pun selain ke NAS Anda, untuk masuk.</td></tr>
         <tr><td>Pertanyaan asisten Anda dan jawabannya</td><td class="yes">Tidak ke mana-mana. Ditangani oleh model di perangkat.</td></tr>
-        <tr><td>Pengaturan aplikasi - tema, tata letak, polling, satuan</td><td class="yes">Perangkat, kecuali Anda mengekspornya sendiri.</td></tr>
+        <tr><td>Pengaturan aplikasi - tema, tata letak, satuan</td><td class="yes">Perangkat, kecuali Anda mengekspornya sendiri.</td></tr>
         <tr><td><b>Laporan crash</b></td><td><b>Firebase Crashlytics</b>, di Android dan iOS. Aktif secara default, dengan sakelar di Pengaturan &rsaquo; Tentang &rsaquo; Legal. Lihat di bawah.</td></tr>
         <tr><td><b>Analitik penggunaan</b></td><td><b>Firebase Analytics</b>, di Android dan iOS, dan hanya jika Anda ikut serta. Nonaktif sampai Anda menjawab ya. Lihat di bawah.</td></tr>
         <tr><td><b>Model NAS Anda</b>, untuk pemeriksaan pembaruan DSM</td><td><b>Synology</b> (www.synology.com). Aktif secara default, dengan sakelar di Pengaturan; jika dinonaktifkan, tidak ada yang dikirim.</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>Penyimpanan aman platform.</b> Keychain di iOS dan macOS; penyimpanan terenkripsi berbasis Keystore di Android. Tidak pernah dalam teks biasa, dan tidak pernah dalam file preferensi biasa.</li>
-      <li><b>Dikecualikan dari cadangan perangkat.</b> Aplikasi secara eksplisit mengecualikan file penyimpanan amannya dari cadangan cloud Android <em>dan</em> transfer perangkat, jadi memulihkan atau memigrasikan ponsel tidak membawa kata sandi NAS Anda. Anda memasukkannya lagi sekali.</li>
+      <li><b>Dikecualikan dari cadangan perangkat Android.</b> Aplikasi secara eksplisit mengecualikan berkas penyimpanan amannya dari cadangan cloud Android <em>dan</em> transfer perangkat, jadi memulihkan atau memigrasikan ponsel Android tidak membawa kata sandi NAS Anda. Anda memasukkannya ulang sekali. Di iPhone dan iPad, keychain menyimpannya dalam cadangan perangkat terenkripsi, jadi iPhone yang dipulihkan atau dimigrasikan tetap menyimpannya.</li>
       <li><b>Dikecualikan dari ekspor pengaturan aplikasi sendiri.</b> File <a href="/id/guide/backup-restore/">Pencadangan &amp; Pemulihan</a> sengaja tidak berisi koneksi, kata sandi, atau sesi - file portabel berisi kata sandi NAS adalah file portabel berisi kata sandi NAS.</li>
       <li><b>Dihapus saat tidak terbaca.</b> Jika kredensial tersimpan tidak bisa didekripsi - yang bisa terjadi setelah memulihkan ke perangkat keras baru - aplikasi menghapusnya dan meminta Anda masuk, bukan mencoba ulang dengan sesuatu yang tidak bisa dibacanya.</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Asisten</div>
-      <h2>Ditegakkan oleh build, bukan oleh janji</h2>
+      <h2>Diperiksa oleh pengujian, bukan oleh janji</h2>
       <p class="lead"><a href="/id/guide/assistant/">Asisten di perangkat</a> memakai model yang sudah ada di ponsel Anda. Pertanyaan Anda, data NAS Anda, dan jawabannya tidak pernah meninggalkan perangkat, dan berfungsi dengan jaringan dimatikan.</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">Bagian yang perlu dinyatakan dengan jelas: ini bukan kebijakan yang harus diingat siapa pun. Pemeriksaan dalam build aplikasi <b>gagal</b> jika host cloud, SDK cloud, atau kunci API muncul di bagian mana pun dari kode asisten. Jaminannya bersifat struktural.</p>
+    <p style="color:var(--steel);max-width:74ch">Bagian yang layak dinyatakan dengan jelas: ini bukan kebijakan yang harus diingat siapa pun. Sebuah pengujian dalam rangkaian uji aplikasi <b>gagal</b> jika kode asisten menyebut endpoint cloud Gemini, Vertex AI, atau OpenAI, kelas model cloud, atau kunci API yang ditulis langsung di kode.</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Apakah Syno Manager mengirim data NAS saya ke mana pun?</summary><div class="body">Tidak. Ponsel Anda terhubung langsung ke NAS Anda. Tidak ada server MiyaraHub di jalur itu, sehingga file, foto, rekaman kamera, log, angka penggunaan, dan konfigurasi Anda tidak pernah sampai ke kami maupun siapa pun.</div></details>
     <details><summary>Apakah ada yang meninggalkan ponsel saya sama sekali?</summary><div class="body">Data NAS Anda tidak, tetapi ada beberapa hal yang dikirim. Di Android dan iOS, laporan kerusakan dikirim ke Firebase Crashlytics: aktif secara default, dengan alamat dan nama host dalam galat aplikasi disamarkan, dan sakelar di Pengaturan &rsaquo; Tentang &rsaquo; Legal. Analitik penggunaan dikirim ke Firebase Analytics hanya jika Anda ikut serta, dan Anda dapat mengubahnya di tempat yang sama. Masuk dengan QuickConnect meminta server Synology untuk menemukan NAS Anda, dan pemeriksaan pembaruan DSM hanya mengirim model NAS Anda ke Synology. Aplikasi macOS dan Windows tidak pernah memulai Firebase.</div></details>
-    <details><summary>Di mana kredensial NAS saya disimpan?</summary><div class="body">Di penyimpanan aman platform - Keychain di iOS, penyimpanan berbasis Keystore di Android - tidak pernah dalam teks biasa, dan secara eksplisit dikecualikan dari cadangan cloud Android dan transfer perangkat.</div></details>
-    <details><summary>Apakah asisten mengirim pertanyaan saya ke server?</summary><div class="body">Tidak. Asisten menjalankan model yang sudah ada di perangkat Anda dan berfungsi tanpa jaringan. Build aplikasi gagal jika host cloud, SDK, atau kunci API muncul di bagian mana pun dari asisten.</div></details>
+    <details><summary>Di mana kredensial NAS saya disimpan?</summary><div class="body">Di penyimpanan aman platform - Keychain di iOS, penyimpanan berbasis Keystore di Android - tidak pernah dalam teks biasa, dan secara eksplisit dikecualikan dari cadangan cloud Android dan transfer perangkat. Di iPhone dan iPad, cadangan perangkat terenkripsi menyertakannya.</div></details>
+    <details><summary>Apakah asisten mengirim pertanyaan saya ke server?</summary><div class="body">Tidak. Ia menjalankan model yang sudah ada di perangkat Anda dan berfungsi dengan jaringan mati. Sebuah pengujian dalam rangkaian uji aplikasi akan gagal jika kode asisten menyebut endpoint cloud Gemini, Vertex AI, atau OpenAI, atau kunci API yang ditulis langsung di kode.</div></details>
     <details><summary>Apakah ada iklan atau pelacak?</summary><div class="body">Tidak ada iklan, langganan, atau pembelian dalam aplikasi di aplikasi ini. Analitik penggunaan nonaktif kecuali Anda memilih ikut serta, dan aplikasi Android menghapus izin ID iklan.</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath untuk HDFury</a> mengendalikan VRRooM, VERTEX2, DIVA, dan prosesor HDMI HDFury lainnya melalui jaringan Anda: EDID, HDR, Dolby Vision, CEC, dan eARC, di iPhone, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> memantau UPS di jaringan Anda, dari CyberPower, APC, Eaton, atau Tripp Lite: baterai, perkiraan waktu operasi, beban, dan tegangan secara langsung lewat SNMP atau NUT, dengan peringatan begitu perangkat beralih ke baterai.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro untuk Denon dan Marantz</a> adalah remote untuk receiver AV Anda: zona, mode suara, Audyssey, dan HEOS, di iPhone, iPad, Android, Mac, dan Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote untuk Unfolded Circle</a> adalah aplikasi Android gratis untuk Remote Two dan Remote 3: aktivitas, entitas, sedang diputar, dan widget layar utama.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot untuk Epson</a> mengendalikan proyektor Epson Anda lewat Wi-Fi dengan ESC/VP21 dan PJLink: daya, gambar, HDR, memori lensa, dan keystone, di Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/id/">Beranda</a><a href="/id/guide/">Panduan Pengguna</a><a href="/id/guide/getting-started/">Memulai</a><a href="/id/compatible-nas/">Kompatibilitas</a><a href="/id/best-synology-nas-app/">Mengapa beralih</a><a href="/id/synology-app-for-iphone/">iPhone & iPad</a><a href="/id/synology-app-for-android/">Android</a><a href="/id/synology-app-for-mac-windows/">Mac & Windows</a><a href="/id/ds-finder-alternative/">vs DS finder</a><a href="/id/help/">Bantuan</a><a href="/id/privacy/">Privasi</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Laporkan bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Rilis terbaru: Syno Manager <span class="release-version">3.9.1</span> untuk <span class="release-os">Android, iOS, macOS dan Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager adalah aplikasi independen dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station, dan QuickConnect adalah merek dagang Synology Inc.</p>
   </div>
 </footer>

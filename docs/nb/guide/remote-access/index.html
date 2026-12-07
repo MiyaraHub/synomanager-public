@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Få tilgang til Synology NAS-en din eksternt - Syno Manager" />
 <meta name="twitter:description" content="Nå Synology-en din overalt med QuickConnect, et eget domene eller VPN. Hvilke funksjoner som fungerer over hvilken rute, også bilder og kameravisning." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "nb",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Må jeg videresende porter for å bruke NAS-en eksternt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nei. QuickConnect formidler tilkoblingen via Synologys tjeneste uten noen ruterkonfigurasjon, og en VPN inn til nettverket ditt fungerer også. Portvideresending trengs bare hvis du spesifikt vil ha en direkte rute fra internett."
+        "text": "Nei. QuickConnect formidler tilkoblingen uten noen ruterkonfigurasjon, og en VPN fungerer også. Portvideresending trengs bare hvis du spesifikt vil ha en direkte rute fra internett."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Fungerer bilder og direktevisning fra kamera over QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Miniatyrbilder, fullstørrelsesbilder, direktevisning fra kamera og nedlastinger fra File Station og Drive går alle over den ruten som er aktiv, også QuickConnect-releet. Releet er tregere enn ditt eget nettverk, men det fungerer."
+        "text": "Ja. Miniatyrbilder, fullstørrelsesbilder, direktevisning fra kamera og nedlastinger fra File Station og Drive går alle over den ruten som er aktiv, også releet. Direktevisning fra kamera krever at bryteren for DSM-port-tunnel er på."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Bør jeg legge til NAS-en min to ganger?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det er et godt mønster. Én oppføring med lokal IP når du er hjemme - raskt og direkte - og én med QuickConnect når du er ute. De er separate oppføringer med separate oppsett, og det tar ett trykk å bytte."
+        "text": "Det er et godt mønster - én oppføring med lokal IP for hjemme og én med QuickConnect for borte, med bytte med ett trykk."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Er QuickConnect sikkert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tilkoblingen er kryptert fra ende til ende når du bruker HTTPS, og Synologys rele sender trafikken videre uten å lagre dataene dine. DSM-påloggingen din gjelder fortsatt, og tofaktorautentisering fungerer fortsatt."
+        "text": "Tilkoblingen er kryptert fra ende til ende når du bruker HTTPS, og releet sender trafikken videre uten å lagre dataene dine. DSM-påloggingen din og tofaktorautentisering gjelder fortsatt."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvorfor fungerer ikke oppføringen med lokal IP på mobildata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fordi en privat adresse som 192.168.x.x bare finnes på ditt eget nettverk. Bruk QuickConnect-oppføringen, et domene, eller koble til VPN-en først."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Slik setter du det opp",
+  "inLanguage": "nb",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "I DSM: Kontrollpanel › Ekstern tilgang › QuickConnect. Slå det på og noter QuickConnect-ID-en."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "I appen: legg til en NAS og bytt Tilkoblingstype til QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Skriv inn ID-en - ikke en vert og port."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "DSM-påloggingen din, og 2FA hvis kontoen bruker det."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Lagre & koble til."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Rute</th><th>Oppsett</th><th>Hastighet</th><th>Eksponerer det noe?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Slå det på i DSM og skriv inn ID-en. Ingenting på ruteren.</td><td>Tregere - trafikken går via Synologys rele.</td><td class="yes">Ingenting. Ingen åpne porter på din side.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Slå den på i <a href="/nb/guide/glossary/#dsm">DSM</a> og skriv inn ID-en. Ingenting på ruteren.</td><td>Tregere - trafikken går via Synologys rele.</td><td class="yes">Ingenting. Ingen åpne porter på din side.</td></tr>
         <tr><td><b>Eget domene / DDNS</b></td><td>Et vertsnavn som peker til adressen din, pluss portvideresending på ruteren.</td><td>Direkte, altså så raskt som opplastingshastigheten din tillater.</td><td class="no">Ja - DSM-porten kan nås fra internett.</td></tr>
-        <tr><td><b>VPN</b></td><td>En VPN-server på ruteren eller NAS-en, og en klient på telefonen.</td><td>Direkte når du er koblet til.</td><td class="yes">Bare VPN-porten. Alt annet forblir privat.</td></tr>
+        <tr><td><b>VPN</b></td><td>En <a href="/nb/guide/glossary/#vpn">VPN</a>-server på ruteren eller NAS-en din, og en klient på telefonen.</td><td>Direkte når du er koblet til.</td><td class="yes">Bare VPN-porten. Alt annet forblir privat.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Er du usikker, bruk QuickConnect.</b> Det er valget som ikke krever noen ruterkunnskap og ikke åpner noe, og alle funksjonene i appen fungerer over det.</div>
@@ -328,7 +375,7 @@
         <tr><td>Sikkerhetskopier - status og Kjør nå</td><td class="yes">Fungerer på alle ruter.</td></tr>
         <tr><td>Vekke en annen enhet via NAS-en</td><td class="yes">Fungerer, så lenge selve NAS-en er på.</td></tr>
         <tr><td><b>Direktevisning fra kamera</b></td><td>Slå på <b>Tunnelér direktevisning fra kamera via DSM-porten</b>. Uten den vil direktevisning ha RTSP på port 554, som som regel ikke kan nås utenfra. Se <a href="/nb/guide/media/#streaming">hvordan direktevisning kobler til</a>.</td></tr>
-        <tr><td><b>Vekke selve NAS-en mens den er av</b></td><td>Krever en VPN eller en Wake-on-LAN-videresending på ruteren. QuickConnect kan ikke nå en NAS som er av. Se <a href="/nb/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Vekke selve NAS-en mens den er av</b></td><td>Krever en VPN eller en ruter-videresending av <a href="/nb/guide/glossary/#wake-on-lan">Wake-on-LAN</a>. <a href="/nb/guide/glossary/#quickconnect">QuickConnect</a> kan ikke nå en NAS som er av. Se <a href="/nb/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Hjemme</b> bruker du den direkte: ikke noe rele, full fart, umiddelbare miniatyrbilder.</li>
       <li><b>Ute</b> bytter du til QuickConnect-oppføringen.</li>
-      <li><b>De har separate oppsett</b>, så du kan stripe ned borte-oppføringen til de få kortene du faktisk sjekker på mobildata.</li>
       <li><b>Det tar ett trykk å bytte</b> fra enhetslisten.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Sett <a href="/nb/guide/settings/#launch">Oppstartsoppførsel</a> til <b>Siste NAS jeg brukte</b>, så holder appen seg til den du var på sist.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Må jeg videresende porter for å bruke NAS-en eksternt?</summary><div class="body">Nei. QuickConnect formidler tilkoblingen uten noen ruterkonfigurasjon, og en VPN fungerer også. Portvideresending trengs bare hvis du spesifikt vil ha en direkte rute fra internett.</div></details>
     <details><summary>Fungerer bilder og direktevisning fra kamera over QuickConnect?</summary><div class="body">Ja. Miniatyrbilder, fullstørrelsesbilder, direktevisning fra kamera og nedlastinger fra File Station og Drive går alle over den ruten som er aktiv, også releet. Direktevisning fra kamera krever at bryteren for DSM-port-tunnel er på.</div></details>
-    <details><summary>Bør jeg legge til NAS-en min to ganger?</summary><div class="body">Det er et godt mønster - én oppføring med lokal IP for hjemme og én med QuickConnect for borte, med separate oppsett og bytte med ett trykk.</div></details>
+    <details><summary>Bør jeg legge til NAS-en min to ganger?</summary><div class="body">Det er et godt mønster - én oppføring med lokal IP for hjemme og én med QuickConnect for borte, med bytte med ett trykk.</div></details>
     <details><summary>Er QuickConnect sikkert?</summary><div class="body">Tilkoblingen er kryptert fra ende til ende når du bruker HTTPS, og releet sender trafikken videre uten å lagre dataene dine. DSM-påloggingen din og tofaktorautentisering gjelder fortsatt.</div></details>
     <details><summary>Hvorfor fungerer ikke oppføringen med lokal IP på mobildata?</summary><div class="body">Fordi en privat adresse som 192.168.x.x bare finnes på ditt eget nettverk. Bruk QuickConnect-oppføringen, et domene, eller koble til VPN-en først.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Sett opp i rekkefølge">Oppsett i rekkefølge, trinn 4 av 5: Borte fra hjemmet. <a href="/nb/guide/home/">&larr; Forrige: ditt første dashbord</a> &nbsp; <a href="/nb/guide/widgets/">Neste i oppsettet: widgeter på startskjermen &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Sist oppdatert <time datetime="2026-12-06">6. desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

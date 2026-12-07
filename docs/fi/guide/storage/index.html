@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synologyn tallennustila, RAID ja SMART-kunto - Syno Manager" />
 <meta name="twitter:description" content="Synology-taltiot ja poolit RAID-tyyppeineen ja vapaine tiloineen, levykohtainen SMART-tila ja lämpötila, Quick SMART Test ja turvallinen USB- ja eSATA-irrotus." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Riippumaton sovellus Synology NAS -laitteen valvontaan ja hallintaan Androidilla, iOS:llä, macOS:llä ja Windowsilla. Reaaliaikaiset järjestelmä-, tallennustila- ja verkkolukemat, Dockerin ja Package Centerin hallinta, Surveillance Stationin live-kuva, Synology Photos ja Drive, Hyper Backup ja Active Backup, Download Station, Wake-on-LAN ja laitteella toimiva avustaja. Ei sidoksissa Synology Inc:iin, sen hyväksymä tai sponsoroima.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "fi",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Mikä lämpötila on liian kuuma NAS-levylle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sovellus värittää levyn keltaiseksi 45 asteen ja punaiseksi 55 asteen jälkeen, ja järjestelmän lämpötilan keltaiseksi 50 ja punaiseksi 60 jälkeen. Samat rajat syöttävät myös etusivun kuntomerkkiä, joten kuuma levy näkyy siellä ilman, että sitä tarvitsee etsiä."
+        "text": "Sovellus värittää levyn keltaiseksi 45°C:n ja punaiseksi 55°C:n yli sekä järjestelmän lämpötilan keltaiseksi 50°C:n ja punaiseksi 60°C:n yli. Kotinäkymän terveysmerkki ei käytä näitä rajoja; se seuraa DSM:n omia levy- ja lämpötilavaroituksia."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Voinko irrottaa USB-aseman turvallisesti sovelluksesta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kyllä, Ulkoiset-alinäkymästä. Irrotus vahvistetaan sillä, että asema todella poistuu laiteluettelosta, ei sillä, että pyyntö hyväksyttiin - joten asema, joka sanoo irtautuneensa, on todella irronnut. Asemaa, jota alustetaan tai muotoillaan, ei voi irrottaa."
+        "text": "Kyllä, Ulkoiset-alinäkymästä. Irrotus vahvistetaan sillä, että asema todella poistuu laiteluettelosta, ei sillä, että pyyntö hyväksyttiin. Asemaa, jota alustetaan tai muotoillaan, ei voi irrottaa."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ei. Taltioiden ja poolien luonti, laajennus ja korjaus tehdään DSM:n Storage Managerissa. Sovellus kertoo, mitä tallennustilasi tekee, ja antaa toimia levyillä; se ei muokkaa levyjoukkoasi puhelimesta käsin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miksi levyn valmistajaksi sanotaan Tuntematon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Koska NAS ei ilmoittanut sitä. Sovellus näyttää sen, mitä sille kerrottiin, eikä päättele valmistajaa mallitunnuksesta, mikä olisi arvaus faktana esitettynä."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/fi/">Etusivu</a> &rsaquo; <a href="/fi/guide/">Käyttöopas</a> &rsaquo; Tallennustila</div>
       <div class="eyebrow">Tallennustila</div>
       <h1>Jokainen taltio, <span class="g">jokainen levy</span></h1>
-      <p>Kolme alinäkymää: <b>Taltiot &amp; poolit</b> kapasiteetille ja RAID:lle, <b>Levyjen kunto</b> SMART:lle ja lämpötilalle levyittäin sekä <b>Ulkoiset</b> kaikelle takaosaan kytketylle.</p>
+      <p>Syno Managerissa Tallennus-välilehti näyttää jokaisen taltion ja jokaisen levyn kolmessa näkymässä: <b>Taltiot &amp; alueet</b> kapasiteetille ja <a href="/fi/guide/glossary/#raid">RAID</a>:lle, <b>Levyjen kunto</b> levykohtaiselle <a href="/fi/guide/glossary/#smart">SMART</a>:lle ja lämpötilalle sekä <b>Ulkoiset</b> kaikelle takaosaan liitetylle.</p>
     </div>
     <div class="hero-shot"><img alt="Tallennustaltiot ja levyt Syno Managerissa" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Näytetään</th><th>Merkitys</th></tr></thead>
       <tbody>
-        <tr><td>Taltion nimi</td><td>Siten kuin DSM sen nimeää - <code>VOLUME_1</code> ja niin edelleen.</td></tr>
-        <tr><td>RAID-tyyppi</td><td>RAID 5, SHR, RAID 1, Basic - mikä tahansa alla oleva pooli todellisuudessa onkaan.</td></tr>
+        <tr><td>Taltion nimi</td><td>Kuten <a href="/fi/guide/glossary/#dsm">DSM</a> sen nimeää - <code>VOLUME_1</code>, ja niin edelleen.</td></tr>
+        <tr><td>RAID-tyyppi</td><td>RAID 5, <a href="/fi/guide/glossary/#shr">SHR</a>, RAID 1, Basic - mikä tahansa alla oleva alue todellisuudessa onkaan.</td></tr>
         <tr><td>Tila</td><td>Taltion oma tila: <b>normaali</b>, heikentynyt, kaatunut. Heikentynyt levyjoukko on tämän näkymän ainoa asia, johon kannattaa tarttua tänään.</td></tr>
         <tr><td>Levyjen määrä</td><td>Kuinka monta fyysistä levyä taltio kattaa.</td></tr>
-        <tr><td>Käyttöastepalkki</td><td>Normaalisti vihreä, keltainen 80 % jälkeen ja punainen 90 % jälkeen. Samat rajat, joita <a href="/fi/guide/home/#header">kuntomerkki</a> käyttää.</td></tr>
+        <tr><td>Käyttöastepalkki</td><td>Vihreä normaalisti, keltainen 80%:n ja punainen 90%:n yli. Käyttöaste ei muuta <a href="/fi/guide/home/#header">terveysmerkkiä</a>; taltion tila muuttaa.</td></tr>
         <tr><td>Käytetty / Yhteensä / Vapaa</td><td>Kaikki kolme, koska ”70 % täynnä” ja ”13 TB vapaana” vastaavat eri kysymyksiin.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Malli</b> - levyn oma mallitunnus.</li>
       <li><b>Valmistaja ja tyyppi</b> - valmistaja ja onko levy HDD vai SSD. Levy, jonka valmistajaa NAS ei tunnistanut, näytetään nimellä <b>Tuntematon</b> arvaamisen sijaan.</li>
       <li><b>Lämpötila</b>, väritettynä alla olevia rajoja vasten.</li>
-      <li><b>SMART-tuomio</b> - <b>SMART OK</b>, kun levyn oma itsearviointi on terve.</li>
+      <li><b>SMART-tuomio</b> - <b>SMART: normaali</b>, kun levyn oma arvio on terve, <b>SMART: poikkeava</b>, kun se ei ole.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Levyjen kunto</div>
-      <h2>SMART ja testi, jonka voit käynnistää</h2>
+      <h2>Miten tarkistan Synology-levyjen kunnon puhelimelta?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Värien takana olevat luvut</div>
       <h2>Rajat</h2>
-      <p class="lead">Mikään tässä ei ole arvaus laitteistostasi - nämä ovat pisteet, joissa sovellus vaihtaa väriä ja tarvittaessa etusivun kuntomerkkiä.</p>
+      <p class="lead">Mikään tässä ei ole arvaus laitteistostasi - nämä ovat kohdat, joissa sovellus vaihtaa väriä. Kotinäkymän terveysmerkki ei käytä niitä.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Lukema</th><th>Keltainen kohdassa</th><th>Punainen kohdassa</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Levyn lämpötila</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Järjestelmän lämpötila</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Taltion käyttöaste</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS:n varaus</td><td>alle 50 %</td><td>alle 20 %</td></tr>
+        <tr><td><a href="/fi/guide/glossary/#ups">UPS</a>:n lataus</td><td>alle 50 %</td><td>alle 20 %</td></tr>
       </tbody>
     </table></div>
     <div class="note">Vaihda &deg;C:n ja &deg;F:n välillä kohdassa <a href="/fi/guide/settings/#preferences">Asetukset &rsaquo; Lämpötilayksikkö</a>. Jokainen sovelluksen lämpötila seuraa sitä heti, myös etusivun ja widgetien lämpötilat.</div>
@@ -424,7 +435,7 @@
       <h2>Usein kysyttyä tallennustilasta</h2>
     </div>
     <details open><summary>Näenkö jokaisen levyn SMART-tilan?</summary><div class="body">Kyllä. Levyjen kunto -alinäkymä listaa jokaisen levyn malleineen, tyyppeineen (HDD tai SSD), kapasiteetteineen, lämpötiloineen ja SMART-tuomioineen. Voit myös käynnistää Quick SMART Testin millä tahansa levyllä puhelimesta.</div></details>
-    <details><summary>Mikä lämpötila on liian kuuma NAS-levylle?</summary><div class="body">Sovellus värittää levyn keltaiseksi 45&deg;C:n ja punaiseksi 55&deg;C:n jälkeen, ja järjestelmän lämpötilan keltaiseksi 50&deg;C:n ja punaiseksi 60&deg;C:n jälkeen. Samat rajat syöttävät myös etusivun kuntomerkkiä.</div></details>
+    <details><summary>Mikä lämpötila on liian kuuma NAS-levylle?</summary><div class="body">Sovellus värittää levyn keltaiseksi 45&deg;C:n ja punaiseksi 55&deg;C:n yli sekä järjestelmän lämpötilan keltaiseksi 50&deg;C:n ja punaiseksi 60&deg;C:n yli. Kotinäkymän terveysmerkki ei käytä näitä rajoja; se seuraa DSM:n omia levy- ja lämpötilavaroituksia.</div></details>
     <details><summary>Voinko irrottaa USB-aseman turvallisesti sovelluksesta?</summary><div class="body">Kyllä, Ulkoiset-alinäkymästä. Irrotus vahvistetaan sillä, että asema todella poistuu laiteluettelosta, ei sillä, että pyyntö hyväksyttiin. Asemaa, jota alustetaan tai muotoillaan, ei voi irrottaa.</div></details>
     <details><summary>Voinko luoda tai laajentaa taltion sovelluksesta?</summary><div class="body">Ei. Taltioiden ja poolien luonti, laajennus ja korjaus tehdään DSM:n Storage Managerissa. Sovellus kertoo, mitä tallennustilasi tekee, ja antaa toimia levyillä; se ei muokkaa levyjoukkoasi puhelimesta käsin.</div></details>
     <details><summary>Miksi levyn valmistajaksi sanotaan Tuntematon?</summary><div class="body">Koska NAS ei ilmoittanut sitä. Sovellus näyttää sen, mitä sille kerrottiin, eikä päättele valmistajaa mallitunnuksesta, mikä olisi arvaus faktana esitettynä.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Päivitetty viimeksi <time datetime="2026-12-06">6. joulukuuta 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFurylle</a> ohjaa VRRooM-, VERTEX2- ja DIVA-laitteita sekä muita HDFury HDMI -prosessoreita verkossasi: EDID, HDR, Dolby Vision, CEC ja eARC, iPhonella, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> valvoo verkkosi UPS-laitetta, merkiltään CyberPower, APC, Eaton tai Tripp Lite: akku, käyttöaika, kuorma ja jännite livenä SNMP:n tai NUT:n kautta, ja hälytys heti kun laite siirtyy akkukäytölle.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonille ja Marantzille</a> on AV-vastaanottimesi kaukosäädin: alueet, äänitilat, Audyssey ja HEOS, iPhonella, iPadilla, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circlelle</a> on ilmainen Android-sovellus Remote Two- ja Remote 3 -laitteille: aktiviteetit, entiteetit, nyt soi ja aloitusnäytön widgetit.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonille</a> ohjaa Epson-projektoriasi Wi-Fin kautta ESC/VP21:llä ja PJLinkillä: virta, kuva, HDR, linssimuisti ja keystone, Androidilla.</li></ul>
     </nav>
     <div class="flinks"><a href="/fi/">Etusivu</a><a href="/fi/guide/">Käyttöopas</a><a href="/fi/guide/getting-started/">Aloittaminen</a><a href="/fi/compatible-nas/">Yhteensopivuus</a><a href="/fi/best-synology-nas-app/">Miksi vaihtaa</a><a href="/fi/synology-app-for-iphone/">iPhone & iPad</a><a href="/fi/synology-app-for-android/">Android</a><a href="/fi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/fi/ds-finder-alternative/">vs DS finder</a><a href="/fi/help/">Ohjeet</a><a href="/fi/privacy/">Tietosuoja</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Ilmoita virheestä</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Uusin versio: Syno Manager <span class="release-version">3.9.1</span> alustoille <span class="release-os">Android, iOS, macOS ja Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager on itsenäinen sovellus, eikä Synology Inc. ole sen kumppani, suosittelija tai sponsori. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ja QuickConnect ovat Synology Inc:n tavaramerkkejä.</p>
   </div>
 </footer>

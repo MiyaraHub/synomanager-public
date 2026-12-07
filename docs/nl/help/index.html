@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hulp en probleemoplossing voor Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Verbindingstime-outs, certificaatfouten, 2FA, ontbrekende tabbladen, lege fototegels, camera's die onderweg falen en verouderde widgets - wat elk betekent." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -198,18 +201,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager meldt verbindingstime-out. Wat betekent dat?",
+      "name": "Er staat dat de verbinding is verlopen. Wat betekent dat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dat er niets antwoordde op het adres en de poort die je opgaf. De inloggegevens zijn nooit geprobeerd. Controleer of HTTPS bij de poort past - 5001 met HTTPS aan, 5000 met HTTPS uit - of de telefoon op een netwerk zit dat de NAS kan bereiken, en of de eigen webinterface van DSM in de browser van de telefoon laadt op hetzelfde adres."
+        "text": "Dat er niets antwoordde op het adres en de poort die je opgaf - de inloggegevens zijn nooit geprobeerd. Controleer of HTTPS bij de poort past, of de telefoon op een netwerk zit dat de NAS kan bereiken en of de eigen webinterface van DSM in de browser van de telefoon laadt op hetzelfde adres."
       }
     },
     {
       "@type": "Question",
-      "name": "Waarom meldt de app ongeldige inloggegevens terwijl mijn wachtwoord klopt?",
+      "name": "Waarom staat er dat het account niet bestaat of het wachtwoord onjuist is terwijl mijn wachtwoord klopt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Omdat de NAS antwoordde en de aanmelding weigerde. Controleer op een typefout, controleer of het account tweestapsverificatie gebruikt - de 2FA-schakelaar moet dan aan staan - en controleer de lijst met automatisch geblokkeerde adressen in DSM onder Configuratiescherm, Beveiliging, Account, voor het geval herhaalde pogingen het adres van je telefoon hebben geblokkeerd."
+        "text": "Omdat de NAS antwoordde en de aanmelding weigerde. Controleer op een typefout, controleer of het account 2FA gebruikt en controleer de lijst met automatisch geblokkeerde adressen in DSM voor het geval herhaalde pogingen het adres van je telefoon hebben geblokkeerd."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Waarom zie ik een tabblad niet dat ik verwacht?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Of het pakket erachter is niet geïnstalleerd op die NAS, of de subweergave is verborgen. De app leest wat je NAS kan wanneer hij verbindt, dus een pakket dat sindsdien is geïnstalleerd vraagt om een verversing - trek omlaag, of open de app opnieuw."
+        "text": "Of het pakket erachter is niet geïnstalleerd, of de subweergave is verborgen. Een pakket dat is geïnstalleerd nadat je verbond vraagt om een verversing - trek omlaag, of open de app opnieuw."
       }
     },
     {
@@ -225,7 +228,7 @@
       "name": "Mijn camera's werken thuis maar niet onderweg.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zet Live camerabeeld tunnelen via DSM-poort aan in de configuratie van de NAS. Staat dat uit, dan verbindt live beeld rechtstreeks met RTSP op poort 554, en die is meestal niet bereikbaar van buiten je netwerk."
+        "text": "Zet Live camerabeeld tunnelen via DSM-poort aan. Staat dat uit, dan wil live beeld RTSP op poort 554, en die is meestal niet van buitenaf bereikbaar."
       }
     },
     {
@@ -233,7 +236,7 @@
       "name": "Mijn foto's worden als lege tegels getoond.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vanaf DSM 7.2.2 maakt de NAS geen voorbeelden meer voor HEIC-bestanden, en Syno Manager decodeert die op het apparaat. Zijn ook oudere niet-HEIC-foto's leeg, dan ontbreken de miniaturen van de NAS echt - gebruik opnieuw indexeren op het scherm Foto's en laat de NAS ze opnieuw opbouwen."
+        "text": "HEIC-foto's worden op het apparaat gedecodeerd omdat DSM 7.2.2+ er geen voorbeelden meer voor bouwt. Zijn ook oudere foto's leeg, gebruik dan opnieuw indexeren op het scherm Foto's."
       }
     },
     {
@@ -241,7 +244,7 @@
       "name": "Waarom toont mijn widget oude cijfers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Omdat Android en iOS bepalen wanneer een widget mag verversen, en beide dat beperken om batterij te sparen. Elke widget toont precies daarom wanneer zijn gegevens zijn vastgelegd. De app openen is de zekerste manier om te verversen."
+        "text": "Omdat het besturingssysteem bepaalt wanneer een widget mag verversen. Elke widget toont precies daarom wanneer zijn gegevens zijn vastgelegd; de app openen is de zekerste verversing."
       }
     }
   ]
@@ -271,7 +274,7 @@
     <div class="crumb"><a href="/nl/">Home</a> &rsaquo; Help</div>
     <div class="eyebrow">Hulp</div>
     <h1>Wanneer er iets <span class="g">niet klopt</span></h1>
-    <p>De meeste problemen vallen in een handvol categorieën. Hieronder zegt elk wat het symptoom echt betekent, wat meestal de snelste weg naar de oplossing is.</p>
+    <p>De meeste problemen met Syno Manager vallen in een handvol vormen. Elk hieronder zegt wat het symptoom echt betekent, wat meestal de snelste weg naar de oplossing is.</p>
   </div>
 </div>
 
@@ -291,7 +294,7 @@
 
     <div class="section-head" id="connecting">
       <div class="eyebrow">Verbinding</div>
-      <h2>"Verbindingstime-out"</h2>
+      <h2>"The connection timed out"</h2>
       <p class="lead">Dit betekent dat <b>er niets antwoordde</b>. Je inloggegevens zijn nooit geprobeerd, dus het probleem is het adres, de poort of het netwerk - nooit het wachtwoord.</p>
     </div>
     <ol class="steps">
@@ -302,6 +305,7 @@
       <li><b>Controleer de firewall van DSM.</b> Configuratiescherm &rsaquo; Beveiliging &rsaquo; Firewall - een regel die alleen bepaalde adressen toestaat blokkeert een telefoon die daar niet bij hoort.</li>
       <li><b>Controleer of de NAS wakker is.</b> Een slapende NAS antwoordt niet. <a href="/nl/guide/wake-on-lan/">Wek hem</a> eerst.</li>
     </ol>
+    <p style="margin-top:18px">Elke melding die de app toont als een verbinding mislukt, met de controle die het oplost: <a href="/nl/guide/cannot-connect/">De app kan geen verbinding maken met je NAS</a>.</p>
   </div>
 </section>
 
@@ -309,12 +313,12 @@
   <div class="wrap">
     <div class="section-head" id="credentials">
       <div class="eyebrow">Aanmelden</div>
-      <h2>"Ongeldige inloggegevens" of een certificaatfout</h2>
+      <h2>"No such account or incorrect password" of een certificaatfout</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Melding</th><th>Wat het betekent</th><th>Oplossing</th></tr></thead>
       <tbody>
-        <tr><td>Ongeldige inloggegevens</td><td>De NAS antwoordde en weigerde de aanmelding. Adres en poort kloppen.</td><td>Controleer de gebruikersnaam en het wachtwoord. Controleer of het account 2FA gebruikt - de schakelaar moet dan aan staan. Controleer de lijst met automatisch geblokkeerde adressen in DSM onder <b>Configuratiescherm &rsaquo; Beveiliging &rsaquo; Account</b> voor het geval mislukte pogingen je adres hebben geblokkeerd.</td></tr>
+        <tr><td>Geen account met die naam of onjuist wachtwoord</td><td>De NAS antwoordde en weigerde de aanmelding. Adres en poort kloppen.</td><td>Controleer de gebruikersnaam en het wachtwoord. Controleer of het account 2FA gebruikt - de schakelaar moet dan aan staan. Controleer de lijst met automatisch geblokkeerde adressen in DSM onder <b>Configuratiescherm &rsaquo; Beveiliging &rsaquo; Account</b> voor het geval mislukte pogingen je adres hebben geblokkeerd.</td></tr>
         <tr><td>Certificaatfout</td><td>HTTPS staat aan en certificaatverificatie ook, terwijl het certificaat zelfondertekend is.</td><td>Zet <b>SSL-certificaat verifiëren</b> uit. De meeste DiskStations gebruiken een zelfondertekend certificaat; de verbinding blijft hoe dan ook versleuteld.</td></tr>
         <tr><td>2FA vereist</td><td>Het account gebruikt tweestapsverificatie en de schakelaar staat uit.</td><td>Zet <b>Tweestapsverificatie (2FA)</b> aan in de configuratie van de NAS en verbind opnieuw.</td></tr>
         <tr><td>2FA-codes geweigerd</td><td>Meestal een klok, geen code.</td><td>Codes worden afgeleid van de huidige tijd. Controleer de klok van de telefoon en die van de NAS - de tijdbron van de NAS staat in de rij met snelle statistieken op het startscherm.</td></tr>
@@ -435,8 +439,8 @@
       <div class="eyebrow">Veelgestelde vragen</div>
       <h2>FAQ over probleemoplossing</h2>
     </div>
-    <details open><summary>Er staat verbindingstime-out. Wat betekent dat?</summary><div class="body">Dat er niets antwoordde op het adres en de poort die je opgaf - de inloggegevens zijn nooit geprobeerd. Controleer of HTTPS bij de poort past, of de telefoon op een netwerk zit dat de NAS kan bereiken en of de eigen webinterface van DSM in de browser van de telefoon laadt op hetzelfde adres.</div></details>
-    <details><summary>Waarom staat er ongeldige inloggegevens terwijl mijn wachtwoord klopt?</summary><div class="body">Omdat de NAS antwoordde en de aanmelding weigerde. Controleer op een typefout, controleer of het account 2FA gebruikt en controleer de lijst met automatisch geblokkeerde adressen in DSM voor het geval herhaalde pogingen het adres van je telefoon hebben geblokkeerd.</div></details>
+    <details open><summary>Er staat dat de verbinding is verlopen. Wat betekent dat?</summary><div class="body">Dat er niets antwoordde op het adres en de poort die je opgaf - de inloggegevens zijn nooit geprobeerd. Controleer of HTTPS bij de poort past, of de telefoon op een netwerk zit dat de NAS kan bereiken en of de eigen webinterface van DSM in de browser van de telefoon laadt op hetzelfde adres.</div></details>
+    <details><summary>Waarom staat er dat het account niet bestaat of het wachtwoord onjuist is terwijl mijn wachtwoord klopt?</summary><div class="body">Omdat de NAS antwoordde en de aanmelding weigerde. Controleer op een typefout, controleer of het account 2FA gebruikt en controleer de lijst met automatisch geblokkeerde adressen in DSM voor het geval herhaalde pogingen het adres van je telefoon hebben geblokkeerd.</div></details>
     <details><summary>Waarom zie ik een tabblad niet dat ik verwacht?</summary><div class="body">Of het pakket erachter is niet geïnstalleerd, of de subweergave is verborgen. Een pakket dat is geïnstalleerd nadat je verbond vraagt om een verversing - trek omlaag, of open de app opnieuw.</div></details>
     <details><summary>Mijn camera's werken thuis maar niet onderweg.</summary><div class="body">Zet Live camerabeeld tunnelen via DSM-poort aan. Staat dat uit, dan wil live beeld RTSP op poort 554, en die is meestal niet van buitenaf bereikbaar.</div></details>
     <details><summary>Mijn foto's worden als lege tegels getoond.</summary><div class="body">HEIC-foto's worden op het apparaat gedecodeerd omdat DSM 7.2.2+ er geen voorbeelden meer voor bouwt. Zijn ook oudere foto's leeg, gebruik dan opnieuw indexeren op het scherm Foto's.</div></details>
@@ -459,6 +463,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dhelp">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

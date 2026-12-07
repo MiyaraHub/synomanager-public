@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Je Synology NAS op afstand bereiken - Syno Manager" />
 <meta name="twitter:description" content="Bereik je Synology overal via QuickConnect, een eigen domein of een VPN. Welke functies via welke route werken, inclusief foto's en live camerabeeld." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "nl",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Moet ik poorten doorsturen om mijn NAS op afstand te gebruiken?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nee. QuickConnect laat de verbinding via de dienst van Synology lopen zonder routerconfiguratie, en een VPN naar je netwerk werkt ook. Poortdoorsturing is alleen nodig als je specifiek een directe route vanaf het internet wilt."
+        "text": "Nee. QuickConnect laat de verbinding lopen zonder routerconfiguratie en een VPN werkt ook. Poortdoorsturing is alleen nodig als je specifiek een directe route vanaf het internet wilt."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Werken foto's en live camerabeeld via QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Miniaturen, volledige afbeeldingen, live camerabeeld en downloads uit File Station en Drive lopen allemaal via de actieve route, ook het QuickConnect-relay. Het relay is trager dan je eigen netwerk, maar het werkt."
+        "text": "Ja. Miniaturen, volledige afbeeldingen, live camerabeeld en downloads uit File Station en Drive lopen allemaal via de actieve route, ook het relay. Voor live camerabeeld moet de DSM-poorttunnel aan staan."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Moet ik mijn NAS twee keer toevoegen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dat is een goede aanpak. Eén item via het lokale IP voor als je thuis bent - snel en direct - en één via QuickConnect voor onderweg. Het zijn aparte items met aparte indelingen en wisselen kost één tik."
+        "text": "Het is een goed patroon - één item met lokaal IP voor thuis en één met QuickConnect voor onderweg, met wisselen in één tik."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Is QuickConnect veilig?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De verbinding is end-to-end versleuteld wanneer je HTTPS gebruikt, en het relay van Synology leidt verkeer door zonder je gegevens vast te houden. Je DSM-inloggegevens blijven gelden en tweestapsverificatie werkt gewoon."
+        "text": "De verbinding is end-to-end versleuteld wanneer je HTTPS gebruikt, en het relay leidt verkeer door zonder je gegevens vast te houden. Je DSM-inloggegevens en tweestapsverificatie blijven gelden."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Waarom werkt mijn item met lokaal IP niet op mobiele data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Omdat een privéadres als 192.168.x.x alleen op je eigen netwerk bestaat. Gebruik het QuickConnect-item, een domein, of maak eerst verbinding met je VPN."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Instellen",
+  "inLanguage": "nl",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "In DSM: Configuratiescherm › Externe toegang › QuickConnect. Schakel het in en noteer de QuickConnect-ID."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "In de app: voeg een NAS toe en zet Verbindingstype op QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Voer de ID in - geen host en poort."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Je DSM-inloggegevens en 2FA als het account die gebruikt."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Opslaan & verbinden."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Route</th><th>Installatie</th><th>Snelheid</th><th>Maakt iets zichtbaar?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Schakel het in bij DSM en voer de ID in. Niets aan de router.</td><td>Trager - het verkeer loopt via het relay van Synology.</td><td class="yes">Niets. Geen open poorten aan jouw kant.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Schakel het in bij <a href="/nl/guide/glossary/#dsm">DSM</a> en voer de ID in. Niets op de router.</td><td>Trager - het verkeer loopt via het relay van Synology.</td><td class="yes">Niets. Geen open poorten aan jouw kant.</td></tr>
         <tr><td><b>Eigen domein / DDNS</b></td><td>Een hostnaam die naar je adres wijst, plus een poortdoorsturing op de router.</td><td>Direct, dus zo snel als je upload toelaat.</td><td class="no">Ja - de DSM-poort is bereikbaar vanaf het internet.</td></tr>
-        <tr><td><b>VPN</b></td><td>Een VPN-server op je router of NAS en een client op je telefoon.</td><td>Direct zodra je verbonden bent.</td><td class="yes">Alleen de VPN-poort. Al het andere blijft privé.</td></tr>
+        <tr><td><b>VPN</b></td><td>Een <a href="/nl/guide/glossary/#vpn">VPN</a>-server op je router of NAS, en een client op de telefoon.</td><td>Direct zodra je verbonden bent.</td><td class="yes">Alleen de VPN-poort. Al het andere blijft privé.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Twijfel je, kies dan QuickConnect.</b> Het is de optie die geen routerkennis vraagt en niets openzet, en elke functie van de app werkt erover.</div>
@@ -328,7 +375,7 @@
         <tr><td>Back-ups - status en Nu uitvoeren</td><td class="yes">Werkt via elke route.</td></tr>
         <tr><td>Een ander apparaat wekken via de NAS</td><td class="yes">Werkt, zolang de NAS zelf aan staat.</td></tr>
         <tr><td><b>Live camerabeeld</b></td><td>Zet <b>Live camerabeeld tunnelen via DSM-poort</b> aan. Zonder dat wil live beeld RTSP op poort 554, en die is van buitenaf meestal niet bereikbaar. Zie <a href="/nl/guide/media/#streaming">hoe live beeld verbindt</a>.</td></tr>
-        <tr><td><b>De NAS zelf wekken terwijl hij uit staat</b></td><td>Vereist een VPN of een Wake-on-LAN-doorsturing op de router. QuickConnect kan een uitgeschakelde NAS niet bereiken. Zie <a href="/nl/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>De NAS zelf wekken terwijl hij uit staat</b></td><td>Vereist een VPN of een <a href="/nl/guide/glossary/#wake-on-lan">Wake-on-LAN</a>-doorstuurregel op de router. <a href="/nl/guide/glossary/#quickconnect">QuickConnect</a> kan een NAS die uit staat niet bereiken. Zie <a href="/nl/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Thuis</b> gebruik je de directe: geen relay, volle snelheid, directe miniaturen.</li>
       <li><b>Onderweg</b> schakel je over naar die van QuickConnect.</li>
-      <li><b>Ze houden aparte indelingen</b>, dus je kunt het item voor onderweg terugbrengen tot de paar kaarten die je op mobiele data echt bekijkt.</li>
       <li><b>Wisselen kost één tik</b> in de apparatenlijst.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Zet <a href="/nl/guide/settings/#launch">Startgedrag</a> op <b>Laatst gebruikte NAS</b> en de app onthoudt welke je gebruikte.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Moet ik poorten doorsturen om mijn NAS op afstand te gebruiken?</summary><div class="body">Nee. QuickConnect laat de verbinding lopen zonder routerconfiguratie en een VPN werkt ook. Poortdoorsturing is alleen nodig als je specifiek een directe route vanaf het internet wilt.</div></details>
     <details><summary>Werken foto's en live camerabeeld via QuickConnect?</summary><div class="body">Ja. Miniaturen, volledige afbeeldingen, live camerabeeld en downloads uit File Station en Drive lopen allemaal via de actieve route, ook het relay. Voor live camerabeeld moet de DSM-poorttunnel aan staan.</div></details>
-    <details><summary>Moet ik mijn NAS twee keer toevoegen?</summary><div class="body">Het is een goede aanpak - één item via lokaal IP voor thuis en één via QuickConnect voor onderweg, met aparte indelingen en wisselen met één tik.</div></details>
+    <details><summary>Moet ik mijn NAS twee keer toevoegen?</summary><div class="body">Het is een goed patroon - één item met lokaal IP voor thuis en één met QuickConnect voor onderweg, met wisselen in één tik.</div></details>
     <details><summary>Is QuickConnect veilig?</summary><div class="body">De verbinding is end-to-end versleuteld wanneer je HTTPS gebruikt, en het relay leidt verkeer door zonder je gegevens vast te houden. Je DSM-inloggegevens en tweestapsverificatie blijven gelden.</div></details>
     <details><summary>Waarom werkt mijn item met lokaal IP niet op mobiele data?</summary><div class="body">Omdat een privéadres als 192.168.x.x alleen op je eigen netwerk bestaat. Gebruik het QuickConnect-item, een domein, of maak eerst verbinding met je VPN.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="In volgorde instellen">In volgorde instellen, stap 4 van 5: Buitenshuis. <a href="/nl/guide/home/">&larr; Vorige: je eerste dashboard</a> &nbsp; <a href="/nl/guide/widgets/">Hierna instellen: widgets op het beginscherm &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

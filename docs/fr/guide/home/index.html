@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Tableau de bord NAS Synology sur mobile - Syno Manager" />
 <meta name="twitter:description" content="L'écran d'accueil de Syno Manager : un badge de santé qui nomme la cause, des statistiques rapides et toutes les cartes - réorganisez, réduisez, masquez." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Une application indépendante pour surveiller et gérer un NAS Synology depuis Android, iOS, macOS et Windows. Mesures système, stockage et réseau en direct, contrôle de Docker et du Centre de paquets, vue en direct de Surveillance Station, Synology Photos et Drive, Hyper Backup et Active Backup, Download Station, Wake-on-LAN et un assistant sur l'appareil. Non affiliée à Synology Inc., ni approuvée ou parrainée par elle.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "fr",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "Que signifie vraiment le badge de santé ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "C'est une synthèse de tout ce que l'application peut lire : état SMART des disques, utilisation des volumes, température du système, charge de l'onduleur, état des ventilateurs et charge moyenne. Touchez-le et il vous dit lequel est responsable, au lieu de simplement afficher Avertissement. Un badge qui ne peut pas lire quelque chose le dit, au lieu d'afficher une coche saine sur une lecture échouée."
+        "text": "Il combine quatre éléments : l'état de santé système propre à DSM, l'état de chaque disque et son résultat SMART, l'état de chaque volume, et l'alerte de température système de DSM. Touchez-le et il indique lequel est responsable plutôt que de dire simplement Avertissement. Si l'application ne parvient pas à joindre le NAS, l'en-tête le dit au lieu d'afficher un verdict."
       }
     },
     {
       "@type": "Question",
-      "name": "Puis-je choisir les cartes affichées sur l'écran d'accueil ?",
+      "name": "Puis-je choisir les cartes affichées ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Touchez le crayon en haut à gauche pour passer en Modifier le tableau de bord, puis faites glisser pour réorganiser, touchez le moins rouge pour retirer une carte, Ajouter pour en remettre une, Réinitialiser pour les valeurs par défaut et Terminé pour finir. Les cartes des services que votre NAS n'exécute pas ne sont jamais proposées."
+        "text": "Oui - touchez le crayon pour passer en Modifier le tableau de bord, puis faites glisser pour réorganiser, touchez le moins rouge pour retirer, Ajouter pour en remettre une, Réinitialiser pour les valeurs par défaut, Terminé pour finir. Les cartes des services que votre NAS n'exécute pas ne sont jamais proposées."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Les cartes réduites restent-elles réduites ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. L'état réduit est mémorisé par vue et survit à la fermeture de l'application. Une ligne réduite porte toujours un symbole d'état à la forme distincte - une coche, un triangle, une croix, un tiret pour inconnu, un sablier pendant le chargement - de sorte qu'elle se lit correctement pour quiconque ne distingue pas le rouge du vert."
+        "text": "Oui, par vue, et cela survit à la fermeture de l'application. Une ligne réduite porte toujours un symbole d'état à la forme distincte : elle se lit donc correctement sans dépendre de la couleur."
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "L'écran d'accueil peut-il différer selon le NAS ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La disposition, l'ordre et l'état de repli sont conservés une seule fois sur cet appareil et s'appliquent à chaque NAS que vous ajoutez."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Que se passe-t-il si j'appuie sur Retour depuis l'écran d'accueil ?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "L'application demande Quitter Syno Manager ? avec Rester et Quitter l'application, plutôt que de se fermer sans prévenir. Tous les autres écrans ont une flèche de retour, et un geste ou un bouton Retour y ramène simplement d'une page."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "Réorganiser, retirer, réinitialiser",
+  "inLanguage": "fr",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Faites glisser une carte par sa poignée pour la déplacer."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Touchez le moins rouge pour retirer une carte du tableau de bord. Elle n'est pas supprimée, seulement masquée."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Ajouter ouvre la liste des cartes retirées, pour en remettre une."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Réinitialiser rétablit l'ensemble et l'ordre par défaut."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Terminé quitte le mode édition. La disposition est enregistrée au fur et à mesure."
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/fr/">Accueil</a> &rsaquo; <a href="/fr/guide/">Guide d'utilisation</a> &rsaquo; L'écran d'accueil</div>
       <div class="eyebrow">L'écran d'accueil</div>
       <h1>Tout le NAS, <span class="g">sur un seul écran</span></h1>
-      <p>Un en-tête de santé qui nomme ce qui ne va pas, une rangée des cinq chiffres que vous consultez le plus, et une grille de cartes que vous pouvez réorganiser, réduire ou désactiver. Il s'ouvre comme vous l'avez laissé.</p>
+      <p>L'écran d'accueil de Syno Manager montre tout le NAS d'un coup : un en-tête de santé qui nomme ce qui ne va pas, une rangée des cinq chiffres que vous consultez le plus, et une grille de cartes que vous pouvez réorganiser, replier ou désactiver. Il s'ouvre comme vous l'avez laissé.</p>
     </div>
     <div class="hero-shot"><img alt="Écran d'accueil de Syno Manager" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>Ce qu'il évalue</h3>
         <ul class="plain">
-          <li><b>Santé des disques</b> - état SMART de chaque disque.</li>
-          <li><b>Utilisation des volumes</b> - orange au-delà de 80 % de remplissage, rouge au-delà de 90 %.</li>
-          <li><b>Température du système</b> - orange au-delà de 50&deg;C, rouge au-delà de 60&deg;C.</li>
-          <li><b>Température des disques</b> - orange au-delà de 45&deg;C, rouge au-delà de 55&deg;C.</li>
-          <li><b>Charge de l'onduleur</b>, quand un onduleur est raccordé.</li>
-          <li><b>État des ventilateurs</b> et <b>charge moyenne</b> par rapport au nombre de cœurs.</li>
+          <li><b>L'état de santé propre à DSM</b> - un état critique, en panne ou en échec le passe au rouge ; tout état autre que normal le passe à l'ambre.</li>
+          <li><b>L'état des disques</b> - un disque que <a href="/fr/guide/glossary/#dsm">DSM</a> marque comme critique, ou un résultat <a href="/fr/guide/glossary/#smart">SMART</a> défaillant, le passe au rouge ; un disque en avertissement le passe à l'ambre.</li>
+          <li><b>L'état des volumes</b> - un volume en panne, ou que DSM déclare en danger, le passe au rouge ; un volume dégradé le passe à l'ambre.</li>
+          <li><b>La température système</b> - ambre lorsque DSM émet sa propre alerte de température.</li>
         </ul>
       </div>
       <div>
         <h3>Ce qu'il ne fera pas</h3>
-        <p style="color:var(--steel)">Il n'affichera pas une coche saine sur une mesure qu'il n'a pas pu effectuer. Si l'application ne peut pas joindre le NAS, ou si une valeur est revenue manquante, l'en-tête dit <b>cela</b> - chargement, ou injoignable - au lieu de traiter discrètement un chiffre absent comme un bon chiffre.</p>
+        <p style="color:var(--steel)">L'occupation des volumes, la température des disques, la charge de l'<a href="/fr/guide/glossary/#ups">onduleur</a>, les ventilateurs et la charge ne font pas partie du verdict ; ils colorent leurs propres cartes. Si l'application charge encore ou ne parvient pas à joindre le NAS, l'en-tête le dit <b>ainsi</b> au lieu d'afficher un verdict.</p>
         <div class="note"><b>Il se réduit aussi.</b> L'en-tête est l'élément le plus haut de l'écran et il se réduit comme le reste. Réduit, il indique toujours l'état dans lequel il se trouve réellement : la santé lue, le chargement en cours, ou l'impossibilité de joindre le NAS.</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>Mesure</th><th>Ce qu'elle vous apprend</th></tr></thead>
       <tbody>
         <tr><td>Temp.</td><td>Température du système, en &deg;C ou &deg;F selon votre <a href="/fr/guide/settings/#preferences">préférence</a>. Les couleurs passent à l'orange puis au rouge à mesure qu'elle monte.</td></tr>
-        <tr><td>Refroidissement</td><td>Le mode de vitesse des ventilateurs dans lequel se trouve réellement le NAS - Vitesse maximale, Frais ou Silencieux. Modifiez-le depuis <a href="/fr/guide/system/#cooling">Système</a>.</td></tr>
+        <tr><td>Refroidissement</td><td>Le mode de vitesse des ventilateurs dans lequel se trouve réellement le NAS - Plein, Frais ou Silencieux. Modifiez-le depuis <a href="/fr/guide/system/#cooling">Système</a>.</td></tr>
         <tr><td>Sessions</td><td>Combien de connexions DSM détient actuellement. Touchez pour accéder à <a href="/fr/guide/network/#connections">Connexions actives</a> et voir de qui il s'agit.</td></tr>
         <tr><td>Disponibilité</td><td>Depuis combien de temps le NAS a démarré pour la dernière fois.</td></tr>
         <tr><td>Heure</td><td>L'horloge propre du NAS et la source de temps avec laquelle il se synchronise. Un NAS dont l'horloge a dérivé fausse les codes à deux facteurs et rend les horodatages des journaux mensongers.</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>Carte</th><th>Ce qu'il affiche</th><th>Ouvre</th></tr></thead>
       <tbody>
         <tr><td>Système</td><td>Jauges de CPU et de RAM avec la part utilisateur détaillée.</td><td><a href="/fr/guide/system/">Santé du système</a></td></tr>
-        <tr><td>Stockage</td><td>Chaque volume avec son type RAID, une barre d'utilisation, l'espace utilisé et libre.</td><td><a href="/fr/guide/storage/">Volumes &amp; pools</a></td></tr>
+        <tr><td>Stockage</td><td>Chaque volume avec son type de <a href="/fr/guide/glossary/#raid">RAID</a>, une barre d'occupation, l'espace utilisé et libre.</td><td><a href="/fr/guide/storage/">Volumes &amp; pools</a></td></tr>
         <tr><td>Réseau</td><td>Téléchargement et envoi en direct sur l'interface principale, avec un graphique miniature.</td><td><a href="/fr/guide/network/">Réseau</a></td></tr>
         <tr><td>Moniteur de ressources</td><td>Graphiques glissants du CPU, de la mémoire et des E/S disque.</td><td><a href="/fr/guide/system/#resources">Ressources</a></td></tr>
         <tr><td>Santé des disques</td><td>État SMART et température par disque.</td><td><a href="/fr/guide/storage/#disk-health">Santé des disques</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>Surveillance</td><td>Combien de caméras sont en ligne sur le total.</td><td><a href="/fr/guide/media/#cameras">Caméras</a></td></tr>
         <tr><td>Photos</td><td>Taille de la bibliothèque et nombre d'albums.</td><td><a href="/fr/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive et dossiers d'équipe.</td><td><a href="/fr/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>Sauvegarde</td><td>Tâches Hyper Backup avec taille et prochaine exécution.</td><td><a href="/fr/guide/backup/">Sauvegarde</a></td></tr>
+        <tr><td>Sauvegarde</td><td>Tâches <a href="/fr/guide/glossary/#hyper-backup">Hyper Backup</a> avec leur taille et leur prochaine exécution.</td><td><a href="/fr/guide/backup/">Sauvegarde</a></td></tr>
         <tr><td>Active Backup</td><td>Appareils et tâches sous Active Backup for Business.</td><td><a href="/fr/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>Téléchargements actifs avec débit et progression.</td><td><a href="/fr/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/fr/guide/glossary/#download-station">Download Station</a></td><td>Téléchargements actifs avec débit et progression.</td><td><a href="/fr/guide/downloads/">Download Station</a></td></tr>
         <tr><td>Planificateur de tâches</td><td>Tâches activées et désactivées, et les prochaines à s'exécuter.</td><td><a href="/fr/guide/control-panel/#tasks">Tâches</a></td></tr>
         <tr><td>État de l'onduleur</td><td>Modèle, charge, autonomie estimée et s'il est en ligne.</td><td><a href="/fr/guide/control-panel/#ups">Alimentation</a></td></tr>
-        <tr><td>DDNS &amp; IP externe</td><td>Votre adresse publique et le nom d'hôte publié par le NAS, avec une actualisation.</td><td><a href="/fr/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>Centre de journaux</td><td>Les entrées les plus récentes du journal système, lues une fois avec un bouton d'actualisation.</td><td><a href="/fr/guide/system/#logs">Journaux</a></td></tr>
+        <tr><td><a href="/fr/guide/glossary/#ddns">DDNS</a> &amp; IP externe</td><td>Votre adresse publique et le nom d'hôte publié par le NAS, avec une actualisation.</td><td><a href="/fr/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/fr/guide/glossary/#log-center">Centre de journaux</a></td><td>Les entrées les plus récentes du journal système, lues une fois avec un bouton d'actualisation.</td><td><a href="/fr/guide/system/#logs">Journaux</a></td></tr>
         <tr><td>Dossiers partagés</td><td>Noms des partages, leur volume et s'ils portent des ACL.</td><td><a href="/fr/guide/files/#shares">Dossiers partagés</a></td></tr>
         <tr><td>Connexions actives</td><td>Qui est connecté, d'où, par quel protocole.</td><td><a href="/fr/guide/network/#connections">Connexions</a></td></tr>
         <tr><td>Services</td><td>Services DSM en marche et arrêtés.</td><td><a href="/fr/guide/network/#services">Services</a></td></tr>
         <tr><td>Utilisateurs</td><td>Comptes DSM et leur état.</td><td><a href="/fr/guide/control-panel/#users">Utilisateurs</a></td></tr>
         <tr><td>Explorateur de fichiers</td><td>Un accès à File Station.</td><td><a href="/fr/guide/files/">File Station</a></td></tr>
         <tr><td>Périphériques USB / stockage externe</td><td>Périphériques USB et eSATA branchés, avec éjection sécurisée.</td><td><a href="/fr/guide/storage/#external">Externe</a></td></tr>
-        <tr><td>VPN</td><td>Profils de client VPN configurés sur le NAS.</td><td><a href="/fr/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/fr/guide/glossary/#vpn">VPN</a></td><td>Profils de client VPN configurés sur le NAS.</td><td><a href="/fr/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>Notifications</td><td>Comment DSM est réglé pour vous notifier - push, e-mail, SMS.</td><td>Réglages des notifications</td></tr>
         <tr><td>Note Station / Office / Contacts</td><td>Carnets, documents et carnets d'adresses.</td><td><a href="/fr/guide/files/">Fichiers</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>Terminé</b> quitte le mode édition. La disposition est enregistrée au fur et à mesure.</li>
         </ol>
         <div class="note"><b>Les cartes continuent de fonctionner pendant l'édition.</b> Elles affichent des données en direct en mode édition au lieu de devenir des boîtes grises, pour que vous voyiez ce que vous déplacez. Une carte encore en cours de récupération quand vous passez en mode édition peut sembler vide un instant - c'est la récupération, pas la carte.</div>
-        <div class="note" style="margin-top:14px"><b>Par NAS, pas par application.</b> Chaque NAS ajouté conserve sa propre disposition : un serveur multimédia et une cible de sauvegarde n'ont pas à se ressembler.</div>
+        <div class="note" style="margin-top:14px"><b>Une seule disposition pour tous les NAS.</b> Le tableau de bord que vous organisez est conservé sur cet appareil et chaque NAS que vous ajoutez s'ouvre avec lui.</div>
       </div>
       <img alt="Mode Modifier le tableau de bord avec la barre d'outils, les poignées de déplacement et les boutons de retrait" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">Rester à jour</div>
       <h2>À quelle fréquence il s'actualise</h2>
-      <p class="lead">Les mesures en direct sont interrogées selon un minuteur défini dans <a href="/fr/guide/settings/#preferences">Réglages &rsaquo; Intervalle d'interrogation</a> : valeurs système à l'intervalle court, stockage à un intervalle plus long, car l'utilisation des volumes ne change pas toutes les cinq secondes et interroger coûte de la batterie.</p>
+      <p class="lead">Les mesures en direct s'actualisent sur des minuteries fixes : processeur, mémoire et réseau toutes les cinq secondes, état du système et stockage toutes les trente, car l'occupation des volumes ne change pas toutes les cinq secondes et interroger coûte de la batterie.</p>
     </div>
     <ul class="plain">
-      <li><b>Tirez vers le bas pour actualiser</b> tout d'un coup, quel que soit l'intervalle défini.</li>
+      <li><b>Tirez vers le bas pour actualiser</b> tout d'un coup, sans attendre une minuterie.</li>
       <li><b>Les journaux ne sont pas interrogés en continu.</b> La carte Centre de journaux lit une fois et dispose d'un bouton d'actualisation, au lieu de relire selon un minuteur que vous la regardiez ou non.</li>
-      <li><b>L'interrogation s'arrête en arrière-plan.</b> L'application ne vide pas votre batterie quand elle n'est pas à l'écran.</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>Partout au-delà de l'écran d'accueil</b>, Retour vous remonte d'une page - au même endroit que la flèche de retour de la barre de l'application.</li>
       <li><b>Sur l'écran d'accueil lui-même</b>, un geste ou un bouton Retour demande <b>Quitter Syno Manager ?</b> avec <b>Rester</b> et <b>Quitter l'application</b>, au lieu de se fermer sans prévenir.</li>
+      <li><b>Pour aller directement à un réglage ou à une vue</b>, touchez la zone <b>Rechercher des réglages et des pages</b> en haut de l'accueil, ou l'icône de recherche dans la barre supérieure de n'importe quel onglet. <a href="/fr/guide/search/">La recherche</a> couvre ce qu'elle trouve et comment elle lit une faute de frappe.</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">Questions fréquentes</div>
       <h2>FAQ sur l'écran d'accueil</h2>
     </div>
-    <details open><summary>Que signifie vraiment le badge de santé ?</summary><div class="body">C'est une synthèse de tout ce que l'application peut lire : état SMART des disques, utilisation des volumes, température du système, charge de l'onduleur, état des ventilateurs et charge moyenne. Touchez-le et il vous dit lequel est responsable, au lieu de simplement afficher Avertissement. Un badge qui ne peut pas lire quelque chose le dit, au lieu d'afficher une coche saine sur une lecture échouée.</div></details>
+    <details open><summary>Que signifie vraiment le badge de santé ?</summary><div class="body">Il combine quatre éléments : l'état de santé système propre à DSM, l'état de chaque disque et son résultat SMART, l'état de chaque volume, et l'alerte de température système de DSM. Touchez-le et il indique lequel est responsable plutôt que de dire simplement Avertissement. Si l'application ne parvient pas à joindre le NAS, l'en-tête le dit au lieu d'afficher un verdict.</div></details>
     <details><summary>Puis-je choisir les cartes affichées ?</summary><div class="body">Oui - touchez le crayon pour passer en Modifier le tableau de bord, puis faites glisser pour réorganiser, touchez le moins rouge pour retirer, Ajouter pour en remettre une, Réinitialiser pour les valeurs par défaut, Terminé pour finir. Les cartes des services que votre NAS n'exécute pas ne sont jamais proposées.</div></details>
     <details><summary>Les cartes réduites restent-elles réduites ?</summary><div class="body">Oui, par vue, et cela survit à la fermeture de l'application. Une ligne réduite porte toujours un symbole d'état à la forme distincte : elle se lit donc correctement sans dépendre de la couleur.</div></details>
     <details><summary>Pourquoi une carte que je veux est-elle absente ?</summary><div class="body">Soit elle est désactivée dans Modifier le tableau de bord, soit votre NAS n'exécute pas le service qui la sous-tend. Chaque carte prise en charge par le NAS est activée par défaut : une carte absente que vous n'avez jamais touchée signifie que le paquet n'est pas installé.</div></details>
-    <details><summary>L'écran d'accueil peut-il différer selon le NAS ?</summary><div class="body">Oui. La disposition, l'ordre et l'état réduit sont stockés par NAS, de sorte que chaque appareil s'ouvre comme vous l'avez agencé.</div></details>
+    <details><summary>L'écran d'accueil peut-il différer selon le NAS ?</summary><div class="body">Non. La disposition, l'ordre et l'état de repli sont conservés une seule fois sur cet appareil et s'appliquent à chaque NAS que vous ajoutez.</div></details>
     <details><summary>Que se passe-t-il si j'appuie sur Retour depuis l'écran d'accueil ?</summary><div class="body">L'application demande Quitter Syno Manager ? avec Rester et Quitter l'application, plutôt que de se fermer sans prévenir. Tous les autres écrans ont une flèche de retour, et un geste ou un bouton Retour y ramène simplement d'une page.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Configuration dans l'ordre">Configuration dans l'ordre, étape 3 sur 5 : votre premier tableau de bord. <a href="/fr/guide/getting-started/#form">&larr; Précédent : ajouter votre NAS</a> &nbsp; <a href="/fr/guide/remote-access/">Configuration, suite : hors de chez vous &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pour HDFury</a> pilote VRRooM, VERTEX2, DIVA et d'autres processeurs HDMI HDFury via votre réseau : EDID, HDR, Dolby Vision, CEC et eARC, sur iPhone, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> surveille l'onduleur de votre réseau, de CyberPower, APC, Eaton ou Tripp Lite : batterie, autonomie, charge et tension en direct via SNMP ou NUT, avec une alerte dès qu'il passe sur batterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pour Denon et Marantz</a> est la télécommande de votre récepteur AV : zones, modes sonores, Audyssey et HEOS, sur iPhone, iPad, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pour Unfolded Circle</a> est une application Android gratuite pour la Remote Two et la Remote 3 : activités, entités, lecture en cours et widgets d'écran d'accueil.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pour Epson</a> pilote votre projecteur Epson en Wi-Fi avec ESC/VP21 et PJLink : alimentation, image, HDR, mémoire d'objectif et correction trapézoïdale, sur Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/fr/">Accueil</a><a href="/fr/guide/">Guide d'utilisation</a><a href="/fr/guide/getting-started/">Premiers pas</a><a href="/fr/compatible-nas/">Compatibilité</a><a href="/fr/best-synology-nas-app/">Pourquoi changer</a><a href="/fr/synology-app-for-iphone/">iPhone et iPad</a><a href="/fr/synology-app-for-android/">Android</a><a href="/fr/synology-app-for-mac-windows/">Mac et Windows</a><a href="/fr/ds-finder-alternative/">vs DS finder</a><a href="/fr/help/">Aide</a><a href="/fr/privacy/">Confidentialité</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Signaler un bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Dernière version : Syno Manager <span class="release-version">3.9.1</span> pour <span class="release-os">Android, iOS, macOS et Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager est une application indépendante, sans affiliation, approbation ni parrainage de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station et QuickConnect sont des marques de Synology Inc.</p>
   </div>
 </footer>

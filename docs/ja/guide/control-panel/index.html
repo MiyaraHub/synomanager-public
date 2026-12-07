@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology のユーザー・タスク・UPS を管理 - Syno Manager" />
 <meta name="twitter:description" content="システムアカウントを保護しながら Synology のユーザーアカウントを管理し、スケジュール済みタスクの実行や切り替え、UPS の充電量や推定稼働時間の確認を、スマートフォンから行えます。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "ja",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "アプリから DSM ユーザーを追加・編集できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。ユーザーの追加、詳細の編集、パスワードの変更、アカウントの削除ができます。システムアカウント（admin、guest、DSM が作成するサービスアカウント）は検出されて削除から保護されます。削除すると NAS に面倒な不具合が生じて元に戻しにくいためです。"
+        "text": "はい。ユーザーの追加、詳細の編集、パスワードの変更、アカウントの削除ができます。システムアカウント（admin、guest、DSM が作成するサービスアカウント）は検出されて削除から保護されます。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "スケジュール済みタスクを手動で実行できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。DSM が実行を許可しているタスクには、それぞれ「今すぐ実行」があります。DSM を開かなくても、任意のタスクの有効・無効を切り替えることもできます。"
+        "text": "はい。DSM が実行を許可しているタスクが対象です。DSM を開かなくても、任意のタスクの有効・無効を切り替えることもできます。"
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "バッテリー駆動時に NAS がシャットダウンするまでの待ち時間を変更できますか？",
+      "name": "バッテリー駆動時のシャットダウンポリシーを変更できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。アプリが報告するのは UPS の状態です。シャットダウンのポリシーは、設定の影響がきちんと説明されている DSM の「ハードウェアと電源」で設定します。"
+        "text": "いいえ。アプリが報告するのは UPS の状態です。ポリシーは、影響がきちんと説明されている DSM の「ハードウェアと電源」で設定します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "電源のサブビューが表示されないのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UPS が接続されていないか、DSM で UPS サポートがオフになっているためです。アプリは、存在しないハードウェアの画面を非表示にします。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; コントロールパネル</div>
       <div class="eyebrow">コントロールパネル</div>
       <h1>アカウント、スケジュール、<span class="g">そして電源</span></h1>
-      <p>4つのサブビューがあります。<b>ユーザー</b>、<b>タスク</b>、UPS 用の<b>電源</b>、そしてアプリ自体の設定である<b>設定</b>です。設定は、今いるタブを離れずに開けます。</p>
+      <p>Syno Managerアプリでは、Control Panelタブがアカウント、スケジュール、電源を4つのサブビューで扱います。<b>Users</b>、<b>Tasks</b>、<a href="/ja/guide/glossary/#ups">UPS</a>用の<b>Power</b>、そして<b>Settings</b>です。Settingsはアプリ自身の設定で、今いるタブを離れずに開けます。</p>
     </div>
     <div class="hero-shot"><img alt="切り替えスイッチと「今すぐ実行」を備えたスケジュール済みタスクを表示したタスクスケジューラ" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">タスクスケジューラ</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">設定</a></li>
+      <li><a href="#if-it-fails">動作しない場合</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>アプリ内：</b><span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>。ボトムバーにないタブはMoreの中にあります。</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">ユーザー</div>
@@ -311,7 +325,7 @@
         <p class="lead">NAS 上のすべてのアカウントを、表示名、説明、設定されている場合はメールアドレスとともに表示します。DSM が無効にしたアカウントには<b>期限切れ</b>のチップが付きます。</p>
         <h3 style="margin-top:20px">できること</h3>
         <ul class="plain">
-          <li>DSM が求める情報を入力して<b>ユーザーを追加</b>します。</li>
+          <li><a href="/ja/guide/glossary/#dsm">DSM</a>が求める情報を入力して、<b>ユーザーを追加</b>します。</li>
           <li>既存のアカウントを<b>編集</b>します。</li>
           <li><b>パスワードを変更します。</b></li>
           <li>自分で作成したアカウントを<b>削除</b>します。</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>上部のフィルタ</b> - <b>すべて</b>、<b>有効</b>、<b>無効</b>。無効を選ぶと手動で実行するタスクだけが表示され、有効を選ぶとそれらが非表示になります。</li>
-      <li><b>タスク名とその種類</b>です。Hyper Backup タスク、ユーザー定義スクリプト、ごみ箱のクリーンアップなど、それぞれがどんな種類のものかを表示します。</li>
+      <li><b>タスク名と種類</b>：<a href="/ja/guide/glossary/#hyper-backup">Hyper Backup</a>タスク、ユーザー定義スクリプト、ごみ箱のクリーンアップなど。それぞれ、どの種類のものかが表示されます。</li>
       <li><b>実際に何をするか。</b>スクリプトタスクには実行するコマンド、バックアップタスクにはその説明が表示されます。</li>
       <li><b>次回の実行</b>を、日付と時刻で表示します。</li>
       <li><b>タスクごとのスイッチ</b>で、DSM を開かずに有効・無効を切り替えられます。</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">電源</div>
-      <h2>UPS</h2>
+      <h2>スマートフォンからSynologyのUPSを監視できますか？</h2>
     </div>
     <div class="with-shot left">
       <img alt="モデル、充電量、接続モード、推定稼働時間を表示した UPS の状態" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>有効</td><td>DSM で UPS サポートがオンになっているかどうかです。</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>充電量はヘルスバッジに反映されます。</b>放電中の UPS は、このタブを開かなくても<a href="/ja/guide/home/#header">ホーム画面</a>に表示されます。確認しようと思い立ったときには、残り時間が少ないかもしれないため、これが大切なのです。</div>
+        <div class="note"><b>充電残量はホーム画面にも表示されます。</b><a href="/ja/guide/home/">ホーム画面</a>のUPSカードには、このタブを開かなくても放電中のUPSが表示されます。確認しようと思い立つころには、あまり時間が残っていないかもしれないからです。</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">設定</div>
       <h2>アプリ自体の設定</h2>
-      <p class="lead">4つ目のサブビューは設定です。ここに組み込まれているため、タブを離れずにポーリング間隔やアクセントカラーを変更できます。歯車アイコンで開く画面と同じものです。</p>
+      <p class="lead">4つ目のサブビューはSettingsで、ここに埋め込まれているため、タブを離れずにテーマやアクセントカラーを変更できます。歯車アイコンで開く画面と同じものです。</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/ja/guide/settings/">すべての設定をわかりやすく解説</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">トラブルシューティング</div>
+      <h2>動作しない場合</h2>
+    </div>
+    <ul>
+      <li>アカウントは削除できません：admin、guest、およびDSMがパッケージ用に作成するサービスアカウントは、意図的に保護されています。</li>
+      <li>Powerがない場合：NASにUPSが接続されている場合にのみ表示されます。</li>
+      <li>何も読み込まれない場合：アプリがNASに到達できていません。<a href="/ja/guide/cannot-connect/">アプリがNASに接続できない</a>の手順に沿って確認してください。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">よくある質問</div>
       <h2>コントロールパネル FAQ</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

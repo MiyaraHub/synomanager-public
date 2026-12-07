@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="カード・タブ・ビューのカスタマイズ - Syno Manager" />
 <meta name="twitter:description" content="ダッシュボードのカードの並べ替えや非表示、下部バーのタブの選択、各タブ内に表示するセクションの選択、読まない部分の折りたたみができます。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/customizing/",
   "mainEntityOfPage": "https://synomanager.com/guide/customizing/",
   "inLanguage": "ja",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -229,10 +232,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Syno Manager では何を並べ替えられますか？",
+      "name": "何を並べ替えられますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "4つあります。表示するダッシュボードのカードとその順序、下部バーのタブとその順序、各タブ内に表示するサブビューとその順序、そして各カードを展開するか折りたたむかです。4つとも記憶されます。"
+        "text": "表示するダッシュボードのカードとその順序、下部バーのタブとその順序、各タブ内に表示するサブビューとその順序、そして各カードを展開するか折りたたむかです。4つとも記憶されます。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "何かを非表示にしたら、カードが何も反応しなくなりました。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "反応はします。ビューが非表示であることをお知らせし、設定に直接移動できる「カスタマイズ」ボタンを表示します。以前のように黙って別の画面を開くことはありません。それはリンク切れのように見えてしまうためです。"
+        "text": "ビューが非表示であることをお知らせし、設定に移動できる「カスタマイズ」ボタンを表示します。黙って別の画面を開くことはありません。"
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "レイアウトは NAS とスマートフォンのどちらに保存されますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "スマートフォンです。ダッシュボードのレイアウト、カードの順序、折りたたみの状態は、そのデバイス上に NAS ごとに保存されます。新しいスマートフォンに移すには、バックアップと復元を使ってください。"
+        "text": "スマートフォンでは、すべてのNASに共通の1つのレイアウトです。新しいスマートフォンに移すには、BackupとRestoreを使ってください。"
       }
     }
   ]
@@ -287,7 +290,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; カスタマイズ</div>
       <div class="eyebrow">カスタマイズ</div>
       <h1>4つの階層、<span class="g">すべて記憶されます</span></h1>
-      <p>カード、タブ、サブビュー、折りたたみの状態。そのすべてが並べ替えやオフにでき、起動してもその設定が保たれ、リセットもできます。</p>
+      <p>Syno Managerアプリでは、レイアウトの4つの階層（カード、タブ、サブビュー、折りたたみ状態）をすべて並べ替え、オフにし、リセットでき、起動のたびに状態が保持されます。</p>
     </div>
     <div class="hero-shot"><img alt="ライブプレビューとドラッグハンドルを備えたビューのカスタマイズ" src="/screenshots/customize-views.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -295,17 +298,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="onthispage"><b>このページの内容</b><ul>
+      <li><a href="#the-map">それぞれの設定場所</a></li>
+      <li><a href="#inside-a-tab">ビューをカスタマイズ</a></li>
+      <li><a href="#a-design-rule">非表示にしたものが、行き止まりになることはありません</a></li>
+      <li><a href="#starting-over">すべて元に戻す</a></li>
+      <li><a href="#if-it-fails">動作しない場合</a></li>
+      <li><a href="#faq">カスタマイズ FAQ</a></li>
+    </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>アプリ内：</b><span class="path">Home &rsaquo; Settings &rsaquo; Customize Navigation</span>、<span class="path">Home &rsaquo; Settings &rsaquo; Dashboard Categories</span>。どのタブでも、&#8942;メニューにCustomize viewsがあります。</div>
+
+    <div class="section-head" id="the-map">
       <div class="eyebrow">マップ</div>
       <h2>それぞれの設定場所</h2>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>階層</th><th>場所</th><th>保存先</th></tr></thead>
       <tbody>
-        <tr><td>ダッシュボードのカード</td><td>ホーム画面の鉛筆アイコン、または<b>設定 &rsaquo; ダッシュボードのカテゴリ</b></td><td>NAS ごと</td></tr>
+        <tr><td>ダッシュボードのカード</td><td>ホーム画面の鉛筆アイコン、または<b>設定 &rsaquo; ダッシュボードのカテゴリ</b></td><td>アプリ全体</td></tr>
         <tr><td>下部ナビゲーションバー</td><td><b>設定 &rsaquo; ナビゲーションのカスタマイズ</b></td><td>アプリ全体</td></tr>
-        <tr><td>タブ内のサブビュー</td><td>タブの <b>&#8942; メニュー &rsaquo; ビューをカスタマイズ</b></td><td>NAS ごと</td></tr>
-        <tr><td>折りたたみ・展開</td><td>各カードのシェブロン。既定値は<b>設定 &rsaquo; カードの既定表示</b>で設定します</td><td>NAS ごと</td></tr>
+        <tr><td>タブ内のサブビュー</td><td>タブの <b>&#8942; メニュー &rsaquo; ビューをカスタマイズ</b></td><td>アプリ全体</td></tr>
+        <tr><td>折りたたみ・展開</td><td>各カードのシェブロン。既定値は<b>設定 &rsaquo; カードの既定表示</b>で設定します</td><td>アプリ全体</td></tr>
         <tr><td>ヘルプカード</td><td>カード上で閉じ、<b>設定 &rsaquo; ヘルプ</b>で元に戻します</td><td>アプリ全体</td></tr>
       </tbody>
     </table></div>
@@ -314,7 +328,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="inside-a-tab">
       <div class="eyebrow">タブ内</div>
       <h2>ビューをカスタマイズ</h2>
       <p class="lead">複数のセクションがあるすべてのタブには、右上に <b>&#8942;</b> メニューがあり、その中に<b>ビューをカスタマイズ</b>があります。</p>
@@ -332,7 +346,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="a-design-rule">
       <div class="eyebrow">設計の原則</div>
       <h2>非表示にしたものが、行き止まりになることはありません</h2>
       <p class="lead">非表示にすると、ある落とし穴が生じます。画面を非表示にしたダッシュボードのカードです。それをタップしたら、どこに移動するでしょうか。</p>
@@ -344,7 +358,7 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="starting-over">
       <div class="eyebrow">最初からやり直す</div>
       <h2>すべて元に戻す</h2>
     </div>
@@ -361,14 +375,28 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">トラブルシューティング</div>
+      <h2>動作しない場合</h2>
+    </div>
+    <ul>
+      <li>非表示にしたものが必要になった場合：Customize Navigation、各タブのCustomize views、またはダッシュボードの編集ツールバーにあるResetで、既定に戻せます。</li>
+      <li>カードにビューが非表示と表示される場合：そのカードのCustomizeをタップして、ビューをオンに戻してください。</li>
+      <li>ビューがまったく表示されない場合：NASに、そのもとになるパッケージがありません。<a href="/ja/help/#missing">ヘルプ</a>をご覧ください。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">よくある質問</div>
       <h2>カスタマイズ FAQ</h2>
     </div>
     <details open><summary>何を並べ替えられますか？</summary><div class="body">表示するダッシュボードのカードとその順序、下部バーのタブとその順序、各タブ内に表示するサブビューとその順序、そして各カードを展開するか折りたたむかです。4つとも記憶されます。</div></details>
     <details><summary>タブ内のセクションを非表示にするにはどうすればよいですか？</summary><div class="body">タブを開き、右上の3点メニューをタップして「ビューをカスタマイズ」を選びます。不要なもののチェックを外し、残りをドラッグして並べ替えてください。少なくとも1つのビューは表示したままにする必要があります。</div></details>
     <details><summary>何かを非表示にしたら、カードが何も反応しなくなりました。</summary><div class="body">ビューが非表示であることをお知らせし、設定に移動できる「カスタマイズ」ボタンを表示します。黙って別の画面を開くことはありません。</div></details>
-    <details><summary>レイアウトは NAS とスマートフォンのどちらに保存されますか？</summary><div class="body">スマートフォンに、NAS ごとに保存されます。新しいスマートフォンに移すには、バックアップと復元を使ってください。</div></details>
+    <details><summary>レイアウトは NAS とスマートフォンのどちらに保存されますか？</summary><div class="body">スマートフォンでは、すべてのNASに共通の1つのレイアウトです。新しいスマートフォンに移すには、BackupとRestoreを使ってください。</div></details>
   </div>
 </section>
 
@@ -380,6 +408,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -387,6 +417,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-customizing">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

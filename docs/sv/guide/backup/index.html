@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Hyper Backup-övervakning i telefonen - Syno Manager" />
 <meta name="twitter:description" content="Varje Hyper Backup-uppgift med det utrymme den verkligen tar på målet, plus Active Backup for Business-enheter och deduplicerad storlek per arbetsbelastning." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En oberoende app för att övervaka och hantera en Synology NAS från Android, iOS, macOS och Windows. System-, lagrings- och nätverksavläsningar i realtid, styrning av Docker och Paketcenter, livevy från Surveillance Station, Synology Photos och Drive, Hyper Backup och Active Backup, Download Station, Wake-on-LAN och en assistent på enheten. Inte ansluten till, godkänd av eller sponsrad av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup/",
   "inLanguage": "sv",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Vad är skillnaden mellan säkerhetskopians storlek och källans storlek?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Källans storlek är hur mycket data uppgiften säkerhetskopierar. Säkerhetskopians storlek är hur mycket utrymme den faktiskt upptar på målet, efter deduplicering och komprimering. Att se båda tillsammans visar vad de två sparar dig - och om ett mål fylls snabbare än källan växer."
+        "text": "Källans storlek är hur mycket data uppgiften säkerhetskopierar. Säkerhetskopians storlek är hur mycket utrymme den faktiskt upptar på målet, efter deduplicering och komprimering. Att se båda tillsammans visar vad de sparar dig, och om ett mål fylls snabbare än källan växer."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Visar den Active Backup for Business?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Kortet och dess detaljvy visar den totala deduplicerade storleken på säkerhetskopieringsarkivet, fördelad per arbetsbelastning - PC-datorer, servrar, virtuella maskiner och DSM-enheter - var och en med sitt antal enheter, plus varje skyddad enhet med tid för senaste säkerhetskopia och en knapp Säkerhetskopiera nu."
+        "text": "Ja - den deduplicerade arkivstorleken fördelad per arbetsbelastning, var och en med sitt antal enheter, plus varje skyddad enhet med tid för senaste säkerhetskopia och en knapp Säkerhetskopiera nu."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Berättar den om en säkerhetskopia misslyckades?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Uppgiftens tillstånd visas per uppgift, och en misslyckad uppgift höjer också hälsoindikatorn på startskärmen, så du får veta utan att leta."
+        "text": "Ja. Uppgiftens status visas per uppgift, och en misslyckad uppgift visar en röd felikon på hemskärmens Backup-kort."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jag återställa från en säkerhetskopia i appen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Återställningar görs i Hyper Backup eller Active Backup, där versionsväljaren och målvalet finns. Appen övervakar och utlöser säkerhetskopior; den lägger inte tillbaka data."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; Säkerhetskopiering</div>
       <div class="eyebrow">Säkerhetskopia</div>
       <h1>Kördes säkerhetskopian <span class="g">faktiskt?</span></h1>
-      <p>Frågan en NAS-ägare ställer oftast, besvarad på en skärm. <b>Säkerhetskopiering</b> täcker Hyper Backup; <b>Active Backup</b> täcker Active Backup for Business.</p>
+      <p>Syno Manager visar om dina Synology-säkerhetskopior faktiskt kördes, på en enda skärm: <b>Backup</b> omfattar <a href="/sv/guide/glossary/#hyper-backup">Hyper Backup</a> och <b>Active Backup</b> omfattar Active Backup for Business.</p>
     </div>
     <div class="hero-shot"><img alt="Hyper Backup-uppgifter med säkerhetskopians storlek, källans storlek och nästa körning" src="/screenshots/backup-hyper.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -304,7 +315,7 @@
 
     <div class="section-head" id="hyper">
       <div class="eyebrow">Hyper Backup</div>
-      <h2>Varje uppgift, och vad den gör</h2>
+      <h2>Kördes mina Hyper Backup-uppgifter?</h2>
       <p class="lead">En sammanfattning överst - hur många uppgifter, hur många friska, hur många i trubbel - sedan ett kort per uppgift.</p>
     </div>
     <div class="tscroll"><table class="t">
@@ -342,7 +353,7 @@
   <div class="wrap">
     <div class="section-head" id="active">
       <div class="eyebrow">Active Backup</div>
-      <h2>Active Backup for Business</h2>
+      <h2>Kan jag kontrollera Active Backup for Business från telefonen?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -350,7 +361,7 @@
         <h3 style="margin-top:20px">Säkerhetskopians storlek</h3>
         <ul class="plain">
           <li><b>Den totala deduplicerade storleken</b> på arkivet, per volym.</li>
-          <li><b>Fördelad per arbetsbelastning</b> - PC-datorer, servrar, virtuella maskiner och DSM-enheter - var och en med eget antal enheter och egen storlek.</li>
+          <li><b>Uppdelat efter arbetsbelastning</b> - datorer, servrar, virtuella maskiner och <a href="/sv/guide/glossary/#dsm">DSM</a>-enheter - var och en med eget antal enheter och egen storlek.</li>
           <li><b>Märkt för vad det är:</b> deduplicerad storlek på målet, enligt rapport från Active Backup. Inte en summa av källstorlekar förklädd till det.</li>
         </ul>
         <h3 style="margin-top:22px">Enheter</h3>
@@ -394,7 +405,7 @@
     </div>
     <ul class="plain">
       <li><b>Uppgiften säger det</b> på sitt kort, med det tillstånd NAS-enheten rapporterade.</li>
-      <li><b>Startskärmens hälsoindikator</b> speglar det, så en misslyckad säkerhetskopia syns på första skärmen du ser i stället för tre tryck in.</li>
+      <li><b>Hemskärmens Backup-kort</b> markerar det med en röd felikon, så att en misslyckad säkerhetskopia syns på den första skärmen du ser i stället för tre tryck bort.</li>
       <li><b>En enhet som aldrig har säkerhetskopierats</b> visas som <b>Aldrig</b> i stället för som tomt eller noll - de skulle läsas som ”bra”.</li>
     </ul>
     <div class="note"><b>Vad appen inte gör:</b> skapa eller redigera en säkerhetskopieringsuppgift, ändra en lagringspolicy eller återställa från en säkerhetskopia. Det är Hyper Backups eget jobb, och en återställning i synnerhet är inget man ska råka starta på en telefon.</div>
@@ -410,7 +421,7 @@
     <details open><summary>Kan jag starta en säkerhetskopia från telefonen?</summary><div class="body">Ja. Varje Hyper Backup-uppgift har en knapp Kör nu, och en pågående uppgift visar en förloppsindikator i realtid som du kan avbryta.</div></details>
     <details><summary>Vad är skillnaden mellan säkerhetskopians storlek och källans storlek?</summary><div class="body">Källans storlek är hur mycket data uppgiften säkerhetskopierar. Säkerhetskopians storlek är hur mycket utrymme den faktiskt upptar på målet, efter deduplicering och komprimering. Att se båda tillsammans visar vad de sparar dig, och om ett mål fylls snabbare än källan växer.</div></details>
     <details><summary>Visar den Active Backup for Business?</summary><div class="body">Ja - den deduplicerade arkivstorleken fördelad per arbetsbelastning, var och en med sitt antal enheter, plus varje skyddad enhet med tid för senaste säkerhetskopia och en knapp Säkerhetskopiera nu.</div></details>
-    <details><summary>Berättar den om en säkerhetskopia misslyckades?</summary><div class="body">Ja. Uppgiftens tillstånd visas per uppgift, och en misslyckad uppgift höjer också hälsoindikatorn på startskärmen.</div></details>
+    <details><summary>Berättar den om en säkerhetskopia misslyckades?</summary><div class="body">Ja. Uppgiftens status visas per uppgift, och en misslyckad uppgift visar en röd felikon på hemskärmens Backup-kort.</div></details>
     <details><summary>Kan jag återställa från en säkerhetskopia i appen?</summary><div class="body">Nej. Återställningar görs i Hyper Backup eller Active Backup, där versionsväljaren och målvalet finns. Appen övervakar och utlöser säkerhetskopior; den lägger inte tillbaka data.</div></details>
   </div>
 </section>
@@ -423,6 +434,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Senast uppdaterad <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -430,6 +443,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath för HDFury</a> styr VRRooM, VERTEX2, DIVA och andra HDMI-processorer från HDFury över ditt nätverk: EDID, HDR, Dolby Vision, CEC och eARC, på iPhone, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> övervakar UPS:er på ditt nätverk, från CyberPower, APC, Eaton eller Tripp Lite: batteri, drifttid, belastning och spänning live via SNMP eller NUT, med ett larm i samma stund som den växlar till batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro för Denon och Marantz</a> är fjärrkontrollen till din AV-receiver: zoner, ljudlägen, Audyssey och HEOS, på iPhone, iPad, Android, Mac och Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote för Unfolded Circle</a> är en gratis Android-app för Remote Two och Remote 3: aktiviteter, entiteter, nu spelas och widgets för startskärmen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot för Epson</a> styr din Epson-projektor över Wi-Fi med ESC/VP21 och PJLink: ström, bild, HDR, linsminne och keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/sv/">Hem</a><a href="/sv/guide/">Användarguide</a><a href="/sv/guide/getting-started/">Kom igång</a><a href="/sv/compatible-nas/">Kompatibilitet</a><a href="/sv/best-synology-nas-app/">Varför byta</a><a href="/sv/synology-app-for-iphone/">iPhone & iPad</a><a href="/sv/synology-app-for-android/">Android</a><a href="/sv/synology-app-for-mac-windows/">Mac & Windows</a><a href="/sv/ds-finder-alternative/">mot DS finder</a><a href="/sv/help/">Hjälp</a><a href="/sv/privacy/">Integritet</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Rapportera en bugg</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Senaste version: Syno Manager <span class="release-version">3.9.1</span> för <span class="release-os">Android, iOS, macOS och Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager är en oberoende app och är inte knuten till, godkänd av eller sponsrad av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station och QuickConnect är varumärken som tillhör Synology Inc.</p>
   </div>
 </footer>

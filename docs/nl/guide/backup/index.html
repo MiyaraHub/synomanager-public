@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Hyper Backup-monitor op je telefoon - Syno Manager" />
 <meta name="twitter:description" content="Elke Hyper Backup-taak met de ruimte die hij echt inneemt op de bestemming, plus Active Backup for Business-apparaten en gededupliceerde grootte per workload." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup/",
   "inLanguage": "nl",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Wat is het verschil tussen back-upgrootte en brongrootte?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De brongrootte is hoeveel gegevens de taak back-upt. De back-upgrootte is hoeveel ruimte het na deduplicatie en compressie echt inneemt op de bestemming. Door beide naast elkaar te zien weet je wat die twee je besparen - en of een bestemming sneller vol raakt dan de bron groeit."
+        "text": "De brongrootte is hoeveel gegevens de taak back-upt. De back-upgrootte is hoeveel ruimte het na deduplicatie en compressie echt inneemt op de bestemming. Beide samen laten zien wat die twee je besparen, en of een bestemming sneller vol raakt dan de bron groeit."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Toont het Active Backup for Business?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. De kaart en de detailweergave tonen de totale gededupliceerde grootte van de back-uprepository, uitgesplitst per workload - pc's, servers, virtuele machines en DSM-apparaten - elk met het aantal apparaten, plus elk beschermd apparaat met het tijdstip van de laatste back-up en een knop Nu back-uppen."
+        "text": "Ja - de gededupliceerde repositorygrootte uitgesplitst per workload, elk met het aantal apparaten, plus elk beschermd apparaat met het tijdstip van de laatste back-up en een knop Nu back-uppen."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Laat het me weten als een back-up is mislukt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. De taakstatus wordt per taak getoond, en een mislukte taak verhoogt ook de gezondheidsbadge op het startscherm, zodat je het merkt zonder te zoeken."
+        "text": "Ja. De taakstatus wordt per taak getoond, en een mislukte taak toont een rood foutpictogram op de Backup-kaart van het beginscherm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan ik in de app terugzetten vanuit een back-up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nee. Terugzetten doe je in Hyper Backup of Active Backup, waar de versiekiezer en de doelselectie zitten. De app bewaakt en start back-ups; hij zet geen gegevens terug."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Gebruikershandleiding</a> &rsaquo; Back-up</div>
       <div class="eyebrow">Back-up</div>
       <h1>Is de back-up <span class="g">echt gelopen?</span></h1>
-      <p>De vraag die NAS-eigenaren het vaakst stellen, beantwoord op één scherm. <b>Back-up</b> behandelt Hyper Backup; <b>Active Backup</b> behandelt Active Backup for Business.</p>
+      <p>Syno Manager laat in één scherm zien of je Synology-back-ups echt zijn uitgevoerd: <b>Backup</b> omvat <a href="/nl/guide/glossary/#hyper-backup">Hyper Backup</a> en <b>Active Backup</b> omvat Active Backup for Business.</p>
     </div>
     <div class="hero-shot"><img alt="Hyper Backup-taken met back-upgrootte, brongrootte en volgende run" src="/screenshots/backup-hyper.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -304,7 +315,7 @@
 
     <div class="section-head" id="hyper">
       <div class="eyebrow">Hyper Backup</div>
-      <h2>Elke taak, en wat hij doet</h2>
+      <h2>Zijn mijn Hyper Backup-taken uitgevoerd?</h2>
       <p class="lead">Bovenaan een samenvatting - hoeveel taken, hoeveel gezond, hoeveel in de problemen - en daarna een kaart per taak.</p>
     </div>
     <div class="tscroll"><table class="t">
@@ -342,7 +353,7 @@
   <div class="wrap">
     <div class="section-head" id="active">
       <div class="eyebrow">Active Backup</div>
-      <h2>Active Backup for Business</h2>
+      <h2>Kan ik Active Backup for Business vanaf mijn telefoon controleren?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -350,7 +361,7 @@
         <h3 style="margin-top:20px">Back-upgrootte</h3>
         <ul class="plain">
           <li><b>De totale gededupliceerde grootte</b> van de repository, per volume.</li>
-          <li><b>Uitgesplitst per workload</b> - pc's, servers, virtuele machines en DSM-apparaten - elk met een eigen aantal apparaten en grootte.</li>
+          <li><b>Uitgesplitst per workload</b> - pc's, servers, virtuele machines en <a href="/nl/guide/glossary/#dsm">DSM</a>-apparaten - elk met een eigen aantal apparaten en grootte.</li>
           <li><b>Benoemd als wat het is:</b> gededupliceerde grootte op de bestemming, zoals gemeld door Active Backup. Geen optelsom van brongroottes die zich voordoet als zodanig.</li>
         </ul>
         <h3 style="margin-top:22px">Apparaten</h3>
@@ -394,7 +405,7 @@
     </div>
     <ul class="plain">
       <li><b>De taak zegt het zelf</b> op zijn kaart, met de status die de NAS meldde.</li>
-      <li><b>De gezondheidsbadge op het startscherm</b> geeft het weer, zodat een mislukte back-up op het eerste scherm verschijnt en niet pas na drie tikken.</li>
+      <li><b>De Backup-kaart op het beginscherm</b> markeert het met een rood foutpictogram, zodat een mislukte back-up opvalt op het eerste scherm dat je ziet in plaats van drie tikken verderop.</li>
       <li><b>Een apparaat waarvan nooit een back-up is gemaakt</b> wordt getoond als <b>Nooit</b> en niet als een leeg veld of een nul - die zouden als “prima” gelezen worden.</li>
     </ul>
     <div class="note"><b>Wat de app niet doet:</b> een back-uptaak aanmaken of bewerken, een bewaarbeleid wijzigen of terugzetten vanuit een back-up. Dat is het werk van Hyper Backup zelf, en een herstelactie is zeker niet iets om per ongeluk op een telefoon te starten.</div>
@@ -410,7 +421,7 @@
     <details open><summary>Kan ik vanaf mijn telefoon een back-up starten?</summary><div class="body">Ja. Elke Hyper Backup-taak heeft een knop Nu uitvoeren, en een lopende taak toont een live voortgangsbalk die je kunt annuleren.</div></details>
     <details><summary>Wat is het verschil tussen back-upgrootte en brongrootte?</summary><div class="body">De brongrootte is hoeveel gegevens de taak back-upt. De back-upgrootte is hoeveel ruimte het na deduplicatie en compressie echt inneemt op de bestemming. Beide samen laten zien wat die twee je besparen, en of een bestemming sneller vol raakt dan de bron groeit.</div></details>
     <details><summary>Toont het Active Backup for Business?</summary><div class="body">Ja - de gededupliceerde repositorygrootte uitgesplitst per workload, elk met het aantal apparaten, plus elk beschermd apparaat met het tijdstip van de laatste back-up en een knop Nu back-uppen.</div></details>
-    <details><summary>Laat het me weten als een back-up is mislukt?</summary><div class="body">Ja. De taakstatus wordt per taak getoond, en een mislukte taak verhoogt ook de gezondheidsbadge op het startscherm.</div></details>
+    <details><summary>Laat het me weten als een back-up is mislukt?</summary><div class="body">Ja. De taakstatus wordt per taak getoond, en een mislukte taak toont een rood foutpictogram op de Backup-kaart van het beginscherm.</div></details>
     <details><summary>Kan ik in de app terugzetten vanuit een back-up?</summary><div class="body">Nee. Terugzetten doe je in Hyper Backup of Active Backup, waar de versiekiezer en de doelselectie zitten. De app bewaakt en start back-ups; hij zet geen gegevens terug.</div></details>
   </div>
 </section>
@@ -423,6 +434,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -430,6 +443,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

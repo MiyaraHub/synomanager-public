@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Access Your Synology NAS Remotely - Syno Manager" />
 <meta name="twitter:description" content="Reach your Synology from anywhere with QuickConnect, a custom domain or a VPN. Which features work over which route, including photos and camera live view." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "en",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Do I need to forward ports to use my NAS remotely?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. QuickConnect relays the connection through Synology's service without any router configuration, and a VPN into your network works too. Port forwarding is only needed if you specifically want a direct route from the internet."
+        "text": "No. QuickConnect relays the connection without any router configuration, and a VPN works too. Port forwarding is only needed if you specifically want a direct route from the internet."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Do photos and camera live view work over QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Thumbnails, full images, camera live view, and File Station and Drive downloads all go over whatever route is active, including the QuickConnect relay. The relay is slower than your own network, but it works."
+        "text": "Yes. Thumbnails, full images, camera live view, and File Station and Drive downloads all go over whatever route is active, relay included. Camera live view needs the DSM-port tunnel toggle on."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Should I add my NAS twice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It is a good pattern. One entry by local IP for when you are at home - fast, direct - and one by QuickConnect for when you are out. They are separate entries with separate layouts and switching takes one tap."
+        "text": "It is a good pattern - one entry by local IP for home and one by QuickConnect for away, with one-tap switching."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Is QuickConnect secure?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The connection is encrypted end to end when you use HTTPS, and Synology's relay passes traffic through rather than holding your data. Your DSM credentials still apply, and two-factor authentication still works."
+        "text": "The connection is encrypted end to end when you use HTTPS, and the relay passes traffic through rather than holding your data. Your DSM credentials and two-factor authentication still apply."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my local-IP entry not working on mobile data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a private address like 192.168.x.x only exists on your own network. Use the QuickConnect entry, a domain, or connect to your VPN first."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Setting it up",
+  "inLanguage": "en",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "In DSM: Control Panel \u203a External Access \u203a QuickConnect. Enable it and note the QuickConnect ID."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "In the app: add a NAS and switch Connection Type to QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Enter the ID - not a host and port."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Your DSM credentials, and 2FA if the account uses it."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Save & Connect."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Route</th><th>Setup</th><th>Speed</th><th>Exposes anything?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Enable it in DSM and enter the ID. Nothing on the router.</td><td>Slower - traffic goes via Synology's relay.</td><td class="yes">Nothing. No open ports on your side.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Enable it in <a href="/guide/glossary/#dsm">DSM</a> and enter the ID. Nothing on the router.</td><td>Slower - traffic goes via Synology's relay.</td><td class="yes">Nothing. No open ports on your side.</td></tr>
         <tr><td><b>Custom domain / DDNS</b></td><td>A hostname pointing at your address, plus a port forward on the router.</td><td>Direct, so as fast as your upload allows.</td><td class="no">Yes - the DSM port is reachable from the internet.</td></tr>
-        <tr><td><b>VPN</b></td><td>A VPN server on your router or NAS, and a client on the phone.</td><td>Direct once connected.</td><td class="yes">Only the VPN port. Everything else stays private.</td></tr>
+        <tr><td><b>VPN</b></td><td>A <a href="/guide/glossary/#vpn">VPN</a> server on your router or NAS, and a client on the phone.</td><td>Direct once connected.</td><td class="yes">Only the VPN port. Everything else stays private.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>If you are unsure, use QuickConnect.</b> It is the option that requires no router knowledge and opens nothing, and every feature in the app works over it.</div>
@@ -328,7 +375,7 @@
         <tr><td>Backups - status and Run Now</td><td class="yes">Works on any route.</td></tr>
         <tr><td>Waking another device through the NAS</td><td class="yes">Works, as long as the NAS itself is on.</td></tr>
         <tr><td><b>Camera live view</b></td><td>Turn on <b>Tunnel camera live view through DSM port</b>. Without it, live view wants RTSP on port 554, which is usually not reachable from outside. See <a href="/guide/media/#streaming">how live view connects</a>.</td></tr>
-        <tr><td><b>Waking the NAS itself while it is off</b></td><td>Needs a VPN or a router Wake-on-LAN forward. QuickConnect cannot reach a NAS that is off. See <a href="/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Waking the NAS itself while it is off</b></td><td>Needs a VPN or a router <a href="/guide/glossary/#wake-on-lan">Wake-on-LAN</a> forward. <a href="/guide/glossary/#quickconnect">QuickConnect</a> cannot reach a NAS that is off. See <a href="/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>At home</b>, use the direct one: no relay, full speed, instant thumbnails.</li>
       <li><b>Out</b>, switch to the QuickConnect one.</li>
-      <li><b>They keep separate layouts</b>, so you can strip the away entry down to the few cards you actually check on mobile data.</li>
       <li><b>Switching is one tap</b> from the device list.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Set <a href="/guide/settings/#launch">Launch Behavior</a> to <b>Last NAS I used</b> and the app will keep whichever you were on.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Do I need to forward ports to use my NAS remotely?</summary><div class="body">No. QuickConnect relays the connection without any router configuration, and a VPN works too. Port forwarding is only needed if you specifically want a direct route from the internet.</div></details>
     <details><summary>Do photos and camera live view work over QuickConnect?</summary><div class="body">Yes. Thumbnails, full images, camera live view, and File Station and Drive downloads all go over whatever route is active, relay included. Camera live view needs the DSM-port tunnel toggle on.</div></details>
-    <details><summary>Should I add my NAS twice?</summary><div class="body">It is a good pattern - one entry by local IP for home and one by QuickConnect for away, with separate layouts and one-tap switching.</div></details>
+    <details><summary>Should I add my NAS twice?</summary><div class="body">It is a good pattern - one entry by local IP for home and one by QuickConnect for away, with one-tap switching.</div></details>
     <details><summary>Is QuickConnect secure?</summary><div class="body">The connection is encrypted end to end when you use HTTPS, and the relay passes traffic through rather than holding your data. Your DSM credentials and two-factor authentication still apply.</div></details>
     <details><summary>Why is my local-IP entry not working on mobile data?</summary><div class="body">Because a private address like 192.168.x.x only exists on your own network. Use the QuickConnect entry, a domain, or connect to your VPN first.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Set up in order">Set up in order, step 4 of 5: Away from home. <a href="/guide/home/">&larr; Previous: your first dashboard</a> &nbsp; <a href="/guide/widgets/">Set-up next: widgets on the home screen &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

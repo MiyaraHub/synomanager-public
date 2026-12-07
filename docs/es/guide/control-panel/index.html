@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Gestiona usuarios, tareas y SAI de Synology - Syno Manager" />
 <meta name="twitter:description" content="Gestiona usuarios de Synology con las cuentas del sistema protegidas, ejecuta y activa tareas programadas y consulta carga y autonomía del SAI desde el móvil." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Una app independiente para monitorizar y gestionar un Synology NAS desde Android, iOS, macOS y Windows. Lecturas de sistema, almacenamiento y red en directo, control de Docker y del Centro de paquetes, vista en directo de Surveillance Station, Synology Photos y Drive, Hyper Backup y Active Backup, Download Station, Wake-on-LAN y un asistente en el dispositivo. Sin afiliación, aval ni patrocinio de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "es",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "¿Puedo añadir o editar usuarios de DSM desde la app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Añade un usuario, edita sus datos, cambia una contraseña o elimina una cuenta. Las cuentas del sistema - admin, guest y las cuentas de servicio que crea DSM - se detectan y se protegen contra el borrado, porque eliminar una rompe el NAS de formas tediosas de deshacer."
+        "text": "Sí. Añade un usuario, edita sus datos, cambia una contraseña o elimina una cuenta. Las cuentas del sistema - admin, guest y las cuentas de servicio que crea DSM - se detectan y se protegen contra el borrado."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "¿Puedo ejecutar una tarea programada manualmente?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, para las tareas que DSM permite lanzar: cada una tiene un Ejecutar ahora. También puedes activar o desactivar cualquier tarea sin abrir DSM."
+        "text": "Sí, para las tareas que DSM permite lanzar. También puedes activar o desactivar cualquier tarea sin abrir DSM."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "¿Puedo cambiar cuánto espera el NAS antes de apagarse con batería?",
+      "name": "¿Puedo cambiar la política de apagado con batería?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. La app informa del estado del SAI; la política de apagado se define en DSM, en Hardware y energía, donde se explican las consecuencias del ajuste."
+        "text": "No. La app informa del estado del SAI; la política se define en DSM, en Hardware y energía, donde se explican las consecuencias."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué falta la subvista Energía?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque no hay ningún SAI conectado o la compatibilidad con SAI está desactivada en DSM. La app oculta las pantallas de hardware que no existe."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/es/">Inicio</a> &rsaquo; <a href="/es/guide/">Guía de usuario</a> &rsaquo; Panel de control</div>
       <div class="eyebrow">Panel de control</div>
       <h1>Cuentas, programaciones <span class="g">y energía</span></h1>
-      <p>Cuatro subvistas: <b>Usuarios</b>, <b>Tareas</b>, <b>Energía</b> para el SAI y <b>Ajustes</b>, las preferencias de la propia app, accesibles sin salir de la pestaña en la que estás.</p>
+      <p>En Syno Manager, la pestaña Panel de control abarca cuentas, tareas programadas y energía en cuatro subvistas: <b>Usuarios</b>, <b>Tareas</b>, <b>Energía</b> para el <a href="/es/guide/glossary/#ups">UPS</a> y <b>Ajustes</b> - las preferencias de la propia app, accesibles sin salir de la pestaña en la que estás.</p>
     </div>
     <div class="hero-shot"><img alt="Programador de tareas mostrando tareas programadas con interruptores y Ejecutar ahora" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Programador de tareas</a></li>
       <li><a href="#ups">SAI</a></li>
       <li><a href="#settings">Ajustes</a></li>
+      <li><a href="#if-it-fails">Si no funciona</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>En la app:</b> <span class="path">Más &rsaquo; Panel de control &rsaquo; Usuarios</span>, <span class="path">Más &rsaquo; Panel de control &rsaquo; Tareas</span>, <span class="path">Más &rsaquo; Panel de control &rsaquo; Energía</span>, <span class="path">Más &rsaquo; Panel de control &rsaquo; Ajustes</span>. Las pestañas que no están en tu barra inferior están en Más.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Usuarios</div>
@@ -311,7 +325,7 @@
         <p class="lead">Todas las cuentas del NAS, con su nombre visible, su descripción y su correo electrónico cuando hay uno. Una etiqueta <b>Caducada</b> marca las cuentas que DSM ha deshabilitado.</p>
         <h3 style="margin-top:20px">Qué puedes hacer</h3>
         <ul class="plain">
-          <li><b>Añadir un usuario</b> con los datos que pide DSM.</li>
+          <li><b>Añade un usuario</b> con los datos que pide <a href="/es/guide/glossary/#dsm">DSM</a>.</li>
           <li><b>Editar</b> una cuenta existente.</li>
           <li><b>Cambiar una contraseña.</b></li>
           <li><b>Eliminar</b> una cuenta que hayas creado.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Un filtro en la parte superior</b>: <b>Todas</b>, <b>Activas</b> o <b>Inactivas</b>. Elige Inactivas para ver solo las tareas que ejecutas a mano, o Activas para ocultarlas.</li>
-      <li><b>El nombre de la tarea y su tipo</b> - una tarea de Hyper Backup, un script definido por el usuario, una limpieza de la papelera - cada una etiquetada con el tipo de cosa que es.</li>
+      <li><b>El nombre de la tarea y su tipo</b> - una tarea de <a href="/es/guide/glossary/#hyper-backup">Hyper Backup</a>, un script definido por el usuario, una limpieza de la papelera de reciclaje - cada una etiquetada con el tipo de cosa que es.</li>
       <li><b>Lo que hace realmente.</b> Una tarea de script muestra el comando que ejecuta; una tarea de copia muestra su descripción.</li>
       <li><b>Próxima ejecución</b>, como fecha y hora.</li>
       <li><b>Un interruptor por tarea</b> para activarla o desactivarla sin abrir DSM.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Encendido</div>
-      <h2>El SAI</h2>
+      <h2>¿Puedo supervisar mi UPS de Synology desde el teléfono?</h2>
     </div>
     <div class="with-shot left">
       <img alt="Estado del SAI con modelo, carga, modo de conexión y autonomía estimada" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Activado</td><td>Si la compatibilidad con SAI está activada en DSM.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>La carga alimenta el indicador de estado.</b> Un SAI que se está descargando aparece en la <a href="/es/guide/home/#header">pantalla de inicio</a> sin que abras esta pestaña, que es lo importante, porque cuando se te ocurra comprobarlo quizá no te quede mucho tiempo.</div>
+        <div class="note"><b>La carga también está en la pantalla de inicio.</b> La tarjeta UPS de la <a href="/es/guide/home/">pantalla de inicio</a> muestra un UPS que se está descargando sin que abras esta pestaña - que es el objetivo, porque para cuando pienses en comprobarlo, puede que no te quede mucho tiempo.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Ajustes</div>
       <h2>Las preferencias de la propia app</h2>
-      <p class="lead">La cuarta subvista es Ajustes, incrustada aquí para que puedas cambiar el intervalo de sondeo o el color de acento sin salir de la pestaña. Es la misma pantalla que abre el icono del engranaje.</p>
+      <p class="lead">La cuarta subvista es Ajustes, integrada aquí para que puedas cambiar el tema o el color de énfasis sin salir de la pestaña. Es la misma pantalla que abre el icono del engranaje.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/es/guide/settings/">Cada ajuste, explicado</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Solución de problemas</div>
+      <h2>Si no funciona</h2>
+    </div>
+    <ul>
+      <li>Una cuenta no se puede eliminar: admin, guest y las cuentas de servicio que DSM crea para sus paquetes están protegidas a propósito.</li>
+      <li>Falta Energía: solo aparece cuando hay un UPS conectado al NAS.</li>
+      <li>No carga nada: la app no puede llegar al NAS. Sigue <a href="/es/guide/cannot-connect/">La app no puede conectarse a tu NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Preguntas frecuentes</div>
       <h2>Preguntas frecuentes del Panel de control</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última actualización: <time datetime="2026-12-06">6 de diciembre de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA y otros procesadores HDMI de HDFury a través de tu red: EDID, HDR, Dolby Vision, CEC y eARC, en iPhone, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> supervisa el SAI de tu red, de CyberPower, APC, Eaton o Tripp Lite: batería, autonomía, carga y voltaje en directo por SNMP o NUT, con una alerta en cuanto pasa a batería.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon y Marantz</a> es el mando a distancia de tu receptor AV: zonas, modos de sonido, Audyssey y HEOS, en iPhone, iPad, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> es una aplicación gratuita de Android para el Remote Two y el Remote 3: actividades, entidades, reproducción actual y widgets de la pantalla de inicio.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla tu proyector Epson por Wi-Fi con ESC/VP21 y PJLink: encendido, imagen, HDR, memoria de lente y corrección trapezoidal, en Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/es/">Inicio</a><a href="/es/guide/">Guía de usuario</a><a href="/es/guide/getting-started/">Primeros pasos</a><a href="/es/compatible-nas/">Compatibilidad</a><a href="/es/best-synology-nas-app/">Por qué cambiar</a><a href="/es/synology-app-for-iphone/">iPhone & iPad</a><a href="/es/synology-app-for-android/">Android</a><a href="/es/synology-app-for-mac-windows/">Mac & Windows</a><a href="/es/ds-finder-alternative/">vs DS finder</a><a href="/es/help/">Ayuda</a><a href="/es/privacy/">Privacidad</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Informar de un error</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versión: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS y Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager es una app independiente y no está afiliada, respaldada ni patrocinada por Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station y QuickConnect son marcas registradas de Synology Inc.</p>
   </div>
 </footer>

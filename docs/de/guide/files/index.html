@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology File Station: Kopieren &amp; Verschieben - Syno Manager" />
 <meta name="twitter:description" content="Durchsuche File Station, kopiere oder verschiebe Dateien und Ordner auf dem NAS, auch auf USB, verwalte Freigaben und lies Note Station, Office und Contacts." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Eine unabhängige App zum Überwachen und Verwalten eines Synology-NAS von Android, iOS, macOS und Windows aus. Live-Messwerte für System, Speicher und Netzwerk, Docker- und Paket-Zentrum-Steuerung, Live-Ansicht der Surveillance Station, Synology Photos und Drive, Hyper Backup und Active Backup, Download Station, Wake-on-LAN und ein Assistent auf dem Gerät. Nicht verbunden mit, empfohlen von oder gesponsert von Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/files/",
   "mainEntityOfPage": "https://synomanager.com/guide/files/",
   "inLanguage": "de",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,23 @@
       "name": "Kann ich eine Datei von meinem NAS auf mein Handy herunterladen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Öffne File Station, such die Datei und lade sie herunter. Auf dem Handy übernimmt das Teilen-Menü, sodass du sie speichern, in einer anderen App öffnen oder weitergeben kannst. Unter Windows und macOS erscheint ein natives Dialogfenster Speichern unter. Downloads funktionieren auch über QuickConnect, du bist also auch unterwegs nicht ausgebremst."
+        "text": "Ja. Öffne File Station, such die Datei und lade sie herunter. Auf dem Handy übernimmt das Teilen-Menü; unter Windows und macOS erscheint ein natives Dialogfenster Speichern unter. Downloads funktionieren auch über QuickConnect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich Dateien auf ein am NAS angeschlossenes USB-Laufwerk kopieren oder verschieben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Ein externes Laufwerk erscheint genauso als Ziel wie ein freigegebener Ordner, weil das NAS es als solchen einbindet. Wähle Kopieren nach oder Verschieben nach, öffne das Laufwerk und bestätige - das NAS schreibt direkt darauf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Läuft das Kopieren oder Verschieben über mein Handy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Das NAS erledigt die Arbeit selbst. Dein Handy sendet die Anfrage und verfolgt den Fortschritt, sodass eine Übertragung von hunderten Gigabyte dein Datenvolumen nie berührt und weiterläuft, wenn du die App schließt."
       }
     },
     {
@@ -256,23 +275,15 @@
       "name": "Warum zeigt Synology Office nur einen Status?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Weil Office-Dokumente in Synology Drive gespeichert und darüber geöffnet werden. Die App meldet, dass Office installiert ist und welche Dokumenttypen es unterstützt; eine Tabelle auf dem Handy zu bearbeiten gehört in die eigene Drive-App von Synology."
+        "text": "Weil Office-Dokumente in Synology Drive gespeichert und darüber geöffnet werden. Die App meldet, dass Office installiert ist und welche Dokumenttypen es unterstützt; ein Dokument zu bearbeiten gehört in die Drive-App von Synology."
       }
     },
     {
       "@type": "Question",
-      "name": "Kann ich Dateien auf ein am NAS angeschlossenes USB-Laufwerk kopieren oder verschieben?",
+      "name": "Warum sehe ich einen Ordner nicht, von dem ich weiß, dass es ihn gibt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Ein externes Laufwerk erscheint genauso als Ziel wie ein freigegebener Ordner, weil das NAS es als solchen einbindet. Wähle Kopieren nach oder Verschieben nach, öffne das Laufwerk und bestätige - das NAS schreibt direkt darauf, und nichts läuft über dein Handy."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Läuft das Kopieren oder Verschieben über mein Handy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Nein. Das NAS erledigt die Arbeit selbst über SYNO.FileStation.CopyMove. Dein Handy sendet die Anfrage und verfolgt dann nur den Fortschritt, sodass eine Übertragung von hunderten Gigabyte weder dein Datenvolumen noch den Speicher deines Handys berührt und weiterläuft, wenn du die App schließt."
+        "text": "File Station berücksichtigt hier genau die Berechtigungen deines DSM-Kontos. Ein Ordner, den dein Konto nicht lesen kann, erscheint nicht, genau wie in der Weboberfläche. Melde dich mit einem Konto an, das ihn sehen kann."
       }
     }
   ]
@@ -303,7 +314,7 @@
       <div class="crumb"><a href="/de/">Start</a> &rsaquo; <a href="/de/guide/">Anleitung</a> &rsaquo; Dateien</div>
       <div class="eyebrow">Dateien</div>
       <h1>Deine Freigaben, <span class="g">von überall</span></h1>
-      <p>File Station und Freigegebene Ordner, Kopieren und Verschieben auf dem NAS selbst, dazu die drei DSM-Apps, bei denen es wirklich um Inhalte geht: Note Station, Synology Office und Contacts. Ist Download Station installiert, steckt es auch hier - es hat <a href="/de/guide/downloads/">seine eigene Seite</a>.</p>
+      <p>In Syno Manager enthält der Tab Dateien File Station und Freigegebene Ordner, Kopieren und Verschieben auf dem NAS selbst sowie die drei <a href="/de/guide/glossary/#dsm">DSM</a>-Apps, bei denen es wirklich um Inhalte geht: Note Station, Synology Office und Contacts. Ist <a href="/de/guide/glossary/#download-station">Download Station</a> installiert, findest du es ebenfalls hier - es hat <a href="/de/guide/downloads/">eine eigene Seite</a>.</p>
     </div>
     <div class="hero-shot"><img alt="File Station beim Durchsuchen freigegebener Ordner" src="/screenshots/files-station.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -318,7 +329,10 @@
       <li><a href="#notes">Note Station</a></li>
       <li><a href="#office">Synology Office</a></li>
       <li><a href="#contacts">Contacts</a></li>
+      <li><a href="#if-it-fails">Wenn es nicht funktioniert</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In der App:</b> <span class="path">Dateien &rsaquo; File Station</span>, <span class="path">Dateien &rsaquo; Freigegebene Ordner</span>, <span class="path">Dateien &rsaquo; Notizen</span>, <span class="path">Dateien &rsaquo; Office</span>, <span class="path">Dateien &rsaquo; Kontakte</span>.</div>
 
     <div class="section-head" id="file-station">
       <div class="eyebrow">File Station</div>
@@ -328,8 +342,7 @@
     <ul class="plain">
       <li><b>Ordner und Dateien</b>, jeweils mit den Angaben, die DSM hat: Größe, Erstellungs- und Änderungsdatum, Besitzer und Berechtigungen.</li>
       <li><b>Lade</b> jede Datei herunter. Auf Android und iOS öffnet sich das Teilen-Menü, sodass du sie speichern, woanders öffnen oder weitergeben kannst. Unter Windows und macOS erscheint ein natives Dialogfenster <b>Speichern unter</b>.</li>
-      <li><b>Es funktioniert auch unterwegs.</b> Downloads laufen über den Weg, auf dem das NAS erreichbar ist, einschließlich des QuickConnect-Relays.</li>
-      <li><b>Lade eine Datei auf das NAS hoch</b>, indem du sie auf deinem Gerät auswählst.</li>
+      <li><b>Es funktioniert auch unterwegs.</b> Downloads laufen über jeden Weg, auf dem das NAS erreichbar ist, auch über das Relay von <a href="/de/guide/glossary/#quickconnect">QuickConnect</a>.</li>
     </ul>
     <div class="note"><b>Was du siehst, ist das, was DSM dir zeigt.</b> File Station berücksichtigt hier genau die Berechtigungen deines DSM-Kontos - ein Ordner, den dein Konto nicht lesen kann, erscheint nicht, genau wie in der Weboberfläche.</div>
   </div>
@@ -337,7 +350,7 @@
 
 <section id="copy-move">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="file-station-2">
       <div class="eyebrow">File Station</div>
       <h2>Kopieren und Verschieben, auf dem NAS selbst</h2>
       <p class="lead">Wähle Dateien oder Ordner, dann <b>Kopieren nach</b> oder <b>Verschieben nach</b>, und das NAS führt die Übertragung aus - nicht dein Handy. Selbst hunderte Gigabyte laufen nie über das Gerät in deiner Hand.</p>
@@ -381,7 +394,7 @@
         <ul class="plain" style="margin-top:16px">
           <li><b>Erstelle einen freigegebenen Ordner</b> mit der Schaltfläche unten rechts.</li>
           <li><b>Das Überlaufmenü in jeder Zeile</b> enthält, was du mit dieser Freigabe tun kannst.</li>
-          <li><b>Verschlüsselte Freigaben</b> sind als solche gekennzeichnet, damit du auf einen Blick siehst, welche nach einem Neustart entsperrt werden müssen.</li>
+          <li>Verschlüsselte Freigaben tragen eine <b>Verschlüsselt</b>-Markierung, damit du auf einen Blick siehst, welche nach einem Neustart entsperrt werden müssen.</li>
         </ul>
         <div class="note"><b>Wo eine Freigabe liegt, spielt eine Rolle.</b> Das Volume wird in jeder Zeile angezeigt, und das ist der schnellste Weg, „welches Volume läuft voll“ zu beantworten, wenn du auf dem Bildschirm <a href="/de/guide/storage/">Speicher</a> ein volles ansiehst.</div>
       </div>
@@ -453,7 +466,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Fehlerbehebung</div>
+      <h2>Wenn es nicht funktioniert</h2>
+    </div>
+    <ul>
+      <li>Ein Ordner ist leer oder verweigert: Die App zeigt, was dein DSM-Konto sehen darf, prüfe also in DSM die Berechtigungen des Kontos für diesen freigegebenen Ordner.</li>
+      <li>Eine Ansicht fehlt: Ihr Paket ist nicht installiert, wurde nach dem Verbinden installiert (zum Aktualisieren nach unten ziehen) oder ist im Menü &#8942; des Tabs unter &rsaquo; Ansichten anpassen ausgeblendet. Siehe <a href="/de/help/#missing">Hilfe</a>.</li>
+      <li>Gar nichts lädt: Die App erreicht das NAS nicht. Gehe <a href="/de/guide/cannot-connect/">Die App kann keine Verbindung zu deinem NAS herstellen</a> durch.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Häufige Fragen</div>
       <h2>FAQ zu Dateien</h2>
     </div>
@@ -475,13 +502,16 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Zuletzt aktualisiert am <time datetime="2026-12-06">6. Dezember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
       <p class="more-h" id="more-h">Mehr von MiyaraHub</p>
-      <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath für HDFury</a> steuert VRRooM, VERTEX2, DIVA und andere HDFury-HDMI-Prozessoren über dein Netzwerk: EDID, HDR, Dolby Vision, CEC und eARC, auf iPhone, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> überwacht die USV in Ihrem Netzwerk, von CyberPower, APC, Eaton oder Tripp Lite: Akku, Laufzeit, Last und Spannung live über SNMP oder NUT, mit einer Meldung, sobald auf Akkubetrieb umgeschaltet wird.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro für Denon und Marantz</a> ist die Fernbedienung für deinen AV-Receiver: Zonen, Klangmodi, Audyssey und HEOS, auf iPhone, iPad, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote für Unfolded Circle</a> ist eine kostenlose Android-App für die Remote Two und die Remote 3: Aktivitäten, Entitäten, Wiedergabe und Widgets für den Startbildschirm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot für Epson</a> steuert deinen Epson-Projektor per WLAN mit ESC/VP21 und PJLink: Ein/Aus, Bild, HDR, Linsenspeicher und Trapezkorrektur, auf Android.</li></ul>
+      <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath für HDFury</a> steuert VRRooM, VERTEX2, DIVA und andere HDFury-HDMI-Prozessoren über dein Netzwerk: EDID, HDR, Dolby Vision, CEC und eARC, auf iPhone, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> überwacht die USV in Ihrem Netzwerk, von CyberPower, APC, Eaton oder Tripp Lite: Akku, Laufzeit, Last und Spannung live über SNMP oder NUT, mit einer Meldung, sobald auf Akkubetrieb umgeschaltet wird.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro für Denon und Marantz</a> ist die Fernbedienung für deinen AV-Receiver: Zonen, Klangmodi, Audyssey und HEOS, auf iPhone, iPad, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote für Unfolded Circle</a> ist eine kostenlose Android-App für die Remote Two und die Remote 3: Aktivitäten, Entitäten, Wiedergabe und Widgets für den Startbildschirm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot für Epson</a> steuert deinen Epson-Projektor über Wi-Fi mit ESC/VP21 und PJLink: Ein/Aus, Bild, HDR, Linsenspeicher und Trapezkorrektur, auf Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/de/">Start</a><a href="/de/guide/">Anleitung</a><a href="/de/guide/getting-started/">Erste Schritte</a><a href="/de/compatible-nas/">Kompatibilität</a><a href="/de/best-synology-nas-app/">Warum wechseln</a><a href="/de/synology-app-for-iphone/">iPhone & iPad</a><a href="/de/synology-app-for-android/">Android</a><a href="/de/synology-app-for-mac-windows/">Mac & Windows</a><a href="/de/ds-finder-alternative/">vs. DS finder</a><a href="/de/help/">Hilfe</a><a href="/de/privacy/">Datenschutz</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-files">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Fehler melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Aktuelle Version: Syno Manager <span class="release-version">3.9.1</span> für <span class="release-os">Android, iOS, macOS und Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager ist eine unabhängige App und steht in keiner Verbindung zu Synology Inc., wird weder von Synology Inc. unterstützt noch gesponsert. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station und QuickConnect sind Marken von Synology Inc.</p>
   </div>
 </footer>

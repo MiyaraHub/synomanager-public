@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Мониторинг сети, VPN и DDNS Synology - Syno Manager" />
 <meta name="twitter:description" content="Скорость по каждому интерфейсу онлайн, активные подключения и заблокированные IP, службы DSM с переключателями, VPN-профили и DDNS с публичным адресом." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "ru",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Показывает ли приложение, какие IP-адреса заблокированы?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Подраздел «Подключения» показывает политику автоблокировки - сколько неудачных попыток и за какое время - и список заблокированных адресов, свёрнутый за счётчиком, чтобы сотня записей не заслоняла остальной экран."
+        "text": "Да. Подраздел «Подключения» показывает политику автоблокировки и список заблокированных адресов, свёрнутый за счётчиком, чтобы сотня записей не заслоняла остальной экран."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Можно ли узнать, подключён ли мой VPN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Приложение показывает профили VPN-клиента вашего NAS и позволяет запросить подключение или отключение любого из них. Оно не утверждает, какой профиль активен, потому что в записи DSM, которую оно читает, нет поля состояния. Утверждать иное значило бы выдумывать показания."
+        "text": "Приложение показывает профили VPN-клиента вашего NAS и позволяет запросить подключение или отключение любого из них. Оно не утверждает, какой профиль активен, потому что в записи DSM, которую оно читает, нет поля состояния. Это знает страница «Сеть» в DSM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему мой публичный IP отличается от того, что показывает сайт?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Потому что это адрес подключения вашего NAS, считанный через DSM. Если телефон работает через мобильный интернет, у него другой адрес. Это две разные сети, и оба показания верны."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство пользователя</a> &rsaquo; Сеть</div>
       <div class="eyebrow">Сеть</div>
       <h1>Что <span class="g">входит и выходит</span></h1>
-      <p>Пять подразделов: скорость <b>сети</b> в реальном времени, <b>подключения</b> с автоблокировкой, <b>службы</b> с переключателями, профили <b>VPN</b> и <b>DDNS</b> с вашим публичным адресом.</p>
+      <p>В Syno Manager вкладка Network показывает, что входит в ваш NAS и выходит из него, в пяти подразделах: пропускная способность <b>Network</b> в реальном времени, <b>Connections</b> с <a href="/ru/guide/glossary/#auto-block">автоблокировкой</a>, <b>Services</b>, которые можно переключать, профили <b>VPN</b> и <b>DDNS</b> с вашим публичным адресом.</p>
     </div>
     <div class="hero-shot"><img alt="Скорость сети в реальном времени по интерфейсам" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Службы</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; внешний IP</a></li>
+      <li><a href="#if-it-fails">Если что-то не работает</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>В приложении:</b> <span class="path">More &rsaquo; Network &rsaquo; Network</span>, <span class="path">More &rsaquo; Network &rsaquo; Connections</span>, <span class="path">More &rsaquo; Network &rsaquo; Services</span>, <span class="path">More &rsaquo; Network &rsaquo; VPN</span>, <span class="path">More &rsaquo; Network &rsaquo; DDNS</span>. Вкладки, которых нет на нижней панели, находятся в разделе More.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Сеть</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Показано</th><th>Значение</th></tr></thead>
       <tbody>
-        <tr><td>Имя и скорость интерфейса</td><td>Имя, которое использует DSM, и согласованная скорость - например, <code>bond0 (20 Gbps)</code> для агрегата из двух портов.</td></tr>
+        <tr><td>Имя и скорость интерфейса</td><td>Имя, которое использует <a href="/ru/guide/glossary/#dsm">DSM</a>, и согласованная скорость - например, <code>bond0 (20 Gbps)</code> для агрегата из двух портов.</td></tr>
         <tr><td>Адрес</td><td>IP-адрес, который сейчас у интерфейса.</td></tr>
         <tr><td>Индикатор LIVE</td><td>Зелёный, пока данные обновляются.</td></tr>
         <tr><td>Загрузка / Отдача</td><td>Текущая скорость, а под ней скользящий график, чтобы короткий всплеск отличался от постоянного трафика.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Обновить</b> заново считывает то, что сейчас хранит DSM.</li>
           <li><b>Обновить сейчас</b> просит NAS заново опубликовать свой адрес - то же самое делает кнопка в самой DSM.</li>
         </ul>
-        <div class="note"><b>Каждая половина сбоит независимо.</b> Если провайдер DDNS недоступен, это не лишает вас показаний публичного IP, а нечитаемый IP не стирает состояние имени хоста. Два показания, два вердикта.</div>
+        <div class="note"><b>Каждая половина отказывает отдельно.</b> Недоступный поставщик <a href="/ru/guide/glossary/#ddns">DDNS</a> не уносит с собой показание публичного IP, а нечитаемый IP не обнуляет статус имени узла. Два показания, два вердикта.</div>
         <div class="note" style="margin-top:14px"><b>Это то, что хранит DSM, а не проверка в реальном времени.</b> Приложение само не разрешает ваше имя хоста, чтобы убедиться, что оно указывает на вас. Ответ провайдера на запрос ничего не говорит о правильности вашей записи, поэтому приложение передаёт вердикт самой DSM, а не выдумывает второй.</div>
       </div>
       <img alt="DDNS и внешний IP, публичный адрес и имя хоста скрыты" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Устранение неполадок</div>
+      <h2>Если что-то не работает</h2>
+    </div>
+    <ul>
+      <li>У ожидаемого интерфейса нет карточки: приложение показывает интерфейсы, о которых сообщает DSM, поэтому проверьте, что он включен в DSM в Control Panel &rsaquo; Network.</li>
+      <li>Вида нет: его пакет не установлен, он был установлен уже после вашего подключения (потяните вниз для обновления) или он скрыт в меню &#8942; вкладки &rsaquo; Customize views. См. <a href="/ru/help/#missing">Справка</a>.</li>
+      <li>Не загружается вообще ничего: приложение не может связаться с NAS. Пройдите по разделу <a href="/ru/guide/cannot-connect/">Приложение не может подключиться к вашему NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Частые вопросы</div>
       <h2>Вопросы о сети</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Обновлено <time datetime="2026-12-06">6 декабря 2026 г.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

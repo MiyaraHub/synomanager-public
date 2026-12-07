@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Photos, Drive & Cameras on Mobile - Syno Manager" />
 <meta name="twitter:description" content="Browse Synology Photos by folder, swipe between photos full screen, on-device HEIC decoding, navigate Synology Drive, and watch Surveillance Station live." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "en",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Can I swipe between photos in full screen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Open any photo and swipe left or right to move to the next or previous one without going back to the grid first - the ordinary way a full-screen photo viewer behaves, and now the way this one does too."
+        "text": "Yes. Open any photo and swipe left or right to move to the next or previous one without going back to the grid first."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Why do some of my iPhone photos show as blank tiles in other apps?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On DSM 7.2.2 and later the NAS stops building preview images for HEIC files. Syno Manager decodes those photos on your device instead, the same way Synology's own app does, so recent iPhone shots appear as pictures rather than broken tiles."
+        "text": "On DSM 7.2.2 and later the NAS stops building preview images for HEIC files. Syno Manager decodes those photos on your device instead, so recent iPhone shots appear as pictures rather than broken tiles."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Can I watch my cameras when I am not at home?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Turn on Tunnel camera live view through DSM port when you add the NAS, and live view is carried over the DSM HTTPS port you already use, so RTSP port 554 does not need to be exposed. With the toggle off, live view connects straight to RTSP - faster on your own network, but that port has to be reachable."
+        "text": "Yes. Turn on Tunnel camera live view through DSM port when you add the NAS, and live view is carried over the DSM HTTPS port you already use, so RTSP port 554 does not need to be exposed."
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "Why do some cameras say tap to view instead of showing a picture?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because they are H.265. DSM only produces live snapshot images for H.264 cameras, so an H.265 camera has no still to show until you open its stream. The card says so rather than showing an empty box."
+        "text": "Because they are H.265. DSM only produces live snapshot images for H.264 cameras, so an H.265 camera has no still to show until you open its stream."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play back a recording?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app shows live view. Reviewing and exporting recorded footage belongs in Surveillance Station itself, where the timeline and the export tools are."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; Media</div>
       <div class="eyebrow">Media</div>
       <h1>Pictures, files and <span class="g">the front door</span></h1>
-      <p>Three sub-views: <b>Photos</b> for your Synology Photos library, <b>Drive</b> for Synology Drive and team folders, and <b>Cameras</b> for Surveillance Station live view. All three work over QuickConnect, not just on your own network.</p>
+      <p>In Syno Manager, the Media tab opens three Synology apps: <b>Photos</b> for your Synology Photos library, <b>Drive</b> for Synology Drive and team folders, and <b>Cameras</b> for <a href="/guide/glossary/#surveillance-station">Surveillance Station</a> live view. All three work over <a href="/guide/glossary/#quickconnect">QuickConnect</a>, not just on your own network.</p>
     </div>
     <div class="hero-shot"><img alt="Synology Photos library with thumbnail previews" src="../../screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">How live view connects</a></li>
+      <li><a href="#if-it-fails">If it does not work</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In the app:</b> <span class="path">More &rsaquo; Media &rsaquo; Photos</span>, <span class="path">More &rsaquo; Media &rsaquo; Drive</span>, <span class="path">More &rsaquo; Media &rsaquo; Cameras</span>. Tabs that are not in your bottom bar are under More.</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>Albums, yours and shared.</b> Your own albums plus albums other people shared with you, opened with their access key.</li>
       <li><b>Full screen with pinch to zoom.</b> Tap any photo.</li>
       <li><b>Download or share</b> any photo straight from the phone.</li>
-      <li><b>Re-index the library.</b> Ask the NAS to rebuild its thumbnails when tiles come up blank - the same operation as DSM's own re-index, started from here.</li>
-      <li><b>It works away from home.</b> Thumbnails and full images load over QuickConnect, a VPN or mobile data, not just on the LAN.</li>
+      <li><b>Re-index the library.</b> Ask the NAS to rebuild its thumbnails when tiles come up blank - the same operation as <a href="/guide/glossary/#dsm">DSM</a>'s own re-index, started from here.</li>
+      <li><b>It works away from home.</b> Thumbnails and full images load over QuickConnect, a <a href="/guide/glossary/#vpn">VPN</a> or mobile data, not just on the LAN.</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">Full screen</div>
       <h2>Swipe from one photo to the next</h2>
       <p class="lead">Open a photo and <b>swipe left or right</b> to move to the next or previous one, without backing out to the grid in between. Pinch to zoom still works on whichever photo is on screen.</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">Cameras</div>
-      <h2>Surveillance Station live view</h2>
+      <h2>Can I watch Surveillance Station live view on my phone?</h2>
     </div>
     <div class="with-shot left">
       <img alt="The Surveillance Station camera grid" src="../../screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Troubleshooting</div>
+      <h2>If it does not work</h2>
+    </div>
+    <ul>
+      <li>Photo tiles are blank: see <a href="/help/#photos">Blank tiles in the photo library</a>.</li>
+      <li>Live view works at home but not away: turn on the live-view tunnel in the NAS's configuration. See <a href="/help/#cameras">Cameras away from home</a>.</li>
+      <li>A view is missing: its package is not installed, it was installed after you connected (pull down to refresh), or it is hidden in the tab's &#8942; menu &rsaquo; Customize views. See <a href="/help/#missing">Help</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Common questions</div>
       <h2>Media FAQ</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

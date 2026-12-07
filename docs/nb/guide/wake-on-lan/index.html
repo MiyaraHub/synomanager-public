@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake-on-LAN for Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Vekk en sovende Synology, eller hvilken som helst maskin på nettverket via den - fra hvor som helst. Hva som krever VPN eller ruter-videresending, sagt tydelig." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/wake-on-lan/",
   "mainEntityOfPage": "https://synomanager.com/guide/wake-on-lan/",
   "inLanguage": "nb",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Kan jeg vekke NAS-en fra hvor som helst?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bare hvis det finnes en rute til nettverket ditt som ikke er avhengig av at NAS-en er våken - en VPN inn til nettverket, eller en ruter satt opp til å videresende Wake-on-LAN. En avslått NAS kan ikke sende sin egen vekkepakke, og QuickConnect kan ikke nå en NAS som er av. På samme nettverk fungerer det bare."
+        "text": "Bare hvis det finnes en rute til nettverket ditt som ikke er avhengig av at NAS-en er våken - en VPN, eller en ruter satt opp til å videresende Wake-on-LAN. En avslått NAS kan ikke videresende sin egen vekkepakke, og QuickConnect kan ikke nå en NAS som er av. På samme nettverk fungerer det bare."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Kan jeg vekke PC-en min via NAS-en?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, og denne fungerer fra hvor som helst, så lenge selve NAS-en er på. Du spør NAS-en over den vanlige tilkoblingen din, og NAS-en kringkaster magic packet på LAN-et for deg. Det er samme vei som Synologys egen DS Router-app bruker."
+        "text": "Ja, og dette fungerer fra hvor som helst så lenge selve NAS-en er på. Du spør NAS-en over den vanlige tilkoblingen din, og den kringkaster magic packet på LAN-et for deg."
       }
     },
     {
@@ -256,8 +259,78 @@
       "name": "Hva trenger jeg for å legge til en enhet til?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Et navn du kjenner igjen og MAC-adressen. Du finner vanligvis MAC-adressen i ruterens enhetsliste, eller på selve maskinen under nettverksinnstillingene."
+        "text": "Et navn du kjenner igjen og MAC-adressen, som vanligvis står i ruterens enhetsliste."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Jeg sendte en vekking og ingenting skjedde.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sjekk at Wake-on-LAN er slått på på målmaskinen - i BIOS, på nettverkskortet, og med Windows' Rask oppstart av. Sjekk også at den er på kablet Ethernet, og at NAS-en har Wake-on-LAN slått på i Kontrollpanel hvis det er NAS-en du vekker."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-1",
+  "name": "Slik vekker du DiskStation",
+  "inLanguage": "nb",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Ingenting å konfigurere. Appen henter NAS-ens MAC-adresse første gang du kobler til, så knappen er klar før du trenger den."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Åpne Innstillinger › Administrer NAS-enheter."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Trykk på Vekk ved siden av NAS-en."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Gi den et øyeblikk og trykk på Koble til. En NAS bruker en stund på å starte, og appen later ikke som den er oppe før den svarer."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/wake-on-lan/#howto-2",
+  "name": "Vekke andre enheter via NAS-en",
+  "inLanguage": "nb",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Trykk på Legg til enhet."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Gi den et navn du kjenner igjen - «Stasjonær», «Spill-PC», «Server»."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Skriv inn MAC-adressen. Ruterens enhetsliste er som regel det enkleste stedet å finne den."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Lagre. Den dukker opp i listen med sin egen Vekk-knapp."
     }
   ]
 }
@@ -287,7 +360,7 @@
       <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; <a href="/nb/guide/">Brukerveiledning</a> &rsaquo; Wake-on-LAN</div>
       <div class="eyebrow">Wake-on-LAN</div>
       <h1>Slå ting på <span class="g">fra sofaen</span></h1>
-      <p>En <b>Vekk</b>-knapp ved siden av Koble til i enhetslisten for selve NAS-en, og en <b>Vekk enheter</b>-skjerm for alt annet på nettverket ditt. Den ene fungerer fra hvor som helst; den andre har et ærlig forbehold.</p>
+      <p>Syno Manager vekker en sovende NAS med knappen <b>Wake</b> ved siden av Connect i enhetslisten, og alt annet på nettverket ditt fra skjermbildet <b>Wake devices</b>. Den ene fungerer fra hvor som helst, den andre har et ærlig forbehold.</p>
     </div>
     <div class="hero-shot"><img alt="Vekk enheter-skjermen" src="/screenshots/wake-devices.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -306,7 +379,7 @@
         <tr><td>NAS-en</td><td>På samme nettverk</td><td class="yes">Ja</td><td>Telefonen din kringkaster pakken direkte. Ingenting å sette opp.</td></tr>
         <tr><td>En annen enhet</td><td>På samme nettverk</td><td class="yes">Ja</td><td>Det samme - enten telefonen din eller NAS-en kan sende den.</td></tr>
         <tr><td>En annen enhet, NAS-en er på</td><td>Hvor som helst</td><td class="yes">Ja</td><td><b>NAS-en videresender den for deg.</b> Du når NAS-en over den vanlige tilkoblingen, og den kringkaster på LAN-et. Dette er DS Router-veien.</td></tr>
-        <tr><td>Selve NAS-en, mens den er av</td><td>Utenfor nettverket ditt</td><td class="no">Krever oppsett</td><td>En avslått NAS kan ikke videresende sin egen vekking, og QuickConnect kan ikke nå en NAS som er av. Du trenger en <b>VPN</b> inn til nettverket, eller en ruter som videresender <b>UDP-port 9</b> til LAN-ets kringkastingsadresse.</td></tr>
+        <tr><td>Selve NAS-en, mens den er av</td><td>Utenfor nettverket ditt</td><td class="no">Krever oppsett</td><td>En NAS som er slått av, kan ikke videresende sin egen vekking, og <a href="/nb/guide/glossary/#quickconnect">QuickConnect</a> kan ikke nå en NAS som er av. Du trenger en <b>VPN</b> inn til nettverket, eller en ruter som videresender <b>UDP-port 9</b> til LAN-kringkastingsadressen.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Den midterste raden er den nyttige.</b> Å vekke en stasjonær hjemme fra et tog fungerer, og krever ingen ruterkonfigurasjon i det hele tatt - fordi NAS-en som alltid er på står for kringkastingen.</div>
@@ -325,7 +398,7 @@
       <li><b>Trykk på Vekk</b> ved siden av NAS-en.</li>
       <li><b>Gi den et øyeblikk</b> og trykk på Koble til. En NAS bruker en stund på å starte, og appen later ikke som den er oppe før den svarer.</li>
     </ol>
-    <div class="note warn"><b>Wake-on-LAN må også være slått på på NAS-en.</b> I DSM, under <b>Kontrollpanel &rsaquo; Maskinvare &amp; strøm &rsaquo; Generelt</b>. En NAS der det er slått av ignorerer pakken uansett hvem som sender den.</div>
+    <div class="note warn"><b>Wake-on-LAN må være slått på på NAS-en også.</b> <a href="/nb/guide/glossary/#dsm">DSM</a>, under <b>Control Panel &rsaquo; Hardware &amp; Power &rsaquo; General</b>. En NAS med det slått av ignorerer pakken uansett hvem som sender den.</div>
   </div>
 </section>
 
@@ -390,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Sist oppdatert <time datetime="2026-12-06">6. desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-wake-on-lan">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

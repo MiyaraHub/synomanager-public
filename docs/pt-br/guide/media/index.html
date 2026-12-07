@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Photos, Drive e câmeras no celular - Syno Manager" />
 <meta name="twitter:description" content="Navegue pelo Synology Photos por pasta, deslize entre fotos em tela cheia, decodificação HEIC no aparelho, Synology Drive e Surveillance Station ao vivo." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Um app independente para monitorar e gerenciar um NAS Synology a partir de Android, iOS, macOS e Windows. Leituras ao vivo de sistema, armazenamento e rede, controle de Docker e da Central de Pacotes, visualização ao vivo do Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e um assistente no dispositivo. Sem afiliação, endosso ou patrocínio da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "pt-BR",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Posso deslizar entre as fotos em tela cheia?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Abra qualquer foto e deslize para a esquerda ou direita para ir à próxima ou anterior sem voltar à grade antes - o jeito comum de um visualizador de fotos em tela cheia se comportar, e agora o jeito deste também."
+        "text": "Sim. Abra qualquer foto e deslize para a esquerda ou para a direita para ir à próxima ou à anterior, sem precisar voltar à grade antes."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Por que algumas fotos do meu iPhone aparecem como blocos em branco em outros apps?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No DSM 7.2.2 e posterior, o NAS deixa de gerar imagens de pré-visualização para arquivos HEIC. O Syno Manager decodifica essas fotos no seu dispositivo, do mesmo jeito que o app da própria Synology, então as fotos recentes do iPhone aparecem como imagens em vez de blocos quebrados."
+        "text": "No DSM 7.2.2 e posteriores, o NAS deixa de gerar imagens de pré-visualização para arquivos HEIC. O Syno Manager decodifica essas fotos no seu dispositivo, então as fotos recentes do iPhone aparecem como imagens, e não como blocos quebrados."
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "Posso ver minhas câmeras quando não estou em casa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Ligue Encaminhar a visualização ao vivo das câmeras pela porta do DSM ao adicionar o NAS, e a visualização ao vivo passa pela porta HTTPS do DSM que você já usa, então a porta RTSP 554 não precisa ser exposta. Com a chave desligada, a visualização ao vivo se conecta direto ao RTSP - mais rápido na sua própria rede, mas essa porta precisa estar acessível."
+        "text": "Sim. Ative Encaminhar a transmissão ao vivo das câmeras pela porta do DSM ao adicionar o NAS, e a transmissão passa pela porta HTTPS do DSM que você já usa, sem precisar expor a porta RTSP 554."
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "Por que algumas câmeras dizem toque para ver em vez de mostrar uma imagem?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Porque são H.265. O DSM só produz imagens estáticas ao vivo para câmeras H.264, então uma câmera H.265 não tem quadro para mostrar até você abrir o stream dela. O cartão avisa isso em vez de mostrar uma caixa vazia."
+        "text": "Porque elas são H.265. O DSM só gera imagens de pré-visualização ao vivo para câmeras H.264, então uma câmera H.265 não tem imagem estática para mostrar até você abrir a transmissão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso reproduzir uma gravação?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O app mostra a transmissão ao vivo. Revisar e exportar as gravações é com o próprio Surveillance Station, onde ficam a linha do tempo e as ferramentas de exportação."
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/pt-br/">Início</a> &rsaquo; <a href="/pt-br/guide/">Guia do usuário</a> &rsaquo; Mídia</div>
       <div class="eyebrow">Mídia</div>
       <h1>Fotos, arquivos e <span class="g">a porta de entrada</span></h1>
-      <p>Três subtelas: <b>Photos</b> para a sua biblioteca do Synology Photos, <b>Drive</b> para o Synology Drive e pastas de equipe, e <b>Câmeras</b> para a visualização ao vivo do Surveillance Station. As três funcionam pelo QuickConnect, não só na sua própria rede.</p>
+      <p>No Syno Manager, a aba Mídia abre três apps da Synology: <b>Fotos</b> para a sua biblioteca do Synology Photos, <b>Drive</b> para o Synology Drive e pastas de equipe, e <b>Câmeras</b> para a visualização ao vivo do <a href="/pt-br/guide/glossary/#surveillance-station">Surveillance Station</a>. Os três funcionam por <a href="/pt-br/guide/glossary/#quickconnect">QuickConnect</a>, não apenas na sua própria rede.</p>
     </div>
     <div class="hero-shot"><img alt="Biblioteca do Synology Photos com miniaturas" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">Como a visualização ao vivo se conecta</a></li>
+      <li><a href="#if-it-fails">Se não funcionar</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>No app:</b> <span class="path">Mais &rsaquo; Mídia &rsaquo; Fotos</span>, <span class="path">Mais &rsaquo; Mídia &rsaquo; Drive</span>, <span class="path">Mais &rsaquo; Mídia &rsaquo; Câmeras</span>. As abas que não estão na sua barra inferior ficam em Mais.</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>Álbuns, seus e compartilhados.</b> Seus próprios álbuns mais os álbuns que outras pessoas compartilharam com você, abertos com a chave de acesso deles.</li>
       <li><b>Tela cheia com zoom por pinça.</b> Toque em qualquer foto.</li>
       <li><b>Baixe ou compartilhe</b> qualquer foto direto do celular.</li>
-      <li><b>Reindexe a biblioteca.</b> Peça ao NAS para refazer as miniaturas quando os blocos aparecerem em branco - a mesma operação da reindexação do próprio DSM, iniciada daqui.</li>
-      <li><b>Funciona fora de casa.</b> Miniaturas e imagens completas carregam pelo QuickConnect, por uma VPN ou pelos dados móveis, não só na rede local.</li>
+      <li><b>Reindexar a biblioteca.</b> Peça ao NAS para refazer as miniaturas quando os blocos aparecem em branco - a mesma operação da reindexação do próprio <a href="/pt-br/guide/glossary/#dsm">DSM</a>, iniciada daqui.</li>
+      <li><b>Funciona fora de casa.</b> As miniaturas e as imagens completas carregam por QuickConnect, uma <a href="/pt-br/guide/glossary/#vpn">VPN</a> ou dados móveis, não apenas na rede local.</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">Tela cheia</div>
       <h2>Deslize de uma foto para a próxima</h2>
       <p class="lead">Abra uma foto e <b>deslize para a esquerda ou direita</b> para ir à próxima ou anterior, sem voltar à grade no meio. O zoom por pinça continua funcionando na foto que estiver na tela.</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">Câmeras</div>
-      <h2>Visualização ao vivo do Surveillance Station</h2>
+      <h2>Posso assistir à visualização ao vivo do Surveillance Station no celular?</h2>
     </div>
     <div class="with-shot left">
       <img alt="A grade de câmeras do Surveillance Station" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Solução de problemas</div>
+      <h2>Se não funcionar</h2>
+    </div>
+    <ul>
+      <li>Os blocos de fotos estão em branco: veja <a href="/pt-br/help/#photos">Blocos em branco na biblioteca de fotos</a>.</li>
+      <li>A visualização ao vivo funciona em casa, mas não fora: ative o túnel de visualização ao vivo na configuração do NAS. Veja <a href="/pt-br/help/#cameras">Câmeras fora de casa</a>.</li>
+      <li>Uma visualização está faltando: o pacote dela não está instalado, foi instalado depois que você conectou (puxe para baixo para atualizar) ou está oculta no menu &#8942; da aba &rsaquo; Personalizar visualizações. Veja <a href="/pt-br/help/#missing">Ajuda</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Perguntas frequentes</div>
       <h2>Perguntas frequentes sobre mídia</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última atualização em <time datetime="2026-12-06">6 de dezembro de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA e outros processadores HDMI HDFury pela sua rede: EDID, HDR, Dolby Vision, CEC e eARC, no iPhone, Android, Mac e Windows.</li><li>O <a href="https://miyarahub.com/upsight/">UPSight</a> monitora o nobreak na sua rede, da CyberPower, APC, Eaton ou Tripp Lite: bateria, autonomia, carga e tensão ao vivo por SNMP ou NUT, com um alerta no instante em que ele passa para a bateria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon e Marantz</a> é o controle remoto do seu receiver AV: zonas, modos de som, Audyssey e HEOS, no iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> é um app Android gratuito para o Remote Two e o Remote 3: atividades, entidades, reprodução atual e widgets da tela inicial.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla seu projetor Epson por Wi-Fi com ESC/VP21 e PJLink: energia, imagem, HDR, memória da lente e correção trapezoidal, no Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/pt-br/">Início</a><a href="/pt-br/guide/">Guia do usuário</a><a href="/pt-br/guide/getting-started/">Primeiros passos</a><a href="/pt-br/compatible-nas/">Compatibilidade</a><a href="/pt-br/best-synology-nas-app/">Por que trocar</a><a href="/pt-br/synology-app-for-iphone/">iPhone & iPad</a><a href="/pt-br/synology-app-for-android/">Android</a><a href="/pt-br/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pt-br/ds-finder-alternative/">vs DS finder</a><a href="/pt-br/help/">Ajuda</a><a href="/pt-br/privacy/">Privacidade</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Relatar um bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versão: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. O Syno Manager é um app independente e não é afiliado, endossado nem patrocinado pela Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect são marcas registradas da Synology Inc.</p>
   </div>
 </footer>

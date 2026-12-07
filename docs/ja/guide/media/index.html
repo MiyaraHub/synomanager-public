@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="モバイルで Synology Photos・Drive・カメラ - Syno Manager" />
 <meta name="twitter:description" content="Synology Photos をフォルダ単位で閲覧し、全画面で写真をスワイプし、デバイス上で HEIC をデコードし、Synology Drive を操作し、Surveillance Station をライブで確認できます。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/media/",
   "mainEntityOfPage": "https://synomanager.com/guide/media/",
   "inLanguage": "ja",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "全画面で写真をスワイプして切り替えられますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。写真を開いて左右にスワイプすると、グリッドに戻らなくても、次の写真や前の写真に移動できます。全画面の写真ビューアとして当たり前の動作で、このビューアもそうなりました。"
+        "text": "はい。写真を開いて左右にスワイプすると、グリッドに戻らずに前後の写真へ移動できます。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "iPhone の写真が、ほかのアプリで空白のタイルになるのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DSM 7.2.2 以降では、NAS が HEIC ファイルのプレビュー画像を生成しなくなりました。Syno Manager は、Synology 純正アプリと同じように、お使いのデバイス上でそれらの写真をデコードするため、最近撮影した iPhone の写真も、壊れたタイルではなく画像として表示されます。"
+        "text": "DSM 7.2.2以降では、NASがHEICファイルのプレビュー画像を作成しなくなりました。Syno Manager はそれらの写真をお使いのデバイス上でデコードするので、最新のiPhoneで撮った写真も、表示が崩れたタイルではなく画像として表示されます。"
       }
     },
     {
@@ -256,7 +259,7 @@
       "name": "外出先でカメラを見られますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。NAS を追加するときに「カメラのライブビューを DSM ポート経由でトンネリング」をオンにすると、すでに使用している DSM の HTTPS ポートを通じてライブビューが配信されるため、RTSP のポート 554 を公開する必要はありません。トグルがオフの場合、ライブビューは RTSP に直接接続します。自宅のネットワークでは高速ですが、そのポートに到達できる必要があります。"
+        "text": "はい。NASを追加するときに「DSMポート経由でカメラのライブビューをトンネリング」をオンにすると、ライブビューはすでにお使いのDSMのHTTPSポート経由で届くため、RTSPのポート554を公開する必要はありません。"
       }
     },
     {
@@ -264,7 +267,15 @@
       "name": "写真ではなく「タップして表示」と出るカメラがあるのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "H.265 のカメラだからです。DSM がライブのスナップショット画像を生成するのは H.264 のカメラだけで、H.265 のカメラは、ストリームを開くまで表示できる静止画がありません。カードは、空のボックスを表示する代わりに、その旨を表示します。"
+        "text": "H.265だからです。DSMがライブのスナップショット画像を生成できるのはH.264カメラのみで、H.265カメラはストリームを開くまで表示できる静止画がありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "録画を再生できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "アプリで見られるのはライブビューです。録画映像の確認とエクスポートは、タイムラインとエクスポートツールがあるSurveillance Station本体で行ってください。"
       }
     }
   ]
@@ -295,7 +306,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; メディア</div>
       <div class="eyebrow">メディア</div>
       <h1>写真、ファイル、そして<span class="g">玄関</span></h1>
-      <p>3つのサブビューがあります。Synology Photos ライブラリ用の<b>写真</b>、Synology Drive とチームフォルダ用の <b>Drive</b>、Surveillance Station のライブビュー用の<b>カメラ</b>です。3つとも、自宅のネットワークだけでなく、QuickConnect 経由でも動作します。</p>
+      <p>Syno Managerアプリでは、Mediaタブが3つのSynologyアプリを開きます。Synology Photosのライブラリ用の<b>Photos</b>、Synology Driveとチームフォルダ用の<b>Drive</b>、<a href="/ja/guide/glossary/#surveillance-station">Surveillance Station</a>のライブビュー用の<b>Cameras</b>です。3つとも、自分のネットワーク上だけでなく<a href="/ja/guide/glossary/#quickconnect">QuickConnect</a>経由でも使えます。</p>
     </div>
     <div class="hero-shot"><img alt="サムネイルプレビューを表示した Synology Photos ライブラリ" src="/screenshots/photos.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -310,7 +321,10 @@
       <li><a href="#drive">Synology Drive</a></li>
       <li><a href="#cameras">Surveillance Station</a></li>
       <li><a href="#streaming">ライブビューの接続方法</a></li>
+      <li><a href="#if-it-fails">動作しない場合</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>アプリ内：</b><span class="path">More &rsaquo; Media &rsaquo; Photos</span>、<span class="path">More &rsaquo; Media &rsaquo; Drive</span>、<span class="path">More &rsaquo; Media &rsaquo; Cameras</span>。ボトムバーにないタブはMoreの中にあります。</div>
 
     <div class="section-head" id="photos">
       <div class="eyebrow">Photos</div>
@@ -322,15 +336,15 @@
       <li><b>自分のアルバムと共有されたアルバム。</b>自分のアルバムに加え、ほかの人から共有されたアルバムも、アクセスキーで開けます。</li>
       <li><b>全画面でピンチ操作によるズームに対応。</b>写真をタップするだけです。</li>
       <li>任意の写真を、スマートフォンから直接<b>ダウンロードまたは共有</b>できます。</li>
-      <li><b>ライブラリを再インデックス。</b>タイルが空白になるときに、NAS にサムネイルの再構築を依頼します。DSM 自身の再インデックスと同じ操作を、ここから開始できます。</li>
-      <li><b>外出先でも動作します。</b>サムネイルとフル画像は、LAN だけでなく、QuickConnect、VPN、モバイルデータ通信でも読み込まれます。</li>
+      <li><b>ライブラリを再インデックスします。</b>タイルが空白になる場合は、NASにサムネイルの再構築を依頼します。<a href="/ja/guide/glossary/#dsm">DSM</a>自身の再インデックスと同じ操作を、ここから開始します。</li>
+      <li><b>外出先でも使えます。</b>サムネイルとフル画像は、LANだけでなく、QuickConnect、<a href="/ja/guide/glossary/#vpn">VPN</a>、モバイルデータ通信経由でも読み込まれます。</li>
     </ul>
   </div>
 </section>
 
 <section id="viewer">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="full-screen">
       <div class="eyebrow">全画面</div>
       <h2>スワイプして次の写真へ</h2>
       <p class="lead">写真を開いて<b>左右にスワイプ</b>すると、グリッドに戻らなくても、次の写真や前の写真に移動できます。画面に表示されている写真でも、ピンチによるズームは引き続き使えます。</p>
@@ -380,7 +394,7 @@
   <div class="wrap">
     <div class="section-head" id="cameras">
       <div class="eyebrow">カメラ</div>
-      <h2>Surveillance Station のライブビュー</h2>
+      <h2>スマートフォンでSurveillance Stationのライブビューを見られますか？</h2>
     </div>
     <div class="with-shot left">
       <img alt="Surveillance Station のカメラグリッド" src="/screenshots/cameras.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -425,7 +439,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">トラブルシューティング</div>
+      <h2>動作しない場合</h2>
+    </div>
+    <ul>
+      <li>写真のタイルが空白の場合：<a href="/ja/help/#photos">フォトライブラリでタイルが空白になる</a>をご覧ください。</li>
+      <li>ライブビューが自宅では動くのに外出先では動かない場合：NASの構成でライブビューのトンネルをオンにしてください。<a href="/ja/help/#cameras">外出先のカメラ</a>をご覧ください。</li>
+      <li>ビューがない場合：パッケージがインストールされていない、接続後にインストールされた（下へプルして更新）、またはタブの&#8942;メニュー &rsaquo; Customize viewsで非表示になっています。<a href="/ja/help/#missing">ヘルプ</a>をご覧ください。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">よくある質問</div>
       <h2>メディアに関するよくある質問</h2>
     </div>
@@ -446,6 +474,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -453,6 +483,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-media">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

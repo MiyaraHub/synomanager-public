@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology-lagring, RAID og SMART-helse - Syno Manager" />
 <meta name="twitter:description" content="Synology-volumer og -pooler med RAID-type og ledig plass, SMART-status og temperatur per stasjon, en rask SMART-test og trygg utløsing av USB og eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "nb",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Hvilken temperatur er for varm for en NAS-stasjon?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Appen farger en stasjon rav over 45 grader C og rød over 55 grader C, og systemtemperaturen rav over 50 og rød over 60. Disse grensene mater også helsemerket på startskjermen, så en varm stasjon dukker opp der uten at du må lete."
+        "text": "Appen farger en disk gul over 45°C og rød over 55°C, og systemtemperaturen gul over 50°C og rød over 60°C. Helsemerket på startskjermen bruker ikke disse grensene. Det følger DSMs egne disk- og temperaturvarsler."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Kan jeg trygt løse ut en USB-stasjon fra appen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, fra Ekstern-visningen. Utløsingen bekreftes av at stasjonen faktisk forsvinner fra enhetslisten, ikke av at forespørselen ble godtatt - så en stasjon som sier den er løst ut, er det faktisk. En stasjon som formateres eller initialiseres kan ikke løses ut."
+        "text": "Ja, fra Ekstern-visningen. Utløsingen bekreftes av at stasjonen faktisk forsvinner fra enhetslisten, ikke av at forespørselen ble godtatt. En stasjon som formateres eller initialiseres kan ikke løses ut."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Nei. Å opprette, utvide og reparere volumer og pooler gjøres i Storage Manager i DSM. Appen forteller hva lagringen din holder på med og lar deg handle på stasjoner; den bygger ikke om arrayet ditt fra en telefon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvorfor står det Ukjent som produsent på en stasjon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fordi NAS-en ikke rapporterte noen. Appen viser det den fikk beskjed om, i stedet for å utlede en produsent fra modellstrengen, noe som ville vært et gjett presentert som et faktum."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; <a href="/nb/guide/">Brukerveiledning</a> &rsaquo; Lagring</div>
       <div class="eyebrow">Lagring</div>
       <h1>Hvert volum, <span class="g">hver stasjon</span></h1>
-      <p>Tre visninger: <b>Volumer &amp; pooler</b> for kapasitet og RAID, <b>Diskhelse</b> for SMART og temperatur per stasjon, og <b>Ekstern</b> for alt som er plugget inn bak på.</p>
+      <p>I Syno Manager viser fanen Storage hvert volum og hver disk, i tre underfaner: <b>Volumes &amp; Pools</b> for kapasitet og <a href="/nb/guide/glossary/#raid">RAID</a>, <b>Disk Health</b> for <a href="/nb/guide/glossary/#smart">SMART</a> og temperatur per disk, og <b>External</b> for alt som er koblet til på baksiden.</p>
     </div>
     <div class="hero-shot"><img alt="Lagringsvolumer og stasjoner i Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Vist</th><th>Betydning</th></tr></thead>
       <tbody>
-        <tr><td>Volumnavn</td><td>Slik DSM navngir det - <code>VOLUME_1</code>, og så videre.</td></tr>
-        <tr><td>RAID-type</td><td>RAID 5, SHR, RAID 1, Basic - hva enn poolen under faktisk er.</td></tr>
+        <tr><td>Volumnavn</td><td>Slik <a href="/nb/guide/glossary/#dsm">DSM</a> navngir det - <code>VOLUME_1</code>, og så videre.</td></tr>
+        <tr><td>RAID-type</td><td>RAID 5, <a href="/nb/guide/glossary/#shr">SHR</a>, RAID 1, Basic - hva poolen under faktisk er.</td></tr>
         <tr><td>Status</td><td>Volumets egen tilstand: <b>normal</b>, degradert, krasjet. Et degradert array er det eneste på denne skjermen det er verdt å handle på i dag.</td></tr>
         <tr><td>Antall stasjoner</td><td>Hvor mange fysiske stasjoner volumet strekker seg over.</td></tr>
-        <tr><td>Bruksfelt</td><td>Grønt normalt, rav over 80 % og rødt over 90 %. Det er de samme grensene som <a href="/nb/guide/home/#header">helsemerket</a> bruker.</td></tr>
+        <tr><td>Bruksfelt</td><td>Grønt normalt, gult over 80% og rødt over 90%. Bruk endrer ikke <a href="/nb/guide/home/#header">helsemerket</a>. Et volums status gjør det.</td></tr>
         <tr><td>Brukt / Totalt / Ledig</td><td>Alle tre, fordi «70 % full» og «13 TB ledig» svarer på ulike spørsmål.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Modell</b> - stasjonens egen modellstreng.</li>
       <li><b>Produsent og type</b> - produsenten og om den er en HDD eller en SSD. En stasjon der NAS-en ikke kunne identifisere produsenten vises som <b>Ukjent</b> i stedet for å bli gjettet på.</li>
       <li><b>Temperatur</b>, farget etter grensene under.</li>
-      <li><b>SMART-dom</b> - <b>SMART OK</b> når stasjonens egen selvvurdering er frisk.</li>
+      <li><b>SMART-dom</b> - <b>SMART: normal</b> når diskens egen selvvurdering er frisk, <b>SMART: abnormal</b> når den ikke er det.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Diskhelse</div>
-      <h2>SMART, og en test du kan starte</h2>
+      <h2>Hvordan sjekker jeg Synology-diskhelse fra telefonen?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">Tallene bak fargene</div>
       <h2>Grenser</h2>
-      <p class="lead">Ingenting her er et gjett om maskinvaren din - dette er punktene der appen endrer en farge og, der det er relevant, helsemerket på startskjermen.</p>
+      <p class="lead">Ingenting her er en gjetning om maskinvaren din - dette er punktene der appen bytter farge. Helsemerket på startskjermen bruker dem ikke.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Måling</th><th>Rav ved</th><th>Rød ved</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Stasjonstemperatur</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Systemtemperatur</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Volumbruk</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS-lading</td><td>under 50 %</td><td>under 20 %</td></tr>
+        <tr><td><a href="/nb/guide/glossary/#ups">UPS</a>-lading</td><td>under 50 %</td><td>under 20 %</td></tr>
       </tbody>
     </table></div>
     <div class="note">Bytt mellom &deg;C og &deg;F i <a href="/nb/guide/settings/#preferences">Innstillinger &rsaquo; Temperaturenhet</a>. Hver temperatur i appen følger den umiddelbart, også de på startskjermen og i widgetene.</div>
@@ -424,7 +435,7 @@
       <h2>Vanlige spørsmål om lagring</h2>
     </div>
     <details open><summary>Kan jeg se SMART-status for hver stasjon?</summary><div class="body">Ja. Diskhelse-visningen lister hver stasjon med modell, om den er HDD eller SSD, kapasitet, temperatur og SMART-dom. Du kan også starte en rask SMART-test på hvilken som helst stasjon fra telefonen.</div></details>
-    <details><summary>Hvilken temperatur er for varm for en NAS-stasjon?</summary><div class="body">Appen farger en stasjon rav over 45&deg;C og rød over 55&deg;C, og systemtemperaturen rav over 50&deg;C og rød over 60&deg;C. Disse grensene mater også helsemerket på startskjermen.</div></details>
+    <details><summary>Hvilken temperatur er for varm for en NAS-stasjon?</summary><div class="body">Appen farger en disk gul over 45&deg;C og rød over 55&deg;C, og systemtemperaturen gul over 50&deg;C og rød over 60&deg;C. Helsemerket på startskjermen bruker ikke disse grensene. Det følger DSMs egne disk- og temperaturvarsler.</div></details>
     <details><summary>Kan jeg trygt løse ut en USB-stasjon fra appen?</summary><div class="body">Ja, fra Ekstern-visningen. Utløsingen bekreftes av at stasjonen faktisk forsvinner fra enhetslisten, ikke av at forespørselen ble godtatt. En stasjon som formateres eller initialiseres kan ikke løses ut.</div></details>
     <details><summary>Kan jeg opprette eller utvide et volum fra appen?</summary><div class="body">Nei. Å opprette, utvide og reparere volumer og pooler gjøres i Storage Manager i DSM. Appen forteller hva lagringen din holder på med og lar deg handle på stasjoner; den bygger ikke om arrayet ditt fra en telefon.</div></details>
     <details><summary>Hvorfor står det Ukjent som produsent på en stasjon?</summary><div class="body">Fordi NAS-en ikke rapporterte noen. Appen viser det den fikk beskjed om, i stedet for å utlede en produsent fra modellstrengen, noe som ville vært et gjett presentert som et faktum.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Sist oppdatert <time datetime="2026-12-06">6. desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="连接你的 Synology NAS - Syno Manager 设置" />
 <meta name="twitter:description" content="不到一分钟添加你的 Synology NAS：地址和端口、HTTPS 与自签名证书、QuickConnect、2FA，以及无法连接时该怎么办。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "使用 Syno Manager 需要什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "一台运行 DSM 7.0 或更高版本的 Synology NAS，NAS 上的一个 DSM 账户，以及一台运行 Android 7+、iOS 16+、macOS 11+ 或 Windows 的设备。NAS 上无需安装任何东西，应用使用的是 DSM 自带的 API，它们本来就在那里。"
+        "text": "一台运行 DSM 7.0 或更高版本的 Synology NAS、其上的一个 DSM 账户，以及一台运行 Android 7+、iOS 16+、macOS 12+ 或 Windows 的设备。NAS 上无需安装任何东西，应用使用的是 DSM 自带的 API，它们本来就在那里。"
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "提示连接超时，怎么办？",
+      "name": "提示连接超时。现在怎么办？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "这条提示表示应用始终没有得到回应，几乎总是地址、端口或手机所在网络的问题。请检查 HTTPS 是否与端口匹配；如果使用本地 IP，手机是否与 NAS 在同一网络；以及 DSM 自带的网页界面能否在手机浏览器中用相同地址和端口打开。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "可以添加多台 NAS 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，想添加多少都行。每台都有各自的凭据。仪表板布局和设置由它们共用，你可以从设备列表中在它们之间切换。参见多台 NAS 设备 (https://synomanager.com/guide/multi-nas/)。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "双重身份验证",
+  "inLanguage": "zh-Hans",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "在“添加 NAS”表单上开启开关。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "输入当前的六位数验证码，来自你的验证器，填入密码旁边的 TOTP Code 字段。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect。应用会同时使用两者登录。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "设备会被记住。首次登录后 DSM 会签发设备令牌，之后的登录就不再需要验证码。令牌的存储方式与密码相同，都保存在平台钥匙串中。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "如果 DSM 之后再次询问，会出现 Two-Factor Authentication 界面，可输入验证码或你的备用验证码，并带有 Remember this device 复选框。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "简短清单",
+  "inLanguage": "zh-Hans",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "在手机浏览器中打开 DSM，使用与你输入的完全相同的地址和端口。如果浏览器也连不上，问题出在网络或地址，而不是应用。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "检查 HTTPS 是否与端口匹配。关闭 HTTPS 却用 5001 端口，或开启 HTTPS 却用 5000 端口，都会超时，它们是不同的监听端口。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "如果 NAS 使用的是出厂自带的证书，请关闭“验证 SSL 证书”。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "检查手机的网络。本地 IP 无法通过移动数据访问。请连接 Wi-Fi，或使用 QuickConnect、域名或 VPN。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "在 iOS 上，请允许本地网络访问。设置 › 应用 › Syno Manager › 本地网络。否则 iOS 会悄悄阻止对你自己网络中地址的连接。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "检查 DSM 的防火墙。控制面板 › 安全性 › 防火墙。只允许特定地址的规则，会阻止不在其中的手机。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "检查自动封锁。控制面板 › 安全性 › 账户。多次登录失败可能会封锁你手机的地址，它会列在那里，可以移除。"
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 快速入门</div>
       <div class="eyebrow">入门指南</div>
       <h1><span class="g">不到一分钟</span>即可连接</h1>
-      <p>NAS 上不会安装任何东西。Syno Manager 与 DSM 自带的 API 通信，它们本来就在运行，你只需告诉它你的 DiskStation 在哪里、你是谁。</p>
+      <p>Syno Manager 连接你的 Synology NAS 时无需在其上安装任何东西。它与 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 自带的 API 通信，这些 API 本来就在运行，你只需告诉它你的 DiskStation 在哪里以及你是谁。</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager 中的“添加 NAS”表单" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>一台 Synology NAS</td><td>任何运行 <b>DSM 7.0 或更高版本</b>的型号。NAS 上无需安装任何东西，应用使用的 API 与 DSM 网页界面相同。</td></tr>
         <tr><td>一个 DSM 账户</td><td>你平常使用的 DSM 用户名和密码。管理员账户可以看到一切，非管理员账户能看到 DSM 允许它看到的内容，应用会隐藏其余部分，而不是显示会被拒绝的控件。</td></tr>
-        <tr><td>你的设备</td><td><b>Android 7.0</b> 或更高版本、<b>iOS 16.0</b> 或更高版本、<b>macOS 11.0</b> 或更高版本，或 <b>Windows</b>。四个平台是同一个应用。</td></tr>
-        <tr><td>通往 NAS 的路径</td><td>同一个本地网络、接入该网络的 VPN、自定义域名，或 QuickConnect。任意一种就够了。</td></tr>
+        <tr><td>你的设备</td><td><b>Android 7.0</b> 或更高版本、<b>iOS 16.0</b> 或更高版本、<b>macOS 12.0</b> 或更高版本，或 <b>Windows</b>。四个平台上是同一款应用。</td></tr>
+        <tr><td>通往 NAS 的路径</td><td>同一个局域网、接入该网络的 <a href="/zh-hans/guide/glossary/#vpn">VPN</a>、自定义域名，或 <a href="/zh-hans/guide/glossary/#quickconnect">QuickConnect</a>。任何一种都足够。</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>只是查看的话，不需要管理员账户。</b>任何 DSM 用户都可以使用监控功能。控制操作，比如重启容器、运行备份、弹出硬盘，需要 DSM 本身对该操作要求的权限，被拒绝时应用会如实报告，而不是假装成功。</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>ID 在哪里。</b>在 DSM 的<b>控制面板 &rsaquo; 外部访问 &rsaquo; QuickConnect</b>中。必须先在那里启用。</li>
       <li><b>代价是什么。</b>中继会增加延迟，因此缩略图和实时画面的加载速度比在自己的网络中慢。一切功能仍然可用。</li>
-      <li><b>省去了什么。</b>无需端口转发，无需保持动态 DNS 更新，你这边也没有任何内容暴露在互联网上。</li>
+      <li><b>它为你省去了什么。</b>无需<a href="/zh-hans/guide/glossary/#port-forwarding">端口转发</a>，无需维护动态 DNS，你这一侧也不会有任何内容暴露在互联网上。</li>
     </ul>
-    <div class="note"><b>两种方式可以并存。</b>把同一台 NAS 添加两次，一次用本地 IP，一次用 QuickConnect，就能在家时用快速入口，外出时用可靠入口。它们是各自独立的条目，布局也各自独立，哪个离你更近就用哪个。</div>
+    <div class="note"><b>你可以两者都用。</b>将同一台 NAS 添加两次，一次用本地 IP，一次用 QuickConnect，这样在家有一个快速入口，外出时有一个可靠入口。它们是各自独立的条目，所以选择离你更近的那个即可。</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>双重身份验证</h2>
-      <p class="lead">如果你的 DSM 账户由验证器应用保护，请在保存之前开启<b>双重身份验证 (2FA)</b>。密码通过后，应用会立即请你输入六位验证码。</p>
+      <p class="lead">如果你的 DSM 账户受验证器应用保护，请在保存前开启 <b>Two-Factor Authentication (2FA)</b>。之后 Add NAS 表单本身就会出现 <b>TOTP Code</b> 字段。</p>
     </div>
     <ol class="steps">
       <li>在“添加 NAS”表单上<b>开启开关</b>。</li>
-      <li><b>保存 &amp; 连接。</b>应用登录后，DSM 会请求第二重验证。</li>
-      <li><b>输入验证器中的验证码。</b></li>
-      <li><b>选择是否记住此设备。</b>如果选择记住，DSM 会签发一个设备令牌，这部手机之后不会再被要求输入验证码。令牌的保存方式与密码相同，存放在系统钥匙串中。</li>
+      <li><b>输入当前的六位数验证码</b>，来自你的验证器，填入密码旁边的 <b>TOTP Code</b> 字段。</li>
+      <li><b>Save &amp; Connect。</b>应用会同时使用两者登录。</li>
+      <li><b>设备会被记住。</b>首次登录后 DSM 会签发设备令牌，之后的登录就不再需要验证码。令牌的存储方式与密码相同，都保存在平台钥匙串中。</li>
+      <li><b>如果 DSM 之后再次询问</b>，会出现 <b>Two-Factor Authentication</b> 界面，可输入验证码或你的备用验证码，并带有 <b>Remember this device</b> 复选框。</li>
     </ol>
     <div class="note warn"><b>如果验证码被拒绝</b>，请检查时钟。验证器的验证码由当前时间生成，因此手机或 NAS 的时钟出现偏差，会生成或期望错误的数字。NAS 的时间源显示在<a href="/zh-hans/guide/home/">主屏幕</a>的快速统计行中。</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>提示的含义</th><th>含义</th></tr></thead>
       <tbody>
-        <tr><td>连接超时</td><td>没有任何响应。问题出在地址、端口或手机所在的网络，而不是凭据，因为凭据根本没有被尝试。</td></tr>
-        <tr><td>凭据无效</td><td>NAS 响应了，但拒绝了登录。地址和端口是对的，用户名或密码不对。</td></tr>
+        <tr><td>The connection timed out</td><td>没有任何响应。问题出在地址、端口或手机所在的网络，而不是凭据，因为凭据根本没有被尝试。</td></tr>
+        <tr><td>No such account or incorrect password</td><td>NAS 响应了，但拒绝了登录。地址和端口是对的，用户名或密码不对。</td></tr>
         <tr><td>证书错误</td><td>已开启 HTTPS，同时<b>验证 SSL 证书</b>也已开启，而 NAS 使用的是自签名证书。请关闭验证。</td></tr>
         <tr><td>需要 2FA</td><td>该账户使用双重身份验证，而开关处于关闭状态。请开启后重试。</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="连接后的 Syno Manager 主屏幕" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>应用会询问你的 NAS 能做什么。</b>它查询 DSM 的 API 目录并保存列表。这就是没有 Surveillance Station 的 NAS 从不显示摄像头标签，而安装套件后其界面就会出现的原因。</li>
+          <li><b>应用会询问你的 NAS 能做什么。</b>它查询 DSM 的 API 目录并保存这份列表。这就是为什么没有 <a href="/zh-hans/guide/glossary/#surveillance-station">Surveillance Station</a> 的 NAS 永远不会显示 Cameras 标签页，也是为什么安装软件包后它的界面就会出现。</li>
           <li><b>所有受支持的卡片都会开启。</b>新卡片默认可见，而不是隐藏，因此你的 NAS 支持的功能你都看得到。<a href="/zh-hans/guide/customizing/">自定义</a>是用来关闭内容的，而不是用来发现有什么的。</li>
           <li><b>会记录 NAS 的 MAC 地址</b>，这样以后无需你去查找，就能使用<a href="/zh-hans/guide/wake-on-lan/">网络唤醒 (Wake-on-LAN)</a>。</li>
           <li><b>会出现一次简短的欢迎页。</b>它会说明应用的功能以及去哪里更改设置。有一个复选框可以让它不再出现。</li>
@@ -477,7 +571,7 @@
       <li><b>检查 DSM 的防火墙。</b>控制面板 &rsaquo; 安全性 &rsaquo; 防火墙。只允许特定地址的规则，会阻止不在其中的手机。</li>
       <li><b>检查自动封锁。</b>控制面板 &rsaquo; 安全性 &rsaquo; 账户。多次登录失败可能会封锁你手机的地址，它会列在那里，可以移除。</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/zh-hans/help/">完整的故障排除指南</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/zh-hans/guide/cannot-connect/">每一条连接信息，逐项检查</a> &nbsp; <a class="btn ghost" href="/zh-hans/help/">完整故障排查指南</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">常见问题</div>
       <h2>设置常见问题</h2>
     </div>
-    <details open><summary>使用 Syno Manager 需要什么？</summary><div class="body">一台运行 DSM 7.0 或更高版本的 Synology NAS，NAS 上的一个 DSM 账户，以及一台运行 Android 7+、iOS 16+、macOS 11+ 或 Windows 的设备。NAS 上无需安装任何东西，应用使用的是 DSM 自带的 API，它们本来就在那里。</div></details>
+    <details open><summary>使用 Syno Manager 需要什么？</summary><div class="body">一台运行 DSM 7.0 或更高版本的 Synology NAS、其上的一个 DSM 账户，以及一台运行 Android 7+、iOS 16+、macOS 12+ 或 Windows 的设备。NAS 上无需安装任何东西，应用使用的是 DSM 自带的 API，它们本来就在那里。</div></details>
     <details><summary>要输入什么地址和端口？</summary><div class="body">在你自己的网络中，输入 NAS 的本地 IP 地址和 DSM 的端口：开启 HTTPS 时为 5001，关闭 HTTPS 时为 5000。你也可以输入主机名或自定义域名。如果你完全不想处理地址，把连接类型切换为 QuickConnect，输入你的 QuickConnect ID 即可。</div></details>
     <details><summary>为什么“验证 SSL 证书”默认是关闭的？</summary><div class="body">因为大多数 DiskStation 使用的是自签名证书，它不是由公共机构签发的，所以即使连接仍是加密的，也无法通过验证。关闭验证就会接受该证书。如果你已安装正式证书，例如来自 Let's Encrypt，请开启验证。</div></details>
     <details><summary>需要在路由器上开放端口吗？</summary><div class="body">不需要。在你自己的网络中无需转发任何端口。在外部，QuickConnect 会为你中继连接，VPN 也可以。只有在你明确想从互联网直连，或想在网络之外通过 RTSP 观看摄像头实时画面时，才需要端口转发。</div></details>
-    <details><summary>提示连接超时，怎么办？</summary><div class="body">这条提示表示应用始终没有得到回应，几乎总是地址、端口或手机所在网络的问题。请检查 HTTPS 是否与端口匹配；如果使用本地 IP，手机是否与 NAS 在同一网络；以及 DSM 自带的网页界面能否在手机浏览器中用相同地址和端口打开。</div></details>
-    <details><summary>可以添加多台 NAS 吗？</summary><div class="body">可以，想添加多少都行。每台都保留自己的凭据、仪表盘布局和设置，你可以在设备列表中切换。参见<a href="/zh-hans/guide/multi-nas/">多台 NAS 设备</a>。</div></details>
+    <details><summary>提示连接超时。现在怎么办？</summary><div class="body">这条提示表示应用始终没有得到回应，几乎总是地址、端口或手机所在网络的问题。请检查 HTTPS 是否与端口匹配；如果使用本地 IP，手机是否与 NAS 在同一网络；以及 DSM 自带的网页界面能否在手机浏览器中用相同地址和端口打开。</div></details>
+    <details><summary>可以添加多台 NAS 吗？</summary><div class="body">可以，想添加多少都行。每台都有各自的凭据。仪表板布局和设置由它们共用，你可以从设备列表中在它们之间切换。参见<a href="/zh-hans/guide/multi-nas/">多台 NAS 设备</a>。</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="按顺序完成设置">按顺序设置，共 5 步中的第 1 和第 2 步：所需条件以及添加你的 NAS。<a href="/zh-hans/guide/home/">下一步设置：你的第一个仪表板 &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

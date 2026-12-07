@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology-opslag, RAID en SMART-gezondheid - Syno Manager" />
 <meta name="twitter:description" content="Synology-volumes en -pools met RAID-type en vrije ruimte, SMART-status en temperatuur per schijf, een snelle SMART-test en veilig uitwerpen voor USB en eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "nl",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "Welke temperatuur is te heet voor een NAS-schijf?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De app kleurt een schijf amber boven 45 graden C en rood boven 55 graden C, en de systeemtemperatuur amber boven 50 en rood boven 60. Die drempels voeden ook de gezondheidsbadge op het startscherm, dus een hete schijf valt daar op zonder dat je ernaar hoeft te zoeken."
+        "text": "De app kleurt een schijf oranje boven 45°C en rood boven 55°C, en de systeemtemperatuur oranje boven 50°C en rood boven 60°C. De gezondheidsbadge op het beginscherm gebruikt deze drempels niet; hij volgt de eigen schijf- en temperatuurwaarschuwingen van DSM."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Kan ik een USB-schijf veilig uitwerpen vanuit de app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, vanuit de subweergave Extern. Het uitwerpen wordt bevestigd doordat de schijf echt uit de apparatenlijst verdwijnt, niet doordat het verzoek is geaccepteerd - dus een schijf die zegt uitgeworpen te zijn, is dat ook echt. Een schijf die wordt geformatteerd of geïnitialiseerd kan niet worden uitgeworpen."
+        "text": "Ja, vanuit de subweergave Extern. Het uitwerpen wordt bevestigd doordat de schijf echt uit de apparatenlijst verdwijnt, niet doordat het verzoek is geaccepteerd. Een schijf die wordt geformatteerd of geïnitialiseerd kan niet worden uitgeworpen."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Nee. Volumes en pools maken, uitbreiden en repareren doe je in Opslagbeheer van DSM. De app meldt wat je opslag doet en laat je op schijven ingrijpen; hij herstructureert je array niet vanaf een telefoon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Waarom staat bij een schijf Onbekend als fabrikant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Omdat de NAS er geen heeft opgegeven. De app toont wat hem is verteld in plaats van een fabrikant af te leiden uit de modelaanduiding, wat een gok zou zijn die als feit wordt gepresenteerd."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Handleiding</a> &rsaquo; Opslag</div>
       <div class="eyebrow">Opslag</div>
       <h1>Elk volume, <span class="g">elke schijf</span></h1>
-      <p>Drie subweergaven: <b>Volumes &amp; pools</b> voor capaciteit en RAID, <b>Schijfgezondheid</b> voor SMART en temperatuur per schijf en <b>Extern</b> voor alles wat achterop is aangesloten.</p>
+      <p>In Syno Manager toont het tabblad Storage elk volume en elke schijf, in drie subweergaven: <b>Volumes &amp; Pools</b> voor capaciteit en <a href="/nl/guide/glossary/#raid">RAID</a>, <b>Disk Health</b> voor <a href="/nl/guide/glossary/#smart">SMART</a> en temperatuur per schijf, en <b>External</b> voor alles wat achter op de NAS is aangesloten.</p>
     </div>
     <div class="hero-shot"><img alt="Opslagvolumes en -schijven in Syno Manager" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Getoond</th><th>Betekenis</th></tr></thead>
       <tbody>
-        <tr><td>Volumenaam</td><td>Zoals DSM het noemt - <code>VOLUME_1</code>, enzovoort.</td></tr>
-        <tr><td>RAID-type</td><td>RAID 5, SHR, RAID 1, Basic - wat de onderliggende pool ook werkelijk is.</td></tr>
+        <tr><td>Volumenaam</td><td>Zoals <a href="/nl/guide/glossary/#dsm">DSM</a> het noemt - <code>VOLUME_1</code>, enzovoort.</td></tr>
+        <tr><td>RAID-type</td><td>RAID 5, <a href="/nl/guide/glossary/#shr">SHR</a>, RAID 1, Basic - wat de onderliggende pool ook werkelijk is.</td></tr>
         <tr><td>Status</td><td>De eigen status van het volume: <b>normaal</b>, gedegradeerd, gecrasht. Een gedegradeerde array is het enige op dit scherm waar je vandaag nog op moet handelen.</td></tr>
         <tr><td>Aantal schijven</td><td>Over hoeveel fysieke schijven het volume loopt.</td></tr>
-        <tr><td>Gebruiksbalk</td><td>Normaal groen, amber boven 80% en rood boven 90%. Dat zijn dezelfde drempels die de <a href="/nl/guide/home/#header">gezondheidsbadge</a> gebruikt.</td></tr>
+        <tr><td>Gebruiksbalk</td><td>Normaal groen, oranje boven 80% en rood boven 90%. Gebruik verandert de <a href="/nl/guide/home/#header">gezondheidsbadge</a> niet; de status van een volume wel.</td></tr>
         <tr><td>Gebruikt / Totaal / Vrij</td><td>Alle drie, want "70% vol" en "13 TB vrij" beantwoorden verschillende vragen.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Model</b> - de modelaanduiding van de schijf zelf.</li>
       <li><b>Fabrikant en type</b> - de fabrikant en of het een HDD of een SSD is. Een schijf waarvan de NAS de fabrikant niet kon bepalen, wordt als <b>Onbekend</b> getoond in plaats van te worden geraden.</li>
       <li><b>Temperatuur</b>, gekleurd volgens de drempels hieronder.</li>
-      <li><b>SMART-oordeel</b> - <b>SMART OK</b> wanneer de eigen zelfbeoordeling van de schijf gezond is.</li>
+      <li><b>SMART-oordeel</b> - <b>SMART: normal</b> als de eigen beoordeling van de schijf gezond is, <b>SMART: abnormal</b> als dat niet zo is.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Schijfgezondheid</div>
-      <h2>SMART, en een test die je kunt starten</h2>
+      <h2>Hoe controleer ik de schijfgezondheid van mijn Synology vanaf mijn telefoon?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">De getallen achter de kleuren</div>
       <h2>Drempels</h2>
-      <p class="lead">Niets hier is een gok over jouw hardware - dit zijn de punten waarop de app van kleur verandert en, waar relevant, de gezondheidsbadge op het startscherm.</p>
+      <p class="lead">Niets hier is een gok over je hardware - dit zijn de punten waarop de app een kleur verandert. De gezondheidsbadge op het beginscherm gebruikt ze niet.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Waarde</th><th>Amber bij</th><th>Rood bij</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Schijftemperatuur</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>Systeemtemperatuur</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Volumegebruik</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS-lading</td><td>onder 50%</td><td>onder 20%</td></tr>
+        <tr><td><a href="/nl/guide/glossary/#ups">UPS</a>-lading</td><td>onder 50%</td><td>onder 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Wissel tussen &deg;C en &deg;F in <a href="/nl/guide/settings/#preferences">Instellingen &rsaquo; Temperatuureenheid</a>. Elke temperatuur in de app volgt direct, ook die op het startscherm en in de widgets.</div>
@@ -424,7 +435,7 @@
       <h2>Opslag-FAQ</h2>
     </div>
     <details open><summary>Kan ik de SMART-status van elke schijf zien?</summary><div class="body">Ja. De subweergave Schijfgezondheid toont elke schijf met model, of het een HDD of SSD is, capaciteit, temperatuur en SMART-oordeel. Je kunt ook vanaf je telefoon een snelle SMART-test starten op elke schijf.</div></details>
-    <details><summary>Welke temperatuur is te heet voor een NAS-schijf?</summary><div class="body">De app kleurt een schijf amber boven 45&deg;C en rood boven 55&deg;C, en de systeemtemperatuur amber boven 50&deg;C en rood boven 60&deg;C. Die drempels voeden ook de gezondheidsbadge op het startscherm.</div></details>
+    <details><summary>Welke temperatuur is te heet voor een NAS-schijf?</summary><div class="body">De app kleurt een schijf oranje boven 45&deg;C en rood boven 55&deg;C, en de systeemtemperatuur oranje boven 50&deg;C en rood boven 60&deg;C. De gezondheidsbadge op het beginscherm gebruikt deze drempels niet; hij volgt de eigen schijf- en temperatuurwaarschuwingen van DSM.</div></details>
     <details><summary>Kan ik een USB-schijf veilig uitwerpen vanuit de app?</summary><div class="body">Ja, vanuit de subweergave Extern. Het uitwerpen wordt bevestigd doordat de schijf echt uit de apparatenlijst verdwijnt, niet doordat het verzoek is geaccepteerd. Een schijf die wordt geformatteerd of geïnitialiseerd kan niet worden uitgeworpen.</div></details>
     <details><summary>Kan ik vanuit de app een volume maken of uitbreiden?</summary><div class="body">Nee. Volumes en pools maken, uitbreiden en repareren doe je in Opslagbeheer van DSM. De app meldt wat je opslag doet en laat je op schijven ingrijpen; hij herstructureert je array niet vanaf een telefoon.</div></details>
     <details><summary>Waarom staat bij een schijf Onbekend als fabrikant?</summary><div class="body">Omdat de NAS er geen heeft opgegeven. De app toont wat hem is verteld in plaats van een fabrikant af te leiden uit de modelaanduiding, wat een gok zou zijn die als feit wordt gepresenteerd.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

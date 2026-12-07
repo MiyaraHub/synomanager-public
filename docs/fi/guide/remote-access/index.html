@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS -laitteen etäkäyttö - Syno Manager" />
 <meta name="twitter:description" content="Tavoita Synology mistä tahansa QuickConnectilla, omalla verkkotunnuksella tai VPN:llä. Mitkä ominaisuudet toimivat millä reitillä, myös kuvat ja kameran live." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Riippumaton sovellus Synology NAS -laitteen valvontaan ja hallintaan Androidilla, iOS:llä, macOS:llä ja Windowsilla. Reaaliaikaiset järjestelmä-, tallennustila- ja verkkolukemat, Dockerin ja Package Centerin hallinta, Surveillance Stationin live-kuva, Synology Photos ja Drive, Hyper Backup ja Active Backup, Download Station, Wake-on-LAN ja laitteella toimiva avustaja. Ei sidoksissa Synology Inc:iin, sen hyväksymä tai sponsoroima.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "fi",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Tarvitseeko portteja avata reitittimestä NAS-laitteen etäkäyttöön?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ei. QuickConnect välittää yhteyden Synologyn palvelun kautta ilman reitittimen asetuksia, ja VPN-yhteys verkkoosi toimii myös. Porttien välitystä tarvitaan vain, jos haluat nimenomaan suoran reitin internetistä."
+        "text": "Ei. QuickConnect välittää yhteyden ilman reitittimen asetuksia, ja VPN toimii myös. Porttien välitystä tarvitaan vain, jos haluat nimenomaan suoran reitin internetistä."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Toimivatko kuvat ja kameran live-kuva QuickConnectin kautta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kyllä. Pikkukuvat, täysikokoiset kuvat, kameran live-kuva sekä File Stationin ja Driven lataukset kulkevat kaikki sen reitin kautta, joka on käytössä, QuickConnect-välitys mukaan lukien. Välitys on hitaampi kuin oma verkkosi, mutta se toimii."
+        "text": "Kyllä. Pikkukuvat, täysikokoiset kuvat, kameran live-kuva sekä File Stationin ja Driven lataukset kulkevat kaikki käytössä olevan reitin kautta, välitys mukaan lukien. Kameran live-kuva vaatii, että DSM-porttitunnelin kytkin on päällä."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Pitäisikö NAS lisätä kahdesti?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Se on hyvä tapa. Yksi merkintä paikallisella IP-osoitteella kotona oloon - nopea ja suora - ja yksi QuickConnectilla liikkeellä oloon. Ne ovat erillisiä merkintöjä erillisine asetteluineen, ja vaihtaminen vie yhden napautuksen."
+        "text": "Se on hyvä malli - yksi merkintä paikallisella IP:llä kotiin ja yksi QuickConnectilla poissaoloon, yhden napautuksen vaihdolla."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Onko QuickConnect turvallinen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yhteys on salattu päästä päähän, kun käytät HTTPS:ää, ja Synologyn välitys vain päästää liikenteen läpi eikä säilytä tietojasi. DSM-tunnuksesi ovat edelleen voimassa, ja kaksivaiheinen tunnistautuminen toimii yhä."
+        "text": "Yhteys on salattu päästä päähän, kun käytät HTTPS:ää, ja välitys vain päästää liikenteen läpi eikä säilytä tietojasi. DSM-tunnuksesi ja kaksivaiheinen tunnistautuminen ovat edelleen voimassa."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Miksi paikallisen IP-osoitteen merkintä ei toimi mobiilidatalla?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Koska yksityinen osoite kuten 192.168.x.x on olemassa vain omassa verkossasi. Käytä QuickConnect-merkintää, verkkotunnusta tai yhdistä ensin VPN:ään."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Käyttöönotto",
+  "inLanguage": "fi",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "DSM:ssä: Control Panel › External Access › QuickConnect. Ota se käyttöön ja merkitse muistiin QuickConnect-tunnus."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Sovelluksessa: lisää NAS ja vaihda Yhteystyypiksi QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Syötä tunnus - ei isäntää ja porttia."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "DSM-tunnuksesi sekä 2FA, jos tili käyttää sitä."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Tallenna & yhdistä."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Reitti</th><th>Käyttöönotto</th><th>Nopeus</th><th>Avaako jotain?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Ota käyttöön DSM:ssä ja syötä tunnus. Reitittimeen ei tarvitse koskea.</td><td>Hitaampi - liikenne kulkee Synologyn välityksen kautta.</td><td class="yes">Ei mitään. Ei avoimia portteja sinun päässäsi.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Ota se käyttöön <a href="/fi/guide/glossary/#dsm">DSM</a>:ssä ja syötä tunnus. Reitittimeen ei tarvitse tehdä mitään.</td><td>Hitaampi - liikenne kulkee Synologyn välityksen kautta.</td><td class="yes">Ei mitään. Ei avoimia portteja sinun päässäsi.</td></tr>
         <tr><td><b>Oma verkkotunnus / DDNS</b></td><td>Osoitteeseesi osoittava isäntänimi sekä portinvälitys reitittimessä.</td><td>Suora, joten niin nopea kuin lähetysnopeutesi sallii.</td><td class="no">Kyllä - DSM-portti on tavoitettavissa internetistä.</td></tr>
-        <tr><td><b>VPN</b></td><td>VPN-palvelin reitittimessä tai NAS-laitteessa ja asiakas puhelimessa.</td><td>Suora yhteyden muodostuttua.</td><td class="yes">Vain VPN-portti. Kaikki muu pysyy yksityisenä.</td></tr>
+        <tr><td><b>VPN</b></td><td><a href="/fi/guide/glossary/#vpn">VPN</a>-palvelin reitittimessäsi tai NAS-laitteessasi ja asiakasohjelma puhelimessa.</td><td>Suora yhteyden muodostuttua.</td><td class="yes">Vain VPN-portti. Kaikki muu pysyy yksityisenä.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Jos olet epävarma, käytä QuickConnectia.</b> Se on vaihtoehto, joka ei vaadi reititintuntemusta eikä avaa mitään, ja kaikki sovelluksen ominaisuudet toimivat sen kautta.</div>
@@ -328,7 +375,7 @@
         <tr><td>Varmuuskopiot - tila ja Suorita nyt</td><td class="yes">Toimii millä tahansa reitillä.</td></tr>
         <tr><td>Toisen laitteen herättäminen NAS-laitteen kautta</td><td class="yes">Toimii, kunhan NAS itse on päällä.</td></tr>
         <tr><td><b>Kameran live-kuva</b></td><td>Kytke päälle <b>Tunneloi kameran live-kuva DSM-portin kautta</b>. Ilman sitä live-kuva tarvitsee RTSP:n portissa 554, joka ei yleensä ole tavoitettavissa ulkopuolelta. Katso <a href="/fi/guide/media/#streaming">miten live-kuva yhdistää</a>.</td></tr>
-        <tr><td><b>Itse NAS-laitteen herättäminen sen ollessa sammutettuna</b></td><td>Tarvitsee VPN:n tai reitittimen Wake-on-LAN-välityksen. QuickConnect ei tavoita sammutettua NAS-laitetta. Katso <a href="/fi/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Itse NAS-laitteen herättäminen sen ollessa sammutettuna</b></td><td>Tarvitsee VPN:n tai reitittimen <a href="/fi/guide/glossary/#wake-on-lan">Wake-on-LAN</a>-välityksen. <a href="/fi/guide/glossary/#quickconnect">QuickConnect</a> ei tavoita NAS-laitetta, joka on sammutettu. Katso <a href="/fi/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Kotona</b> käytä suoraa: ei välitystä, täysi nopeus, pikkukuvat heti.</li>
       <li><b>Liikkeellä</b> vaihda QuickConnect-merkintään.</li>
-      <li><b>Niillä on erilliset asettelut</b>, joten voit karsia matkamerkinnän vain niihin muutamaan korttiin, joita todella katsot mobiilidatalla.</li>
       <li><b>Vaihtaminen vie yhden napautuksen</b> laiteluettelosta.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Aseta <a href="/fi/guide/settings/#launch">Käynnistystavaksi</a> <b>Viimeksi käyttämäni NAS</b>, niin sovellus pysyy siinä, jolla olit viimeksi.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Tarvitseeko portteja avata reitittimestä NAS-laitteen etäkäyttöön?</summary><div class="body">Ei. QuickConnect välittää yhteyden ilman reitittimen asetuksia, ja VPN toimii myös. Porttien välitystä tarvitaan vain, jos haluat nimenomaan suoran reitin internetistä.</div></details>
     <details><summary>Toimivatko kuvat ja kameran live-kuva QuickConnectin kautta?</summary><div class="body">Kyllä. Pikkukuvat, täysikokoiset kuvat, kameran live-kuva sekä File Stationin ja Driven lataukset kulkevat kaikki käytössä olevan reitin kautta, välitys mukaan lukien. Kameran live-kuva vaatii, että DSM-porttitunnelin kytkin on päällä.</div></details>
-    <details><summary>Pitäisikö NAS lisätä kahdesti?</summary><div class="body">Se on hyvä tapa - yksi merkintä paikallisella IP-osoitteella kotiin ja yksi QuickConnectilla kodin ulkopuolelle, erillisine asetteluineen ja yhden napautuksen vaihdolla.</div></details>
+    <details><summary>Pitäisikö NAS lisätä kahdesti?</summary><div class="body">Se on hyvä malli - yksi merkintä paikallisella IP:llä kotiin ja yksi QuickConnectilla poissaoloon, yhden napautuksen vaihdolla.</div></details>
     <details><summary>Onko QuickConnect turvallinen?</summary><div class="body">Yhteys on salattu päästä päähän, kun käytät HTTPS:ää, ja välitys vain päästää liikenteen läpi eikä säilytä tietojasi. DSM-tunnuksesi ja kaksivaiheinen tunnistautuminen ovat edelleen voimassa.</div></details>
     <details><summary>Miksi paikallisen IP-osoitteen merkintä ei toimi mobiilidatalla?</summary><div class="body">Koska yksityinen osoite kuten 192.168.x.x on olemassa vain omassa verkossasi. Käytä QuickConnect-merkintää, verkkotunnusta tai yhdistä ensin VPN:ään.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Käyttöönotto järjestyksessä">Käyttöönotto järjestyksessä, vaihe 4 / 5: Kotoa poissa. <a href="/fi/guide/home/">&larr; Edellinen: ensimmäinen kojelautasi</a> &nbsp; <a href="/fi/guide/widgets/">Seuraavaksi: widgetit kotinäytöllä &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Päivitetty viimeksi <time datetime="2026-12-06">6. joulukuuta 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFurylle</a> ohjaa VRRooM-, VERTEX2- ja DIVA-laitteita sekä muita HDFury HDMI -prosessoreita verkossasi: EDID, HDR, Dolby Vision, CEC ja eARC, iPhonella, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> valvoo verkkosi UPS-laitetta, merkiltään CyberPower, APC, Eaton tai Tripp Lite: akku, käyttöaika, kuorma ja jännite livenä SNMP:n tai NUT:n kautta, ja hälytys heti kun laite siirtyy akkukäytölle.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonille ja Marantzille</a> on AV-vastaanottimesi kaukosäädin: alueet, äänitilat, Audyssey ja HEOS, iPhonella, iPadilla, Androidilla, Macilla ja Windowsilla.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circlelle</a> on ilmainen Android-sovellus Remote Two- ja Remote 3 -laitteille: aktiviteetit, entiteetit, nyt soi ja aloitusnäytön widgetit.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonille</a> ohjaa Epson-projektoriasi Wi-Fin kautta ESC/VP21:llä ja PJLinkillä: virta, kuva, HDR, linssimuisti ja keystone, Androidilla.</li></ul>
     </nav>
     <div class="flinks"><a href="/fi/">Etusivu</a><a href="/fi/guide/">Käyttöopas</a><a href="/fi/guide/getting-started/">Aloittaminen</a><a href="/fi/compatible-nas/">Yhteensopivuus</a><a href="/fi/best-synology-nas-app/">Miksi vaihtaa</a><a href="/fi/synology-app-for-iphone/">iPhone & iPad</a><a href="/fi/synology-app-for-android/">Android</a><a href="/fi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/fi/ds-finder-alternative/">vs DS finder</a><a href="/fi/help/">Ohjeet</a><a href="/fi/privacy/">Tietosuoja</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Ilmoita virheestä</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Uusin versio: Syno Manager <span class="release-version">3.9.1</span> alustoille <span class="release-os">Android, iOS, macOS ja Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager on itsenäinen sovellus, eikä Synology Inc. ole sen kumppani, suosittelija tai sponsori. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station ja QuickConnect ovat Synology Inc:n tavaramerkkejä.</p>
   </div>
 </footer>

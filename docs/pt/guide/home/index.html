@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Painel do Synology NAS no telemóvel - Syno Manager" />
 <meta name="twitter:description" content="O ecrã inicial do Syno Manager: um indicador de estado que indica a causa, estatísticas rápidas e todos os cartões - reordene, recolha ou oculte qualquer um." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Uma aplicação independente para monitorizar e gerir um NAS Synology a partir de Android, iOS, macOS e Windows. Leituras de sistema, armazenamento e rede em direto, controlo de Docker e do Centro de Pacotes, vista em direto do Surveillance Station, Synology Photos e Drive, Hyper Backup e Active Backup, Download Station, Wake-on-LAN e um assistente no dispositivo. Sem afiliação, aval ou patrocínio da Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/home/",
   "mainEntityOfPage": "https://synomanager.com/guide/home/",
   "inLanguage": "pt",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,15 +235,15 @@
       "name": "O que significa realmente o indicador de estado?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "É um resumo de tudo o que a aplicação consegue ler: estado SMART das unidades, utilização dos volumes, temperatura do sistema, carga da UPS, estado das ventoinhas e carga média. Toque nele e diz qual desses é o responsável em vez de apenas dizer Aviso. Um indicador que não consegue ler algo di-lo, em vez de mostrar um visto de saudável sobre uma leitura falhada."
+        "text": "Combina quatro coisas: o estado de saúde do próprio sistema DSM, o estado e o resultado SMART de cada disco, o estado de cada volume e o aviso de temperatura do sistema do DSM. Toque nele e diz qual deles é o responsável em vez de dizer apenas Warning. Se a aplicação não conseguir chegar ao NAS, o cabeçalho di-lo em vez de mostrar um veredicto."
       }
     },
     {
       "@type": "Question",
-      "name": "Posso escolher que cartões aparecem no ecrã inicial?",
+      "name": "Posso escolher que cartões aparecem?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Toque no lápis no canto superior esquerdo para entrar em Editar painel, depois arraste para reordenar, toque no menos vermelho para remover um cartão, Adicionar para o trazer de volta, Repor para os valores por defeito e Concluído para terminar. Os cartões de serviços que o seu NAS não corre nunca são oferecidos."
+        "text": "Sim - toque no lápis para entrar em Editar painel, depois arraste para reordenar, toque no menos vermelho para remover, Adicionar para trazer um de volta, Repor para os valores por defeito, Concluído para terminar. Os cartões de serviços que o seu NAS não corre nunca são oferecidos."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Os cartões recolhidos continuam recolhidos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. O estado de recolha é memorizado por vista e sobrevive ao fecho da aplicação. Uma linha recolhida continua a ter um glifo de estado com a sua própria forma - um visto, um triângulo, uma cruz, um traço para desconhecido, uma ampulheta enquanto carrega - para ler corretamente por quem não distingue o vermelho do verde."
+        "text": "Sim, por vista, e sobrevive ao fecho da aplicação. Uma linha recolhida continua a ter um glifo de estado com a sua própria forma, pelo que se lê corretamente sem depender da cor."
       }
     },
     {
@@ -261,11 +264,55 @@
     },
     {
       "@type": "Question",
+      "name": "O ecrã inicial pode ser diferente por NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A disposição, a ordem e o estado de recolha são guardados uma vez neste dispositivo e aplicam-se a todos os NAS que adicionar."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "O que acontece se carregar em voltar no ecrã inicial?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "A aplicação pergunta Sair do Syno Manager? com Ficar e Sair da aplicação, em vez de fechar sem avisar. Todos os outros ecrãs têm uma seta de voltar, e um gesto ou botão de voltar aí volta apenas uma página."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/home/#howto-1",
+  "name": "Reordenar, remover, repor",
+  "inLanguage": "pt",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Arraste um cartão pela pega para o mover."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Toque no menos vermelho para tirar um cartão do painel. Não é eliminado, só ocultado."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Adicionar abre a lista de cartões que removeu, para pôr um de volta."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Repor restaura o conjunto e a ordem por defeito."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Concluído sai do modo de edição. A disposição é guardada à medida que avança."
     }
   ]
 }
@@ -295,7 +342,7 @@
       <div class="crumb"><a href="/pt/">Início</a> &rsaquo; <a href="/pt/guide/">Guia do utilizador</a> &rsaquo; O ecrã inicial</div>
       <div class="eyebrow">O ecrã inicial</div>
       <h1>Todo o NAS, <span class="g">um ecrã abaixo</span></h1>
-      <p>Um cabeçalho de estado que indica o que está mal, uma linha com os cinco números que mais verifica e uma grelha de cartões que pode reordenar, recolher ou desativar. Abre como o deixou.</p>
+      <p>O ecrã principal do Syno Manager mostra o NAS inteiro de uma vez: um cabeçalho de saúde que indica o que está mal, uma linha dos cinco números que mais verifica e uma grelha de cartões que pode reordenar, recolher ou desativar. Abre como o deixou.</p>
     </div>
     <div class="hero-shot"><img alt="Ecrã inicial do Syno Manager" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -322,17 +369,15 @@
       <div>
         <h3>O que pondera</h3>
         <ul class="plain">
-          <li><b>Estado das unidades</b> - estado SMART de cada unidade.</li>
-          <li><b>Utilização dos volumes</b> - âmbar acima de 80% cheio, vermelho acima de 90%.</li>
-          <li><b>Temperatura do sistema</b> - âmbar acima de 50&deg;C, vermelho acima de 60&deg;C.</li>
-          <li><b>Temperatura das unidades</b> - âmbar acima de 45&deg;C, vermelho acima de 55&deg;C.</li>
-          <li><b>Carga da UPS</b>, quando há uma UPS ligada.</li>
-          <li><b>Estado das ventoinhas</b> e <b>carga média</b> em relação ao número de núcleos.</li>
+          <li><b>O estado de saúde do próprio DSM</b> - um estado crítico, crashed ou failed torna-o vermelho; qualquer coisa diferente de normal torna-o âmbar.</li>
+          <li><b>Saúde dos discos</b> - um disco que o <a href="/pt/guide/glossary/#dsm">DSM</a> marca como crítico, ou um resultado <a href="/pt/guide/glossary/#smart">SMART</a> em falha, torna-o vermelho; um disco em aviso torna-o âmbar.</li>
+          <li><b>Estado dos volumes</b> - um volume crashed, ou um que o DSM considera em perigo, torna-o vermelho; um volume degraded torna-o âmbar.</li>
+          <li><b>Temperatura do sistema</b> - âmbar quando o DSM emite o seu próprio aviso de temperatura.</li>
         </ul>
       </div>
       <div>
         <h3>O que não faz</h3>
-        <p style="color:var(--steel)">Não mostra um visto de saudável sobre uma leitura que não conseguiu fazer. Se a aplicação não alcança o NAS, ou um valor veio em falta, o cabeçalho diz <b>isso</b> - a carregar, ou inalcançável - em vez de tratar em silêncio um número ausente como um bom.</p>
+        <p style="color:var(--steel)">A utilização dos volumes, a temperatura dos discos, a carga da <a href="/pt/guide/glossary/#ups">UPS</a>, as ventoinhas e a carga do sistema não fazem parte do veredicto; dão cor aos seus próprios cartões. Se a aplicação ainda estiver a carregar ou não conseguir chegar ao NAS, o cabeçalho diz <b>isso</b> em vez de mostrar um veredicto.</p>
         <div class="note"><b>Também se recolhe.</b> O cabeçalho é a coisa mais alta do ecrã e recolhe-se como tudo o resto. Recolhido, continua a comunicar o estado em que realmente está: a saúde que leu, que ainda está a carregar, ou que não consegue alcançar o NAS.</div>
       </div>
     </div>
@@ -350,7 +395,7 @@
       <thead><tr><th>Leitura</th><th>O que lhe diz</th></tr></thead>
       <tbody>
         <tr><td>Temp</td><td>Temperatura do sistema, em &deg;C ou &deg;F consoante a sua <a href="/pt/guide/settings/#preferences">preferência</a>. As cores passam a âmbar e depois a vermelho à medida que sobe.</td></tr>
-        <tr><td>Arrefecimento</td><td>O modo de velocidade da ventoinha em que o NAS realmente está - Velocidade máxima, Fresco ou Silencioso. Altere-o em <a href="/pt/guide/system/#cooling">Sistema</a>.</td></tr>
+        <tr><td>Arrefecimento</td><td>O modo de velocidade das ventoinhas em que o NAS está realmente - Full, Cool ou Quiet. Altere-o em <a href="/pt/guide/system/#cooling">System</a>.</td></tr>
         <tr><td>Sessões</td><td>Quantas ligações o DSM mantém neste momento. Toque para ir a <a href="/pt/guide/network/#connections">Ligações ativas</a> e ver quem são.</td></tr>
         <tr><td>Tempo de atividade</td><td>Há quanto tempo o NAS arrancou pela última vez.</td></tr>
         <tr><td>Hora</td><td>O relógio do próprio NAS e a fonte de hora com que sincroniza. Um NAS com o relógio desfasado estraga os códigos de dois fatores e faz as horas dos registos mentirem.</td></tr>
@@ -370,7 +415,7 @@
       <thead><tr><th>Cartão</th><th>O que mostra</th><th>Abre</th></tr></thead>
       <tbody>
         <tr><td>Sistema</td><td>Indicadores de CPU e RAM com a parte do utilizador discriminada.</td><td><a href="/pt/guide/system/">Estado do sistema</a></td></tr>
-        <tr><td>Armazenamento</td><td>Cada volume com o tipo de RAID, uma barra de utilização, usado e livre.</td><td><a href="/pt/guide/storage/">Volumes &amp; Pools</a></td></tr>
+        <tr><td>Armazenamento</td><td>Cada volume com o tipo de <a href="/pt/guide/glossary/#raid">RAID</a>, uma barra de utilização, usado e livre.</td><td><a href="/pt/guide/storage/">Volumes &amp; Pools</a></td></tr>
         <tr><td>Rede</td><td>Transferência e envio em direto na interface principal, com um gráfico em miniatura.</td><td><a href="/pt/guide/network/">Rede</a></td></tr>
         <tr><td>Resource Monitor</td><td>Gráficos contínuos de CPU, memória e E/S de disco.</td><td><a href="/pt/guide/system/#resources">Recursos</a></td></tr>
         <tr><td>Estado dos discos</td><td>Estado SMART e temperatura por unidade.</td><td><a href="/pt/guide/storage/#disk-health">Estado dos discos</a></td></tr>
@@ -382,20 +427,20 @@
         <tr><td>Vigilância</td><td>Quantas câmaras estão online em relação ao total.</td><td><a href="/pt/guide/media/#cameras">Câmaras</a></td></tr>
         <tr><td>Photos</td><td>Tamanho da biblioteca e número de álbuns.</td><td><a href="/pt/guide/media/#photos">Photos</a></td></tr>
         <tr><td>Drive</td><td>Synology Drive e pastas de equipa.</td><td><a href="/pt/guide/media/#drive">Drive</a></td></tr>
-        <tr><td>Cópia de segurança</td><td>Tarefas do Hyper Backup com tamanho e próxima execução.</td><td><a href="/pt/guide/backup/">Cópia de segurança</a></td></tr>
+        <tr><td>Cópia de segurança</td><td>Tarefas do <a href="/pt/guide/glossary/#hyper-backup">Hyper Backup</a> com tamanho e próxima execução.</td><td><a href="/pt/guide/backup/">Cópia de segurança</a></td></tr>
         <tr><td>Active Backup</td><td>Dispositivos e tarefas do Active Backup for Business.</td><td><a href="/pt/guide/backup/#active">Active Backup</a></td></tr>
-        <tr><td>Download Station</td><td>Transferências ativas com velocidade e progresso.</td><td><a href="/pt/guide/downloads/">Download Station</a></td></tr>
+        <tr><td><a href="/pt/guide/glossary/#download-station">Download Station</a></td><td>Transferências ativas com velocidade e progresso.</td><td><a href="/pt/guide/downloads/">Download Station</a></td></tr>
         <tr><td>Task Scheduler</td><td>Tarefas ativadas em relação às desativadas e as próximas a correr.</td><td><a href="/pt/guide/control-panel/#tasks">Tarefas</a></td></tr>
         <tr><td>Estado da UPS</td><td>Modelo, carga, autonomia estimada e se está online.</td><td><a href="/pt/guide/control-panel/#ups">Alimentação</a></td></tr>
-        <tr><td>DDNS &amp; IP externo</td><td>O seu endereço público e o nome de anfitrião que o NAS publica, com atualização.</td><td><a href="/pt/guide/network/#ddns">DDNS</a></td></tr>
-        <tr><td>Log Center</td><td>As entradas mais recentes do registo do sistema, lidas uma vez com um botão de atualizar.</td><td><a href="/pt/guide/system/#logs">Registos</a></td></tr>
+        <tr><td><a href="/pt/guide/glossary/#ddns">DDNS</a> &amp; External IP</td><td>O seu endereço público e o nome de anfitrião que o NAS publica, com atualização.</td><td><a href="/pt/guide/network/#ddns">DDNS</a></td></tr>
+        <tr><td><a href="/pt/guide/glossary/#log-center">Log Center</a></td><td>As entradas mais recentes do registo do sistema, lidas uma vez com um botão de atualizar.</td><td><a href="/pt/guide/system/#logs">Registos</a></td></tr>
         <tr><td>Pastas partilhadas</td><td>Nomes das partilhas, o seu volume e se têm ACLs.</td><td><a href="/pt/guide/files/#shares">Pastas partilhadas</a></td></tr>
         <tr><td>Ligações ativas</td><td>Quem tem sessão iniciada, de onde, por que protocolo.</td><td><a href="/pt/guide/network/#connections">Ligações</a></td></tr>
         <tr><td>Serviços</td><td>Serviços do DSM a correr em relação aos parados.</td><td><a href="/pt/guide/network/#services">Serviços</a></td></tr>
         <tr><td>Utilizadores</td><td>Contas do DSM e o seu estado.</td><td><a href="/pt/guide/control-panel/#users">Utilizadores</a></td></tr>
         <tr><td>Navegador de ficheiros</td><td>Uma entrada para o File Station.</td><td><a href="/pt/guide/files/">File Station</a></td></tr>
         <tr><td>Dispositivos USB / armazenamento externo</td><td>Dispositivos USB e eSATA ligados, com ejeção segura.</td><td><a href="/pt/guide/storage/#external">Externo</a></td></tr>
-        <tr><td>VPN</td><td>Perfis de cliente VPN configurados no NAS.</td><td><a href="/pt/guide/network/#vpn">VPN</a></td></tr>
+        <tr><td><a href="/pt/guide/glossary/#vpn">VPN</a></td><td>Perfis de cliente VPN configurados no NAS.</td><td><a href="/pt/guide/network/#vpn">VPN</a></td></tr>
         <tr><td>Notificações</td><td>Como o DSM está definido para o notificar - push, email, SMS.</td><td>Definições de notificações</td></tr>
         <tr><td>Note Station / Office / Contacts</td><td>Cadernos, documentos e livros de endereços.</td><td><a href="/pt/guide/files/">Ficheiros</a></td></tr>
       </tbody>
@@ -438,7 +483,7 @@
           <li><b>Concluído</b> sai do modo de edição. A disposição é guardada à medida que avança.</li>
         </ol>
         <div class="note"><b>Os cartões continuam a funcionar enquanto edita.</b> Mostram dados em direto no modo de edição em vez de se tornarem caixas cinzentas, para ver o que está a mover. Um cartão que ainda está a obter dados quando entra no modo de edição pode parecer vazio por um momento - é a obtenção, não o cartão.</div>
-        <div class="note" style="margin-top:14px"><b>Por NAS, não por aplicação.</b> Cada NAS que adiciona guarda a sua própria disposição, para que um servidor multimédia e um destino de cópias de segurança não tenham de ser iguais.</div>
+        <div class="note" style="margin-top:14px"><b>Uma disposição para todos os NAS.</b> O painel que organiza é guardado neste dispositivo e todos os NAS que adicionar abrem com ele.</div>
       </div>
       <img alt="Modo Editar painel com a barra de ferramentas, pegas de arrastar e botões de remover" src="/screenshots/dashboard-customize.webp" width="1324" height="2644" decoding="async" loading="lazy" />
     </div>
@@ -450,12 +495,11 @@
     <div class="section-head" id="refresh">
       <div class="eyebrow">Manter atualizado</div>
       <h2>Com que frequência atualiza</h2>
-      <p class="lead">As leituras em direto consultam num temporizador que define em <a href="/pt/guide/settings/#preferences">Definições &rsaquo; Intervalo de consulta</a>: valores do sistema no intervalo curto, armazenamento num mais longo, porque a utilização dos volumes não muda de cinco em cinco segundos e perguntar custa bateria.</p>
+      <p class="lead">As leituras em direto atualizam-se com temporizadores fixos: CPU, memória e rede a cada cinco segundos, estado do sistema e armazenamento a cada trinta, porque a utilização dos volumes não muda a cada cinco segundos e perguntar gasta bateria.</p>
     </div>
     <ul class="plain">
-      <li><b>Puxe para baixo para atualizar</b> tudo de uma vez, seja qual for o intervalo definido.</li>
+      <li><b>Puxe para baixo para atualizar</b> tudo de uma vez, sem esperar por um temporizador.</li>
       <li><b>Os registos não consultam.</b> O cartão do Log Center lê uma vez e tem um botão de atualizar, em vez de reler num temporizador esteja ou não a olhar para ele.</li>
-      <li><b>A consulta pára em segundo plano.</b> A aplicação não gasta a bateria enquanto não está no ecrã.</li>
     </ul>
   </div>
 </section>
@@ -470,6 +514,7 @@
     <ul class="plain">
       <li><b>Em qualquer ponto para além do ecrã inicial</b>, voltar leva-o uma página acima - o mesmo sítio para onde vai a seta de voltar da barra da aplicação.</li>
       <li><b>No próprio ecrã inicial</b>, um gesto ou botão de voltar pergunta <b>Sair do Syno Manager?</b> com <b>Ficar</b> e <b>Sair da aplicação</b>, em vez de fechar sem avisar.</li>
+      <li><b>Para ir direto a uma definição ou a uma vista</b>, toque na caixa <b>Search settings and pages</b> no topo de Home, ou no ícone de pesquisa na barra superior de qualquer separador. <a href="/pt/guide/search/">Search</a> explica o que encontra e como lê um erro de escrita.</li>
     </ul>
   </div>
 </section>
@@ -480,12 +525,18 @@
       <div class="eyebrow">Perguntas frequentes</div>
       <h2>Perguntas frequentes sobre o ecrã inicial</h2>
     </div>
-    <details open><summary>O que significa realmente o indicador de estado?</summary><div class="body">É um resumo de tudo o que a aplicação consegue ler: estado SMART das unidades, utilização dos volumes, temperatura do sistema, carga da UPS, estado das ventoinhas e carga média. Toque nele e diz qual desses é o responsável em vez de apenas dizer Aviso. Um indicador que não consegue ler algo di-lo, em vez de mostrar um visto de saudável sobre uma leitura falhada.</div></details>
+    <details open><summary>O que significa realmente o indicador de estado?</summary><div class="body">Combina quatro coisas: o estado de saúde do próprio sistema DSM, o estado e o resultado SMART de cada disco, o estado de cada volume e o aviso de temperatura do sistema do DSM. Toque nele e diz qual deles é o responsável em vez de dizer apenas Warning. Se a aplicação não conseguir chegar ao NAS, o cabeçalho di-lo em vez de mostrar um veredicto.</div></details>
     <details><summary>Posso escolher que cartões aparecem?</summary><div class="body">Sim - toque no lápis para entrar em Editar painel, depois arraste para reordenar, toque no menos vermelho para remover, Adicionar para trazer um de volta, Repor para os valores por defeito, Concluído para terminar. Os cartões de serviços que o seu NAS não corre nunca são oferecidos.</div></details>
     <details><summary>Os cartões recolhidos continuam recolhidos?</summary><div class="body">Sim, por vista, e sobrevive ao fecho da aplicação. Uma linha recolhida continua a ter um glifo de estado com a sua própria forma, pelo que se lê corretamente sem depender da cor.</div></details>
     <details><summary>Porque falta um cartão que quero?</summary><div class="body">Ou está desativado em Editar painel, ou o seu NAS não corre o serviço por trás dele. Todos os cartões que o NAS suporta estão ativados por defeito, por isso um em falta que nunca tocou significa que o pacote não está instalado.</div></details>
-    <details><summary>O ecrã inicial pode ser diferente por NAS?</summary><div class="body">Sim. A disposição, a ordem e o estado de recolha são guardados por NAS, para que cada dispositivo abra como o organizou.</div></details>
+    <details><summary>O ecrã inicial pode ser diferente por NAS?</summary><div class="body">Não. A disposição, a ordem e o estado de recolha são guardados uma vez neste dispositivo e aplicam-se a todos os NAS que adicionar.</div></details>
     <details><summary>O que acontece se carregar em voltar no ecrã inicial?</summary><div class="body">A aplicação pergunta Sair do Syno Manager? com Ficar e Sair da aplicação, em vez de fechar sem avisar. Todos os outros ecrãs têm uma seta de voltar, e um gesto ou botão de voltar aí volta apenas uma página.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Configure por ordem">Configuração por ordem, passo 3 de 5: o seu primeiro painel. <a href="/pt/guide/getting-started/#form">&larr; Anterior: adicionar o seu NAS</a> &nbsp; <a href="/pt/guide/remote-access/">Configuração, a seguir: fora de casa &rarr;</a></nav>
   </div>
 </section>
 
@@ -497,6 +548,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Última atualização em <time datetime="2026-12-06">6 de dezembro de 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -504,6 +557,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA e outros processadores HDMI HDFury pela sua rede: EDID, HDR, Dolby Vision, CEC e eARC, no iPhone, Android, Mac e Windows.</li><li>O <a href="https://miyarahub.com/upsight/">UPSight</a> monitoriza a UPS na sua rede, da CyberPower, APC, Eaton ou Tripp Lite: bateria, autonomia, carga e tensão em direto por SNMP ou NUT, com um alerta no instante em que passa para a bateria.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon e Marantz</a> é o comando do seu recetor AV: zonas, modos de som, Audyssey e HEOS, no iPhone, iPad, Android, Mac e Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> é uma app Android gratuita para o Remote Two e o Remote 3: atividades, entidades, reprodução atual e widgets do ecrã inicial.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla o seu projetor Epson por Wi-Fi com ESC/VP21 e PJLink: ligar, imagem, HDR, memória da lente e correção trapezoidal, no Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/pt/">Início</a><a href="/pt/guide/">Guia do utilizador</a><a href="/pt/guide/getting-started/">Primeiros passos</a><a href="/pt/compatible-nas/">Compatibilidade</a><a href="/pt/best-synology-nas-app/">Porquê mudar</a><a href="/pt/synology-app-for-iphone/">iPhone & iPad</a><a href="/pt/synology-app-for-android/">Android</a><a href="/pt/synology-app-for-mac-windows/">Mac & Windows</a><a href="/pt/ds-finder-alternative/">vs DS finder</a><a href="/pt/help/">Ajuda</a><a href="/pt/privacy/">Privacidade</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-home">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Comunicar um erro</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Última versão: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS e Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. O Syno Manager é uma aplicação independente e não é afiliado, aprovado nem patrocinado pela Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station e QuickConnect são marcas comerciais da Synology Inc.</p>
   </div>
 </footer>

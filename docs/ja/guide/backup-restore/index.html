@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="アプリの設定をバックアップ - Syno Manager" />
 <meta name="twitter:description" content="Syno Manager 自体の設定をファイルに書き出し、新しいスマートフォンで復元できます。NAS の接続情報、パスワード、セッションは、意図的に含まれません。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Android、iOS、macOS、WindowsからSynology NASを監視・管理する独立系アプリです。システム、ストレージ、ネットワークのリアルタイムの測定値、DockerとPackage Centerの操作、Surveillance Stationのライブビュー、Synology PhotosとDrive、Hyper BackupとActive Backup、Download Station、Wake-on-LAN、オンデバイスアシスタントに対応しています。Synology Inc.とは提携しておらず、同社の承認・後援も受けていません。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/backup-restore/",
   "mainEntityOfPage": "https://synomanager.com/guide/backup-restore/",
   "inLanguage": "ja",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "設定のバックアップには何が含まれますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "アプリの設定のみです。テーマ、ナビゲーション、ダッシュボードのレイアウト、起動時の動作、カテゴリ、ポーリング間隔、温度の単位が含まれます。NAS の接続情報、パスワード、セッションは含まれません。"
+        "text": "対象はアプリの設定のみです。テーマ、ナビゲーション、ダッシュボードのレイアウト、起動時の動作、カテゴリ、カード表示、カメラの既定値、検索の配置、温度の単位。NASの接続情報、パスワード、セッションは含まれません。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "NAS の認証情報がバックアップされないのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NAS のパスワードを含む持ち運び可能なファイルは、NAS のパスワードを持ち運べるということだからです。認証情報はデバイスのキーチェーンまたはキーストアに保存されており、書き出しでは意図的に届かない場所にあります。新しいスマートフォンで、一度だけ入力し直してください。"
+        "text": "NAS のパスワードを含む持ち運び可能なファイルは、NAS のパスワードを持ち運べるということだからです。認証情報はデバイスのキーチェーンまたはキーストアに保存されており、書き出しでは意図的に届かないようになっています。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "新しいスマートフォンに移行するにはどうすればよいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "古いスマートフォンで「ダウンロード」または「共有」で書き出し、ファイルを新しいスマートフォンに移して、アプリをインストールします。ファイルの内容を「復元」に貼り付け、NAS をもう一度追加してください。そのほかはすべて元のとおりに戻ります。"
+        "text": "古いスマートフォンで書き出し、ファイルを移して、アプリをインストールし、内容を「復元」に貼り付けて、NAS をもう一度追加します。"
       }
     },
     {
@@ -256,8 +259,39 @@
       "name": "ファイルに含まれる未知の設定はどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "既知のアプリ設定だけが適用され、ファイル内のそれ以外は無視されます。そのため、古いバックアップを新しいアプリに復元しても、新しい設定は既定値のままとなり、失敗することはありません。"
+        "text": "既知の設定だけが適用され、それ以外は無視されます。そのため、古いバックアップを新しいアプリに復元しても、新しい設定は既定値のままとなります。"
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/backup-restore/#howto-1",
+  "name": "元に戻す",
+  "inLanguage": "ja",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "バックアップファイルを開いて、内容をコピーします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "復元ボックスに貼り付けるか、クリップボードから貼り付けをタップします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "「設定を復元」をタップします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "NAS をもう一度追加します。この部分はファイルに含まれていません。"
     }
   ]
 }
@@ -287,7 +321,7 @@
       <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; バックアップ &amp; 復元</div>
       <div class="eyebrow">バックアップ &amp; 復元</div>
       <h1>あなたの環境を、<span class="g">次のスマートフォンへ</span></h1>
-      <p>1つのファイルに、設定したすべての項目（テーマ、下部バー、ダッシュボードのレイアウト、ポーリング、単位）が入ります。認証情報は、意図的に一切含まれません。</p>
+      <p>Syno Managerアプリは、テーマ、ボトムバー、ダッシュボードのレイアウト、単位など、設定したすべての項目を1つのファイルに保存し、別の端末で復元できます。認証情報は意図的に一切含まれません。</p>
     </div>
     <div class="hero-shot"><img alt="書き出しと復元を備えたバックアップと復元の画面" src="/screenshots/settings-backup.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -303,12 +337,14 @@
       <div>
         <h3>含まれるもの</h3>
         <ul class="plain">
-          <li>テーマ、サーフェス、アクセントカラー、文字サイズ。</li>
+          <li>テーマ、サーフェス、アクセントカラー。</li>
           <li>下部ナビゲーションバーとその順序。</li>
           <li>ダッシュボードのレイアウトと、オンのカード。</li>
-          <li>ダッシュボードのカテゴリ。</li>
+          <li>ダッシュボードのカテゴリとその順序。</li>
           <li>起動時の動作。</li>
-          <li>ポーリング間隔。</li>
+          <li>カード表示と、折りたたまれているカード。</li>
+          <li>カメラの更新とミュートの既定値。</li>
+          <li>検索の表示位置。</li>
           <li>温度の単位。</li>
         </ul>
       </div>
@@ -363,8 +399,8 @@
     </div>
     <ul class="plain">
       <li><b><a href="/ja/guide/backup/">Hyper Backup と Active Backup</a></b>は、NAS があなたのデータをバックアップする機能です。この画面とは関係ありません。</li>
-      <li><b>DSM の構成バックアップ</b>は、DSM のコントロールパネルから書き出す、NAS 自体の設定です。</li>
-      <li><b>デバイスのバックアップ。</b>Syno Manager が保存する認証情報は、Android と iOS のデバイスバックアップから意図的に<b>除外</b>されています。そのため、デバイスバックアップからスマートフォンを復元しても、NAS のパスワードは引き継がれません。</li>
+      <li><b>DSMの構成バックアップ</b>：<a href="/ja/guide/glossary/#dsm">DSM</a>のControl Panelから書き出す、NAS自身の設定。</li>
+      <li><b>端末のバックアップ。</b>Androidでは、Syno Managerアプリに保存された認証情報は端末バックアップから意図的に<b>除外</b>されるため、バックアップからスマートフォンを復元してもNASのパスワードは引き継がれません。iPhoneとiPadでは認証情報はキーチェーンにあり、暗号化された端末バックアップに含まれるため、そこから復元したスマートフォンでは保持されます。</li>
     </ul>
   </div>
 </section>
@@ -375,7 +411,7 @@
       <div class="eyebrow">よくある質問</div>
       <h2>バックアップ &amp; 復元 FAQ</h2>
     </div>
-    <details open><summary>設定のバックアップには何が含まれますか？</summary><div class="body">アプリの設定のみです。テーマ、ナビゲーション、ダッシュボードのレイアウト、起動時の動作、カテゴリ、ポーリング間隔、温度の単位が含まれます。NAS の接続情報、パスワード、セッションは含まれません。</div></details>
+    <details open><summary>設定のバックアップには何が含まれますか？</summary><div class="body">対象はアプリの設定のみです。テーマ、ナビゲーション、ダッシュボードのレイアウト、起動時の動作、カテゴリ、カード表示、カメラの既定値、検索の配置、温度の単位。NASの接続情報、パスワード、セッションは含まれません。</div></details>
     <details><summary>NAS の認証情報がバックアップされないのはなぜですか？</summary><div class="body">NAS のパスワードを含む持ち運び可能なファイルは、NAS のパスワードを持ち運べるということだからです。認証情報はデバイスのキーチェーンまたはキーストアに保存されており、書き出しでは意図的に届かないようになっています。</div></details>
     <details><summary>新しいスマートフォンに移行するにはどうすればよいですか？</summary><div class="body">古いスマートフォンで書き出し、ファイルを移して、アプリをインストールし、内容を「復元」に貼り付けて、NAS をもう一度追加します。</div></details>
     <details><summary>ファイルに含まれる未知の設定はどうなりますか？</summary><div class="body">既知の設定だけが適用され、それ以外は無視されます。そのため、古いバックアップを新しいアプリに復元しても、新しい設定は既定値のままとなります。</div></details>
@@ -390,6 +426,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最終更新日: <time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +435,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">HDFury向けFuryPath</a>は、VRRooM、VERTEX2、DIVAなどのHDFury製HDMIプロセッサーをネットワーク経由で操作します。EDID、HDR、Dolby Vision、CEC、eARCに対応し、iPhone、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> は、ネットワーク上の UPS(CyberPower、APC、Eaton、Tripp Lite)を監視します。バッテリー、稼働可能時間、負荷、電圧を SNMP または NUT 経由でリアルタイムに表示し、バッテリー駆動に切り替わった瞬間に通知します。</li><li><a href="https://miyarahub.com/avr-maestro/">DenonとMarantz向けAVR Maestro</a>は、AVレシーバー用のリモコンです。ゾーン、サウンドモード、Audyssey、HEOSに対応し、iPhone、iPad、Android、Mac、Windowsで使えます。</li><li><a href="https://miyarahub.com/uc-remote/">Unfolded Circle向けUC Remote</a>は、Remote TwoとRemote 3用の無料Androidアプリです。アクティビティ、エンティティ、再生中の情報、ホーム画面ウィジェットに対応しています。</li><li><a href="https://miyarahub.com/projector-pilot/">Epson向けProjector Pilot</a>は、Wi-FiでESC/VP21とPJLinkを使い、Epson製プロジェクターを操作します。電源、画質、HDR、レンズメモリー、キーストーンに対応し、Androidで使えます。</li></ul>
     </nav>
     <div class="flinks"><a href="/ja/">ホーム</a><a href="/ja/guide/">ユーザーガイド</a><a href="/ja/guide/getting-started/">はじめに</a><a href="/ja/compatible-nas/">対応状況</a><a href="/ja/best-synology-nas-app/">乗り換えの理由</a><a href="/ja/synology-app-for-iphone/">iPhone & iPad</a><a href="/ja/synology-app-for-android/">Android</a><a href="/ja/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ja/ds-finder-alternative/">vs DS finder</a><a href="/ja/help/">ヘルプ</a><a href="/ja/privacy/">プライバシー</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-backup-restore">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">不具合を報告</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新リリース：<span class="release-os">Android、iOS、macOS、Windows</span>向け Syno Manager <span class="release-version">3.9.1</span>、<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager は独立したアプリであり、Synology Inc. の関連会社ではなく、同社による承認やスポンサーを受けたものでもありません。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station、QuickConnect は Synology Inc. の商標です。</p>
   </div>
 </footer>

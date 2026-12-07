@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Adatvédelem - Mit küld a Syno Manager" />
 <meta name="twitter:description" content="A NAS-adataid a tieid maradnak. Az összeomlási jelentések alapból be vannak kapcsolva, az analitika csak beleegyezéssel." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Küld a Syno Manager valahová NAS-adatokat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nem. A telefonja közvetlenül csatlakozik a NAS-hoz, a helyi hálózaton vagy az Ön által beállított távoli útvonalon. Ebben az útvonalban nincs MiyaraHub-szerver, így a fájljai, fotói, kamerafelvételei, naplói, használati adatai és konfigurációja sosem jut el hozzánk vagy bárki máshoz."
+        "text": "Nem. A telefonja közvetlenül csatlakozik a NAS-hoz. Ebben az útvonalban nincs MiyaraHub-szerver, így a fájljai, fotói, kamerafelvételei, naplói, használati adatai és konfigurációja sosem jut el hozzánk vagy bárki máshoz."
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "Elhagy egyáltalán bármi a telefonomat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A NAS adatai nem, de van néhány dolog, ami igen, és mindegyik meg van nevezve ezen az oldalon. Androidon és iOS-en az összeomlási jelentések a Firebase Crashlyticsbe kerülnek: alapértelmezés szerint be vannak kapcsolva, az alkalmazáshibákban szereplő hálózati címeket és állomásneveket előbb elfedjük, és a Beállítások > Névjegy > Jogi információk menüpontban kikapcsolhatja őket. A használati analitika csak akkor kerül a Firebase Analyticsbe, ha igent mond egy egyszeri kérdésre, és ezt a választ ugyanott megváltoztathatja. A QuickConnect használatával történő bejelentkezés során a Synology kiszolgálói megkeresik a NAS-t, a DSM-frissítések ellenőrzése pedig kizárólag a NAS modelljét küldi el a Synologynak, saját kapcsolóval a Beállításokban. A macOS és a Windows alkalmazás soha nem indítja el a Firebase-t."
+        "text": "A NAS-adatai nem, de néhány dolog igen. Androidon és iOS-en az összeomlási jelentések a Firebase Crashlyticsbe kerülnek: alapértelmezés szerint bekapcsolva, az alkalmazáshibákban a címek és állomásnevek maszkolva, a Beállítások › Névjegy › Jogi menüben kapcsolóval. A használati analitika csak akkor megy a Firebase Analyticsbe, ha Ön bekapcsolja, és ezt ugyanott módosíthatja. A QuickConnect-bejelentkezés megkéri a Synology kiszolgálóit, hogy keressék meg a NAS-t, a DSM-frissítések keresése pedig csak a NAS modelljét küldi el a Synologynak. A macOS- és Windows-alkalmazások soha nem indítják el a Firebase-t."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Hol tárolódnak a NAS hitelesítő adataim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A platform biztonságos tárolójában - az iOS-en a Keychainben, Androidon a Keystore által védett tárolóban - soha nem egyszerű szövegként. Kifejezetten ki vannak zárva az Android felhőalapú biztonsági mentéséből és az eszközátvitelből is, így egy telefon biztonsági mentésből való visszaállítása nem viszi át a NAS-jelszavait."
+        "text": "A platform biztonságos tárolójában - iOS rendszeren a Kulcstartóban, Androidon a Keystore-ra épülő tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőmentéséből és eszközátviteléből. iPhone-on és iPaden a titkosított eszközmentés tartalmazza őket."
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "Elküldi az asszisztens a kérdéseimet egy szervernek?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nem. Egy olyan modellt futtat, amely már az eszközén van - Gemini Nano az AICore-on keresztül Androidon, Apple Intelligence iOS-en. Hálózat nélkül is működik, és az alkalmazás buildje hibára fut, ha az asszisztensben bárhol felhős gazdagép, felhős SDK vagy API-kulcs jelenik meg."
+        "text": "Nem. Az eszközön már meglévő modellt futtat, és hálózat nélkül is működik. Az alkalmazás tesztcsomagjának egyik tesztje elbukik, ha az asszisztens kódja Gemini, Vertex AI vagy OpenAI felhővégpontot, illetve beégetett API-kulcsot nevez meg."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vannak hirdetések vagy nyomkövetők?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Az alkalmazásban nincsenek hirdetések, előfizetések és alkalmazáson belüli vásárlások. A használati analitika ki van kapcsolva, amíg nem járul hozzá, és az Android alkalmazás eltávolítja a hirdetési azonosító engedélyeit."
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/hu/">Főoldal</a> &rsaquo; Adatvédelem</div>
     <div class="eyebrow">Adatvédelem</div>
     <h1>Mi hagyja el a telefont, <span class="g">és mi nem</span></h1>
-    <p>Konkrétan, nem megnyugtatásként. Alább az olvasható, mit tesz valójában az alkalmazás, beleértve mindent, ami elküldésre kerül, és azt a kapcsolót, amely ezt leállítja.</p>
+    <p>A Syno Manager közvetlenül kommunikál a NAS-szal, közbeeső MiyaraHub-kiszolgáló nélkül. Az alábbiakban az szerepel, mit tesz valójában az alkalmazás, beleértve mindent, ami ténylegesen átvitelre kerül, és a kapcsolót, amely ezt leállítja.</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>A fájljai, fotói és kamerastreamjei</td><td class="yes">Telefontól a NAS-ig, közvetlenül, az Ön által beállított útvonalon.</td></tr>
         <tr><td>A DSM felhasználóneve, jelszava és a 2FA eszköztokenje</td><td class="yes">Az eszköz kulcstartója vagy keystore-ja. Soha nem kerül sehová, csak a NAS-hoz, a bejelentkezéshez.</td></tr>
         <tr><td>Az asszisztensnek feltett kérdései és a válaszok</td><td class="yes">Sehová. Az eszközön lévő modell kezeli.</td></tr>
-        <tr><td>Alkalmazásbeállítások - téma, elrendezés, lekérdezés, mértékegységek</td><td class="yes">Az eszköz, kivéve ha Ön exportálja őket.</td></tr>
+        <tr><td>Az alkalmazás beállításai - téma, elrendezés, mértékegységek</td><td class="yes">Az eszköz, kivéve ha Ön exportálja őket.</td></tr>
         <tr><td><b>Összeomlási jelentések</b></td><td><b>Firebase Crashlytics</b>, Androidon és iOS-en. Alapértelmezés szerint bekapcsolva, a Beállítások &rsaquo; Névjegy &rsaquo; Jogi információk menüpontban kapcsolóval. Lásd alább.</td></tr>
         <tr><td><b>Használati analitika</b></td><td><b>Firebase Analytics</b>, Androidon és iOS-en, és csak hozzájárulással. Kikapcsolva, amíg igent nem mond. Lásd alább.</td></tr>
         <tr><td><b>A NAS modellje</b> a DSM-frissítések ellenőrzéséhez</td><td><b>Synology</b> (www.synology.com). Alapértelmezés szerint bekapcsolva, kapcsolóval a Beállításokban; kikapcsolva semmi sem kerül elküldésre.</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>A platform biztonságos tárolója.</b> A Keychain iOS-en és macOS-en; a Keystore által védett titkosított tároló Androidon. Soha nem egyszerű szövegként, és soha nem egy hétköznapi beállításfájlban.</li>
-      <li><b>Kizárva az eszköz biztonsági mentéseiből.</b> Az alkalmazás kifejezetten kizárja a biztonságos tároló fájljait az Android felhőalapú biztonsági mentéséből <em>és</em> az eszközátvitelből, így egy telefon visszaállítása vagy átköltöztetése nem viszi magával a NAS-jelszavait. Egyszer újra meg kell adnia őket.</li>
+      <li><b>Kizárva az Android eszközmentéseiből.</b> Az alkalmazás kifejezetten kizárja a biztonságos tárolójának fájljait az Android felhőmentéséből <em>és</em> eszközátviteléből, ezért egy Android-telefon visszaállítása vagy átköltöztetése nem viszi magával a NAS jelszavait. Egyszer újra meg kell adnia őket. iPhone-on és iPaden a kulcstartó megőrzi őket a titkosított eszközmentésben, így a visszaállított vagy átköltöztetett iPhone megtartja őket.</li>
       <li><b>Kizárva az alkalmazás saját beállítás-exportjából.</b> A <a href="/hu/guide/backup-restore/">Mentés &amp; visszaállítás</a> fájl szándékosan nem tartalmaz kapcsolatokat, jelszavakat vagy munkameneteket - egy hordozható fájl NAS-jelszavakkal egy hordozható fájl NAS-jelszavakkal.</li>
       <li><b>Törlődik, ha olvashatatlan.</b> Ha a tárolt hitelesítő adatok nem fejthetők vissza - ami új hardverre való visszaállítás után megtörténhet -, az alkalmazás törli őket, és bejelentkezést kér, ahelyett hogy olyannal próbálkozna újra, amit nem tud elolvasni.</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Az asszisztens</div>
-      <h2>A build kényszeríti, nem ígéret</h2>
+      <h2>Teszt ellenőrzi, nem ígéret</h2>
       <p class="lead">Az <a href="/hu/guide/assistant/">eszközön futó asszisztens</a> olyan modellt használ, amely már a telefonján van. A kérdése, a NAS adatai és a válasz soha nem hagyja el az eszközt, és hálózat nélkül is működik.</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">A rész, amit érdemes egyszerűen kimondani: ez nem olyan szabályzat, amelyre bárkinek emlékeznie kell. Az alkalmazás buildjében lévő ellenőrzés <b>hibára fut</b>, ha az asszisztens kódjában bárhol felhős gazdagép, felhős SDK vagy API-kulcs jelenik meg. A garancia szerkezeti.</p>
+    <p style="color:var(--steel);max-width:74ch">A kimondandó rész: ez nem olyan szabály, amelyre bárkinek emlékeznie kell. Az alkalmazás tesztcsomagjának egyik tesztje <b>elbukik</b>, ha az asszisztens kódja Gemini, Vertex AI vagy OpenAI felhővégpontot, felhős modellosztályt vagy beégetett API-kulcsot nevez meg.</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Küld a Syno Manager valahová NAS-adatokat?</summary><div class="body">Nem. A telefonja közvetlenül csatlakozik a NAS-hoz. Ebben az útvonalban nincs MiyaraHub-szerver, így a fájljai, fotói, kamerafelvételei, naplói, használati adatai és konfigurációja sosem jut el hozzánk vagy bárki máshoz.</div></details>
     <details><summary>Elhagy egyáltalán bármi a telefonomat?</summary><div class="body">A NAS adatai nem, de van néhány dolog, ami igen. Androidon és iOS-en az összeomlási jelentések a Firebase Crashlyticsbe kerülnek: alapértelmezés szerint bekapcsolva, az alkalmazáshibákban szereplő címek és állomásnevek elfedésével, és a Beállítások &rsaquo; Névjegy &rsaquo; Jogi információk menüpontban egy kapcsolóval kikapcsolhatók. A használati analitika csak hozzájárulással kerül a Firebase Analyticsbe, és ezt ugyanott megváltoztathatja. A QuickConnect használatával történő bejelentkezés során a Synology kiszolgálói megkeresik a NAS-t, a DSM-frissítések ellenőrzése pedig kizárólag a NAS modelljét küldi el a Synologynak. A macOS és a Windows alkalmazás soha nem indítja el a Firebase-t.</div></details>
-    <details><summary>Hol tárolódnak a NAS hitelesítő adataim?</summary><div class="body">A platform biztonságos tárolójában - az iOS-en a Keychainben, Androidon a Keystore által védett tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőalapú biztonsági mentéséből és az eszközátvitelből.</div></details>
-    <details><summary>Elküldi az asszisztens a kérdéseimet egy szervernek?</summary><div class="body">Nem. Egy olyan modellt futtat, amely már az eszközén van, és hálózat nélkül is működik. Az alkalmazás buildje hibára fut, ha az asszisztensben bárhol felhős gazdagép, SDK vagy API-kulcs jelenik meg.</div></details>
+    <details><summary>Hol tárolódnak a NAS hitelesítő adataim?</summary><div class="body">A platform biztonságos tárolójában - iOS rendszeren a Kulcstartóban, Androidon a Keystore-ra épülő tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőmentéséből és eszközátviteléből. iPhone-on és iPaden a titkosított eszközmentés tartalmazza őket.</div></details>
+    <details><summary>Elküldi az asszisztens a kérdéseimet egy szervernek?</summary><div class="body">Nem. Az eszközön már meglévő modellt futtat, és hálózat nélkül is működik. Az alkalmazás tesztcsomagjának egyik tesztje elbukik, ha az asszisztens kódja Gemini, Vertex AI vagy OpenAI felhővégpontot, illetve beégetett API-kulcsot nevez meg.</div></details>
     <details><summary>Vannak hirdetések vagy nyomkövetők?</summary><div class="body">Az alkalmazásban nincsenek hirdetések, előfizetések és alkalmazáson belüli vásárlások. A használati analitika ki van kapcsolva, amíg nem járul hozzá, és az Android alkalmazás eltávolítja a hirdetési azonosító engedélyeit.</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

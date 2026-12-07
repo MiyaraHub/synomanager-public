@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-09-05" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Conectează-ți Synology NAS-ul - configurare Syno Manager" />
 <meta name="twitter:description" content="Adaugă-ți Synology NAS-ul în mai puțin de un minut: adresă și port, HTTPS și certificate autosemnate, QuickConnect, 2FA și ce faci când nu se conectează." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "O aplicație independentă pentru monitorizarea și gestionarea unui NAS Synology de pe Android, iOS, macOS și Windows. Valori live de sistem, stocare și rețea, control Docker și Package Center, vizualizare live Surveillance Station, Synology Photos și Drive, Hyper Backup și Active Backup, Download Station, Wake-on-LAN și un asistent pe dispozitiv. Nu este afiliată, susținută sau sponsorizată de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/getting-started/",
   "mainEntityOfPage": "https://synomanager.com/guide/getting-started/",
   "inLanguage": "ro",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "De ce am nevoie pentru a folosi Syno Manager?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Un Synology NAS cu DSM 7.0 sau mai nou, un cont DSM pe el și un dispozitiv cu Android 7+, iOS 16+, macOS 11+ sau Windows. Nu trebuie instalat nimic pe NAS - aplicația folosește API-urile proprii ale DSM, care sunt deja acolo."
+        "text": "Un NAS Synology care rulează DSM 7.0 sau o versiune ulterioară, un cont DSM pe el și un dispozitiv cu Android 7+, iOS 16+, macOS 12+ sau Windows. Nu trebuie instalat nimic pe NAS - aplicația folosește API-urile proprii ale DSM, care există deja."
       }
     },
     {
@@ -261,11 +264,101 @@
     },
     {
       "@type": "Question",
-      "name": "Scrie connection timeout. Ce fac?",
+      "name": "Spune că a expirat timpul conexiunii. Ce fac acum?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Mesajul înseamnă că aplicația n-a primit niciun răspuns, ceea ce aproape întotdeauna ține de adresă, de port sau de rețeaua în care se află telefonul. Verifică dacă HTTPS se potrivește cu portul, dacă telefonul este în aceeași rețea cu NAS-ul când folosești un IP local și dacă interfața web a DSM se încarcă în browserul telefonului la aceeași adresă și același port."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Pot adăuga mai mult de un NAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da, oricâte doriți. Fiecare își păstrează propriile date de autentificare. Aspectul tabloului de bord și setările sunt comune tuturor, iar între ele comutați din lista de dispozitive. Consultați mai multe dispozitive NAS (https://synomanager.com/guide/multi-nas/)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-1",
+  "name": "Autentificare în doi pași",
+  "inLanguage": "ro",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Activează comutatorul din formularul Adaugă NAS."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Introduceți codul curent din șase cifre din aplicația de autentificare în câmpul TOTP Code, lângă parolă."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Save & Connect. Aplicația se autentifică cu ambele deodată."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Dispozitivul este reținut. După prima autentificare, DSM emite un token de dispozitiv, iar autentificările ulterioare sar peste cod. Token-ul este stocat în același mod ca parola, în keychain-ul platformei."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Dacă DSM cere din nou mai târziu, un ecran Two-Factor Authentication primește codul sau unul dintre codurile de rezervă, cu o casetă Remember this device."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/getting-started/#howto-2",
+  "name": "Lista scurtă de verificare",
+  "inLanguage": "ro",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Deschide DSM în browserul telefonului exact la adresa și portul tastate. Dacă nici browserul nu ajunge acolo, problema este rețeaua sau adresa, nu aplicația."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Verifică dacă HTTPS se potrivește cu portul. Portul 5001 cu HTTPS dezactivat sau 5000 cu el activat va da timeout. Sunt ascultători diferiți."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Dezactivează Verifică certificatul SSL dacă NAS-ul folosește certificatul cu care a venit."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Verifică rețeaua telefonului. Un IP local nu poate fi atins prin date mobile. Fie te conectezi la Wi-Fi, fie folosești QuickConnect, un domeniu sau un VPN."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Pe iOS, permite accesul la rețeaua locală. Setări › Aplicații › Syno Manager › Rețea locală. Fără el, iOS blochează pe tăcute conexiunile către adrese din propria ta rețea."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Verifică firewall-ul DSM. Panou de control › Securitate › Firewall. O regulă care permite doar anumite adrese va bloca un telefon care nu se numără printre ele."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 7,
+      "text": "Verifică blocarea automată. Panou de control › Securitate › Cont. Autentificările eșuate repetate pot bloca adresa telefonului tău; va fi listată acolo și poate fi eliminată."
     }
   ]
 }
@@ -295,7 +388,7 @@
       <div class="crumb"><a href="/ro/">Acasă</a> &rsaquo; <a href="/ro/guide/">Ghid de utilizare</a> &rsaquo; Primii pași</div>
       <div class="eyebrow">Primii pași</div>
       <h1>Conectat în <span class="g">mai puțin de un minut</span></h1>
-      <p>Nu se instalează nimic pe NAS. Syno Manager vorbește cu API-urile proprii ale DSM, care rulează deja - îi spui doar unde este DiskStation-ul tău și cine ești.</p>
+      <p>Syno Manager se conectează la NAS-ul dumneavoastră Synology fără a instala nimic pe el. Vorbește cu API-urile proprii ale <a href="/ro/guide/glossary/#dsm">DSM</a>, care rulează deja - îi spuneți doar unde se află DiskStation și cine sunteți.</p>
     </div>
     <div class="hero-shot"><img alt="Formularul Adaugă NAS din Syno Manager" src="/screenshots/add-nas.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -323,8 +416,8 @@
       <tbody>
         <tr><td>Un Synology NAS</td><td>Orice model cu <b>DSM 7.0 sau mai nou</b>. Nu se instalează nimic pe el - aplicația folosește aceleași API-uri ca interfața web a DSM.</td></tr>
         <tr><td>Un cont DSM</td><td>Numele de utilizator și parola tale DSM obișnuite. Un cont de administrator vede tot; un non-administrator vede ce îi permite DSM, iar aplicația ascunde restul, în loc să arate comenzi care vor fi refuzate.</td></tr>
-        <tr><td>Dispozitivul tău</td><td><b>Android 7.0</b> sau mai nou, <b>iOS 16.0</b> sau mai nou, <b>macOS 11.0</b> sau mai nou ori <b>Windows</b>. Aceeași aplicație pe toate patru.</td></tr>
-        <tr><td>Un traseu către NAS</td><td>Aceeași rețea locală, un VPN în ea, un domeniu personalizat sau QuickConnect. Oricare dintre ele este suficient.</td></tr>
+        <tr><td>Dispozitivul tău</td><td><b>Android 7.0</b> sau mai nou, <b>iOS 16.0</b> sau mai nou, <b>macOS 12.0</b> sau mai nou ori <b>Windows</b>. Aceeași aplicație pe toate cele patru.</td></tr>
+        <tr><td>Un traseu către NAS</td><td>Aceeași rețea locală, un <a href="/ro/guide/glossary/#vpn">VPN</a> în ea, un domeniu personalizat sau <a href="/ro/guide/glossary/#quickconnect">QuickConnect</a>. Oricare dintre ele este suficientă.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Nu ai nevoie de un cont de administrator</b> doar ca să te uiți. Monitorizarea funcționează pentru orice utilizator DSM. Acțiunile de control - repornirea unui container, rularea unui backup, ejectarea unui disc - cer permisiunea pe care DSM o cere pentru acea acțiune, iar aplicația raportează un refuz, nu se preface că a mers.</div>
@@ -397,9 +490,9 @@
     <ul class="plain">
       <li><b>Unde se află ID-ul tău.</b> În DSM, la <b>Panou de control &rsaquo; Acces extern &rsaquo; QuickConnect</b>. Trebuie activat mai întâi acolo.</li>
       <li><b>Ce te costă.</b> Releul adaugă latență, deci miniaturile și vizualizarea live se încarcă mai lent decât în rețeaua ta. Totul funcționează în continuare.</li>
-      <li><b>Ce îți economisește.</b> Fără redirecționare de porturi, fără DNS dinamic de ținut la zi și nimic expus la internet din partea ta.</li>
+      <li><b>Ce vă scutește.</b> Fără <a href="/ro/guide/glossary/#port-forwarding">redirecționare de porturi</a>, fără DNS dinamic de ținut la zi și nimic expus la internet din partea dumneavoastră.</li>
     </ul>
-    <div class="note"><b>Le poți avea pe amândouă.</b> Adăugând același NAS de două ori - o dată cu IP local, o dată cu QuickConnect - ai o intrare rapidă pentru acasă și una de încredere pentru când ești plecat. Sunt intrări separate, cu aspecte separate, deci o alegi pe cea de care ești mai aproape.</div>
+    <div class="note"><b>Le puteți avea pe amândouă.</b> Adăugarea aceluiași NAS de două ori - o dată prin IP local, o dată prin QuickConnect - vă oferă o intrare rapidă pentru acasă și una fiabilă pentru deplasări. Sunt intrări separate, deci o alegeți pe cea mai apropiată de situația dumneavoastră.</div>
   </div>
 </section>
 
@@ -408,13 +501,14 @@
     <div class="section-head" id="twofactor">
       <div class="eyebrow">2FA</div>
       <h2>Autentificare în doi pași</h2>
-      <p class="lead">Dacă contul tău DSM este protejat de o aplicație de autentificare, activează <b>Autentificarea în doi pași (2FA)</b> înainte de salvare. Aplicația îți cere codul de șase cifre imediat după ce parola este acceptată.</p>
+      <p class="lead">Dacă contul dumneavoastră DSM este protejat de o aplicație de autentificare, activați <b>Two-Factor Authentication (2FA)</b> înainte de salvare. Un câmp <b>TOTP Code</b> apare apoi chiar în formularul Add NAS.</p>
     </div>
     <ol class="steps">
       <li><b>Activează comutatorul</b> din formularul Adaugă NAS.</li>
-      <li><b>Salvează &amp; conectează.</b> Aplicația se autentifică, iar DSM cere al doilea factor.</li>
-      <li><b>Introdu codul</b> din aplicația ta de autentificare.</li>
-      <li><b>Alege dacă să îți amintești acest dispozitiv.</b> Dacă da, DSM emite un token de dispozitiv și acest telefon nu mai este întrebat de cod. Tokenul este stocat la fel ca parola, în keychain-ul platformei.</li>
+      <li><b>Introduceți codul curent din șase cifre</b> din aplicația de autentificare în câmpul <b>TOTP Code</b>, lângă parolă.</li>
+      <li><b>Save &amp; Connect.</b> Aplicația se autentifică cu ambele deodată.</li>
+      <li><b>Dispozitivul este reținut.</b> După prima autentificare, DSM emite un token de dispozitiv, iar autentificările ulterioare sar peste cod. Token-ul este stocat în același mod ca parola, în keychain-ul platformei.</li>
+      <li><b>Dacă DSM cere din nou mai târziu</b>, un ecran <b>Two-Factor Authentication</b> primește codul sau unul dintre codurile de rezervă, cu o casetă <b>Remember this device</b>.</li>
     </ol>
     <div class="note warn"><b>Dacă codurile sunt respinse</b>, verifică ceasul. Codurile de autentificare derivă din ora curentă, deci un telefon sau un NAS cu ceasul decalat va genera sau aștepta un număr greșit. Sursa de timp a NAS-ului este afișată în rândul de statistici rapide de pe <a href="/ro/guide/home/">ecranul principal</a>.</div>
   </div>
@@ -430,8 +524,8 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Ce spune</th><th>Ce înseamnă</th></tr></thead>
       <tbody>
-        <tr><td>Connection timeout</td><td>Nu a răspuns nimic. Adresa, portul sau rețeaua în care se află telefonul - nu datele de autentificare, care nu au fost încercate niciodată.</td></tr>
-        <tr><td>Date de autentificare invalide</td><td>NAS-ul a răspuns și a respins autentificarea. Adresa și portul sunt corecte; numele de utilizator sau parola nu.</td></tr>
+        <tr><td>The connection timed out</td><td>Nu a răspuns nimic. Adresa, portul sau rețeaua în care se află telefonul - nu datele de autentificare, care nu au fost încercate niciodată.</td></tr>
+        <tr><td>No such account or incorrect password</td><td>NAS-ul a răspuns și a respins autentificarea. Adresa și portul sunt corecte; numele de utilizator sau parola nu.</td></tr>
         <tr><td>Eroare de certificat</td><td>HTTPS este activ și <b>Verifică certificatul SSL</b> este și el activ pentru un certificat autosemnat. Dezactivează verificarea.</td></tr>
         <tr><td>2FA necesar</td><td>Contul folosește autentificare în doi pași, iar comutatorul este dezactivat. Activează-l și încearcă din nou.</td></tr>
       </tbody>
@@ -450,7 +544,7 @@
       <img alt="Ecranul principal Syno Manager după conectare" src="/screenshots/dashboard.webp" width="1324" height="2644" decoding="async" loading="lazy" />
       <div>
         <ul class="plain">
-          <li><b>Aplicația întreabă ce poate face NAS-ul tău.</b> Interoghează catalogul de API-uri al DSM și păstrează lista. De aceea un NAS fără Surveillance Station nu arată niciodată o filă Camere, iar instalarea unui pachet face să apară ecranul lui.</li>
+          <li><b>Aplicația întreabă ce poate face NAS-ul dumneavoastră.</b> Interoghează catalogul API al DSM și păstrează lista. De aceea un NAS fără <a href="/ro/guide/glossary/#surveillance-station">Surveillance Station</a> nu arată niciodată o filă Cameras și de aceea instalarea unui pachet face să apară ecranul lui.</li>
           <li><b>Fiecare card suportat este activat.</b> Cardurile noi apar vizibile, nu ascunse, deci o funcție pe care NAS-ul o suportă este una pe care o poți vedea. <a href="/ro/guide/customizing/">Personalizează</a> este locul unde dezactivezi lucruri, nu unde le cauți.</li>
           <li><b>Adresa MAC a NAS-ului este reținută</b> pentru ca <a href="/ro/guide/wake-on-lan/">Wake-on-LAN</a> să funcționeze ulterior fără să o cauți.</li>
           <li><b>Apare o scurtă bun venit, o singură dată.</b> Spune ce face aplicația și unde schimbi lucrurile. Există o casetă de bifat ca să nu mai apară.</li>
@@ -477,7 +571,7 @@
       <li><b>Verifică firewall-ul DSM.</b> Panou de control &rsaquo; Securitate &rsaquo; Firewall. O regulă care permite doar anumite adrese va bloca un telefon care nu se numără printre ele.</li>
       <li><b>Verifică blocarea automată.</b> Panou de control &rsaquo; Securitate &rsaquo; Cont. Autentificările eșuate repetate pot bloca adresa telefonului tău; va fi listată acolo și poate fi eliminată.</li>
     </ol>
-    <p style="margin-top:22px"><a class="btn ghost" href="/ro/help/">Ghid complet de depanare</a></p>
+    <p style="margin-top:22px"><a class="btn" href="/ro/guide/cannot-connect/">Fiecare mesaj de conexiune, verificare cu verificare</a> &nbsp; <a class="btn ghost" href="/ro/help/">Ghidul complet de depanare</a></p>
   </div>
 </section>
 
@@ -487,12 +581,18 @@
       <div class="eyebrow">Întrebări frecvente</div>
       <h2>Întrebări frecvente despre configurare</h2>
     </div>
-    <details open><summary>De ce am nevoie pentru a folosi Syno Manager?</summary><div class="body">Un Synology NAS cu DSM 7.0 sau mai nou, un cont DSM pe el și un dispozitiv cu Android 7+, iOS 16+, macOS 11+ sau Windows. Nu trebuie instalat nimic pe NAS - aplicația folosește API-urile proprii ale DSM, care sunt deja acolo.</div></details>
+    <details open><summary>De ce am nevoie pentru a folosi Syno Manager?</summary><div class="body">Un NAS Synology care rulează DSM 7.0 sau o versiune ulterioară, un cont DSM pe el și un dispozitiv cu Android 7+, iOS 16+, macOS 12+ sau Windows. Nu trebuie instalat nimic pe NAS - aplicația folosește API-urile proprii ale DSM, care există deja.</div></details>
     <details><summary>Ce adresă și ce port introduc?</summary><div class="body">În rețeaua ta, adresa IP locală a NAS-ului și portul DSM - 5001 cu HTTPS activ sau 5000 fără HTTPS. Poți introduce și un nume de gazdă sau un domeniu personalizat. Dacă preferi să nu te ocupi deloc de adrese, schimbă Tipul conexiunii în QuickConnect și introdu ID-ul tău QuickConnect.</div></details>
     <details><summary>De ce este Verifică certificatul SSL dezactivat implicit?</summary><div class="body">Pentru că majoritatea DiskStation-urilor prezintă un certificat autosemnat, care nu este semnat de o autoritate publică și de aceea nu trece verificarea, deși conexiunea rămâne criptată. Lăsând verificarea dezactivată, certificatul este acceptat. Dacă ai instalat un certificat real - de exemplu de la Let's Encrypt - activează verificarea.</div></details>
     <details><summary>Trebuie să deschid porturi pe router?</summary><div class="body">Nu. În rețeaua ta nu trebuie redirecționat nimic. Din exterior, QuickConnect retransmite conexiunea pentru tine, iar un VPN funcționează și el. Redirecționarea de porturi e necesară doar dacă vrei explicit o cale directă de pe internet sau dacă vrei vizualizarea live a camerelor prin RTSP din afara rețelei tale.</div></details>
-    <details><summary>Scrie connection timeout. Ce fac?</summary><div class="body">Mesajul înseamnă că aplicația n-a primit niciun răspuns, ceea ce aproape întotdeauna ține de adresă, de port sau de rețeaua în care se află telefonul. Verifică dacă HTTPS se potrivește cu portul, dacă telefonul este în aceeași rețea cu NAS-ul când folosești un IP local și dacă interfața web a DSM se încarcă în browserul telefonului la aceeași adresă și același port.</div></details>
-    <details><summary>Pot adăuga mai mult de un NAS?</summary><div class="body">Da, câte vrei. Fiecare își păstrează propriile date de autentificare, aspectul panoului și setările, iar treci între ele din lista de dispozitive. Vezi <a href="/ro/guide/multi-nas/">mai multe dispozitive NAS</a>.</div></details>
+    <details><summary>Spune că a expirat timpul conexiunii. Ce fac acum?</summary><div class="body">Mesajul înseamnă că aplicația n-a primit niciun răspuns, ceea ce aproape întotdeauna ține de adresă, de port sau de rețeaua în care se află telefonul. Verifică dacă HTTPS se potrivește cu portul, dacă telefonul este în aceeași rețea cu NAS-ul când folosești un IP local și dacă interfața web a DSM se încarcă în browserul telefonului la aceeași adresă și același port.</div></details>
+    <details><summary>Pot adăuga mai mult de un NAS?</summary><div class="body">Da, oricâte doriți. Fiecare își păstrează propriile date de autentificare. Aspectul tabloului de bord și setările sunt comune tuturor, iar între ele comutați din lista de dispozitive. Consultați <a href="/ro/guide/multi-nas/">mai multe dispozitive NAS</a>.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Configurare pas cu pas">Configurare în ordine, pașii 1 și 2 din 5: Ce vă trebuie și adăugarea NAS-ului. <a href="/ro/guide/home/">Configurarea continuă: primul tablou de bord &rarr;</a></nav>
   </div>
 </section>
 
@@ -504,6 +604,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Ultima actualizare: <time datetime="2026-12-06">6 decembrie 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -511,6 +613,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pentru HDFury</a> controlează VRRooM, VERTEX2, DIVA și alte procesoare HDMI HDFury prin rețeaua ta: EDID, HDR, Dolby Vision, CEC și eARC, pe iPhone, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitorizează UPS-urile din rețeaua ta, de la CyberPower, APC, Eaton sau Tripp Lite: baterie, autonomie, sarcină și tensiune în timp real prin SNMP sau NUT, cu o alertă în clipa în care trece pe baterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pentru Denon și Marantz</a> este telecomanda receiverului tău AV: zone, moduri de sunet, Audyssey și HEOS, pe iPhone, iPad, Android, Mac și Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pentru Unfolded Circle</a> este o aplicație Android gratuită pentru Remote Two și Remote 3: activități, entități, redare curentă și widgeturi pentru ecranul de pornire.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pentru Epson</a> controlează proiectorul tău Epson prin Wi-Fi cu ESC/VP21 și PJLink: alimentare, imagine, HDR, memorie lentilă și keystone, pe Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ro/">Acasă</a><a href="/ro/guide/">Ghid de utilizare</a><a href="/ro/guide/getting-started/">Primii pași</a><a href="/ro/compatible-nas/">Compatibilitate</a><a href="/ro/best-synology-nas-app/">De ce să treci la noi</a><a href="/ro/synology-app-for-iphone/">iPhone & iPad</a><a href="/ro/synology-app-for-android/">Android</a><a href="/ro/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ro/ds-finder-alternative/">vs DS finder</a><a href="/ro/help/">Ajutor</a><a href="/ro/privacy/">Confidențialitate</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-getting-started">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Raportează o eroare</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Ultima versiune: Syno Manager <span class="release-version">3.9.1</span> pentru <span class="release-os">Android, iOS, macOS și Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager este o aplicație independentă și nu este afiliată, susținută sau sponsorizată de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station și QuickConnect sunt mărci comerciale ale Synology Inc.</p>
   </div>
 </footer>

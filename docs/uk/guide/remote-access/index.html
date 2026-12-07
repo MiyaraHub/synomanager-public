@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Віддалений доступ до Synology NAS - Syno Manager" />
 <meta name="twitter:description" content="Заходьте на свій Synology звідусіль через QuickConnect, власний домен або VPN. Які функції працюють на якому маршруті, зокрема фото та перегляд камер наживо." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Незалежний застосунок для моніторингу й керування Synology NAS на Android, iOS, macOS та Windows. Показники системи, сховища й мережі наживо, керування Docker і Центром пакетів, перегляд Surveillance Station наживо, Synology Photos і Drive, Hyper Backup та Active Backup, Download Station, Wake-on-LAN і помічник на пристрої. Не пов'язаний із Synology Inc., не схвалений і не спонсорований нею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "uk",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Чи потрібно пробрасувати порти для віддаленого доступу до NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ні. QuickConnect передає з'єднання через сервіс Synology без жодного налаштування роутера, а VPN у вашу мережу теж працює. Переспрямування портів потрібне, лише якщо вам конче потрібен прямий маршрут з інтернету."
+        "text": "Ні. QuickConnect передає з'єднання без жодного налаштування роутера, а VPN теж працює. Переспрямування портів потрібне, лише якщо вам конче потрібен прямий маршрут з інтернету."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Чи працюють фото й перегляд камер наживо через QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Так. Мініатюри, повні зображення, перегляд камер наживо та завантаження з File Station і Drive йдуть будь-яким активним маршрутом, зокрема через ретранслятор QuickConnect. Ретранслятор повільніший за вашу мережу, але працює."
+        "text": "Так. Мініатюри, повні зображення, перегляд камер наживо та завантаження з File Station і Drive йдуть будь-яким активним маршрутом, зокрема через ретранслятор. Для перегляду камер потрібен увімкнений перемикач тунелю через порт DSM."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Чи варто додати NAS двічі?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Це хороший підхід. Один запис за локальною IP для дому - швидкий, прямий, і один через QuickConnect для поїздок. Це окремі записи з окремими розташуваннями, а перемикання займає один дотик."
+        "text": "Це хороший підхід - один запис за локальною IP-адресою для дому та один через QuickConnect для поїздок, з перемиканням одним торканням."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Чи безпечний QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "З'єднання наскрізно зашифроване, коли ви використовуєте HTTPS, а ретранслятор Synology лише пропускає трафік, не зберігаючи ваші дані. Ваші облікові дані DSM, як і раніше, діють, і двофакторна автентифікація також працює."
+        "text": "З'єднання наскрізно зашифроване, коли ви використовуєте HTTPS, а ретранслятор лише пропускає трафік, не зберігаючи ваші дані. Ваші облікові дані DSM і двофакторна автентифікація, як і раніше, діють."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Чому мій запис із локальною IP не працює на мобільному інтернеті?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Бо приватна адреса на кшталт 192.168.x.x існує лише у вашій власній мережі. Використайте запис QuickConnect, домен або спершу підключіться до VPN."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Налаштування",
+  "inLanguage": "uk",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "У DSM: Панель керування › Зовнішній доступ › QuickConnect. Увімкніть його й запишіть ID QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "У застосунку: додайте NAS і змініть Тип підключення на QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Введіть ID, а не хост і порт."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Ваші облікові дані DSM і 2FA, якщо обліковий запис її використовує."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Зберегти & підключити."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Маршрут</th><th>Налаштування</th><th>Швидкість</th><th>Щось відкриває?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Увімкніть у DSM і введіть ID. На роутері нічого не потрібно.</td><td>Повільніше: трафік іде через ретранслятор Synology.</td><td class="yes">Нічого. На вашому боці немає відкритих портів.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Увімкніть його в <a href="/uk/guide/glossary/#dsm">DSM</a> і введіть ID. Нічого на маршрутизаторі.</td><td>Повільніше: трафік іде через ретранслятор Synology.</td><td class="yes">Нічого. На вашому боці немає відкритих портів.</td></tr>
         <tr><td><b>Власний домен / DDNS</b></td><td>Ім'я хоста, що вказує на вашу адресу, плюс переспрямування порту на роутері.</td><td>Напряму, тож настільки швидко, наскільки дозволяє ваш канал вивантаження.</td><td class="no">Так - порт DSM доступний з інтернету.</td></tr>
-        <tr><td><b>VPN</b></td><td>VPN-сервер на роутері чи NAS і клієнт на телефоні.</td><td>Напряму після підключення.</td><td class="yes">Лише порт VPN. Усе решта лишається приватним.</td></tr>
+        <tr><td><b>VPN</b></td><td>Сервер <a href="/uk/guide/glossary/#vpn">VPN</a> на вашому маршрутизаторі чи NAS і клієнт на телефоні.</td><td>Напряму після підключення.</td><td class="yes">Лише порт VPN. Усе решта лишається приватним.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Якщо не впевнені, обирайте QuickConnect.</b> Це варіант, який не вимагає знань про роутер і нічого не відкриває, а всі функції застосунку працюють через нього.</div>
@@ -328,7 +375,7 @@
         <tr><td>Резервні копії - стан і «Запустити зараз»</td><td class="yes">Працює на будь-якому маршруті.</td></tr>
         <tr><td>Пробудження іншого пристрою через NAS</td><td class="yes">Працює, доки сам NAS увімкнений.</td></tr>
         <tr><td><b>Перегляд камер наживо</b></td><td>Увімкніть <b>Тунелювати перегляд камер через порт DSM</b>. Без цього для перегляду наживо потрібен RTSP на порту 554, який зазвичай недоступний ззовні. Дивіться, <a href="/uk/guide/media/#streaming">як підключається перегляд наживо</a>.</td></tr>
-        <tr><td><b>Пробудження самого NAS, коли він вимкнений</b></td><td>Потрібен VPN або переспрямування Wake-on-LAN на роутері. QuickConnect не може досягти вимкненого NAS. Дивіться <a href="/uk/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Пробудження самого NAS, коли він вимкнений</b></td><td>Потрібен VPN або переспрямування <a href="/uk/guide/glossary/#wake-on-lan">Wake-on-LAN</a> на маршрутизаторі. <a href="/uk/guide/glossary/#quickconnect">QuickConnect</a> не може досягти вимкненого NAS. Див. <a href="/uk/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Вдома</b> користуйтеся прямим: без ретранслятора, повна швидкість, миттєві мініатюри.</li>
       <li><b>Поза домом</b> перемкніться на QuickConnect.</li>
-      <li><b>Вони мають окремі розташування</b>, тож запис для поїздок можна скоротити до кількох карток, які ви справді перевіряєте на мобільному інтернеті.</li>
       <li><b>Перемикання - один дотик</b> зі списку пристроїв.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Встановіть для <a href="/uk/guide/settings/#launch">Поведінки під час запуску</a> значення <b>Останній використаний NAS</b>, і застосунок запам'ятовуватиме той, на якому ви були.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Чи потрібно пробрасувати порти для віддаленого доступу до NAS?</summary><div class="body">Ні. QuickConnect передає з'єднання без жодного налаштування роутера, а VPN теж працює. Переспрямування портів потрібне, лише якщо вам конче потрібен прямий маршрут з інтернету.</div></details>
     <details><summary>Чи працюють фото й перегляд камер наживо через QuickConnect?</summary><div class="body">Так. Мініатюри, повні зображення, перегляд камер наживо та завантаження з File Station і Drive йдуть будь-яким активним маршрутом, зокрема через ретранслятор. Для перегляду камер потрібен увімкнений перемикач тунелю через порт DSM.</div></details>
-    <details><summary>Чи варто додати NAS двічі?</summary><div class="body">Це хороший підхід: один запис за локальною IP для дому й один через QuickConnect для поїздок, з окремими розташуваннями та перемиканням одним дотиком.</div></details>
+    <details><summary>Чи варто додати NAS двічі?</summary><div class="body">Це хороший підхід - один запис за локальною IP-адресою для дому та один через QuickConnect для поїздок, з перемиканням одним торканням.</div></details>
     <details><summary>Чи безпечний QuickConnect?</summary><div class="body">З'єднання наскрізно зашифроване, коли ви використовуєте HTTPS, а ретранслятор лише пропускає трафік, не зберігаючи ваші дані. Ваші облікові дані DSM і двофакторна автентифікація, як і раніше, діють.</div></details>
     <details><summary>Чому мій запис із локальною IP не працює на мобільному інтернеті?</summary><div class="body">Бо приватна адреса на кшталт 192.168.x.x існує лише у вашій власній мережі. Використайте запис QuickConnect, домен або спершу підключіться до VPN.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Налаштування по порядку">Налаштування по порядку, крок 4 з 5: поза домом. <a href="/uk/guide/home/">&larr; Назад: ваша перша панель</a> &nbsp; <a href="/uk/guide/widgets/">Далі налаштування: віджети на головному екрані &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Востаннє оновлено <time datetime="2026-12-06">6 грудня 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> керує VRRooM, VERTEX2, DIVA та іншими HDMI-процесорами HDFury через вашу мережу: EDID, HDR, Dolby Vision, CEC і eARC, на iPhone, Android, Mac і Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> стежить за ДБЖ у вашій мережі від CyberPower, APC, Eaton або Tripp Lite: заряд, час роботи, навантаження й напруга наживо через SNMP або NUT, а сповіщення приходить, щойно ДБЖ переходить на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon і Marantz</a> - це пульт для вашого AV-ресивера: зони, звукові режими, Audyssey і HEOS, на iPhone, iPad, Android, Mac і Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - безкоштовний застосунок для Android для Remote Two і Remote 3: сценарії, сутності, поточне відтворення та віджети головного екрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> керує вашим проєктором Epson через Wi-Fi за допомогою ESC/VP21 і PJLink: живлення, зображення, HDR, пам'ять об'єктива та трапецеїдальна корекція, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/uk/">Головна</a><a href="/uk/guide/">Посібник користувача</a><a href="/uk/guide/getting-started/">Початок роботи</a><a href="/uk/compatible-nas/">Сумісність</a><a href="/uk/best-synology-nas-app/">Чому варто перейти</a><a href="/uk/synology-app-for-iphone/">iPhone та iPad</a><a href="/uk/synology-app-for-android/">Android</a><a href="/uk/synology-app-for-mac-windows/">Mac та Windows</a><a href="/uk/ds-finder-alternative/">Порівняння з DS finder</a><a href="/uk/help/">Допомога</a><a href="/uk/privacy/">Конфіденційність</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Повідомити про помилку</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Остання версія: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS і Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - незалежний застосунок, який не пов'язаний із Synology Inc., не схвалений і не спонсорований нею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station і QuickConnect є торговельними марками Synology Inc.</p>
   </div>
 </footer>

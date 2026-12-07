@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology 儲存空間、RAID 與 SMART 健康狀態 - Syno Manager" />
 <meta name="twitter:description" content="顯示 RAID 類型與可用空間的 Synology 磁碟區與儲存池、每顆硬碟的 SMART 狀態與溫度、快速 SMART 測試，以及 USB 與 eSATA 的安全退出。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款獨立的 App，可在 Android、iOS、macOS 與 Windows 上監控並管理 Synology NAS。提供即時的系統、儲存空間與網路讀數，Docker 與套件中心控制、Surveillance Station 即時檢視、Synology Photos 與 Drive、Hyper Backup 與 Active Backup、Download Station、Wake-on-LAN，以及裝置端助理。與 Synology Inc. 無關聯，亦未獲其認可或贊助。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "zh-Hant",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "NAS 硬碟溫度多高算太熱？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "App 會在硬碟超過攝氏 45 度時標為琥珀色、超過 55 度時標為紅色，系統溫度則是超過 50 度標為琥珀色、超過 60 度標為紅色。這些門檻也會影響主畫面上的健康徽章，所以硬碟過熱時，不必你去找就會在那裡顯示。"
+        "text": "應用程式會在硬碟超過 45°C 時標為琥珀色、超過 55°C 時標為紅色，系統溫度超過 50°C 時標為琥珀色、超過 60°C 時標為紅色。主畫面的健康徽章不使用這些門檻；它依循 DSM 自己的硬碟與溫度警告。"
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "我可以從 App 安全地退出 USB 隨身碟嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，在「外接裝置」子檢視中操作。退出的確認依據是硬碟確實從裝置清單中消失，而不是要求被接受 - 所以顯示已退出的硬碟就是真的退出了。正在格式化或初始化的硬碟無法退出。"
+        "text": "可以，在「外接裝置」子檢視中操作。退出的確認依據是硬碟確實從裝置清單中消失，而不是要求被接受。正在格式化或初始化的硬碟無法退出。"
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "不行。建立、擴充與修復磁碟區和儲存池，都要在 DSM 的 Storage Manager 中進行。App 會回報你的儲存空間正在做什麼，並讓你對硬碟採取動作；它不會用手機來重新調整你的陣列結構。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼硬碟的廠牌顯示為未知？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因為 NAS 沒有回報廠牌。App 顯示的是它被告知的內容，而不是從型號字串推測製造商，那樣會把猜測當成事實呈現。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/zh-hant/">首頁</a> &rsaquo; <a href="/zh-hant/guide/">使用指南</a> &rsaquo; 儲存空間</div>
       <div class="eyebrow">儲存空間</div>
       <h1>每個磁碟區，<span class="g">每顆硬碟</span></h1>
-      <p>三個子檢視：<b>磁碟區 &amp; 儲存池</b>顯示容量與 RAID，<b>硬碟健康狀態</b>顯示每顆硬碟的 SMART 與溫度，<b>外接裝置</b>則顯示插在背面的所有東西。</p>
+      <p>在 Syno Manager 中，Storage 分頁顯示每個儲存空間與每顆硬碟，分為三個子檢視：用於容量與 <a href="/zh-hant/guide/glossary/#raid">RAID</a> 的 <b>Volumes &amp; Pools</b>、用於每顆硬碟 <a href="/zh-hant/guide/glossary/#smart">SMART</a> 與溫度的 <b>Disk Health</b>，以及用於插在背面的任何裝置的 <b>External</b>。</p>
     </div>
     <div class="hero-shot"><img alt="Syno Manager 中的儲存磁碟區與硬碟" src="/screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>顯示內容</th><th>說明</th></tr></thead>
       <tbody>
-        <tr><td>磁碟區名稱</td><td>與 DSM 的命名相同 - <code>VOLUME_1</code> 等等。</td></tr>
-        <tr><td>RAID 類型</td><td>RAID 5、SHR、RAID 1、Basic - 底層儲存池實際是什麼就顯示什麼。</td></tr>
+        <tr><td>磁碟區名稱</td><td>依 <a href="/zh-hant/guide/glossary/#dsm">DSM</a> 的命名 - <code>VOLUME_1</code> 等等。</td></tr>
+        <tr><td>RAID 類型</td><td>RAID 5、<a href="/zh-hant/guide/glossary/#shr">SHR</a>、RAID 1、Basic - 底層集區實際是什麼就顯示什麼。</td></tr>
         <tr><td>狀態</td><td>磁碟區本身的狀態：<b>正常</b>、降級、毀損。降級的陣列是這個畫面上唯一值得你今天就處理的事。</td></tr>
         <tr><td>硬碟數量</td><td>磁碟區橫跨幾顆實體硬碟。</td></tr>
-        <tr><td>用量長條</td><td>正常時為綠色，超過 80% 為琥珀色，超過 90% 為紅色。這些與<a href="/zh-hant/guide/home/#header">健康徽章</a>使用的門檻相同。</td></tr>
+        <tr><td>用量長條</td><td>正常時為綠色，超過 80% 為琥珀色，超過 90% 為紅色。用量不會改變<a href="/zh-hant/guide/home/#header">健康徽章</a>；儲存空間的狀態才會。</td></tr>
         <tr><td>已用 / 總計 / 可用</td><td>三個都顯示，因為「已滿 70%」和「還剩 13 TB」回答的是不同的問題。</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>型號</b> - 硬碟本身的型號字串。</li>
       <li><b>廠牌與類型</b> - 製造商，以及是 HDD 還是 SSD。NAS 無法辨識廠牌的硬碟會顯示為<b>未知</b>，而不是靠猜測。</li>
       <li><b>溫度</b>，依下方的門檻標示顏色。</li>
-      <li><b>SMART 判定</b> - 當硬碟自我評估為健康時，顯示 <b>SMART 正常</b>。</li>
+      <li><b>SMART 判定</b> - 當硬碟自身的評估為健康時顯示 <b>SMART: normal</b>，否則顯示 <b>SMART: abnormal</b>。</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">硬碟健康狀態</div>
-      <h2>SMART，以及可以啟動的測試</h2>
+      <h2>如何用手機檢查 Synology 的硬碟健康？</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">顏色背後的數字</div>
       <h2>門檻</h2>
-      <p class="lead">這裡沒有任何一項是對你硬體的猜測 - 這些是 App 改變顏色的臨界點，在相關的情況下，也包括主畫面的健康徽章。</p>
+      <p class="lead">這裡沒有任何一項是對您硬體的猜測 - 這些是應用程式改變顏色的臨界點。主畫面的健康徽章不使用它們。</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>讀數</th><th>琥珀色門檻</th><th>紅色門檻</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>硬碟溫度</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>系統溫度</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>磁碟區用量</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS 電量</td><td>低於 50%</td><td>低於 20%</td></tr>
+        <tr><td><a href="/zh-hant/guide/glossary/#ups">UPS</a> 電量</td><td>低於 50%</td><td>低於 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">可在<a href="/zh-hant/guide/settings/#preferences">設定 &rsaquo; 溫度單位</a>中切換 &deg;C 與 &deg;F。App 中所有的溫度都會立即跟著變，包括主畫面與小工具上的溫度。</div>
@@ -424,7 +435,7 @@
       <h2>儲存空間常見問題</h2>
     </div>
     <details open><summary>我可以查看每顆硬碟的 SMART 狀態嗎？</summary><div class="body">可以。「硬碟健康狀態」子檢視會列出每顆硬碟的型號、是 HDD 還是 SSD、容量、溫度與 SMART 判定。你也可以直接用手機對任何一顆硬碟啟動快速 SMART 測試。</div></details>
-    <details><summary>NAS 硬碟溫度多高算太熱？</summary><div class="body">App 會在硬碟超過 45&deg;C 時標為琥珀色、超過 55&deg;C 時標為紅色，系統溫度則是超過 50&deg;C 標為琥珀色、超過 60&deg;C 標為紅色。這些門檻也會影響主畫面上的健康徽章。</div></details>
+    <details><summary>NAS 硬碟溫度多高算太熱？</summary><div class="body">應用程式會在硬碟超過 45&deg;C 時標為琥珀色、超過 55&deg;C 時標為紅色，系統溫度超過 50&deg;C 時標為琥珀色、超過 60&deg;C 時標為紅色。主畫面的健康徽章不使用這些門檻；它依循 DSM 自己的硬碟與溫度警告。</div></details>
     <details><summary>我可以從 App 安全地退出 USB 隨身碟嗎？</summary><div class="body">可以，在「外接裝置」子檢視中操作。退出的確認依據是硬碟確實從裝置清單中消失，而不是要求被接受。正在格式化或初始化的硬碟無法退出。</div></details>
     <details><summary>我可以從 App 建立或擴充磁碟區嗎？</summary><div class="body">不行。建立、擴充與修復磁碟區和儲存池，都要在 DSM 的 Storage Manager 中進行。App 會回報你的儲存空間正在做什麼，並讓你對硬碟採取動作；它不會用手機來重新調整你的陣列結構。</div></details>
     <details><summary>為什麼硬碟的廠牌顯示為未知？</summary><div class="body">因為 NAS 沒有回報廠牌。App 顯示的是它被告知的內容，而不是從型號字串推測製造商，那樣會把猜測當成事實呈現。</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最後更新：<time datetime="2026-12-06">2026年12月6日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">適用於 HDFury 的 FuryPath</a> 透過你的網路控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 處理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支援 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 監控網路上 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：透過 SNMP 或 NUT 即時查看電池、續航時間、負載與電壓，一旦切換到電池供電就立即通知。</li><li><a href="https://miyarahub.com/avr-maestro/">適用於 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收機的遙控器：分區、音效模式、Audyssey 和 HEOS，支援 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">適用於 Unfolded Circle 的 UC Remote</a> 是一款適用於 Remote Two 和 Remote 3 的免費 Android 應用程式：活動、實體、正在播放和主畫面小工具。</li><li><a href="https://miyarahub.com/projector-pilot/">適用於 Epson 的 Projector Pilot</a> 透過 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影機：電源、畫面、HDR、鏡頭記憶和梯形校正，支援 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hant/">首頁</a><a href="/zh-hant/guide/">使用指南</a><a href="/zh-hant/guide/getting-started/">快速上手</a><a href="/zh-hant/compatible-nas/">相容性</a><a href="/zh-hant/best-synology-nas-app/">為何改用</a><a href="/zh-hant/synology-app-for-iphone/">iPhone 與 iPad</a><a href="/zh-hant/synology-app-for-android/">Android</a><a href="/zh-hant/synology-app-for-mac-windows/">Mac 與 Windows</a><a href="/zh-hant/ds-finder-alternative/">與 DS finder 比較</a><a href="/zh-hant/help/">說明</a><a href="/zh-hant/privacy/">隱私權</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">回報問題</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，支援 <span class="release-os">Android、iOS、macOS 與 Windows</span>，售價 <span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 為獨立 App，與 Synology Inc. 無任何隸屬、背書或贊助關係。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 與 QuickConnect 為 Synology Inc. 的商標。</p>
   </div>
 </footer>

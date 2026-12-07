@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Administrer Synology-brukere, oppgaver og UPS - Syno Manager" />
 <meta name="twitter:description" content="Administrer Synology-brukerkontoer med beskyttede systemkontoer, kjør og slå av eller på planlagte oppgaver, og les UPS-ladning og driftstid fra telefonen." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "nb",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Kan jeg legge til eller redigere DSM-brukere fra appen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Legg til en bruker, rediger detaljene, bytt passord eller slett en konto. Systemkontoer - admin, guest og tjenestekontoene DSM oppretter - oppdages og er beskyttet mot sletting, fordi å fjerne en ødelegger NAS-en på måter som er kjedelige å rette opp."
+        "text": "Ja. Legg til en bruker, rediger detaljene, bytt passord eller slett en konto. Systemkontoer - admin, guest og tjenestekontoene DSM oppretter - oppdages og er beskyttet mot sletting."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Kan jeg kjøre en planlagt oppgave manuelt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, for oppgaver DSM lar deg utløse - hver av dem har en Kjør nå. Du kan også slå en hvilken som helst oppgave av eller på uten å åpne DSM."
+        "text": "Ja, for oppgaver DSM lar deg utløse. Du kan også slå en hvilken som helst oppgave av eller på uten å åpne DSM."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "Kan jeg endre hvor lenge NAS-en venter før den slår seg av på batteri?",
+      "name": "Kan jeg endre policyen for avslåing på batteri?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nei. Appen rapporterer UPS-tilstanden; avslåingspolicyen settes i DSM under Maskinvare og strøm, der konsekvensene av innstillingen er forklart."
+        "text": "Nei. Appen rapporterer UPS-tilstanden; policyen settes i DSM under Maskinvare og strøm, der konsekvensene er forklart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvorfor mangler underfanen Strøm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fordi ingen UPS er tilkoblet, eller UPS-støtte er slått av i DSM. Appen skjuler skjermer for maskinvare som ikke finnes."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; <a href="/nb/guide/">Brukerveiledning</a> &rsaquo; Kontrollpanel</div>
       <div class="eyebrow">Kontrollpanel</div>
       <h1>Kontoer, tidsplaner <span class="g">og strøm</span></h1>
-      <p>Fire underfaner: <b>Brukere</b>, <b>Oppgaver</b>, <b>Strøm</b> for UPS og <b>Innstillinger</b> - appens egne preferanser, tilgjengelige uten å forlate fanen du er i.</p>
+      <p>I Syno Manager dekker fanen Control Panel kontoer, tidsplaner og strøm i fire underfaner: <b>Users</b>, <b>Tasks</b>, <b>Power</b> for <a href="/nb/guide/glossary/#ups">UPS</a>-en, og <b>Settings</b> - appens egne innstillinger, tilgjengelige uten å forlate fanen du er i.</p>
     </div>
     <div class="hero-shot"><img alt="Oppgaveplanlegger med planlagte oppgaver, brytere og Kjør nå" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Oppgaveplanlegger</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">Innstillinger</a></li>
+      <li><a href="#if-it-fails">Hvis det ikke fungerer</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>I appen:</b> <span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>. Faner som ikke ligger i den nedre linjen, finner du under More.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Brukere</div>
@@ -311,7 +325,7 @@
         <p class="lead">Hver konto på NAS-en, med visningsnavn, beskrivelse og e-postadresse der en er satt. En <b>Utløpt</b>-brikke markerer kontoer DSM har deaktivert.</p>
         <h3 style="margin-top:20px">Hva du kan gjøre</h3>
         <ul class="plain">
-          <li><b>Legg til en bruker</b> med opplysningene DSM ber om.</li>
+          <li><b>Legg til en bruker</b> med opplysningene <a href="/nb/guide/glossary/#dsm">DSM</a> ber om.</li>
           <li><b>Rediger</b> en eksisterende konto.</li>
           <li><b>Bytt et passord.</b></li>
           <li><b>Slett</b> en konto du opprettet.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Et filter øverst</b> - <b>Alle</b>, <b>Aktive</b> eller <b>Inaktive</b>. Velg Inaktive for å se bare oppgavene du kjører manuelt, eller Aktive for å skjule dem.</li>
-      <li><b>Oppgavenavnet og typen</b> - en Hyper Backup-oppgave, et brukerdefinert skript, en opprydding i papirkurven - hver merket med hva slags ting den er.</li>
+      <li><b>Oppgavenavnet og typen</b> - en <a href="/nb/guide/glossary/#hyper-backup">Hyper Backup</a>-oppgave, et brukerdefinert skript, en opprydding av papirkurven - hver merket med hva slags ting den er.</li>
       <li><b>Hva den faktisk gjør.</b> En skriptoppgave viser kommandoen den kjører; en sikkerhetskopioppgave viser beskrivelsen sin.</li>
       <li><b>Neste kjøring</b>, som dato og klokkeslett.</li>
       <li><b>En bryter per oppgave</b> for å slå den på eller av uten å åpne DSM.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Strøm</div>
-      <h2>UPS-en</h2>
+      <h2>Kan jeg overvåke Synology-UPS-en min fra telefonen?</h2>
     </div>
     <div class="with-shot left">
       <img alt="UPS-status med modell, ladning, tilkoblingsmodus og estimert driftstid" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Aktivert</td><td>Om UPS-støtte i det hele tatt er slått på i DSM.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>Ladningen mater helsemerket.</b> En UPS som utlades, vises på <a href="/nb/guide/home/#header">startskjermen</a> uten at du åpner denne fanen - som er poenget, for når du tenker på å sjekke, har du kanskje ikke lang tid.</div>
+        <div class="note"><b>Ladingen vises også på startskjermen.</b> UPS-kortet på <a href="/nb/guide/home/">startskjermen</a> viser en UPS som utlades uten at du åpner denne fanen - og det er poenget, for når du tenker på å sjekke, har du kanskje ikke lang tid.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Innstillinger</div>
       <h2>Appens egne preferanser</h2>
-      <p class="lead">Den fjerde underfanen er Innstillinger, innebygd her så du kan endre avspørringsintervallet eller aksentfargen uten å forlate fanen. Det er den samme skjermen som tannhjulikonet åpner.</p>
+      <p class="lead">Den fjerde underfanen er Settings, innebygd her så du kan endre tema eller aksentfarge uten å forlate fanen. Det er det samme skjermbildet som tannhjulikonet åpner.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/nb/guide/settings/">Alle innstillinger, forklart</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Feilsøking</div>
+      <h2>Hvis det ikke fungerer</h2>
+    </div>
+    <ul>
+      <li>En konto kan ikke slettes: admin, guest og tjenestekontoene DSM oppretter for pakkene sine er beskyttet med vilje.</li>
+      <li>Power mangler: den vises bare når en UPS er koblet til NAS-en.</li>
+      <li>Ingenting lastes: appen når ikke NAS-en. Gå gjennom <a href="/nb/guide/cannot-connect/">Appen kan ikke koble til NAS-en din</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Vanlige spørsmål</div>
       <h2>FAQ om kontrollpanelet</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Sist oppdatert <time datetime="2026-12-06">6. desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

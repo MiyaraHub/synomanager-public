@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-25" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Confidentialité - Ce que Syno Manager envoie" />
 <meta name="twitter:description" content="Les données de ton NAS restent à toi. Rapports de plantage activés par défaut, statistiques d'usage uniquement si tu les acceptes." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Une application indépendante pour surveiller et gérer un NAS Synology depuis Android, iOS, macOS et Windows. Mesures système, stockage et réseau en direct, contrôle de Docker et du Centre de paquets, vue en direct de Surveillance Station, Synology Photos et Drive, Hyper Backup et Active Backup, Download Station, Wake-on-LAN et un assistant sur l'appareil. Non affiliée à Synology Inc., ni approuvée ou parrainée par elle.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -201,7 +204,7 @@
       "name": "Syno Manager envoie-t-il les données de mon NAS quelque part ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Votre téléphone se connecte directement à votre NAS, via votre réseau local ou la route distante que vous avez configurée. Aucun serveur MiyaraHub ne se trouve sur ce chemin : vos fichiers, photos, images de caméras, journaux, chiffres d'utilisation et configuration ne nous parviennent donc jamais, ni à personne d'autre."
+        "text": "Non. Votre téléphone se connecte directement à votre NAS. Aucun serveur MiyaraHub ne se trouve sur ce chemin : vos fichiers, photos, images de caméras, journaux, chiffres d'utilisation et configuration ne nous parviennent donc jamais, ni à personne d'autre."
       }
     },
     {
@@ -209,7 +212,7 @@
       "name": "Quelque chose quitte-t-il mon téléphone ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pas les données de votre NAS, mais quelques éléments le sont, chacun nommé sur cette page. Sur Android et iOS, les rapports de plantage sont envoyés à Firebase Crashlytics : ils sont activés par défaut, les adresses réseau et les noms d'hôte des erreurs de l'app sont d'abord masqués, et vous pouvez les désactiver dans Réglages > À propos > Mentions légales. Les statistiques d'utilisation sont envoyées à Firebase Analytics seulement si vous répondez oui à une question posée une seule fois, et vous pouvez modifier cette réponse au même endroit. Une connexion QuickConnect demande aux serveurs de Synology de trouver votre NAS, et la vérification des mises à jour de DSM envoie à Synology uniquement le modèle de votre NAS, avec son propre interrupteur dans les Réglages. Les apps macOS et Windows ne démarrent jamais Firebase."
+        "text": "Les données de votre NAS, non, mais quelques éléments si. Sur Android et iOS, les rapports de plantage vont à Firebase Crashlytics : activés par défaut, avec les adresses et noms d'hôte masqués dans les erreurs de l'application, et un interrupteur dans Réglages › À propos › Mentions légales. Les statistiques d'utilisation vont à Firebase Analytics seulement si vous les activez, et vous pouvez le modifier au même endroit. Une connexion QuickConnect demande aux serveurs de Synology de trouver votre NAS, et la vérification des mises à jour de DSM n'envoie que le modèle de votre NAS à Synology. Les applications macOS et Windows ne démarrent jamais Firebase."
       }
     },
     {
@@ -217,7 +220,7 @@
       "name": "Où sont stockés les identifiants de mon NAS ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dans le stockage sécurisé de la plateforme - le Trousseau sur iOS et le stockage adossé au Keystore sur Android - jamais en clair. Ils sont aussi explicitement exclus de la sauvegarde cloud d'Android et du transfert d'appareil : restaurer un téléphone depuis une sauvegarde ne transfère donc pas les mots de passe de vos NAS."
+        "text": "Dans le stockage sécurisé de la plateforme - le trousseau sur iOS, le stockage adossé au Keystore sur Android - jamais en clair, et explicitement exclus de la sauvegarde cloud et du transfert d'appareil d'Android. Sur iPhone et iPad, une sauvegarde chiffrée de l'appareil les inclut."
       }
     },
     {
@@ -225,7 +228,15 @@
       "name": "L'assistant envoie-t-il mes questions à un serveur ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Il exécute un modèle déjà présent sur votre appareil - Gemini Nano via AICore sur Android, Apple Intelligence sur iOS. Il fonctionne sans réseau, et le build de l'application échoue si un hôte cloud, un SDK cloud ou une clé d'API apparaît où que ce soit dans l'assistant."
+        "text": "Non. Il exécute un modèle déjà présent sur votre appareil et fonctionne réseau coupé. Un test de la suite de l'application échoue si le code de l'assistant cite un point d'accès cloud Gemini, Vertex AI ou OpenAI, ou une clé d'API codée en dur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Y a-t-il des publicités ou des traqueurs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'app ne contient ni publicités, ni abonnements, ni achats intégrés. Les statistiques d'utilisation sont désactivées sauf si vous les acceptez, et l'app Android supprime les autorisations de l'identifiant publicitaire."
       }
     }
   ]
@@ -255,7 +266,7 @@
     <div class="crumb"><a href="/fr/">Accueil</a> &rsaquo; Confidentialité</div>
     <div class="eyebrow">Confidentialité</div>
     <h1>Ce qui quitte le téléphone, <span class="g">et ce qui ne le quitte pas</span></h1>
-    <p>Précis plutôt que rassurant. Voici ce que l'app fait réellement, y compris tout ce qui est effectivement transmis et l'interrupteur qui l'arrête.</p>
+    <p>Syno Manager parle directement à votre NAS, sans aucun serveur MiyaraHub entre les deux. Voici ce que fait réellement l'application, y compris tout ce qui est effectivement transmis et l'interrupteur qui l'arrête.</p>
   </div>
 </div>
 
@@ -272,7 +283,7 @@
         <tr><td>Vos fichiers, photos et flux de caméras</td><td class="yes">Du téléphone au NAS, directement, par la route que vous avez configurée.</td></tr>
         <tr><td>Votre nom d'utilisateur DSM, votre mot de passe et le jeton d'appareil 2FA</td><td class="yes">Le trousseau ou le keystore de l'appareil. Jamais transmis ailleurs qu'à votre NAS, pour vous connecter.</td></tr>
         <tr><td>Vos questions à l'assistant et leurs réponses</td><td class="yes">Nulle part. Traitées par un modèle sur l'appareil.</td></tr>
-        <tr><td>Réglages de l'application - thème, disposition, interrogation, unités</td><td class="yes">L'appareil, sauf si vous les exportez vous-même.</td></tr>
+        <tr><td>Réglages de l'application - thème, disposition, unités</td><td class="yes">L'appareil, sauf si vous les exportez vous-même.</td></tr>
         <tr><td><b>Rapports de plantage</b></td><td><b>Firebase Crashlytics</b>, sur Android et iOS. Activé par défaut, avec un interrupteur dans Réglages &rsaquo; À propos &rsaquo; Mentions légales. Voir ci-dessous.</td></tr>
         <tr><td><b>Statistiques d'utilisation</b></td><td><b>Firebase Analytics</b>, sur Android et iOS, et seulement si vous l'acceptez. Désactivé tant que vous n'avez pas dit oui. Voir ci-dessous.</td></tr>
         <tr><td><b>Le modèle de votre NAS</b>, pour la vérification des mises à jour de DSM</td><td><b>Synology</b> (www.synology.com). Activé par défaut, avec un interrupteur dans les Réglages ; une fois désactivé, rien n'est envoyé.</td></tr>
@@ -306,7 +317,7 @@
     </div>
     <ul class="plain">
       <li><b>Le stockage sécurisé de la plateforme.</b> Le Trousseau sur iOS et macOS ; le stockage chiffré adossé au Keystore sur Android. Jamais en clair, et jamais dans un fichier de préférences ordinaire.</li>
-      <li><b>Exclus des sauvegardes de l'appareil.</b> L'application exclut explicitement ses fichiers de stockage sécurisé de la sauvegarde cloud d'Android <em>et</em> du transfert d'appareil : restaurer ou migrer un téléphone n'emporte donc pas les mots de passe de vos NAS. Vous les saisissez à nouveau une fois.</li>
+      <li><b>Exclus des sauvegardes d'appareil Android.</b> L'application exclut explicitement ses fichiers de stockage sécurisé de la sauvegarde cloud d'Android <em>et</em> du transfert d'appareil, donc restaurer ou migrer un téléphone Android ne ramène pas les mots de passe de vos NAS. Vous les saisissez à nouveau une fois. Sur iPhone et iPad, le trousseau les conserve dans une sauvegarde chiffrée de l'appareil, donc un iPhone restauré ou migré les garde.</li>
       <li><b>Exclus de l'export des réglages de l'application.</b> Le fichier <a href="/fr/guide/backup-restore/">Sauvegarde &amp; restauration</a> ne contient volontairement aucune connexion, aucun mot de passe ni aucune session : un fichier portable contenant des mots de passe de NAS est un fichier portable contenant des mots de passe de NAS.</li>
       <li><b>Effacés quand ils sont illisibles.</b> Si les identifiants enregistrés ne peuvent pas être déchiffrés - ce qui peut arriver après une restauration sur un nouveau matériel - l'application les efface et vous demande de vous reconnecter, plutôt que de réessayer avec quelque chose qu'elle ne peut pas lire.</li>
     </ul>
@@ -348,10 +359,10 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">L'assistant</div>
-      <h2>Garanti par le build, pas par une promesse</h2>
+      <h2>Vérifié par un test, pas par une promesse</h2>
       <p class="lead">L'<a href="/fr/guide/assistant/">assistant sur l'appareil</a> utilise un modèle déjà présent sur votre téléphone. Votre question, les données de votre NAS et la réponse ne quittent jamais l'appareil, et il fonctionne avec le réseau désactivé.</p>
     </div>
-    <p style="color:var(--steel);max-width:74ch">Le point à dire clairement : ce n'est pas une politique dont quelqu'un doit se souvenir. Une vérification dans le build de l'application <b>échoue</b> si un hôte cloud, un SDK cloud ou une clé d'API apparaît où que ce soit dans le code de l'assistant. La garantie est structurelle.</p>
+    <p style="color:var(--steel);max-width:74ch">Ce qui mérite d'être dit clairement : ce n'est pas une politique que quelqu'un doit retenir. Un test de la suite de l'application <b>échoue</b> si le code de l'assistant cite un point d'accès cloud Gemini, Vertex AI ou OpenAI, une classe de modèle cloud, ou une clé d'API codée en dur.</p>
   </div>
 </section>
 
@@ -392,8 +403,8 @@
     </div>
     <details open><summary>Syno Manager envoie-t-il les données de mon NAS quelque part ?</summary><div class="body">Non. Votre téléphone se connecte directement à votre NAS. Aucun serveur MiyaraHub ne se trouve sur ce chemin : vos fichiers, photos, images de caméras, journaux, chiffres d'utilisation et configuration ne nous parviennent donc jamais, ni à personne d'autre.</div></details>
     <details><summary>Quelque chose quitte-t-il mon téléphone ?</summary><div class="body">Pas les données de votre NAS, mais quelques éléments le sont. Sur Android et iOS, les rapports de plantage sont envoyés à Firebase Crashlytics : activés par défaut, avec les adresses et noms d'hôte des erreurs de l'app masqués, et un interrupteur dans Réglages &rsaquo; À propos &rsaquo; Mentions légales. Les statistiques d'utilisation sont envoyées à Firebase Analytics seulement si vous les acceptez, et vous pouvez les modifier au même endroit. Une connexion QuickConnect demande aux serveurs de Synology de trouver votre NAS, et la vérification des mises à jour de DSM envoie à Synology uniquement le modèle de votre NAS. Les apps macOS et Windows ne démarrent jamais Firebase.</div></details>
-    <details><summary>Où sont stockés les identifiants de mon NAS ?</summary><div class="body">Dans le stockage sécurisé de la plateforme - le Trousseau sur iOS, le stockage adossé au Keystore sur Android - jamais en clair, et explicitement exclus de la sauvegarde cloud d'Android et du transfert d'appareil.</div></details>
-    <details><summary>L'assistant envoie-t-il mes questions à un serveur ?</summary><div class="body">Non. Il exécute un modèle déjà présent sur votre appareil et fonctionne sans réseau. Le build de l'application échoue si un hôte cloud, un SDK ou une clé d'API apparaît où que ce soit dans l'assistant.</div></details>
+    <details><summary>Où sont stockés les identifiants de mon NAS ?</summary><div class="body">Dans le stockage sécurisé de la plateforme - le trousseau sur iOS, le stockage adossé au Keystore sur Android - jamais en clair, et explicitement exclus de la sauvegarde cloud et du transfert d'appareil d'Android. Sur iPhone et iPad, une sauvegarde chiffrée de l'appareil les inclut.</div></details>
+    <details><summary>L'assistant envoie-t-il mes questions à un serveur ?</summary><div class="body">Non. Il exécute un modèle déjà présent sur votre appareil et fonctionne réseau coupé. Un test de la suite de l'application échoue si le code de l'assistant cite un point d'accès cloud Gemini, Vertex AI ou OpenAI, ou une clé d'API codée en dur.</div></details>
     <details><summary>Y a-t-il des publicités ou des traqueurs ?</summary><div class="body">L'app ne contient ni publicités, ni abonnements, ni achats intégrés. Les statistiques d'utilisation sont désactivées sauf si vous les acceptez, et l'app Android supprime les autorisations de l'identifiant publicitaire.</div></details>
   </div>
 </section>
@@ -413,6 +424,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pour HDFury</a> pilote VRRooM, VERTEX2, DIVA et d'autres processeurs HDMI HDFury via votre réseau : EDID, HDR, Dolby Vision, CEC et eARC, sur iPhone, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> surveille l'onduleur de votre réseau, de CyberPower, APC, Eaton ou Tripp Lite : batterie, autonomie, charge et tension en direct via SNMP ou NUT, avec une alerte dès qu'il passe sur batterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pour Denon et Marantz</a> est la télécommande de votre récepteur AV : zones, modes sonores, Audyssey et HEOS, sur iPhone, iPad, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pour Unfolded Circle</a> est une application Android gratuite pour la Remote Two et la Remote 3 : activités, entités, lecture en cours et widgets d'écran d'accueil.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pour Epson</a> pilote votre projecteur Epson en Wi-Fi avec ESC/VP21 et PJLink : alimentation, image, HDR, mémoire d'objectif et correction trapézoïdale, sur Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/fr/">Accueil</a><a href="/fr/guide/">Guide d'utilisation</a><a href="/fr/guide/getting-started/">Premiers pas</a><a href="/fr/compatible-nas/">Compatibilité</a><a href="/fr/best-synology-nas-app/">Pourquoi changer</a><a href="/fr/synology-app-for-iphone/">iPhone et iPad</a><a href="/fr/synology-app-for-android/">Android</a><a href="/fr/synology-app-for-mac-windows/">Mac et Windows</a><a href="/fr/ds-finder-alternative/">vs DS finder</a><a href="/fr/help/">Aide</a><a href="/fr/privacy/">Confidentialité</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Signaler un bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Dernière version : Syno Manager <span class="release-version">3.9.1</span> pour <span class="release-os">Android, iOS, macOS et Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager est une application indépendante, sans affiliation, approbation ni parrainage de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station et QuickConnect sont des marques de Synology Inc.</p>
   </div>
 </footer>

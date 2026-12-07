@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="管理 Synology 用户、任务和 UPS - Syno Manager" />
 <meta name="twitter:description" content="在手机上管理 Synology 用户账户（系统账户受保护），运行和开关计划任务，并查看 UPS 电量和预计续航时间。" />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "一款独立应用，可在 Android、iOS、macOS 和 Windows 上监控和管理群晖 NAS。实时系统、存储和网络读数，Docker 和套件中心控制，Surveillance Station 实时画面，Synology Photos 和 Drive，Hyper Backup 和 Active Backup，Download Station，Wake-on-LAN以及设备端助手。与 Synology Inc. 无隶属、背书或赞助关系。",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "zh-Hans",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "能在应用里添加或编辑 DSM 用户吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。可以添加用户、编辑详情、更改密码或删除账户。系统账户，包括 admin、guest 以及 DSM 创建的服务账户，会被识别并受到删除保护，因为删除其中任何一个，都会让 NAS 出现很难挽回的问题。"
+        "text": "可以。可以添加用户、编辑详情、更改密码或删除账户。系统账户，包括 admin、guest 以及 DSM 创建的服务账户，会被识别并受到删除保护。"
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "能手动运行计划任务吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以，适用于 DSM 允许手动触发的任务，这些任务都有“立即运行”。你也可以不打开 DSM 就启用或禁用任意任务。"
+        "text": "可以，适用于 DSM 允许触发的任务。你也可以不打开 DSM 就启用或禁用任意任务。"
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "能更改 NAS 在电池供电时等待多久关机吗？",
+      "name": "能更改电池供电时的关机策略吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不能。应用只报告 UPS 状态，关机策略要在 DSM 的“硬件和电源”中设置，那里会写明该设置的后果。"
+        "text": "不能。应用只报告 UPS 状态，策略要在 DSM 的“硬件和电源”中设置，那里会写明其后果。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么看不到“电源”子视图？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为没有连接 UPS，或 DSM 中关闭了 UPS 支持。应用会隐藏不存在的硬件所对应的界面。"
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/zh-hans/">首页</a> &rsaquo; <a href="/zh-hans/guide/">用户指南</a> &rsaquo; 控制面板</div>
       <div class="eyebrow">控制面板</div>
       <h1>账户、计划<span class="g">与电源</span></h1>
-      <p>四个子视图：<b>用户</b>、<b>任务</b>、用于 UPS 的<b>电源</b>，以及<b>设置</b>，即应用自己的偏好，无需离开当前标签即可进入。</p>
+      <p>在 Syno Manager 中，Control Panel 标签页涵盖账户、计划任务和电源，分为四个子视图：<b>Users</b>、<b>Tasks</b>、用于 <a href="/zh-hans/guide/glossary/#ups">UPS</a> 的 <b>Power</b>，以及 <b>Settings</b>，即应用自身的偏好设置，无需离开当前标签页即可访问。</p>
     </div>
     <div class="hero-shot"><img alt="显示计划任务、开关和“立即运行”的任务计划程序" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">任务计划程序</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">设置</a></li>
+      <li><a href="#if-it-fails">如果无法正常使用</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>在应用中：</b><span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>、<span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>。不在底部栏中的标签页位于 More 下。</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">用户</div>
@@ -311,7 +325,7 @@
         <p class="lead">NAS 上的每个账户，附带显示名称、描述，以及设置了的电子邮件地址。<b>已过期</b>标签表示被 DSM 停用的账户。</p>
         <h3 style="margin-top:20px">可以做什么</h3>
         <ul class="plain">
-          <li><b>添加用户</b>，填写 DSM 要求的信息。</li>
+          <li><b>添加用户</b>，填写 <a href="/zh-hans/guide/glossary/#dsm">DSM</a> 要求的信息。</li>
           <li><b>编辑</b>现有账户。</li>
           <li><b>更改密码。</b></li>
           <li><b>删除</b>你自己创建的账户。</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>顶部的筛选器</b> - <b>全部</b>、<b>活动</b>或<b>非活动</b>。选择非活动可只查看你手动运行的任务，选择活动则会隐藏它们。</li>
-      <li><b>任务名称及其类型</b>，比如 Hyper Backup 任务、用户自定义脚本、回收站清理，每个都标明属于哪一类。</li>
+      <li><b>任务名称及其类型</b>，例如 <a href="/zh-hans/guide/glossary/#hyper-backup">Hyper Backup</a> 任务、用户自定义脚本、回收站清理，每一项都标明了它属于哪一类。</li>
       <li><b>它实际做什么。</b>脚本任务会显示它运行的命令，备份任务会显示其描述。</li>
       <li><b>下次运行</b>，以日期和时间显示。</li>
       <li><b>每个任务一个开关</b>，不必打开 DSM 就能启用或禁用。</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">电源</div>
-      <h2>UPS</h2>
+      <h2>我能用手机监控我的 Synology UPS 吗？</h2>
     </div>
     <div class="with-shot left">
       <img alt="显示型号、电量、连接模式和预计续航时间的 UPS 状态" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>已启用</td><td>DSM 中是否开启了 UPS 支持。</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>电量会影响健康徽章。</b>正在放电的 UPS 会直接显示在<a href="/zh-hans/guide/home/#header">主屏幕</a>上，你不必打开这个标签，这正是关键，因为等你想起来查看时，可能已经没剩多少时间了。</div>
+        <div class="note"><b>主屏幕上也有电量。</b><a href="/zh-hans/guide/home/">主屏幕</a>上的 UPS 卡片无需打开此标签页就能显示 UPS 正在放电，这正是重点，因为等你想起来查看时，可能已经所剩时间不多了。</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">设置</div>
       <h2>应用自己的偏好</h2>
-      <p class="lead">第四个子视图是设置，内嵌在这里，让你无需离开标签就能更改轮询间隔或强调色。它与齿轮图标打开的是同一个界面。</p>
+      <p class="lead">第四个子视图是 Settings，嵌入在这里，这样你无需离开标签页就能更改主题或强调色。它与齿轮图标打开的是同一个界面。</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/zh-hans/guide/settings/">每项设置，逐一说明</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">故障排除</div>
+      <h2>如果无法正常使用</h2>
+    </div>
+    <ul>
+      <li>账户无法删除：admin、guest 以及 DSM 为其软件包创建的服务账户是被刻意保护的。</li>
+      <li>缺少 Power：只有 NAS 连接了 UPS 时才会出现。</li>
+      <li>什么都加载不出来：说明应用无法连接到 NAS。请按<a href="/zh-hans/guide/cannot-connect/">应用无法连接到你的 NAS</a>逐项排查。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">常见问题</div>
       <h2>控制面板常见问题</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">最后更新于 <time datetime="2026-12-06">2026 年 12 月 6 日</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">适用于 HDFury 的 FuryPath</a> 通过你的网络控制 VRRooM、VERTEX2、DIVA 及其他 HDFury HDMI 处理器：EDID、HDR、Dolby Vision、CEC 和 eARC，支持 iPhone、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> 监控网络中 CyberPower、APC、Eaton 或 Tripp Lite 的 UPS：通过 SNMP 或 NUT 实时查看电池、续航时间、负载和电压，一旦切换到电池供电立即提醒。</li><li><a href="https://miyarahub.com/avr-maestro/">适用于 Denon 和 Marantz 的 AVR Maestro</a> 是你的 AV 接收机的遥控器：分区、音效模式、Audyssey 和 HEOS，支持 iPhone、iPad、Android、Mac 和 Windows。</li><li><a href="https://miyarahub.com/uc-remote/">适用于 Unfolded Circle 的 UC Remote</a> 是一款适用于 Remote Two 和 Remote 3 的免费 Android 应用：活动、实体、正在播放和主屏幕小组件。</li><li><a href="https://miyarahub.com/projector-pilot/">适用于 Epson 的 Projector Pilot</a> 通过 Wi-Fi 使用 ESC/VP21 和 PJLink 控制你的 Epson 投影仪：电源、画面、HDR、镜头记忆和梯形校正，支持 Android。</li></ul>
     </nav>
     <div class="flinks"><a href="/zh-hans/">首页</a><a href="/zh-hans/guide/">用户指南</a><a href="/zh-hans/guide/getting-started/">快速入门</a><a href="/zh-hans/compatible-nas/">兼容性</a><a href="/zh-hans/best-synology-nas-app/">为何换用</a><a href="/zh-hans/synology-app-for-iphone/">iPhone & iPad</a><a href="/zh-hans/synology-app-for-android/">Android</a><a href="/zh-hans/synology-app-for-mac-windows/">Mac & Windows</a><a href="/zh-hans/ds-finder-alternative/">对比 DS finder</a><a href="/zh-hans/help/">帮助</a><a href="/zh-hans/privacy/">隐私</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">报告问题</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">最新版本：Syno Manager <span class="release-version">3.9.1</span>，适用于<span class="release-os">Android、iOS、macOS 和 Windows</span>，售价<span class="release-price">$9.99</span>。</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC。Syno Manager 是一款独立应用，与 Synology Inc. 没有隶属、认可或赞助关系。Synology、DSM、DiskStation、RackStation、Hyper Backup、Active Backup、Surveillance Station 和 QuickConnect 均为 Synology Inc. 的商标。</p>
   </div>
 </footer>

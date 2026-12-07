@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology-gebruikers, taken &amp; UPS beheren - Syno Manager" />
 <meta name="twitter:description" content="Beheer Synology-gebruikers met beschermde systeemaccounts, voer geplande taken uit of schakel ze om, en lees UPS-lading en looptijd af op je telefoon." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Een onafhankelijke app voor het bewaken en beheren van een Synology NAS vanaf Android, iOS, macOS en Windows. Live systeem-, opslag- en netwerkmetingen, beheer van Docker en het Pakketcentrum, live beeld van Surveillance Station, Synology Photos en Drive, Hyper Backup en Active Backup, Download Station, Wake-on-LAN en een assistent op je apparaat. Niet gelieerd aan, goedgekeurd door of gesponsord door Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/control-panel/",
   "mainEntityOfPage": "https://synomanager.com/guide/control-panel/",
   "inLanguage": "nl",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Kan ik DSM-gebruikers toevoegen of bewerken vanuit de app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Voeg een gebruiker toe, bewerk de gegevens, wijzig een wachtwoord of verwijder een account. Systeemaccounts - admin, guest en de serviceaccounts die DSM aanmaakt - worden herkend en zijn beschermd tegen verwijdering, omdat het verwijderen van zo'n account de NAS kapotmaakt op een manier die lastig te herstellen is."
+        "text": "Ja. Voeg een gebruiker toe, bewerk de gegevens, wijzig een wachtwoord of verwijder een account. Systeemaccounts - admin, guest en de serviceaccounts die DSM aanmaakt - worden herkend en zijn beschermd tegen verwijdering."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Kan ik een geplande taak handmatig uitvoeren?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, voor taken die DSM laat starten - elk daarvan heeft een knop Nu uitvoeren. Je kunt ook elke taak in- of uitschakelen zonder DSM te openen."
+        "text": "Ja, voor taken die DSM laat starten. Je kunt ook elke taak in- of uitschakelen zonder DSM te openen."
       }
     },
     {
@@ -253,10 +256,18 @@
     },
     {
       "@type": "Question",
-      "name": "Kan ik wijzigen hoe lang de NAS wacht voordat hij op accu afsluit?",
+      "name": "Kan ik het beleid voor afsluiten op accu wijzigen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nee. De app meldt de UPS-status; het afsluitbeleid stel je in DSM in onder Hardware en stroom, waar de gevolgen van de instelling worden uitgelegd."
+        "text": "Nee. De app meldt de UPS-status; het beleid stel je in DSM in onder Hardware en stroom, waar de gevolgen worden uitgelegd."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Waarom ontbreekt de subweergave Stroom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Omdat er geen UPS is aangesloten, of UPS-ondersteuning in DSM is uitgeschakeld. De app verbergt schermen voor hardware die er niet is."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nl/">Home</a> &rsaquo; <a href="/nl/guide/">Gebruikershandleiding</a> &rsaquo; Configuratiescherm</div>
       <div class="eyebrow">Configuratiescherm</div>
       <h1>Accounts, schema's <span class="g">en stroom</span></h1>
-      <p>Vier subweergaven: <b>Gebruikers</b>, <b>Taken</b>, <b>Stroom</b> voor de UPS, en <b>Instellingen</b> - de eigen voorkeuren van de app, bereikbaar zonder het huidige tabblad te verlaten.</p>
+      <p>In Syno Manager omvat het tabblad Control Panel accounts, schema's en energie in vier subweergaven: <b>Users</b>, <b>Tasks</b>, <b>Power</b> voor de <a href="/nl/guide/glossary/#ups">UPS</a>, en <b>Settings</b> - de eigen voorkeuren van de app, bereikbaar zonder het tabblad te verlaten waar je in zit.</p>
     </div>
     <div class="hero-shot"><img alt="Taakplanner met geplande taken, schakelaars en Nu uitvoeren" src="/screenshots/tasks.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -300,7 +311,10 @@
       <li><a href="#tasks">Taakplanner</a></li>
       <li><a href="#ups">UPS</a></li>
       <li><a href="#settings">Instellingen</a></li>
+      <li><a href="#if-it-fails">Als het niet werkt</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>In de app:</b> <span class="path">More &rsaquo; Control Panel &rsaquo; Users</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Tasks</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Power</span>, <span class="path">More &rsaquo; Control Panel &rsaquo; Settings</span>. Tabbladen die niet in je onderste balk staan, vind je onder More.</div>
 
     <div class="section-head" id="users">
       <div class="eyebrow">Gebruikers</div>
@@ -311,7 +325,7 @@
         <p class="lead">Elk account op de NAS, met weergavenaam, beschrijving en e-mailadres als dat is ingesteld. Een chip <b>Verlopen</b> markeert accounts die DSM heeft uitgeschakeld.</p>
         <h3 style="margin-top:20px">Wat je kunt doen</h3>
         <ul class="plain">
-          <li><b>Een gebruiker toevoegen</b> met de gegevens waar DSM om vraagt.</li>
+          <li><b>Voeg een gebruiker toe</b> met de gegevens waar <a href="/nl/guide/glossary/#dsm">DSM</a> om vraagt.</li>
           <li><b>Een bestaand account bewerken.</b></li>
           <li><b>Een wachtwoord wijzigen.</b></li>
           <li><b>Een account verwijderen</b> dat je zelf hebt aangemaakt.</li>
@@ -333,7 +347,7 @@
     </div>
     <ul class="plain">
       <li><b>Een filter bovenaan</b> - <b>Alle</b>, <b>Actief</b> of <b>Inactief</b>. Kies Inactief om alleen de taken te zien die je handmatig uitvoert, of Actief om ze te verbergen.</li>
-      <li><b>De taaknaam en het type</b> - een Hyper Backup-taak, een zelfgemaakt script, een opruimactie van de prullenbak - elk gelabeld met het soort taak.</li>
+      <li><b>De taaknaam en het type</b> - een <a href="/nl/guide/glossary/#hyper-backup">Hyper Backup</a>-taak, een door de gebruiker gedefinieerd script, een prullenbakopruiming - elk gelabeld met wat voor soort ding het is.</li>
       <li><b>Wat hij echt doet.</b> Een scripttaak toont de opdracht die hij uitvoert; een back-uptaak toont zijn beschrijving.</li>
       <li><b>Volgende run</b>, als datum en tijd.</li>
       <li><b>Een schakelaar per taak</b> om hem in of uit te schakelen zonder DSM te openen.</li>
@@ -347,7 +361,7 @@
   <div class="wrap">
     <div class="section-head" id="ups">
       <div class="eyebrow">Aan/uit</div>
-      <h2>De UPS</h2>
+      <h2>Kan ik mijn Synology UPS vanaf mijn telefoon bewaken?</h2>
     </div>
     <div class="with-shot left">
       <img alt="UPS-status met model, lading, verbindingsmodus en geschatte looptijd" src="/screenshots/ups.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -364,7 +378,7 @@
             <tr><td>Ingeschakeld</td><td>Of UPS-ondersteuning in DSM überhaupt aan staat.</td></tr>
           </tbody>
         </table></div>
-        <div class="note"><b>De lading voedt de gezondheidsbadge.</b> Een UPS die ontlaadt verschijnt op het <a href="/nl/guide/home/#header">startscherm</a> zonder dat je dit tabblad opent - en daar gaat het om, want als je eraan denkt om te kijken, heb je misschien niet lang meer.</div>
+        <div class="note"><b>De lading staat ook op het beginscherm.</b> De UPS-kaart op het <a href="/nl/guide/home/">beginscherm</a> toont een UPS die zich ontlaadt zonder dat je dit tabblad opent - en dat is de bedoeling, want tegen de tijd dat je eraan denkt te kijken, heb je misschien niet lang meer.</div>
       </div>
     </div>
   </div>
@@ -375,7 +389,7 @@
     <div class="section-head" id="settings">
       <div class="eyebrow">Instellingen</div>
       <h2>De eigen voorkeuren van de app</h2>
-      <p class="lead">De vierde subweergave is Instellingen, hier ingebed zodat je het pollinginterval of de accentkleur kunt wijzigen zonder het tabblad te verlaten. Het is hetzelfde scherm dat het tandwielpictogram opent.</p>
+      <p class="lead">De vierde subweergave is Settings, hier ingebed zodat je het thema of de accentkleur kunt wijzigen zonder het tabblad te verlaten. Het is hetzelfde scherm dat het tandwielpictogram opent.</p>
     </div>
     <p style="margin-top:16px"><a class="btn ghost" href="/nl/guide/settings/">Elke instelling uitgelegd</a></p>
   </div>
@@ -383,7 +397,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Problemen oplossen</div>
+      <h2>Als het niet werkt</h2>
+    </div>
+    <ul>
+      <li>Een account kan niet worden verwijderd: admin, guest en de serviceaccounts die DSM voor zijn pakketten aanmaakt zijn met opzet beschermd.</li>
+      <li>Power ontbreekt: het verschijnt alleen als er een UPS op de NAS is aangesloten.</li>
+      <li>Er laadt helemaal niets: de app kan de NAS niet bereiken. Loop <a href="/nl/guide/cannot-connect/">De app kan geen verbinding maken met je NAS</a> door.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Veelgestelde vragen</div>
       <h2>Veelgestelde vragen over het Configuratiescherm</h2>
     </div>
@@ -403,6 +431,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Laatst bijgewerkt op <time datetime="2026-12-06">6 december 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -410,6 +440,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath voor HDFury</a> bedient VRRooM, VERTEX2, DIVA en andere HDFury HDMI-processors via je netwerk: EDID, HDR, Dolby Vision, CEC en eARC, op iPhone, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> bewaakt de UPS op je netwerk, van CyberPower, APC, Eaton of Tripp Lite: batterij, resterende looptijd, belasting en spanning live via SNMP of NUT, met een melding zodra hij op de batterij overschakelt.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro voor Denon en Marantz</a> is de afstandsbediening voor je AV-receiver: zones, geluidsmodi, Audyssey en HEOS, op iPhone, iPad, Android, Mac en Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote voor Unfolded Circle</a> is een gratis Android-app voor de Remote Two en Remote 3: activiteiten, entiteiten, nu afspelen en widgets voor het startscherm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot voor Epson</a> bedient je Epson-projector via wifi met ESC/VP21 en PJLink: aan en uit, beeld, HDR, lensgeheugen en keystone, op Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nl/">Home</a><a href="/nl/guide/">Gebruikershandleiding</a><a href="/nl/guide/getting-started/">Aan de slag</a><a href="/nl/compatible-nas/">Compatibiliteit</a><a href="/nl/best-synology-nas-app/">Waarom overstappen</a><a href="/nl/synology-app-for-iphone/">iPhone & iPad</a><a href="/nl/synology-app-for-android/">Android</a><a href="/nl/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nl/ds-finder-alternative/">vs DS finder</a><a href="/nl/help/">Help</a><a href="/nl/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-control-panel">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Bug melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Nieuwste versie: Syno Manager <span class="release-version">3.9.1</span> voor <span class="release-os">Android, iOS, macOS en Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is een onafhankelijke app en is niet verbonden aan, goedgekeurd door of gesponsord door Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station en QuickConnect zijn handelsmerken van Synology Inc.</p>
   </div>
 </footer>

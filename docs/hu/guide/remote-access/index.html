@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology NAS elérése távolról - Syno Manager" />
 <meta name="twitter:description" content="Érje el Synology-ját bárhonnan QuickConnecttel, saját tartománnyal vagy VPN-nel. Mi melyik úton működik, a fotókat és a kamerák élő nézetét is beleértve." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "hu",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Kell portot továbbítanom a NAS távoli használatához?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nem. A QuickConnect a Synology szolgáltatásán keresztül továbbítja a kapcsolatot router-beállítás nélkül, és a hálózatába vezető VPN is működik. Portátirányításra csak akkor van szükség, ha kifejezetten közvetlen útvonalat szeretne az internetről."
+        "text": "Nem. A QuickConnect router-beállítás nélkül továbbítja a kapcsolatot, és a VPN is működik. Portátirányításra csak akkor van szükség, ha kifejezetten közvetlen útvonalat szeretne az internetről."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Működnek a fotók és a kamerák élő nézete QuickConnecten keresztül?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Igen. A miniatűrök, a teljes képek, a kamerák élő nézete, valamint a File Station és a Drive letöltései mind az éppen aktív útvonalon haladnak, a QuickConnect továbbítón is. A továbbító lassabb, mint a saját hálózata, de működik."
+        "text": "Igen. A miniatűrök, a teljes képek, a kamerák élő nézete, valamint a File Station és a Drive letöltései mind az éppen aktív útvonalon haladnak, a továbbítón is. A kamerák élő nézetéhez be kell kapcsolni a DSM-portos alagút kapcsolót."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Hozzá kell adnom a NAS-t kétszer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jó megoldás. Egy bejegyzés helyi IP-címmel, amikor otthon van - gyors, közvetlen -, és egy QuickConnecttel, amikor úton van. Külön bejegyzések, külön elrendezéssel, és a váltás egy koppintás."
+        "text": "Jó minta - egy bejegyzés helyi IP-vel otthonra, egy QuickConnecttel távolra, egykoppintásos váltással."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "Biztonságos a QuickConnect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A kapcsolat végpontok között titkosított, ha HTTPS-t használ, és a Synology továbbítója átengedi a forgalmat, nem tárolja az adatait. A DSM hitelesítő adatai továbbra is érvényesek, és a kétlépcsős azonosítás is működik."
+        "text": "A kapcsolat végpontok között titkosított, ha HTTPS-t használ, és a továbbító átengedi a forgalmat, nem tárolja az adatait. A DSM hitelesítő adatai és a kétlépcsős azonosítás továbbra is érvényesek."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Miért nem működik a helyi IP-címes bejegyzésem mobiladaton?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mert egy 192.168.x.x típusú privát cím csak az Ön saját hálózatán létezik. Használja a QuickConnectes bejegyzést, egy tartományt, vagy előbb csatlakozzon a VPN-hez."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Beállítás",
+  "inLanguage": "hu",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "A DSM-ben: Vezérlőpult › Külső hozzáférés › QuickConnect. Kapcsolja be, és jegyezze fel a QuickConnect ID-t."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Az alkalmazásban: adjon hozzá egy NAS-t, és állítsa a Kapcsolat típusa mezőt QuickConnect értékre."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Adja meg az ID-t - ne gazdagépet és portot."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "A DSM hitelesítő adatait, és a 2FA-t, ha a fiók használja."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Mentés & csatlakozás."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Útvonal</th><th>Beállítás</th><th>Sebesség</th><th>Kitesz valamit?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Kapcsolja be a DSM-ben, és adja meg az ID-t. A routeren semmit.</td><td>Lassabb - a forgalom a Synology továbbítóján keresztül megy.</td><td class="yes">Semmit. Nincs nyitott port az Ön oldalán.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Engedélyezze a <a href="/hu/guide/glossary/#dsm">DSM</a>-ben, és adja meg az azonosítót. Az útválasztón semmit sem kell tenni.</td><td>Lassabb - a forgalom a Synology továbbítóján keresztül megy.</td><td class="yes">Semmit. Nincs nyitott port az Ön oldalán.</td></tr>
         <tr><td><b>Saját tartomány / DDNS</b></td><td>Egy, a címére mutató állomásnév, valamint egy portátirányítás a routeren.</td><td>Közvetlen, tehát olyan gyors, amilyet a feltöltési sebessége enged.</td><td class="no">Igen - a DSM-port elérhető az internetről.</td></tr>
-        <tr><td><b>VPN</b></td><td>VPN-szerver a routeren vagy a NAS-on, és kliens a telefonon.</td><td>Csatlakozás után közvetlen.</td><td class="yes">Csak a VPN-port. Minden más privát marad.</td></tr>
+        <tr><td><b>VPN</b></td><td><a href="/hu/guide/glossary/#vpn">VPN</a>-kiszolgáló az útválasztón vagy a NAS-on, és kliens a telefonon.</td><td>Csatlakozás után közvetlen.</td><td class="yes">Csak a VPN-port. Minden más privát marad.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Ha bizonytalan, használja a QuickConnectet.</b> Ez az az opció, amely nem igényel routerismeretet, és semmit sem nyit meg, és az alkalmazás minden funkciója működik vele.</div>
@@ -328,7 +375,7 @@
         <tr><td>Biztonsági mentések - állapot és Futtatás most</td><td class="yes">Bármelyik útvonalon működik.</td></tr>
         <tr><td>Másik eszköz felébresztése a NAS-on keresztül</td><td class="yes">Működik, amíg maga a NAS be van kapcsolva.</td></tr>
         <tr><td><b>Kamerák élő nézete</b></td><td>Kapcsolja be a <b>Kamera élő nézetének átvezetése a DSM-porton</b> opciót. Nélküle az élő nézethez RTSP kell a 554-es porton, amely kívülről általában nem érhető el. Lásd: <a href="/hu/guide/media/#streaming">hogyan kapcsolódik az élő nézet</a>.</td></tr>
-        <tr><td><b>Maga a NAS felébresztése, amíg ki van kapcsolva</b></td><td>VPN-re vagy router Wake-on-LAN átirányításra van szükség. A QuickConnect nem éri el a kikapcsolt NAS-t. Lásd: <a href="/hu/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Maga a NAS felébresztése, amíg ki van kapcsolva</b></td><td>VPN vagy útválasztón beállított <a href="/hu/guide/glossary/#wake-on-lan">Wake-on-LAN</a>-továbbítás kell hozzá. A <a href="/hu/guide/glossary/#quickconnect">QuickConnect</a> nem éri el a kikapcsolt NAS-t. Lásd: <a href="/hu/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Otthon</b> használja a közvetlent: nincs továbbító, teljes sebesség, azonnali miniatűrök.</li>
       <li><b>Úton</b> váltson a QuickConnectesre.</li>
-      <li><b>Külön elrendezést őriznek</b>, így a távoli bejegyzést leszűkítheti arra a néhány kártyára, amelyet ténylegesen néz mobiladaton.</li>
       <li><b>A váltás egy koppintás</b> az eszközlistából.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Állítsa az <a href="/hu/guide/settings/#launch">Indítási viselkedés</a> értékét <b>Legutóbb használt NAS</b> értékre, és az alkalmazás azt őrzi meg, amelyiken utoljára volt.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Kell portot továbbítanom a NAS távoli használatához?</summary><div class="body">Nem. A QuickConnect router-beállítás nélkül továbbítja a kapcsolatot, és a VPN is működik. Portátirányításra csak akkor van szükség, ha kifejezetten közvetlen útvonalat szeretne az internetről.</div></details>
     <details><summary>Működnek a fotók és a kamerák élő nézete QuickConnecten keresztül?</summary><div class="body">Igen. A miniatűrök, a teljes képek, a kamerák élő nézete, valamint a File Station és a Drive letöltései mind az éppen aktív útvonalon haladnak, a továbbítón is. A kamerák élő nézetéhez be kell kapcsolni a DSM-portos alagút kapcsolót.</div></details>
-    <details><summary>Hozzá kell adnom a NAS-t kétszer?</summary><div class="body">Jó megoldás - egy bejegyzés helyi IP-címmel otthonra, egy QuickConnecttel távolra, külön elrendezéssel és egykoppintásos váltással.</div></details>
+    <details><summary>Hozzá kell adnom a NAS-t kétszer?</summary><div class="body">Jó minta - egy bejegyzés helyi IP-vel otthonra, egy QuickConnecttel távolra, egykoppintásos váltással.</div></details>
     <details><summary>Biztonságos a QuickConnect?</summary><div class="body">A kapcsolat végpontok között titkosított, ha HTTPS-t használ, és a továbbító átengedi a forgalmat, nem tárolja az adatait. A DSM hitelesítő adatai és a kétlépcsős azonosítás továbbra is érvényesek.</div></details>
     <details><summary>Miért nem működik a helyi IP-címes bejegyzésem mobiladaton?</summary><div class="body">Mert egy 192.168.x.x típusú privát cím csak az Ön saját hálózatán létezik. Használja a QuickConnectes bejegyzést, egy tartományt, vagy előbb csatlakozzon a VPN-hez.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Beállítás sorrendben">Beállítás sorrendben, a 4. lépés az 5-ből: Otthonon kívül. <a href="/hu/guide/home/">&larr; Előző: az első irányítópult</a> &nbsp; <a href="/hu/guide/widgets/">Beállítás, következő: widgetek a kezdőképernyőn &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Utolsó frissítés: <time datetime="2026-12-06">2026. december 6.</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

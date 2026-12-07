@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology-nettverk, VPN og DDNS-overvåking - Syno Manager" />
 <meta name="twitter:description" content="Sanntidsgjennomstrømning per grensesnitt, aktive tilkoblinger og blokkerte IP-er, DSM-tjenester du kan slå av og på, VPN-profiler og DDNS med offentlig adresse." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "nb",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "Viser appen hvilke IP-adresser som er blokkert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Tilkoblinger-visningen viser regelen for automatisk blokkering - hvor mange mislykkede forsøk innenfor hvor lang tid - og listen over adresser som er blokkert akkurat nå, skjult bak et tall slik at hundre oppføringer ikke begraver resten av skjermen."
+        "text": "Ja. Tilkoblinger-visningen viser regelen for automatisk blokkering og listen over adresser som er blokkert akkurat nå, skjult bak et tall slik at hundre oppføringer ikke begraver resten av skjermen."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Kan jeg se om VPN-en min er tilkoblet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Appen viser VPN-klientprofilene NAS-en har, og lar deg be den koble til eller fra en av dem. Den påstår ikke hvilken som er oppe, fordi DSM-oppføringen den leser ikke har noe statusfelt. Å påstå noe annet ville vært å finne på en avlesning."
+        "text": "Appen viser VPN-klientprofilene NAS-en har, og lar deg be den koble til eller fra en av dem. Den påstår ikke hvilken som er oppe, fordi DSM-oppføringen den leser ikke har noe statusfelt. Nettverk-siden i DSM er stedet som vet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvorfor er den offentlige IP-en min en annen enn den et nettsted viser meg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fordi dette er adressen NAS-ens tilkobling har, lest via DSM. Hvis telefonen din bruker mobildata, har den en annen. Det er to forskjellige nettverk, og begge avlesningene er riktige."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/nb/">Hjem</a> &rsaquo; <a href="/nb/guide/">Brukerveiledning</a> &rsaquo; Nettverk</div>
       <div class="eyebrow">Nettverk</div>
       <h1>Hva som går <span class="g">inn og ut</span></h1>
-      <p>Fem visninger: <b>Nettverk</b> med trafikk i sanntid, <b>Tilkoblinger</b> med automatisk blokkering, <b>Tjenester</b> du kan slå av og på, <b>VPN</b>-profiler og <b>DDNS</b> med din offentlige adresse.</p>
+      <p>I Syno Manager viser fanen Network hva som går inn og ut av NAS-en din, i fem underfaner: <b>Network</b> for gjennomstrømning i sanntid, <b>Connections</b> med <a href="/nb/guide/glossary/#auto-block">auto-block</a>, <b>Services</b> du kan slå av og på, <b>VPN</b>-profiler og <b>DDNS</b> med din offentlige adresse.</p>
     </div>
     <div class="hero-shot"><img alt="Nettverksgjennomstrømning i sanntid per grensesnitt" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Tjenester</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; ekstern IP</a></li>
+      <li><a href="#if-it-fails">Hvis det ikke fungerer</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>I appen:</b> <span class="path">More &rsaquo; Network &rsaquo; Network</span>, <span class="path">More &rsaquo; Network &rsaquo; Connections</span>, <span class="path">More &rsaquo; Network &rsaquo; Services</span>, <span class="path">More &rsaquo; Network &rsaquo; VPN</span>, <span class="path">More &rsaquo; Network &rsaquo; DDNS</span>. Faner som ikke ligger i den nedre linjen, finner du under More.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Nettverk</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Vist</th><th>Betydning</th></tr></thead>
       <tbody>
-        <tr><td>Grensesnittnavn og hastighet</td><td>Navnet DSM bruker og den forhandlede hastigheten - <code>bond0 (20 Gbps)</code> for en samling med to porter, for eksempel.</td></tr>
+        <tr><td>Grensesnittnavn og hastighet</td><td>Navnet <a href="/nb/guide/glossary/#dsm">DSM</a> bruker og den forhandlede hastigheten - <code>bond0 (20 Gbps)</code> for en aggregering med to porter, for eksempel.</td></tr>
         <tr><td>Adresse</td><td>IP-adressen grensesnittet har akkurat nå.</td></tr>
         <tr><td>LIVE-indikator</td><td>Grønn mens tallene oppdateres.</td></tr>
         <tr><td>Nedlasting / Opplasting</td><td>Gjeldende gjennomstrømning, hver med et rullerende diagram under, slik at en kort topp kan skilles fra vedvarende trafikk.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Oppdater</b> leser på nytt det DSM har akkurat nå.</li>
           <li><b>Oppdater nå</b> ber NAS-en publisere adressen sin på nytt - det samme som DSMs egen knapp gjør.</li>
         </ul>
-        <div class="note"><b>Hver halvdel feiler for seg.</b> En DDNS-leverandør som er nede tar ikke med seg avlesningen av den offentlige IP-en, og en IP som ikke kan leses tømmer ikke status for vertsnavnet. To avlesninger, to dommer.</div>
+        <div class="note"><b>Hver halvdel feiler for seg.</b> En <a href="/nb/guide/glossary/#ddns">DDNS</a>-leverandør som er nede, tar ikke avlesingen av offentlig IP med seg, og en IP som ikke kan leses, blanker ikke vertsnavnstatusen. To avlesinger, to dommer.</div>
         <div class="note" style="margin-top:14px"><b>Den rapporterer det DSM lagrer, ikke en live-test.</b> Appen slår ikke opp vertsnavnet selv for å sjekke at det peker til deg. En leverandør som svarer på en forespørsel sier ingenting om hvorvidt oppføringen din er riktig, så appen videreformidler DSMs egen dom i stedet for å finne på en til.</div>
       </div>
       <img alt="DDNS og ekstern IP, med den offentlige adressen og vertsnavnet skjult" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Feilsøking</div>
+      <h2>Hvis det ikke fungerer</h2>
+    </div>
+    <ul>
+      <li>Et grensesnitt du venter har ikke noe kort: appen viser grensesnittene DSM rapporterer, så sjekk at det er slått på i DSM under Control Panel &rsaquo; Network.</li>
+      <li>En visning mangler: pakken er ikke installert, den ble installert etter at du koblet til (dra ned for å oppdatere), eller den er skjult i fanens &#8942;-meny &rsaquo; Customize views. Se <a href="/nb/help/#missing">Help</a>.</li>
+      <li>Ingenting lastes: appen når ikke NAS-en. Gå gjennom <a href="/nb/guide/cannot-connect/">Appen kan ikke koble til NAS-en din</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Vanlige spørsmål</div>
       <h2>Vanlige spørsmål om nettverk</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Sist oppdatert <time datetime="2026-12-06">6. desember 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

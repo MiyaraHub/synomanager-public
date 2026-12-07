@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Surveillance du réseau, VPN et DDNS Synology - Syno Manager" />
 <meta name="twitter:description" content="Débit en direct par interface, connexions actives et IP bloquées, services DSM activables, profils client VPN, et DDNS avec votre adresse publique." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Une application indépendante pour surveiller et gérer un NAS Synology depuis Android, iOS, macOS et Windows. Mesures système, stockage et réseau en direct, contrôle de Docker et du Centre de paquets, vue en direct de Surveillance Station, Synology Photos et Drive, Hyper Backup et Active Backup, Download Station, Wake-on-LAN et un assistant sur l'appareil. Non affiliée à Synology Inc., ni approuvée ou parrainée par elle.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/network/",
   "mainEntityOfPage": "https://synomanager.com/guide/network/",
   "inLanguage": "fr",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -248,7 +251,7 @@
       "name": "L'application indique-t-elle quelles adresses IP sont bloquées ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. La sous-vue Connexions affiche la politique de blocage automatique - combien de tentatives échouées en combien de temps - et la liste des adresses actuellement bloquées, repliée derrière un compteur pour qu'une centaine d'entrées n'envahisse pas le reste de l'écran."
+        "text": "Oui. La sous-vue Connexions affiche la politique de blocage automatique et la liste des adresses actuellement bloquées, repliée derrière un compteur pour qu'une centaine d'entrées n'envahisse pas le reste de l'écran."
       }
     },
     {
@@ -256,7 +259,15 @@
       "name": "Puis-je savoir si mon VPN est connecté ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "L'application liste les profils client VPN de votre NAS et vous permet de demander la connexion ou la déconnexion de l'un d'eux. Elle ne prétend pas savoir lequel est actif, car l'enregistrement DSM qu'elle lit ne contient aucun champ d'état. Affirmer le contraire reviendrait à inventer une valeur."
+        "text": "L'application liste les profils client VPN de votre NAS et vous permet de demander la connexion ou la déconnexion de l'un d'eux. Elle ne prétend pas savoir lequel est actif, car l'enregistrement DSM qu'elle lit ne contient aucun champ d'état. La page Réseau de DSM est l'endroit qui le sait."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi mon IP publique est-elle différente de celle qu'affiche un site web ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Parce qu'il s'agit de l'adresse de la connexion de votre NAS, lue via DSM. Si votre téléphone est en données mobiles, il en a une autre. Ce sont deux réseaux différents et les deux lectures sont correctes."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/fr/">Accueil</a> &rsaquo; <a href="/fr/guide/">Guide d'utilisation</a> &rsaquo; Réseau</div>
       <div class="eyebrow">Réseau</div>
       <h1>Ce qui <span class="g">entre et sort</span></h1>
-      <p>Cinq sous-vues : le débit <b>Réseau</b> en direct, les <b>Connexions</b> avec blocage automatique, les <b>Services</b> activables, les profils <b>VPN</b> et le <b>DDNS</b> avec votre adresse publique.</p>
+      <p>Dans Syno Manager, l'onglet Réseau montre ce qui entre et sort de votre NAS, en cinq sous-vues : le débit <b>Réseau</b> en direct, <b>Connexions</b> avec le <a href="/fr/guide/glossary/#auto-block">blocage automatique</a>, les <b>Services</b> que vous pouvez activer ou désactiver, les profils <b>VPN</b>, et <b>DDNS</b> avec votre adresse publique.</p>
     </div>
     <div class="hero-shot"><img alt="Débit réseau en direct par interface" src="/screenshots/network.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -301,7 +312,10 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#vpn">VPN</a></li>
       <li><a href="#ddns">DDNS &amp; IP externe</a></li>
+      <li><a href="#if-it-fails">En cas de problème</a></li>
     </ul></div>
+
+    <div class="note inapp" id="in-the-app"><b>Dans l'application :</b> <span class="path">Plus &rsaquo; Réseau &rsaquo; Réseau</span>, <span class="path">Plus &rsaquo; Réseau &rsaquo; Connexions</span>, <span class="path">Plus &rsaquo; Réseau &rsaquo; Services</span>, <span class="path">Plus &rsaquo; Réseau &rsaquo; VPN</span>, <span class="path">Plus &rsaquo; Réseau &rsaquo; DDNS</span>. Les onglets qui ne sont pas dans votre barre du bas se trouvent sous Plus.</div>
 
     <div class="section-head" id="throughput">
       <div class="eyebrow">Réseau</div>
@@ -311,7 +325,7 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Affiché</th><th>Signification</th></tr></thead>
       <tbody>
-        <tr><td>Nom et vitesse de l'interface</td><td>Le nom utilisé par DSM et sa vitesse négociée, par exemple <code>bond0 (20 Gbps)</code> pour un agrégat de deux ports.</td></tr>
+        <tr><td>Nom et vitesse de l'interface</td><td>Le nom qu'utilise <a href="/fr/guide/glossary/#dsm">DSM</a> et sa vitesse négociée - <code>bond0 (20 Gbps)</code> pour une agrégation de deux ports, par exemple.</td></tr>
         <tr><td>Adresse</td><td>L'IP actuellement attribuée à l'interface.</td></tr>
         <tr><td>Indicateur LIVE</td><td>Vert tant que les chiffres sont mis à jour.</td></tr>
         <tr><td>Téléchargement / Envoi</td><td>Le débit actuel, chacun avec un graphique défilant en dessous pour distinguer une pointe ponctuelle d'un trafic soutenu.</td></tr>
@@ -404,7 +418,7 @@
           <li><b>Actualiser</b> relit ce que DSM détient actuellement.</li>
           <li><b>Mettre à jour maintenant</b> demande au NAS de publier à nouveau son adresse, comme le fait le bouton de DSM.</li>
         </ul>
-        <div class="note"><b>Chaque moitié échoue indépendamment.</b> Un fournisseur DDNS hors service n'emporte pas la lecture de l'IP publique avec lui, et une IP illisible n'efface pas l'état du nom d'hôte. Deux lectures, deux verdicts.</div>
+        <div class="note"><b>Chaque moitié échoue indépendamment.</b> Un fournisseur <a href="/fr/guide/glossary/#ddns">DDNS</a> en panne n'emporte pas avec lui la lecture de l'IP publique, et une IP illisible n'efface pas l'état du nom d'hôte. Deux lectures, deux verdicts.</div>
         <div class="note" style="margin-top:14px"><b>Elle rapporte ce que DSM enregistre, pas un test en direct.</b> L'application ne résout pas elle-même votre nom d'hôte pour vérifier qu'il pointe vers vous. Un fournisseur qui répond à une requête ne dit rien sur l'exactitude de votre enregistrement : l'application relaie donc le verdict de DSM plutôt que d'en inventer un second.</div>
       </div>
       <img alt="DDNS et IP externe, avec l'adresse publique et le nom d'hôte masqués" src="/screenshots/network-ddns.webp" width="1324" height="2644" decoding="async" loading="lazy" />
@@ -415,7 +429,21 @@
 
 <section>
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" id="if-it-fails">
+      <div class="eyebrow">Dépannage</div>
+      <h2>En cas de problème</h2>
+    </div>
+    <ul>
+      <li>Une interface attendue n'a pas de carte : l'application affiche les interfaces signalées par DSM, vérifiez donc qu'elle est activée dans DSM sous Panneau de configuration &rsaquo; Réseau.</li>
+      <li>Une vue est absente : son paquet n'est pas installé, il a été installé après votre connexion (tirez vers le bas pour actualiser), ou elle est masquée dans le menu &#8942; de l'onglet &rsaquo; Personnaliser les vues. Voir <a href="/fr/help/#missing">Aide</a>.</li>
+      <li>Rien ne se charge : l'application ne parvient pas à joindre le NAS. Suivez <a href="/fr/guide/cannot-connect/">L'application ne parvient pas à se connecter à votre NAS</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head" id="faq">
       <div class="eyebrow">Questions fréquentes</div>
       <h2>FAQ réseau</h2>
     </div>
@@ -435,6 +463,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -442,6 +472,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath pour HDFury</a> pilote VRRooM, VERTEX2, DIVA et d'autres processeurs HDMI HDFury via votre réseau : EDID, HDR, Dolby Vision, CEC et eARC, sur iPhone, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> surveille l'onduleur de votre réseau, de CyberPower, APC, Eaton ou Tripp Lite : batterie, autonomie, charge et tension en direct via SNMP ou NUT, avec une alerte dès qu'il passe sur batterie.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro pour Denon et Marantz</a> est la télécommande de votre récepteur AV : zones, modes sonores, Audyssey et HEOS, sur iPhone, iPad, Android, Mac et Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote pour Unfolded Circle</a> est une application Android gratuite pour la Remote Two et la Remote 3 : activités, entités, lecture en cours et widgets d'écran d'accueil.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot pour Epson</a> pilote votre projecteur Epson en Wi-Fi avec ESC/VP21 et PJLink : alimentation, image, HDR, mémoire d'objectif et correction trapézoïdale, sur Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/fr/">Accueil</a><a href="/fr/guide/">Guide d'utilisation</a><a href="/fr/guide/getting-started/">Premiers pas</a><a href="/fr/compatible-nas/">Compatibilité</a><a href="/fr/best-synology-nas-app/">Pourquoi changer</a><a href="/fr/synology-app-for-iphone/">iPhone et iPad</a><a href="/fr/synology-app-for-android/">Android</a><a href="/fr/synology-app-for-mac-windows/">Mac et Windows</a><a href="/fr/ds-finder-alternative/">vs DS finder</a><a href="/fr/help/">Aide</a><a href="/fr/privacy/">Confidentialité</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-network">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Signaler un bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Dernière version : Syno Manager <span class="release-version">3.9.1</span> pour <span class="release-os">Android, iOS, macOS et Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager est une application indépendante, sans affiliation, approbation ni parrainage de Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station et QuickConnect sont des marques de Synology Inc.</p>
   </div>
 </footer>

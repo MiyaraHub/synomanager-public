@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Synology Storage, RAID & SMART Health - Syno Manager" />
 <meta name="twitter:description" content="Synology volumes and pools with RAID type and free space, per-drive SMART status and temperature, a Quick SMART Test, and safe eject for USB and eSATA." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "An independent app for monitoring and managing a Synology NAS from Android, iOS, macOS and Windows. Live system, storage and network readings, Docker and Package Center control, Surveillance Station live view, Synology Photos and Drive, Hyper Backup and Active Backup, Download Station, Wake-on-LAN and an on-device assistant. Not affiliated with, endorsed by, or sponsored by Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/storage/",
   "mainEntityOfPage": "https://synomanager.com/guide/storage/",
   "inLanguage": "en",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -240,7 +243,7 @@
       "name": "What temperature is too hot for a NAS drive?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The app colours a drive amber past 45 degrees C and red past 55 degrees C, and the system temperature amber past 50 and red past 60. Those thresholds also feed the health badge on the home screen, so a hot drive shows up there without you going looking."
+        "text": "The app colours a drive amber past 45\u00b0C and red past 55\u00b0C, and the system temperature amber past 50\u00b0C and red past 60\u00b0C. The home screen's health badge does not use these thresholds; it follows DSM's own drive and temperature warnings."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Can I safely eject a USB drive from the app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, from the External sub-view. The eject is confirmed by the drive actually leaving the device list, not by the request being accepted - so a drive that says it ejected really has. A drive that is formatting or initialising cannot be ejected."
+        "text": "Yes, from the External sub-view. The eject is confirmed by the drive actually leaving the device list, not by the request being accepted. A drive that is formatting or initialising cannot be ejected."
       }
     },
     {
@@ -257,6 +260,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. Creating, expanding and repairing volumes and pools are done in DSM's Storage Manager. The app reports what your storage is doing and lets you act on drives; it does not restructure your array from a phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a drive say Unknown for its vendor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the NAS did not report one. The app shows what it was told rather than inferring a manufacturer from the model string, which would be a guess presented as a fact."
       }
     }
   ]
@@ -287,7 +298,7 @@
       <div class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guide/">User Guide</a> &rsaquo; Storage</div>
       <div class="eyebrow">Storage</div>
       <h1>Every volume, <span class="g">every drive</span></h1>
-      <p>Three sub-views: <b>Volumes &amp; Pools</b> for capacity and RAID, <b>Disk Health</b> for SMART and temperature per drive, and <b>External</b> for anything plugged into the back.</p>
+      <p>In Syno Manager, the Storage tab shows every volume and every drive, in three sub-views: <b>Volumes &amp; Pools</b> for capacity and <a href="/guide/glossary/#raid">RAID</a>, <b>Disk Health</b> for <a href="/guide/glossary/#smart">SMART</a> and temperature per drive, and <b>External</b> for anything plugged into the back.</p>
     </div>
     <div class="hero-shot"><img alt="Storage volumes and drives in Syno Manager" src="../../screenshots/storage-volumes.webp" width="1324" height="2644" decoding="async" fetchpriority="high" /></div>
   </div>
@@ -312,11 +323,11 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Shown</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td>Volume name</td><td>As DSM names it - <code>VOLUME_1</code>, and so on.</td></tr>
-        <tr><td>RAID type</td><td>RAID 5, SHR, RAID 1, Basic - whatever the pool underneath actually is.</td></tr>
+        <tr><td>Volume name</td><td>As <a href="/guide/glossary/#dsm">DSM</a> names it - <code>VOLUME_1</code>, and so on.</td></tr>
+        <tr><td>RAID type</td><td>RAID 5, <a href="/guide/glossary/#shr">SHR</a>, RAID 1, Basic - whatever the pool underneath actually is.</td></tr>
         <tr><td>Status</td><td>The volume's own state: <b>normal</b>, degraded, crashed. A degraded array is the one thing on this screen worth acting on today.</td></tr>
         <tr><td>Drive count</td><td>How many physical drives the volume spans.</td></tr>
-        <tr><td>Usage bar</td><td>Green normally, amber past 80% and red past 90%. Those are the same thresholds the <a href="/guide/home/#header">health badge</a> uses.</td></tr>
+        <tr><td>Usage bar</td><td>Green normally, amber past 80% and red past 90%. Usage does not change the <a href="/guide/home/#header">health badge</a>; a volume's status does.</td></tr>
         <tr><td>Used / Total / Free</td><td>All three, because "70% full" and "13 TB free" answer different questions.</td></tr>
       </tbody>
     </table></div>
@@ -335,7 +346,7 @@
       <li><b>Model</b> - the drive's own model string.</li>
       <li><b>Vendor and type</b> - the manufacturer and whether it is an HDD or an SSD. A drive whose vendor the NAS could not identify is shown as <b>Unknown</b> rather than being guessed at.</li>
       <li><b>Temperature</b>, coloured against the thresholds below.</li>
-      <li><b>SMART verdict</b> - <b>SMART OK</b> when the drive's own self-assessment is healthy.</li>
+      <li><b>SMART verdict</b> - <b>SMART: normal</b> when the drive's own self-assessment is healthy, <b>SMART: abnormal</b> when it is not.</li>
     </ul>
   </div>
 </section>
@@ -344,7 +355,7 @@
   <div class="wrap">
     <div class="section-head" id="disk-health">
       <div class="eyebrow">Disk Health</div>
-      <h2>SMART, and a test you can start</h2>
+      <h2>How do I check Synology disk health from my phone?</h2>
     </div>
     <div class="with-shot">
       <div>
@@ -365,7 +376,7 @@
     <div class="section-head" id="thresholds">
       <div class="eyebrow">The numbers behind the colours</div>
       <h2>Thresholds</h2>
-      <p class="lead">Nothing here is a guess about your hardware - these are the points at which the app changes a colour and, where relevant, the home screen's health badge.</p>
+      <p class="lead">Nothing here is a guess about your hardware - these are the points at which the app changes a colour. The home screen's health badge does not use them.</p>
     </div>
     <div class="tscroll"><table class="t">
       <thead><tr><th>Reading</th><th>Amber at</th><th>Red at</th></tr></thead>
@@ -373,7 +384,7 @@
         <tr><td>Drive temperature</td><td>45&deg;C</td><td>55&deg;C</td></tr>
         <tr><td>System temperature</td><td>50&deg;C</td><td>60&deg;C</td></tr>
         <tr><td>Volume usage</td><td>80%</td><td>90%</td></tr>
-        <tr><td>UPS charge</td><td>below 50%</td><td>below 20%</td></tr>
+        <tr><td><a href="/guide/glossary/#ups">UPS</a> charge</td><td>below 50%</td><td>below 20%</td></tr>
       </tbody>
     </table></div>
     <div class="note">Switch between &deg;C and &deg;F in <a href="/guide/settings/#preferences">Settings &rsaquo; Temperature Unit</a>. Every temperature in the app follows it immediately, including the ones on the home screen and in the widgets.</div>
@@ -424,7 +435,7 @@
       <h2>Storage FAQ</h2>
     </div>
     <details open><summary>Can I see SMART status for each drive?</summary><div class="body">Yes. The Disk Health sub-view lists every drive with its model, whether it is an HDD or SSD, its capacity, its temperature and its SMART verdict. You can also start a Quick SMART Test on any drive from the phone.</div></details>
-    <details><summary>What temperature is too hot for a NAS drive?</summary><div class="body">The app colours a drive amber past 45&deg;C and red past 55&deg;C, and the system temperature amber past 50&deg;C and red past 60&deg;C. Those thresholds also feed the health badge on the home screen.</div></details>
+    <details><summary>What temperature is too hot for a NAS drive?</summary><div class="body">The app colours a drive amber past 45&deg;C and red past 55&deg;C, and the system temperature amber past 50&deg;C and red past 60&deg;C. The home screen's health badge does not use these thresholds; it follows DSM's own drive and temperature warnings.</div></details>
     <details><summary>Can I safely eject a USB drive from the app?</summary><div class="body">Yes, from the External sub-view. The eject is confirmed by the drive actually leaving the device list, not by the request being accepted. A drive that is formatting or initialising cannot be ejected.</div></details>
     <details><summary>Can I create or expand a volume from the app?</summary><div class="body">No. Creating, expanding and repairing volumes and pools are done in DSM's Storage Manager. The app reports what your storage is doing and lets you act on drives; it does not restructure your array from a phone.</div></details>
     <details><summary>Why does a drive say Unknown for its vendor?</summary><div class="body">Because the NAS did not report one. The app shows what it was told rather than inferring a manufacturer from the model string, which would be a guess presented as a fact.</div></details>
@@ -439,6 +450,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Last updated <time datetime="2026-12-06">December 6, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -446,6 +459,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> controls VRRooM, VERTEX2, DIVA and other HDFury HDMI processors over your network: EDID, HDR, Dolby Vision, CEC and eARC, on iPhone, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> monitors the UPS on your network, from CyberPower, APC, Eaton or Tripp Lite: battery, runtime, load and voltage live over SNMP or NUT, with an alert the moment it switches to battery.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon and Marantz</a> is the remote for your AV receiver: zones, sound modes, Audyssey and HEOS, on iPhone, iPad, Android, Mac and Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> is a free Android app for the Remote Two and Remote 3: activities, entities, now playing and home-screen widgets.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> controls your Epson projector over Wi-Fi with ESC/VP21 and PJLink: power, picture, HDR, lens memory and keystone, on Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/">Home</a><a href="/guide/">User Guide</a><a href="/guide/getting-started/">Getting started</a><a href="/compatible-nas/">Compatibility</a><a href="/best-synology-nas-app/">Why switch</a><a href="/synology-app-for-iphone/">iPhone & iPad</a><a href="/synology-app-for-android/">Android</a><a href="/synology-app-for-mac-windows/">Mac & Windows</a><a href="/ds-finder-alternative/">vs DS finder</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-storage">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Report a bug</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Latest release: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS and Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager is an independent app and is not affiliated with, endorsed by, or sponsored by Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station and QuickConnect are trademarks of Synology Inc.</p>
   </div>
 </footer>

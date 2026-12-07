@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-10-01" />
+<meta property="article:modified_time" content="2026-12-06" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Truy cập Synology NAS từ xa - Syno Manager" />
 <meta name="twitter:description" content="Truy cập Synology của bạn từ mọi nơi bằng QuickConnect, tên miền riêng hoặc VPN. Tính năng nào chạy được qua đường nào, gồm cả ảnh và xem trực tiếp camera." />
@@ -109,7 +109,9 @@
   "logo": "https://synomanager.com/assets/icon-512.png",
   "sameAs": [
     "https://miyarahub.com",
-    "https://github.com/MiyaraHub"
+    "https://github.com/MiyaraHub",
+    "https://apps.apple.com/us/developer/miyarahub-technologies-llc/id1883545892",
+    "https://play.google.com/store/apps/dev?id=5430508146048197775"
   ]
 }
 </script>
@@ -133,6 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
+  "softwareVersion": "3.9.1",
   "applicationCategory": "UtilitiesApplication",
   "description": "Một ứng dụng độc lập để giám sát và quản lý Synology NAS từ Android, iOS, macOS và Windows. Số liệu hệ thống, lưu trữ và mạng trực tiếp, điều khiển Docker và Package Center, xem trực tiếp Surveillance Station, Synology Photos và Drive, Hyper Backup và Active Backup, Download Station, Wake-on-LAN và một trợ lý chạy trên thiết bị. Không liên kết với, không được bảo trợ hay tài trợ bởi Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -207,7 +210,7 @@
   "url": "https://synomanager.com/guide/remote-access/",
   "mainEntityOfPage": "https://synomanager.com/guide/remote-access/",
   "inLanguage": "vi",
-  "dateModified": "2026-10-01",
+  "dateModified": "2026-12-06",
   "isPartOf": {
     "@id": "https://synomanager.com/#website"
   },
@@ -232,7 +235,7 @@
       "name": "Tôi có cần chuyển tiếp cổng để dùng NAS từ xa không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Không. QuickConnect chuyển tiếp kết nối qua dịch vụ của Synology mà không cần cấu hình router, và VPN vào mạng của bạn cũng dùng được. Chỉ cần chuyển tiếp cổng khi bạn muốn một đường trực tiếp từ internet."
+        "text": "Không. QuickConnect chuyển tiếp kết nối mà không cần cấu hình router, và VPN cũng dùng được. Chỉ cần chuyển tiếp cổng khi bạn muốn một đường trực tiếp từ internet."
       }
     },
     {
@@ -240,7 +243,7 @@
       "name": "Ảnh và xem trực tiếp camera có chạy qua QuickConnect không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Có. Ảnh thu nhỏ, ảnh đầy đủ, xem trực tiếp camera, và tải xuống từ File Station và Drive đều đi qua bất kỳ đường nào đang hoạt động, kể cả relay của QuickConnect. Relay chậm hơn mạng của riêng bạn, nhưng vẫn chạy."
+        "text": "Có. Ảnh thu nhỏ, ảnh đầy đủ, xem trực tiếp camera, và tải xuống từ File Station và Drive đều đi qua bất kỳ đường nào đang hoạt động, kể cả relay. Xem trực tiếp camera cần bật công tắc đường hầm qua cổng DSM."
       }
     },
     {
@@ -248,7 +251,7 @@
       "name": "Tôi có nên thêm NAS của mình hai lần không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Đó là cách làm hay. Một mục theo IP nội bộ khi bạn ở nhà - nhanh, trực tiếp - và một mục theo QuickConnect khi ở ngoài. Chúng là hai mục riêng với bố cục riêng và chuyển đổi chỉ cần một chạm."
+        "text": "Đó là một mô hình tốt - một mục bằng IP cục bộ cho khi ở nhà và một mục bằng QuickConnect cho khi ở xa, chuyển đổi chỉ bằng một lần chạm."
       }
     },
     {
@@ -256,8 +259,52 @@
       "name": "QuickConnect có an toàn không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kết nối được mã hóa đầu cuối khi bạn dùng HTTPS, và relay của Synology chỉ chuyển tiếp lưu lượng chứ không lưu dữ liệu của bạn. Thông tin đăng nhập DSM vẫn được áp dụng, và xác thực hai yếu tố vẫn hoạt động."
+        "text": "Kết nối được mã hóa đầu cuối khi bạn dùng HTTPS, và relay chỉ chuyển tiếp lưu lượng chứ không lưu dữ liệu của bạn. Thông tin đăng nhập DSM và xác thực hai yếu tố vẫn được áp dụng."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Vì sao mục IP nội bộ của tôi không chạy trên dữ liệu di động?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vì địa chỉ riêng như 192.168.x.x chỉ tồn tại trong mạng của chính bạn. Hãy dùng mục QuickConnect, một tên miền, hoặc kết nối VPN trước."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://synomanager.com/guide/remote-access/#howto-1",
+  "name": "Thiết lập",
+  "inLanguage": "vi",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Trong DSM: Control Panel › External Access › QuickConnect. Bật nó lên và ghi lại QuickConnect ID."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Trong ứng dụng: thêm một NAS và chuyển Connection Type sang QuickConnect."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Nhập ID - không phải máy chủ và cổng."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Thông tin đăng nhập DSM của bạn, và 2FA nếu tài khoản có dùng."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Save & Connect."
     }
   ]
 }
@@ -302,9 +349,9 @@
     <div class="tscroll"><table class="t">
       <thead><tr><th>Đường đi</th><th>Thiết lập</th><th>Tốc độ</th><th>Có mở ra thứ gì không?</th></tr></thead>
       <tbody>
-        <tr><td><b>QuickConnect</b></td><td>Bật trong DSM và nhập ID. Không cần đụng đến router.</td><td>Chậm hơn - lưu lượng đi qua relay của Synology.</td><td class="yes">Không gì cả. Không có cổng nào được mở ở phía bạn.</td></tr>
+        <tr><td><b>QuickConnect</b></td><td>Bật nó trong <a href="/vi/guide/glossary/#dsm">DSM</a> và nhập ID. Không cần làm gì trên router.</td><td>Chậm hơn - lưu lượng đi qua relay của Synology.</td><td class="yes">Không gì cả. Không có cổng nào được mở ở phía bạn.</td></tr>
         <tr><td><b>Tên miền riêng / DDNS</b></td><td>Một tên miền trỏ tới địa chỉ của bạn, cộng với chuyển tiếp cổng trên router.</td><td>Trực tiếp, nên nhanh bằng tốc độ tải lên của bạn cho phép.</td><td class="no">Có - cổng DSM có thể truy cập được từ internet.</td></tr>
-        <tr><td><b>VPN</b></td><td>Một máy chủ VPN trên router hoặc NAS, và một ứng dụng client trên điện thoại.</td><td>Trực tiếp sau khi đã kết nối.</td><td class="yes">Chỉ cổng VPN. Mọi thứ khác vẫn riêng tư.</td></tr>
+        <tr><td><b>VPN</b></td><td>Một máy chủ <a href="/vi/guide/glossary/#vpn">VPN</a> trên router hoặc NAS của bạn, và một ứng dụng khách trên điện thoại.</td><td>Trực tiếp sau khi đã kết nối.</td><td class="yes">Chỉ cổng VPN. Mọi thứ khác vẫn riêng tư.</td></tr>
       </tbody>
     </table></div>
     <div class="note"><b>Nếu chưa chắc, hãy dùng QuickConnect.</b> Đây là lựa chọn không đòi hỏi hiểu biết về router và không mở gì cả, và mọi tính năng trong ứng dụng đều chạy được qua nó.</div>
@@ -328,7 +375,7 @@
         <tr><td>Sao lưu - trạng thái và Run Now</td><td class="yes">Chạy trên mọi đường đi.</td></tr>
         <tr><td>Đánh thức thiết bị khác thông qua NAS</td><td class="yes">Chạy được, miễn là chính NAS đang bật.</td></tr>
         <tr><td><b>Xem trực tiếp camera</b></td><td>Bật <b>Tunnel camera live view through DSM port</b>. Nếu không, xem trực tiếp cần RTSP trên cổng 554, thường không truy cập được từ bên ngoài. Xem <a href="/vi/guide/media/#streaming">cách xem trực tiếp kết nối</a>.</td></tr>
-        <tr><td><b>Đánh thức chính NAS khi nó đang tắt</b></td><td>Cần VPN hoặc chuyển tiếp Wake-on-LAN trên router. QuickConnect không thể kết nối tới NAS đang tắt. Xem <a href="/vi/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
+        <tr><td><b>Đánh thức chính NAS khi nó đang tắt</b></td><td>Cần VPN hoặc chuyển tiếp <a href="/vi/guide/glossary/#wake-on-lan">Wake-on-LAN</a> trên router. <a href="/vi/guide/glossary/#quickconnect">QuickConnect</a> không thể tới một NAS đang tắt. Xem <a href="/vi/guide/wake-on-lan/">Wake-on-LAN</a>.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -361,7 +408,6 @@
     <ul class="plain">
       <li><b>Ở nhà</b>, dùng mục trực tiếp: không relay, tốc độ tối đa, ảnh thu nhỏ hiện tức thì.</li>
       <li><b>Khi ra ngoài</b>, chuyển sang mục QuickConnect.</li>
-      <li><b>Chúng giữ bố cục riêng</b>, nên bạn có thể rút gọn mục khi ở xa chỉ còn vài thẻ bạn thực sự xem trên dữ liệu di động.</li>
       <li><b>Chuyển đổi chỉ một chạm</b> từ danh sách thiết bị.</li>
     </ul>
     <p style="color:var(--steel);margin-top:16px">Đặt <a href="/vi/guide/settings/#launch">Launch Behavior</a> thành <b>Last NAS I used</b> và ứng dụng sẽ giữ lại NAS nào bạn đang dùng.</p>
@@ -376,9 +422,15 @@
     </div>
     <details open><summary>Tôi có cần chuyển tiếp cổng để dùng NAS từ xa không?</summary><div class="body">Không. QuickConnect chuyển tiếp kết nối mà không cần cấu hình router, và VPN cũng dùng được. Chỉ cần chuyển tiếp cổng khi bạn muốn một đường trực tiếp từ internet.</div></details>
     <details><summary>Ảnh và xem trực tiếp camera có chạy qua QuickConnect không?</summary><div class="body">Có. Ảnh thu nhỏ, ảnh đầy đủ, xem trực tiếp camera, và tải xuống từ File Station và Drive đều đi qua bất kỳ đường nào đang hoạt động, kể cả relay. Xem trực tiếp camera cần bật công tắc đường hầm qua cổng DSM.</div></details>
-    <details><summary>Tôi có nên thêm NAS của mình hai lần không?</summary><div class="body">Đó là cách làm hay - một mục theo IP nội bộ cho khi ở nhà và một mục theo QuickConnect cho khi ở ngoài, với bố cục riêng và chuyển đổi chỉ một chạm.</div></details>
+    <details><summary>Tôi có nên thêm NAS của mình hai lần không?</summary><div class="body">Đó là một mô hình tốt - một mục bằng IP cục bộ cho khi ở nhà và một mục bằng QuickConnect cho khi ở xa, chuyển đổi chỉ bằng một lần chạm.</div></details>
     <details><summary>QuickConnect có an toàn không?</summary><div class="body">Kết nối được mã hóa đầu cuối khi bạn dùng HTTPS, và relay chỉ chuyển tiếp lưu lượng chứ không lưu dữ liệu của bạn. Thông tin đăng nhập DSM và xác thực hai yếu tố vẫn được áp dụng.</div></details>
     <details><summary>Vì sao mục IP nội bộ của tôi không chạy trên dữ liệu di động?</summary><div class="body">Vì địa chỉ riêng như 192.168.x.x chỉ tồn tại trong mạng của chính bạn. Hãy dùng mục QuickConnect, một tên miền, hoặc kết nối VPN trước.</div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="note setup-path" id="set-up-in-order" aria-label="Thiết lập theo thứ tự">Thiết lập theo thứ tự, bước 4 trên 5: Khi ở xa nhà. <a href="/vi/guide/home/">&larr; Trước: bảng điều khiển đầu tiên của bạn</a> &nbsp; <a href="/vi/guide/widgets/">Thiết lập tiếp theo: widget trên màn hình chính &rarr;</a></nav>
   </div>
 </section>
 
@@ -390,6 +442,8 @@
   </div>
 </section>
 
+<section class="updated"><div class="wrap"><p class="capt">Cập nhật lần cuối <time datetime="2026-12-06">6 tháng 12, 2026</time></p></div></section>
+
 <footer>
   <div class="wrap">
     <nav class="more" aria-labelledby="more-h">
@@ -397,6 +451,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath cho HDFury</a> điều khiển VRRooM, VERTEX2, DIVA và các bộ xử lý HDMI HDFury khác qua mạng của bạn: EDID, HDR, Dolby Vision, CEC và eARC, trên iPhone, Android, Mac và Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> giám sát UPS trên mạng của bạn, từ CyberPower, APC, Eaton hoặc Tripp Lite: pin, thời gian chạy, tải và điện áp trực tiếp qua SNMP hoặc NUT, kèm cảnh báo ngay khi UPS chuyển sang dùng pin.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro cho Denon và Marantz</a> là điều khiển từ xa cho đầu thu AV của bạn: vùng, chế độ âm thanh, Audyssey và HEOS, trên iPhone, iPad, Android, Mac và Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote cho Unfolded Circle</a> là ứng dụng Android miễn phí cho Remote Two và Remote 3: hoạt động, thực thể, đang phát và tiện ích màn hình chính.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot cho Epson</a> điều khiển máy chiếu Epson của bạn qua Wi-Fi bằng ESC/VP21 và PJLink: nguồn, hình ảnh, HDR, bộ nhớ ống kính và chỉnh keystone, trên Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/vi/">Trang chủ</a><a href="/vi/guide/">Hướng dẫn sử dụng</a><a href="/vi/guide/getting-started/">Bắt đầu</a><a href="/vi/compatible-nas/">Tương thích</a><a href="/vi/best-synology-nas-app/">Vì sao nên chuyển</a><a href="/vi/synology-app-for-iphone/">iPhone & iPad</a><a href="/vi/synology-app-for-android/">Android</a><a href="/vi/synology-app-for-mac-windows/">Mac & Windows</a><a href="/vi/ds-finder-alternative/">So với DS finder</a><a href="/vi/help/">Trợ giúp</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dguide-remote-access">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Báo lỗi</a><a href="https://miyarahub.com">MiyaraHub</a></div>
+    <p class="legal release">Bản phát hành mới nhất: Syno Manager <span class="release-version">3.9.1</span> cho <span class="release-os">Android, iOS, macOS và Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager là ứng dụng độc lập, không liên kết, không được bảo trợ hay xác nhận bởi Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station và QuickConnect là các nhãn hiệu của Synology Inc.</p>
   </div>
 </footer>

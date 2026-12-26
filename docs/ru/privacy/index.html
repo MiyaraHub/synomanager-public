@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-26" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Конфиденциальность - что отправляет Syno Manager" />
 <meta name="twitter:description" content="Данные вашего NAS остаются вашими. Отчёты о сбоях включены по умолчанию, аналитика только с вашего согласия." />
@@ -135,7 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
-  "softwareVersion": "3.9.1",
+  "softwareVersion": "3.10.0",
   "applicationCategory": "UtilitiesApplication",
   "description": "Независимое приложение для мониторинга Synology NAS и управления им на Android, iOS, macOS и Windows. Показания системы, хранилища и сети в реальном времени, управление Docker и Центром пакетов, просмотр Surveillance Station в реальном времени, Synology Photos и Drive, Hyper Backup и Active Backup, Download Station, Wake-on-LAN и ассистент на устройстве. Не связано с Synology Inc., не одобрено и не спонсируется ею.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -220,7 +220,7 @@
       "name": "Где хранятся учётные данные моего NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "В защищенном хранилище платформы - Keychain на iOS, хранилище на базе Keystore на Android - никогда открытым текстом и явно исключены из облачного резервного копирования Android и переноса на новое устройство. На iPhone и iPad зашифрованная резервная копия устройства их включает."
+        "text": "В защищённом хранилище платформы - Keychain в iOS, хранилище на базе Keystore в Android - никогда в открытом виде, и явно исключены из облачного резервного копирования и переноса данных между устройствами Android. На iPhone и iPad они остаются на этом устройстве и никогда не попадают в резервную копию устройства, поэтому восстановленный телефон снова запрашивает каждый пароль."
       }
     },
     {
@@ -318,7 +318,8 @@
     </div>
     <ul class="plain">
       <li><b>Защищённое хранилище платформы.</b> Keychain на iOS и macOS, зашифрованное хранилище на основе Keystore на Android. Никогда не открытым текстом и никогда не в обычном файле настроек.</li>
-      <li><b>Исключены из резервных копий устройств Android.</b> Приложение явно исключает файлы своего защищенного хранилища из облачного резервного копирования Android <em>и</em> переноса на новое устройство, поэтому восстановление или перенос телефона Android не переносит пароли вашего NAS. Вы вводите их заново один раз. На iPhone и iPad связка ключей сохраняет их в зашифрованной резервной копии устройства, поэтому восстановленный или перенесенный iPhone их сохраняет.</li>
+      <li><b>Исключены из резервных копий устройств Android.</b> Приложение явно исключает файлы своего защищённого хранилища из облачного резервного копирования <em>и</em> переноса данных между устройствами Android, поэтому при восстановлении или переносе телефона Android пароли NAS не переносятся. Вы вводите их заново один раз.</li>
+      <li><b>Остаются на этом устройстве на iPhone и iPad.</b> Приложение хранит пароли NAS в Keychain на уровне «this device only», поэтому они никогда не попадают в резервную копию устройства в iTunes, Finder или iCloud. Восстановленный или перенесённый iPhone или iPad сохраняет ваш список NAS и снова запрашивает каждый пароль.</li>
       <li><b>Исключены из экспорта настроек приложения.</b> Файл <a href="/ru/guide/backup-restore/">«Резервное копирование &amp; восстановление»</a> намеренно не содержит подключений, паролей и сеансов: переносимый файл с паролями NAS - это переносимый файл с паролями NAS.</li>
       <li><b>Очищаются, если нечитаемы.</b> Если сохранённые учётные данные невозможно расшифровать - а это бывает после восстановления на новом оборудовании, - приложение удаляет их и просит войти, а не пытается повторно использовать то, что не может прочитать.</li>
     </ul>
@@ -404,7 +405,7 @@
     </div>
     <details open><summary>Отправляет ли Syno Manager данные моего NAS куда-либо?</summary><div class="body">Нет. Ваш телефон подключается к NAS напрямую. На этом пути нет сервера MiyaraHub, поэтому ваши файлы, фото, видео с камер, журналы, показатели использования и конфигурация не доходят ни до нас, ни до кого-либо ещё.</div></details>
     <details><summary>Покидает ли что-нибудь мой телефон вообще?</summary><div class="body">Данные вашего NAS - нет, но кое-что отправляется. На Android и iOS отчеты о сбоях отправляются в Firebase Crashlytics: они включены по умолчанию, адреса и имена хостов в ошибках приложения маскируются, а переключатель находится в Settings &rsaquo; About &rsaquo; Legal. Аналитика использования отправляется в Firebase Analytics только если вы ее разрешите, и изменить это можно там же. Вход через QuickConnect просит серверы Synology найти ваш NAS, а проверка обновлений DSM отправляет в Synology только модель вашего NAS. Приложения для macOS и Windows никогда не запускают Firebase.</div></details>
-    <details><summary>Где хранятся учётные данные моего NAS?</summary><div class="body">В защищенном хранилище платформы - Keychain на iOS, хранилище на базе Keystore на Android - никогда открытым текстом и явно исключены из облачного резервного копирования Android и переноса на новое устройство. На iPhone и iPad зашифрованная резервная копия устройства их включает.</div></details>
+    <details><summary>Где хранятся учётные данные моего NAS?</summary><div class="body">В защищённом хранилище платформы - Keychain в iOS, хранилище на базе Keystore в Android - никогда в открытом виде, и явно исключены из облачного резервного копирования и переноса данных между устройствами Android. На iPhone и iPad они остаются на этом устройстве и никогда не попадают в резервную копию устройства, поэтому восстановленный телефон снова запрашивает каждый пароль.</div></details>
     <details><summary>Отправляет ли ассистент мои вопросы на сервер?</summary><div class="body">Нет. Он запускает модель, уже находящуюся на вашем устройстве, и работает при выключенной сети. Тест в наборе тестов приложения падает, если в коде ассистента указана облачная конечная точка Gemini, Vertex AI или OpenAI либо жестко прописанный ключ API.</div></details>
     <details><summary>Есть ли реклама или трекеры?</summary><div class="body">В приложении нет рекламы, подписок и покупок внутри приложения. Аналитика использования выключена, пока вы ее не разрешите, а приложение для Android удаляет разрешения на рекламный идентификатор.</div></details>
   </div>
@@ -425,7 +426,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath для HDFury</a> управляет VRRooM, VERTEX2, DIVA и другими HDMI-процессорами HDFury по вашей сети: EDID, HDR, Dolby Vision, CEC и eARC, на iPhone, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> следит за ИБП в вашей сети от CyberPower, APC, Eaton или Tripp Lite: заряд батареи, время автономной работы, нагрузка и напряжение в реальном времени по SNMP или NUT, с оповещением в момент перехода на батарею.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro для Denon и Marantz</a> - это пульт для вашего AV-ресивера: зоны, звуковые режимы, Audyssey и HEOS, на iPhone, iPad, Android, Mac и Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote для Unfolded Circle</a> - бесплатное приложение для Android для Remote Two и Remote 3: сценарии, сущности, текущее воспроизведение и виджеты главного экрана.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot для Epson</a> управляет вашим проектором Epson по Wi-Fi через ESC/VP21 и PJLink: питание, изображение, HDR, память объектива и трапецеидальная коррекция, на Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/ru/">Главная</a><a href="/ru/guide/">Руководство</a><a href="/ru/guide/getting-started/">Начало работы</a><a href="/ru/compatible-nas/">Совместимость</a><a href="/ru/best-synology-nas-app/">Почему стоит перейти</a><a href="/ru/synology-app-for-iphone/">iPhone и iPad</a><a href="/ru/synology-app-for-android/">Android</a><a href="/ru/synology-app-for-mac-windows/">Mac и Windows</a><a href="/ru/ds-finder-alternative/">vs DS finder</a><a href="/ru/help/">Помощь</a><a href="/ru/apps/">Наши приложения</a><a href="/ru/privacy/">Конфиденциальность</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager-for-synology-nas/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Сообщить об ошибке</a><a href="https://miyarahub.com">MiyaraHub</a></div>
-    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.9.1</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
+    <p class="legal release">Последний релиз: Syno Manager <span class="release-version">3.10.0</span> для <span class="release-os">Android, iOS, macOS и Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager - независимое приложение, не связанное с Synology Inc., не одобренное и не спонсируемое ею. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station и QuickConnect являются товарными знаками Synology Inc.</p>
   </div>
 </footer>

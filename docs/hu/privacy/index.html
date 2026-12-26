@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-26" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Adatvédelem - Mit küld a Syno Manager" />
 <meta name="twitter:description" content="A NAS-adataid a tieid maradnak. Az összeomlási jelentések alapból be vannak kapcsolva, az analitika csak beleegyezéssel." />
@@ -135,7 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
-  "softwareVersion": "3.9.1",
+  "softwareVersion": "3.10.0",
   "applicationCategory": "UtilitiesApplication",
   "description": "Független alkalmazás Synology NAS felügyeletére és kezelésére Androidról, iOS-ről, macOS-ről és Windowsról. Élő rendszer-, tárhely- és hálózati leolvasások, Docker- és Csomagközpont-vezérlés, Surveillance Station élő nézet, Synology Photos és Drive, Hyper Backup és Active Backup, Download Station, Wake-on-LAN és eszközön futó asszisztens. A Synology Inc.-hez nem kapcsolódik, azt nem támogatja és nem szponzorálja.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -220,7 +220,7 @@
       "name": "Hol tárolódnak a NAS hitelesítő adataim?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A platform biztonságos tárolójában - iOS rendszeren a Kulcstartóban, Androidon a Keystore-ra épülő tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőmentéséből és eszközátviteléből. iPhone-on és iPaden a titkosított eszközmentés tartalmazza őket."
+        "text": "A platform biztonságos tárolójában - iOS-en a Keychainben, Androidon a Keystore-alapú tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőmentéséből és az eszközátvitelből. iPhone-on és iPaden ezen az eszközön maradnak, és soha nem kerülnek bele az eszközmentésbe, ezért a visszaállított telefon minden jelszót újra bekér."
       }
     },
     {
@@ -318,7 +318,8 @@
     </div>
     <ul class="plain">
       <li><b>A platform biztonságos tárolója.</b> A Keychain iOS-en és macOS-en; a Keystore által védett titkosított tároló Androidon. Soha nem egyszerű szövegként, és soha nem egy hétköznapi beállításfájlban.</li>
-      <li><b>Kizárva az Android eszközmentéseiből.</b> Az alkalmazás kifejezetten kizárja a biztonságos tárolójának fájljait az Android felhőmentéséből <em>és</em> eszközátviteléből, ezért egy Android-telefon visszaállítása vagy átköltöztetése nem viszi magával a NAS jelszavait. Egyszer újra meg kell adnia őket. iPhone-on és iPaden a kulcstartó megőrzi őket a titkosított eszközmentésben, így a visszaállított vagy átköltöztetett iPhone megtartja őket.</li>
+      <li><b>Kizárva az Android eszközmentéseiből.</b> Az alkalmazás a biztonságos tárolójának fájljait kifejezetten kizárja az Android felhőmentéséből <em>és</em> az eszközátvitelből, így egy Android telefon visszaállítása vagy átköltöztetése nem viszi magával a NAS-jelszavait. Egyszer újra meg kell adnia őket.</li>
+      <li><b>iPhone-on és iPaden ezen az eszközön maradnak.</b> Az alkalmazás a NAS-jelszavakat a Keychainben a "csak ez az eszköz" szinten tárolja, így soha nem kerülnek bele iTunes-, Finder- vagy iCloud-eszközmentésbe. A visszaállított vagy átköltöztetett iPhone vagy iPad megőrzi a NAS-listáját, és minden jelszót újra bekér.</li>
       <li><b>Kizárva az alkalmazás saját beállítás-exportjából.</b> A <a href="/hu/guide/backup-restore/">Mentés &amp; visszaállítás</a> fájl szándékosan nem tartalmaz kapcsolatokat, jelszavakat vagy munkameneteket - egy hordozható fájl NAS-jelszavakkal egy hordozható fájl NAS-jelszavakkal.</li>
       <li><b>Törlődik, ha olvashatatlan.</b> Ha a tárolt hitelesítő adatok nem fejthetők vissza - ami új hardverre való visszaállítás után megtörténhet -, az alkalmazás törli őket, és bejelentkezést kér, ahelyett hogy olyannal próbálkozna újra, amit nem tud elolvasni.</li>
     </ul>
@@ -404,7 +405,7 @@
     </div>
     <details open><summary>Küld a Syno Manager valahová NAS-adatokat?</summary><div class="body">Nem. A telefonja közvetlenül csatlakozik a NAS-hoz. Ebben az útvonalban nincs MiyaraHub-szerver, így a fájljai, fotói, kamerafelvételei, naplói, használati adatai és konfigurációja sosem jut el hozzánk vagy bárki máshoz.</div></details>
     <details><summary>Elhagy egyáltalán bármi a telefonomat?</summary><div class="body">A NAS adatai nem, de van néhány dolog, ami igen. Androidon és iOS-en az összeomlási jelentések a Firebase Crashlyticsbe kerülnek: alapértelmezés szerint bekapcsolva, az alkalmazáshibákban szereplő címek és állomásnevek elfedésével, és a Beállítások &rsaquo; Névjegy &rsaquo; Jogi információk menüpontban egy kapcsolóval kikapcsolhatók. A használati analitika csak hozzájárulással kerül a Firebase Analyticsbe, és ezt ugyanott megváltoztathatja. A QuickConnect használatával történő bejelentkezés során a Synology kiszolgálói megkeresik a NAS-t, a DSM-frissítések ellenőrzése pedig kizárólag a NAS modelljét küldi el a Synologynak. A macOS és a Windows alkalmazás soha nem indítja el a Firebase-t.</div></details>
-    <details><summary>Hol tárolódnak a NAS hitelesítő adataim?</summary><div class="body">A platform biztonságos tárolójában - iOS rendszeren a Kulcstartóban, Androidon a Keystore-ra épülő tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőmentéséből és eszközátviteléből. iPhone-on és iPaden a titkosított eszközmentés tartalmazza őket.</div></details>
+    <details><summary>Hol tárolódnak a NAS hitelesítő adataim?</summary><div class="body">A platform biztonságos tárolójában - iOS-en a Keychainben, Androidon a Keystore-alapú tárolóban - soha nem egyszerű szövegként, és kifejezetten kizárva az Android felhőmentéséből és az eszközátvitelből. iPhone-on és iPaden ezen az eszközön maradnak, és soha nem kerülnek bele az eszközmentésbe, ezért a visszaállított telefon minden jelszót újra bekér.</div></details>
     <details><summary>Elküldi az asszisztens a kérdéseimet egy szervernek?</summary><div class="body">Nem. Az eszközön már meglévő modellt futtat, és hálózat nélkül is működik. Az alkalmazás tesztcsomagjának egyik tesztje elbukik, ha az asszisztens kódja Gemini, Vertex AI vagy OpenAI felhővégpontot, illetve beégetett API-kulcsot nevez meg.</div></details>
     <details><summary>Vannak hirdetések vagy nyomkövetők?</summary><div class="body">Az alkalmazásban nincsenek hirdetések, előfizetések és alkalmazáson belüli vásárlások. A használati analitika ki van kapcsolva, amíg nem járul hozzá, és az Android alkalmazás eltávolítja a hirdetési azonosító engedélyeit.</div></details>
   </div>
@@ -425,7 +426,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath HDFuryhoz</a> vezérli a VRRooM, VERTEX2, DIVA és más HDFury HDMI-processzorokat a hálózatodon keresztül: EDID, HDR, Dolby Vision, CEC és eARC, iPhone-on, Androidon, Macen és Windowson.</li><li>Az <a href="https://miyarahub.com/upsight/">UPSight</a> a hálózaton lévő szünetmentes tápegységet (CyberPower, APC, Eaton vagy Tripp Lite) figyeli: akku, hátralévő üzemidő, terhelés és feszültség élőben, SNMP-n vagy NUT-on keresztül, és azonnal riaszt, amint akkumulátoros üzemre vált.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro Denonhoz és Marantzhoz</a> az AV-receivered távirányítója: zónák, hangmódok, Audyssey és HEOS, iPhone-on, iPaden, Androidon, Macen és Windowson.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote Unfolded Circle-höz</a> ingyenes Android-alkalmazás a Remote Two és a Remote 3 készülékhez: tevékenységek, entitások, most játszott és kezdőképernyő-widgetek.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot Epsonhoz</a> Wi-Fin keresztül vezérli az Epson projektorodat ESC/VP21 és PJLink segítségével: bekapcsolás, kép, HDR, lencsememória és trapézkorrekció, Androidon.</li></ul>
     </nav>
     <div class="flinks"><a href="/hu/">Kezdőlap</a><a href="/hu/guide/">Felhasználói útmutató</a><a href="/hu/guide/getting-started/">Első lépések</a><a href="/hu/compatible-nas/">Kompatibilitás</a><a href="/hu/best-synology-nas-app/">Miért érdemes váltani</a><a href="/hu/synology-app-for-iphone/">iPhone és iPad</a><a href="/hu/synology-app-for-android/">Android</a><a href="/hu/synology-app-for-mac-windows/">Mac és Windows</a><a href="/hu/ds-finder-alternative/">vs DS finder</a><a href="/hu/help/">Súgó</a><a href="/hu/apps/">Alkalmazásaink</a><a href="/hu/privacy/">Adatvédelem</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager-for-synology-nas/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Hiba bejelentése</a><a href="https://miyarahub.com">MiyaraHub</a></div>
-    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.9.1</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
+    <p class="legal release">Legfrissebb kiadás: a Syno Manager <span class="release-version">3.10.0</span> verziója <span class="release-os">Android, iOS, macOS és Windows</span> rendszerre, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. A Syno Manager független alkalmazás, amelyet a Synology Inc. nem támogat, nem hagyott jóvá, és amellyel nem áll kapcsolatban. A Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station és QuickConnect a Synology Inc. védjegyei.</p>
   </div>
 </footer>

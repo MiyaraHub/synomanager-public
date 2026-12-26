@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-26" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacidad - Qué envía Syno Manager" />
 <meta name="twitter:description" content="Los datos de tu NAS siguen siendo tuyos. Informes de fallos activados por defecto, analíticas solo si lo aceptas." />
@@ -135,7 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
-  "softwareVersion": "3.9.1",
+  "softwareVersion": "3.10.0",
   "applicationCategory": "UtilitiesApplication",
   "description": "Una app independiente para monitorizar y gestionar un Synology NAS desde Android, iOS, macOS y Windows. Lecturas de sistema, almacenamiento y red en directo, control de Docker y del Centro de paquetes, vista en directo de Surveillance Station, Synology Photos y Drive, Hyper Backup y Active Backup, Download Station, Wake-on-LAN y un asistente en el dispositivo. Sin afiliación, aval ni patrocinio de Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -220,7 +220,7 @@
       "name": "¿Dónde se guardan las credenciales de mi NAS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "En el almacenamiento seguro de la plataforma - el llavero en iOS, el almacén respaldado por Keystore en Android - nunca en texto plano, y explícitamente excluidas de la copia en la nube de Android y de la transferencia de dispositivo. En iPhone y iPad una copia cifrada del dispositivo las incluye."
+        "text": "En el almacenamiento seguro de la plataforma - el Keychain en iOS, el almacén respaldado por Keystore en Android - nunca en texto sin cifrar, y excluidas de forma explícita de la copia de seguridad en la nube y de la transferencia de dispositivo de Android. En iPhone y iPad permanecen en este dispositivo y nunca se incluyen en una copia de seguridad del dispositivo, por lo que un teléfono restaurado vuelve a pedir cada contraseña."
       }
     },
     {
@@ -318,7 +318,8 @@
     </div>
     <ul class="plain">
       <li><b>El almacenamiento seguro de la plataforma.</b> El Llavero en iOS y macOS; el almacén cifrado respaldado por Keystore en Android. Nunca en texto plano, y nunca en un archivo de preferencias normal.</li>
-      <li><b>Excluidas de las copias de seguridad de Android.</b> La app excluye explícitamente sus archivos de almacenamiento seguro de la copia en la nube de Android <em>y</em> de la transferencia de dispositivo, así que restaurar o migrar un teléfono Android no trae consigo las contraseñas de tu NAS. Las vuelves a introducir una vez. En iPhone y iPad el llavero las conserva en una copia cifrada del dispositivo, así que un iPhone restaurado o migrado las mantiene.</li>
+      <li><b>Excluidas de las copias de seguridad de dispositivos Android.</b> La aplicación excluye de forma explícita sus archivos de almacenamiento seguro de la copia de seguridad en la nube de Android <em>y</em> de la transferencia de dispositivo, de modo que al restaurar o migrar un teléfono Android no se llevan consigo sus contraseñas de NAS. Solo tiene que volver a introducirlas una vez.</li>
+      <li><b>Permanecen en este dispositivo en iPhone y iPad.</b> La aplicación guarda las contraseñas de NAS en el Keychain con el nivel "solo este dispositivo", por lo que nunca se incluyen en una copia de seguridad del dispositivo de iTunes, Finder o iCloud. Un iPhone o iPad restaurado o migrado conserva su lista de NAS y vuelve a pedir cada contraseña.</li>
       <li><b>Excluidas de la exportación de ajustes de la propia app.</b> El archivo de <a href="/es/guide/backup-restore/">Copia de seguridad &amp; restauración</a> deliberadamente no contiene conexiones, contraseñas ni sesiones: un archivo portátil con contraseñas del NAS es un archivo portátil con contraseñas del NAS.</li>
       <li><b>Se borran cuando son ilegibles.</b> Si las credenciales guardadas no se pueden descifrar, lo que puede ocurrir tras restaurar en un hardware nuevo, la app las borra y te pide que inicies sesión, en lugar de reintentar con algo que no puede leer.</li>
     </ul>
@@ -404,7 +405,7 @@
     </div>
     <details open><summary>¿Envía Syno Manager los datos de mi NAS a algún sitio?</summary><div class="body">No. Tu teléfono se conecta a tu NAS directamente. No hay ningún servidor de MiyaraHub en ese camino, así que tus archivos, fotos, grabaciones de cámaras, registros, cifras de uso y configuración nunca llegan a nosotros ni a nadie más.</div></details>
     <details><summary>¿Sale algo de mi teléfono?</summary><div class="body">Los datos de tu NAS no, pero algunas cosas sí. En Android y iOS, los informes de fallos van a Firebase Crashlytics: activados por defecto, con las direcciones y los nombres de host de los errores de la app enmascarados, y un interruptor en Ajustes &rsaquo; Acerca de &rsaquo; Legal. Las analíticas de uso van a Firebase Analytics solo si las aceptas, y puedes cambiarlo en el mismo lugar. Un inicio de sesión con QuickConnect pide a los servidores de Synology que encuentren tu NAS, y la comprobación de actualizaciones de DSM envía a Synology únicamente el modelo de tu NAS. Las apps de macOS y Windows nunca inician Firebase.</div></details>
-    <details><summary>¿Dónde se guardan las credenciales de mi NAS?</summary><div class="body">En el almacenamiento seguro de la plataforma - el llavero en iOS, el almacén respaldado por Keystore en Android - nunca en texto plano, y explícitamente excluidas de la copia en la nube de Android y de la transferencia de dispositivo. En iPhone y iPad una copia cifrada del dispositivo las incluye.</div></details>
+    <details><summary>¿Dónde se guardan las credenciales de mi NAS?</summary><div class="body">En el almacenamiento seguro de la plataforma - el Keychain en iOS, el almacén respaldado por Keystore en Android - nunca en texto sin cifrar, y excluidas de forma explícita de la copia de seguridad en la nube y de la transferencia de dispositivo de Android. En iPhone y iPad permanecen en este dispositivo y nunca se incluyen en una copia de seguridad del dispositivo, por lo que un teléfono restaurado vuelve a pedir cada contraseña.</div></details>
     <details><summary>¿Envía el asistente mis preguntas a un servidor?</summary><div class="body">No. Ejecuta un modelo que ya está en tu dispositivo y funciona sin red. Una prueba del conjunto de pruebas de la app falla si el código del asistente nombra un endpoint en la nube de Gemini, Vertex AI u OpenAI o una clave de API incrustada en el código.</div></details>
     <details><summary>¿Hay anuncios o rastreadores?</summary><div class="body">La app no tiene anuncios, ni suscripciones, ni compras dentro de la app. Las analíticas de uso están desactivadas salvo que las aceptes, y la app de Android elimina los permisos del ID de publicidad.</div></details>
   </div>
@@ -425,7 +426,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath para HDFury</a> controla VRRooM, VERTEX2, DIVA y otros procesadores HDMI de HDFury a través de tu red: EDID, HDR, Dolby Vision, CEC y eARC, en iPhone, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> supervisa el SAI de tu red, de CyberPower, APC, Eaton o Tripp Lite: batería, autonomía, carga y voltaje en directo por SNMP o NUT, con una alerta en cuanto pasa a batería.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro para Denon y Marantz</a> es el mando a distancia de tu receptor AV: zonas, modos de sonido, Audyssey y HEOS, en iPhone, iPad, Android, Mac y Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote para Unfolded Circle</a> es una aplicación gratuita de Android para el Remote Two y el Remote 3: actividades, entidades, reproducción actual y widgets de la pantalla de inicio.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot para Epson</a> controla tu proyector Epson por Wi-Fi con ESC/VP21 y PJLink: encendido, imagen, HDR, memoria de lente y corrección trapezoidal, en Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/es/">Inicio</a><a href="/es/guide/">Guía de usuario</a><a href="/es/guide/getting-started/">Primeros pasos</a><a href="/es/compatible-nas/">Compatibilidad</a><a href="/es/best-synology-nas-app/">Por qué cambiar</a><a href="/es/synology-app-for-iphone/">iPhone & iPad</a><a href="/es/synology-app-for-android/">Android</a><a href="/es/synology-app-for-mac-windows/">Mac & Windows</a><a href="/es/ds-finder-alternative/">vs DS finder</a><a href="/es/help/">Ayuda</a><a href="/es/apps/">Nuestras apps</a><a href="/es/privacy/">Privacidad</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager-for-synology-nas/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Informar de un error</a><a href="https://miyarahub.com">MiyaraHub</a></div>
-    <p class="legal release">Última versión: Syno Manager <span class="release-version">3.9.1</span> para <span class="release-os">Android, iOS, macOS y Windows</span>, <span class="release-price">$9.99</span>.</p>
+    <p class="legal release">Última versión: Syno Manager <span class="release-version">3.10.0</span> para <span class="release-os">Android, iOS, macOS y Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager es una app independiente y no está afiliada, respaldada ni patrocinada por Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station y QuickConnect son marcas registradas de Synology Inc.</p>
   </div>
 </footer>

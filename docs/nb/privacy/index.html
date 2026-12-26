@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-26" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Personvern - hva Syno Manager sender" />
 <meta name="twitter:description" content="NAS-dataene dine forblir dine. Krasjrapporter er på som standard, analyse bare hvis du velger det." />
@@ -135,7 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
-  "softwareVersion": "3.9.1",
+  "softwareVersion": "3.10.0",
   "applicationCategory": "UtilitiesApplication",
   "description": "En uavhengig app for å overvåke og administrere en Synology NAS fra Android, iOS, macOS og Windows. Avlesninger av system, lagring og nettverk i sanntid, styring av Docker og Pakkesenter, direktevisning fra Surveillance Station, Synology Photos og Drive, Hyper Backup og Active Backup, Download Station, Wake-on-LAN og en assistent på enheten. Ikke tilknyttet, anbefalt eller sponset av Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -220,7 +220,7 @@
       "name": "Hvor lagres NAS-påloggingen min?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "I plattformens sikre lagring - Keychain på iOS, den Keystore-baserte lagringen på Android - aldri i klartekst, og uttrykkelig utelatt fra Androids skysikkerhetskopi og enhetsoverføring. På iPhone og iPad tar en kryptert enhetssikkerhetskopi dem med."
+        "text": "I plattformens sikre lagring - Keychain på iOS, den Keystore-baserte lagringen på Android - aldri i klartekst, og uttrykkelig utelatt fra Androids skysikkerhetskopi og enhetsoverføring. På iPhone og iPad blir de værende på denne enheten og er aldri med i en enhetssikkerhetskopi, så en gjenopprettet telefon ber om hvert passord på nytt."
       }
     },
     {
@@ -318,7 +318,8 @@
     </div>
     <ul class="plain">
       <li><b>Plattformens sikre lagring.</b> Nøkkelringen (Keychain) på iOS og macOS; den Keystore-baserte krypterte lagringen på Android. Aldri i klartekst, og aldri i en vanlig innstillingsfil.</li>
-      <li><b>Utelatt fra Android-sikkerhetskopier.</b> Appen utelater uttrykkelig filene i den sikre lagringen sin fra Androids skysikkerhetskopi <em>og</em> enhetsoverføring, så når du gjenoppretter eller flytter en Android-telefon, følger ikke NAS-passordene med. Du skriver dem inn på nytt én gang. På iPhone og iPad beholder nøkkelringen dem i en kryptert enhetssikkerhetskopi, så en gjenopprettet eller flyttet iPhone beholder dem.</li>
+      <li><b>Utelatt fra Android-sikkerhetskopier av enheten.</b> Appen utelater uttrykkelig filene i den sikre lagringen fra Androids skysikkerhetskopi <em>og</em> enhetsoverføring, så NAS-passordene dine følger ikke med når du gjenoppretter eller flytter en Android-telefon. Du skriver dem inn på nytt én gang.</li>
+      <li><b>Blir værende på denne enheten på iPhone og iPad.</b> Appen lagrer NAS-passord i Keychain på nivået "bare denne enheten", så de er aldri med i en enhetssikkerhetskopi fra iTunes, Finder eller iCloud. En gjenopprettet eller flyttet iPhone eller iPad beholder NAS-listen din og ber om hvert passord på nytt.</li>
       <li><b>Utelatt fra appens egen innstillingseksport.</b> <a href="/nb/guide/backup-restore/">Sikkerhetskopiering &amp; gjenoppretting</a>-filen inneholder bevisst ingen tilkoblinger, passord eller økter - en bærbar fil med NAS-passord i er en bærbar fil med NAS-passord i.</li>
       <li><b>Fjernet når det er uleselig.</b> Hvis lagret pålogging ikke kan dekrypteres - noe som kan skje etter gjenoppretting på ny maskinvare - fjerner appen den og ber deg logge inn, i stedet for å prøve på nytt med noe den ikke kan lese.</li>
     </ul>
@@ -404,7 +405,7 @@
     </div>
     <details open><summary>Sender Syno Manager NAS-dataene mine noe sted?</summary><div class="body">Nei. Telefonen din kobler direkte til NAS-en din. Det finnes ingen MiyaraHub-server i den veien, så filene, bildene, kameraopptakene, loggene, brukstallene og konfigurasjonen din når aldri fram til oss eller noen andre.</div></details>
     <details><summary>Forlater det i det hele tatt noe telefonen min?</summary><div class="body">NAS-dataene dine gjør ikke det, men noen få ting gjør det. På Android og iOS sendes krasjrapporter til Firebase Crashlytics: på som standard, med adresser og vertsnavn i appfeil maskert, og en bryter i Innstillinger &rsaquo; Om &rsaquo; Juridisk. Bruksanalyse sendes til Firebase Analytics bare hvis du samtykker, og du kan endre det samme sted. En pålogging med QuickConnect ber Synologys servere om å finne NAS-en din, og DSM-oppdateringssjekken sender bare NAS-modellen din til Synology. Appene for macOS og Windows starter aldri Firebase.</div></details>
-    <details><summary>Hvor lagres NAS-påloggingen min?</summary><div class="body">I plattformens sikre lagring - Keychain på iOS, den Keystore-baserte lagringen på Android - aldri i klartekst, og uttrykkelig utelatt fra Androids skysikkerhetskopi og enhetsoverføring. På iPhone og iPad tar en kryptert enhetssikkerhetskopi dem med.</div></details>
+    <details><summary>Hvor lagres NAS-påloggingen min?</summary><div class="body">I plattformens sikre lagring - Keychain på iOS, den Keystore-baserte lagringen på Android - aldri i klartekst, og uttrykkelig utelatt fra Androids skysikkerhetskopi og enhetsoverføring. På iPhone og iPad blir de værende på denne enheten og er aldri med i en enhetssikkerhetskopi, så en gjenopprettet telefon ber om hvert passord på nytt.</div></details>
     <details><summary>Sender assistenten spørsmålene mine til en server?</summary><div class="body">Nei. Den kjører en modell som allerede finnes på enheten din og fungerer med nettverket av. En test i appens testsuite feiler hvis assistentens kode navngir et Gemini-, Vertex AI- eller OpenAI-skyendepunkt eller en hardkodet API-nøkkel.</div></details>
     <details><summary>Finnes det annonser eller sporere?</summary><div class="body">Appen har ingen annonser, ingen abonnementer og ingen kjøp i appen. Bruksanalyse er av med mindre du samtykker, og Android-appen fjerner tillatelsene for annonse-ID.</div></details>
   </div>
@@ -425,7 +426,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath for HDFury</a> styrer VRRooM, VERTEX2, DIVA og andre HDFury HDMI-prosessorer over nettverket ditt: EDID, HDR, Dolby Vision, CEC og eARC, på iPhone, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> overvåker UPS-en på nettverket ditt, fra CyberPower, APC, Eaton eller Tripp Lite: batteri, gjenværende driftstid, belastning og spenning live over SNMP eller NUT, med et varsel i det øyeblikket den går over til batteri.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro for Denon og Marantz</a> er fjernkontrollen til AV-receiveren din: soner, lydmoduser, Audyssey og HEOS, på iPhone, iPad, Android, Mac og Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote for Unfolded Circle</a> er en gratis Android-app for Remote Two og Remote 3: aktiviteter, enheter, spilles nå og widgets for startskjermen.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot for Epson</a> styrer Epson-projektoren din over Wi-Fi med ESC/VP21 og PJLink: strøm, bilde, HDR, linseminne og keystone, på Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/nb/">Hjem</a><a href="/nb/guide/">Brukerveiledning</a><a href="/nb/guide/getting-started/">Kom i gang</a><a href="/nb/compatible-nas/">Kompatibilitet</a><a href="/nb/best-synology-nas-app/">Hvorfor bytte</a><a href="/nb/synology-app-for-iphone/">iPhone & iPad</a><a href="/nb/synology-app-for-android/">Android</a><a href="/nb/synology-app-for-mac-windows/">Mac & Windows</a><a href="/nb/ds-finder-alternative/">vs DS finder</a><a href="/nb/help/">Hjelp</a><a href="/nb/apps/">Appene våre</a><a href="/nb/privacy/">Personvern</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager-for-synology-nas/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Meld fra om feil</a><a href="https://miyarahub.com">MiyaraHub</a></div>
-    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.9.1</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
+    <p class="legal release">Siste versjon: Syno Manager <span class="release-version">3.10.0</span> for <span class="release-os">Android, iOS, macOS og Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager er en uavhengig app og er ikke tilknyttet, godkjent av eller sponset av Synology Inc. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station og QuickConnect er varemerker tilhørende Synology Inc.</p>
   </div>
 </footer>

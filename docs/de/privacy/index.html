@@ -84,7 +84,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Syno Manager, an independent app for Synology NAS on iPhone, Android, Mac and Windows. Not affiliated with Synology Inc." />
-<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-26" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Datenschutz - Was Syno Manager sendet" />
 <meta name="twitter:description" content="Deine NAS-Daten bleiben deine. Absturzberichte sind standardmäßig an, Analysen nur, wenn du zustimmst." />
@@ -135,7 +135,7 @@
   "@id": "https://synomanager.com/#app",
   "name": "Syno Manager",
   "operatingSystem": "Android, iOS, macOS, Windows",
-  "softwareVersion": "3.9.1",
+  "softwareVersion": "3.10.0",
   "applicationCategory": "UtilitiesApplication",
   "description": "Eine unabhängige App zum Überwachen und Verwalten eines Synology-NAS von Android, iOS, macOS und Windows aus. Live-Messwerte für System, Speicher und Netzwerk, Docker- und Paket-Zentrum-Steuerung, Live-Ansicht der Surveillance Station, Synology Photos und Drive, Hyper Backup und Active Backup, Download Station, Wake-on-LAN und ein Assistent auf dem Gerät. Nicht verbunden mit, empfohlen von oder gesponsert von Synology Inc.",
   "softwareRequirements": "A Synology NAS running DSM 7.0 or later",
@@ -220,7 +220,7 @@
       "name": "Wo werden meine NAS-Zugangsdaten gespeichert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Im sicheren Speicher der Plattform - dem Schlüsselbund unter iOS, dem Keystore-gestützten Speicher unter Android - nie als Klartext und ausdrücklich vom Android-Cloud-Backup und von der Geräteübertragung ausgeschlossen. Auf iPhone und iPad enthält ein verschlüsseltes Geräte-Backup sie."
+        "text": "Im sicheren Speicher der Plattform - dem Keychain unter iOS, dem Keystore-gestützten Speicher unter Android - nie im Klartext und ausdrücklich von der Android-Cloud-Sicherung und der Geräteübertragung ausgeschlossen. Auf iPhone und iPad bleiben sie auf diesem Gerät und sind nie in einer Gerätesicherung enthalten, sodass ein wiederhergestelltes Telefon jedes Passwort erneut abfragt."
       }
     },
     {
@@ -318,7 +318,8 @@
     </div>
     <ul class="plain">
       <li><b>Im sicheren Speicher der Plattform.</b> Dem Schlüsselbund unter iOS und macOS, dem Keystore-gestützten verschlüsselten Speicher unter Android. Nie im Klartext und nie in einer gewöhnlichen Einstellungsdatei.</li>
-      <li><b>Von Android-Geräte-Backups ausgeschlossen.</b> Die App schließt ihre Dateien im sicheren Speicher ausdrücklich vom Cloud-Backup von Android <em>und</em> von der Geräteübertragung aus, sodass die Wiederherstellung oder der Umzug eines Android-Smartphones deine NAS-Passwörter nicht mitbringt. Du gibst sie einmal neu ein. Auf iPhone und iPad behält der Schlüsselbund sie in einem verschlüsselten Geräte-Backup, ein wiederhergestelltes oder umgezogenes iPhone behält sie also.</li>
+      <li><b>Von Android-Gerätesicherungen ausgeschlossen.</b> Die App schließt ihre Dateien im sicheren Speicher ausdrücklich von der Cloud-Sicherung von Android <em>und</em> von der Geräteübertragung aus. Beim Wiederherstellen oder Umziehen eines Android-Telefons werden Ihre NAS-Passwörter daher nicht mitgenommen. Sie geben sie einmal erneut ein.</li>
+      <li><b>Bleiben auf iPhone und iPad auf diesem Gerät.</b> Die App speichert NAS-Passwörter im Keychain auf der Stufe "nur dieses Gerät", sodass sie nie in einer Gerätesicherung über iTunes, Finder oder iCloud enthalten sind. Ein wiederhergestelltes oder übertragenes iPhone oder iPad behält Ihre NAS-Liste und fragt jedes Passwort erneut ab.</li>
       <li><b>Vom Export der App-Einstellungen ausgeschlossen.</b> Die Datei von <a href="/de/guide/backup-restore/">Backup &amp; Wiederherstellung</a> enthält absichtlich keine Verbindungen, Passwörter oder Sitzungen - eine portable Datei mit NAS-Passwörtern darin ist eine portable Datei mit NAS-Passwörtern darin.</li>
       <li><b>Gelöscht, wenn unlesbar.</b> Lassen sich gespeicherte Zugangsdaten nicht entschlüsseln - was nach dem Wiederherstellen auf neuer Hardware passieren kann -, löscht die App sie und bittet dich, dich anzumelden, statt es mit etwas zu versuchen, das sie nicht lesen kann.</li>
     </ul>
@@ -404,7 +405,7 @@
     </div>
     <details open><summary>Sendet Syno Manager meine NAS-Daten irgendwohin?</summary><div class="body">Nein. Dein Handy verbindet sich direkt mit deinem NAS. In diesem Weg steht kein MiyaraHub-Server, sodass deine Dateien, Fotos, Kameraaufnahmen, Protokolle, Nutzungswerte und deine Konfiguration weder uns noch sonst jemanden erreichen.</div></details>
     <details><summary>Verlässt überhaupt etwas mein Handy?</summary><div class="body">Deine NAS-Daten nicht, aber ein paar andere Dinge schon. Unter Android und iOS gehen Absturzberichte an Firebase Crashlytics: standardmäßig aktiviert, mit maskierten Adressen und Hostnamen in App-Fehlern und einem Schalter unter Einstellungen &rsaquo; Info &rsaquo; Rechtliches. Die Nutzungsanalyse geht nur an Firebase Analytics, wenn du zustimmst, und du kannst das an derselben Stelle ändern. Eine Anmeldung über QuickConnect bittet die Server von Synology, dein NAS zu finden, und die DSM-Updateprüfung sendet nur dein NAS-Modell an Synology. Die Apps für macOS und Windows starten Firebase nie.</div></details>
-    <details><summary>Wo werden meine NAS-Zugangsdaten gespeichert?</summary><div class="body">Im sicheren Speicher der Plattform - dem Schlüsselbund unter iOS, dem Keystore-gestützten Speicher unter Android - nie als Klartext und ausdrücklich vom Android-Cloud-Backup und von der Geräteübertragung ausgeschlossen. Auf iPhone und iPad enthält ein verschlüsseltes Geräte-Backup sie.</div></details>
+    <details><summary>Wo werden meine NAS-Zugangsdaten gespeichert?</summary><div class="body">Im sicheren Speicher der Plattform - dem Keychain unter iOS, dem Keystore-gestützten Speicher unter Android - nie im Klartext und ausdrücklich von der Android-Cloud-Sicherung und der Geräteübertragung ausgeschlossen. Auf iPhone und iPad bleiben sie auf diesem Gerät und sind nie in einer Gerätesicherung enthalten, sodass ein wiederhergestelltes Telefon jedes Passwort erneut abfragt.</div></details>
     <details><summary>Sendet der Assistent meine Fragen an einen Server?</summary><div class="body">Nein. Sie führt ein Modell aus, das bereits auf deinem Gerät liegt, und funktioniert bei ausgeschaltetem Netzwerk. Ein Test in der Test-Suite der App schlägt fehl, wenn der Code des Assistenten einen Cloud-Endpunkt von Gemini, Vertex AI oder OpenAI oder einen fest eingetragenen API-Schlüssel nennt.</div></details>
     <details><summary>Gibt es Werbung oder Tracker?</summary><div class="body">Die App enthält keine Werbung, keine Abonnements und keine In-App-Käufe. Die Nutzungsanalyse ist aus, solange du nicht zustimmst, und die Android-App entfernt die Berechtigungen für die Werbe-ID.</div></details>
   </div>
@@ -425,7 +426,7 @@
       <ul><li><a href="https://miyarahub.com/fury-path/">FuryPath für HDFury</a> steuert VRRooM, VERTEX2, DIVA und andere HDFury-HDMI-Prozessoren über dein Netzwerk: EDID, HDR, Dolby Vision, CEC und eARC, auf iPhone, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/upsight/">UPSight</a> überwacht die USV in Ihrem Netzwerk, von CyberPower, APC, Eaton oder Tripp Lite: Akku, Laufzeit, Last und Spannung live über SNMP oder NUT, mit einer Meldung, sobald auf Akkubetrieb umgeschaltet wird.</li><li><a href="https://miyarahub.com/avr-maestro/">AVR Maestro für Denon und Marantz</a> ist die Fernbedienung für deinen AV-Receiver: Zonen, Klangmodi, Audyssey und HEOS, auf iPhone, iPad, Android, Mac und Windows.</li><li><a href="https://miyarahub.com/uc-remote/">UC Remote für Unfolded Circle</a> ist eine kostenlose Android-App für die Remote Two und die Remote 3: Aktivitäten, Entitäten, Wiedergabe und Widgets für den Startbildschirm.</li><li><a href="https://miyarahub.com/projector-pilot/">Projector Pilot für Epson</a> steuert deinen Epson-Projektor über Wi-Fi mit ESC/VP21 und PJLink: Ein/Aus, Bild, HDR, Linsenspeicher und Trapezkorrektur, auf Android.</li></ul>
     </nav>
     <div class="flinks"><a href="/de/">Start</a><a href="/de/guide/">Anleitung</a><a href="/de/guide/getting-started/">Erste Schritte</a><a href="/de/compatible-nas/">Kompatibilität</a><a href="/de/best-synology-nas-app/">Warum wechseln</a><a href="/de/synology-app-for-iphone/">iPhone & iPad</a><a href="/de/synology-app-for-android/">Android</a><a href="/de/synology-app-for-mac-windows/">Mac & Windows</a><a href="/de/ds-finder-alternative/">vs. DS finder</a><a href="/de/help/">Hilfe</a><a href="/de/apps/">Unsere Apps</a><a href="/de/privacy/">Datenschutz</a><a href="https://play.google.com/store/apps/details?id=com.synomanager&amp;referrer=utm_source%3Dsynomanager.com%26utm_medium%3Dprivacy">Google Play</a><a href="https://apps.apple.com/us/app/syno-manager-for-synology-nas/id6763011668">App Store</a><a href="https://apps.microsoft.com/detail/9P19N2B54N1R">Microsoft Store</a><a href="https://github.com/MiyaraHub/synomanager-public/issues">Fehler melden</a><a href="https://miyarahub.com">MiyaraHub</a></div>
-    <p class="legal release">Aktuelle Version: Syno Manager <span class="release-version">3.9.1</span> für <span class="release-os">Android, iOS, macOS und Windows</span>, <span class="release-price">$9.99</span>.</p>
+    <p class="legal release">Aktuelle Version: Syno Manager <span class="release-version">3.10.0</span> für <span class="release-os">Android, iOS, macOS und Windows</span>, <span class="release-price">$9.99</span>.</p>
     <p class="legal">&copy; 2026 MiyaraHub Technologies LLC. Syno Manager ist eine unabhängige App und steht in keiner Verbindung zu Synology Inc., wird weder von Synology Inc. unterstützt noch gesponsert. Synology, DSM, DiskStation, RackStation, Hyper Backup, Active Backup, Surveillance Station und QuickConnect sind Marken von Synology Inc.</p>
   </div>
 </footer>
